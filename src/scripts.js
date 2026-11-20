@@ -8,22 +8,23 @@ function learnRoot(r){if(!S.roots.includes(r))S.roots.push(r)}
 function levelUpCheck(){}
 function fireSave(){
   healAll();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
-  say([L('','Kütral mew ürkütuiñ.','Descansan junto al kütral: todos recuperan su fuerza y su newen. El camino queda guardado.')]);
+  const n=nIdx(S.party.length),v=['ürkütuymi','ürkütuymu','ürkütuymün'][n],pos=['tami','tamu','tamün'][n];
+  say([L('','Inaltu kütral mew '+v+'. Wiñotuay kom '+pos+' newen ka guardangekey '+pos+' femün.',(n?'Descansan':'Descansas')+' alrededor del kütral. Todo '+(n?'su':'tu')+' newen y fuerza vuelve y se guarda '+(n?'su':'tu')+' progreso.')]);
 }
-function introScript(){say([L('','Chuchu mew dungunge.','(Habla con tu chuchu: acércate y presiona A.)')])}
+function introScript(){say([L('','Chuchu mew dungunge. Konpafinge ka pantalla mew füllmafinge mi dunguafiel.','Habla con tu chuchu. Acercate y toca la pantalla para hablar con ella.')])}
 
 /* ---------- ruka ---------- */
 function chuchuTalk(){
-  if(S.flags.chuchu1)return say(S.flags.free1?[L('Chuchu','Petu mongeleiñ, '+K+'. Küme küdaw.','Todavía estamos vivos, '+K+'. Buen trabajo.')]:
-    [L('Chuchu','Amunge lof mew. Lonko eymi ngütrümeymew.','Ve al lof. El lonko te mandó llamar.')]);
-  say([L('Chuchu','Mari mari, '+K+'.','Hola, '+K+'.'),
+  if(S.flags.chuchu1)return say(S.flags.free1?[L('Chuchu','Petu mongeleiñ, '+K+'. Küme küdaw.','Todavía estamos vivos, Buen trabajo.'+K+'. Buen trabajo.')]:
+    [L('Chuchu','Amuyiawnge lof mew. Lonko eymi mütrümeymew.','Ve al lof. El lonko te mandó llamar.')]);
+  say([L('Chuchu','Mari mari, '+K+'.','Hola, Kallfüray.'+K+'.'),
     L(K,'Mari mari, chuchu. Chumleymi?','Hola, chuchu. ¿Cómo estás?'),
     L('Chuchu','Kümelelan. Lafken kutranküley.','No estoy bien. El mar está enfermo.'),
-    L('Chuchu','Salmonera ñi fotra lafken mew tripay. Challwa layngün.','El fango de la salmonera salió al mar. Los peces murieron.'),
-    L('Chuchu','Fewla trawün müley lof mew. Lonko eymi ngütrümeymew.','Ahora hay un trawün en el lof. El lonko te mandó llamar.'),
-    L('Chuchu','Eymi werken ngeymi: amunge, dungunge.','Tú eres werken: ve, habla.'),
-    L('Chuchu','Tüfa pifillka yenge. Pifillkatuaymi, ka püdü küpayay.','Lleva esta pifillka. La vas a tocar y vendrá el püdü.'),
-    Object.assign(L('','Pifillka · püdü','Recibes la pifillka. En batalla, su silbido llama a un animal compañero; el püdü cura a todos (cuesta newen ✦).'),{fx:()=>sfx('lvl')})],
+    L('Chuchu','Salmonera pingechi empüresa ñi pu podnechi dungu lafken mew konürkey. Pu challwa langümniefi.','la suciedad de la empresa salmonera ha entrado al mar. Está matando los peces.'),
+    L('Chuchu','Fewla trawüay pu mülechi che lof mew. Lonko eymi mütrümeymew.','Ahora la gente del lof hará un trawün. El lonko te mandó llamar.'),
+    L('Chuchu','Eymi werkenngeymi: amupunge, dungupunge.','Tú eres werken: ve, habla.'),
+    L('Chuchu','Tüfachi pifillka yenge. Pifillkatuaymi, ka püdü küpayay.','Lleva esta pifillka. La vas a tocar y vendrá el püdü.'),
+    Object.assign(L('','Llowfimi ta pifillka. Kewan mew, pifillkatuyüm eymi, küpayay kulliñ kompañ. Feyti püdu mongelkeafi kom mi wenüy (feli newen ✦)','Recibes la pifillka. En batalla, su silbido llama a un animal compañero; el püdü cura a todos tus amigos (cuesta newen ✦).'),{fx:()=>sfx('lvl')})],
     ()=>{S.flags.chuchu1=1;if(!S.obj.includes('pifillka'))S.obj.push('pifillka');if(!S.pets.includes('pudu'))S.pets.push('pudu');persist()});
 }
 /* ---------- lof ---------- */
@@ -94,7 +95,7 @@ function fisherTalk(){
 }
 function openChest(x,y,what){
   setTileFlag(x,y);sfx('pick');
-  if(what==='rukagift'){S.items.kulon+=2;S.gold+=10;persist();return say([L('','Epu külon, mari ngülliw!','Adentro hay dos külon y diez ngülliw.')])}
+  if(what==='rukagift'){S.items.kulon+=2;S.gold+=10;persist();return say([L('','Ponwitu mew müley epu külon ka mari ngülliw engün','Adentro hay dos külon y diez ngülliw.')])}
   if(what==='rupugift'){S.items.kofke++;S.items.diwen++;persist();return say([L('','Kofke ka diweñ!','Adentro hay un kofke y un diweñ.')])}
   if(what==='salgift'){S.items.lawen++;S.items.ngulliw+=2;persist();return say([L('','Lawen ka epu ngülliw!','Adentro hay un lawen y dos ngülliw.')])}
   if(what==='trutruka'){if(!S.obj.includes('trutruka'))S.obj.push('trutruka');persist();sfx('lvl');

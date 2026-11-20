@@ -1,0 +1,41 @@
+"""Apply Brandon's corrections from a review workbook to the sources.
+Usage: python3 tools/apply_review.py path/to/review.xlsx [tab-name ...]
+Rows with Estado = Corregir: the Mapudungun text is replaced by Corrección; if Nota is filled, the gloss is replaced by it.
+Rows with Estado = OK and a Nota: the gloss is replaced by the Nota (Brandon's wording). Reports every row it could not find."""
+import sys,os,re,glob
+from openpyxl import load_workbook
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+FILES=glob.glob(os.path.join(ROOT,'src','*.js'))
+SRC={f:open(f,encoding='utf-8').read() for f in FILES}
+def esc(t):return t.replace("\\","\\\\").replace("'","\\'")
+def variants(m):
+    out=[esc(m)]
+    if 'Kallfüray' in m:out.append(esc(m).replace('Kallfüray',"'+K+'"))
+    return out
+wb=load_workbook(sys.argv[1]);tabs=sys.argv[2:] or [n for n in wb.sheetnames if n!='Resumen']
+done=miss=0;log=[]
+for n in tabs:
+    ws=wb[n]
+    for r in ws.iter_rows(min_row=5,values_only=True):
+        idx,who,m,es,ctx,est,corr,nota=(list(r)+[None]*8)[:8]
+        if not m or est not in('Corregir','OK'):continue
+        corr=(corr or '').strip() if est=='Corregir' else ''
+        nota=(nota or '').strip()
+        if est=='Corregir' and not corr:log.append(f'{n} #{idx}: Corregir sin corrección');continue
+        if est=='OK' and not nota:continue
+        hit=False
+        for f in FILES:
+            s=SRC[f]
+            for v in variants(m):
+                pat=re.compile(r"L\('((?:[^'\\]|\\.)*)',\s*'"+re.escape(v)+r"',\s*'((?:[^'\\]|\\.)*)'")
+                mm=pat.search(s)
+                if not mm:continue
+                newm=esc(corr) if corr else v
+                newes=esc(nota) if nota else mm.group(2)
+                s=s[:mm.start()]+"L('"+mm.group(1)+"','"+newm+"','"+newes+"'"+s[mm.end():]
+                SRC[f]=s;hit=True;break
+            if hit:break
+        if hit:done+=1
+        else:miss+=1;log.append(f'{n} #{idx}: no encontrado: {m[:60]}')
+for f,s in SRC.items():open(f,'w',encoding='utf-8').write(s)
+print('aplicadas',done,'no encontradas',miss);print('\n'.join(log))

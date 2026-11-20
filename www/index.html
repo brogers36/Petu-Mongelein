@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='570c353-202611201233';
+window.KEWUN_BUILD='35864de-202611201323';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -1666,24 +1666,24 @@ function updateMap(){
    ============================================================ */
 let CUT=null;
 function cutLines(){return[
-  [L('Radio Lafken','Mari mari kom pu che! Tüfa Radio Lafken, lof Kallfülafken mew dungukey.','¡Hola a todos! Esta es Radio Lafken, que habla desde la comunidad Kallfülafken.'),
-   L('Radio Lafken','Fachantü ñi dungu: ka epu mari challwafe challwalayngün. Lafken kurüley.','La noticia de hoy: otros veinte pescadores no pescaron. El mar está negro.'),
-   L('Radio Lafken','Salmonera Lodomar feypi: «kom kümeley». Welu pu che feypilay.','La salmonera Lodomar dice: «todo está bien». Pero la gente no dice eso.')],
-  [L('Radio Lafken','Nagche mapu mew, forestal mawida katrüy. Pewenche mapu mew, represa dewmangey.','En tierra nagche, la forestal cortó el bosque. En tierra pewenche, se construye una represa.'),
+  [L('Radio Lafken','Mari mari kom pu che! Tüfa Radio Lafken, lof Kallfülafken mew dungukeiñ.','¡Hola a todos! Esta es Radio Lafken, hablamos desde la comunidad Kallfülafken.'),
+   L('Radio Lafken','Fachantü ñi dungu: ka epu mari challwafe ta pepi challwamelayngün lafken ñi kürülengeel mew','La noticia de hoy: otros veinte pescadores no pudieron ir a pescar porque el mar está negro.'),
+   L('Radio Lafken','Salmonera Lodomar pingelu feypirkey: «kom kümeley. Weda dungun rume ngelay». Welu pu che femngechi feypilelay.','La salmonera Lodomar dice: «todo está bien. No pasa nada». Pero la gente no dice eso.')],
+  [L('Radio Lafken','Nagche mapu mew, ti empüresa forestal mawida katrürkey. Pewenche mapu mew, represa dewmangeley.','En tierra nagche, la empresa forestal cortó el bosque. En tierra pewenche, se construye una represa.'),
    L('Radio Lafken','Puel mapu mew ka, Newken mew, petrolera konpay.','Y al otro lado de la cordillera, en Neuquén, entró la petrolera.'),
    L('Radio Lafken','Welu kom püle pu che witrapürayngün. Petu mongeleiñ!','Pero por todas partes la gente se está levantando. ¡Todavía estamos vivos!')],
   [L('','Temuko waria mew. Kallfüray, lafkenche werken, universidad mew chillkatukey.','En la ciudad de Temuco. Kallfüray, werken lafkenche, estudia en la universidad.'),
-   L('','Ñi selular dungüy.','Suena su celular.'),
-   L('Chuchu','Kallfüray, küpatunge. Lafken lladküy. Lonko eymi ngütrümeymew.','Kallfüray, vuelve. El mar está triste. El lonko te manda llamar.'),
-   L('Kallfüray','Amutuan, chuchu. Fachantü müten.','Me voy, chuchu. Hoy mismo.')],
+   L('','Ñi mütrümwe dungürumey.','Suena su celular de repente.'),
+   L('Chuchu','Kallfüray, küpatunge. Lafken lladkürkey. Lonko eymi mütrümnieeymew.','Kallfüray, vuelve. El mar está triste. El lonko te llama.'),
+   L('Kallfüray','Amupuan, chuchu. Fachantü mu.','Iré, chuchu. Hoy mismo')],
   [L('','Mikro mew, rüpü lafken püle.','En el bus, camino a la costa.'),
    L('','Mawida ngewelay: pino müten, pino müten. «PROPIEDAD PRIVADA».','Ya no hay bosque: solo pino, solo pino. «PROPIEDAD PRIVADA».'),
    L('Kallfüray','Tüfa kom taiñ mapu ngefuy.','Todo esto era tierra nuestra.')],
-  [L('','Mikro ñi radio mew, kiñe propaganda:','En la radio del bus, un comercial:'),
-   L('Don Ruperto Lodo','Jajaja! Iñche Don Ruperto Lodo! Salmonera Lodomar: ngülliw, ngülliw, ngülliw!','¡Jajaja! ¡Yo soy Don Ruperto Lodo! Salmonera Lodomar: ¡plata, plata, plata!'),
-   L('Don Ruperto Lodo','Lafken? Iñche ñi lafken. Mapu? Iñche ñi mapu. Kom iñche ñi!','¿El mar? Mi mar. ¿La tierra? Mi tierra. ¡Todo mío!'),
-   L('Kallfüray','...Ngelay. Tüfa kom taiñ.','...No. Todo esto es nuestro.')],
-  [L('','Lof Kallfülafken mew akuy. Chuchu ruka mew üngümniey.','Llega al lof Kallfülafken. La chuchu la espera en la ruka.'),
+  [L('','Mikro ñi radio mew, kiñe propaganda ta allkütungelu:','En la radio del bus, un comercial se oye:'),
+   L('Don Ruperto Lodo','Kakaka! Iñche ta Don Ruperto Lodo! Salmonera Lodomar ñi ñidol: ran, ran, ran!','¡Jajaja! ¡Yo soy Don Ruperto Lodo! El dueño de Salmonera Lodomar: ¡plata, plata, plata!'),
+   L('Don Ruperto Lodo','Ti Lafken? Iñche ñi lafken ürke. Mapu? Fey ta iñche ñi mapu ta ka.','¿El mar? Mi mar. ¿La tierra? Mi tierra.'),
+   L('Kallfüray','Felelay. Fey ta mapu. Iney nu rume ngünemapukünukelay.','No es así. Esta es la tierra. Nadie es dueño de la tierra')],
+  [L('','Lof Kallfülafken puwi. Ñi chuchu ruka mew üngümniey.','Llega al lof Kallfülafken. Su chuchu la espera en la ruka.'),
    L('Chuchu','Na küme mi küpan, Kallfüray.','Qué bueno que viniste, Kallfüray.'),
    L('','PETU MONGELEIÑ','PETU MONGELEIÑ · Todavía estamos vivos')]
 ];}
@@ -1704,22 +1704,23 @@ function learnRoot(r){if(!S.roots.includes(r))S.roots.push(r)}
 function levelUpCheck(){}
 function fireSave(){
   healAll();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
-  say([L('','Kütral mew ürkütuiñ.','Descansan junto al kütral: todos recuperan su fuerza y su newen. El camino queda guardado.')]);
+  const n=nIdx(S.party.length),v=['ürkütuymi','ürkütuymu','ürkütuymün'][n],pos=['tami','tamu','tamün'][n];
+  say([L('','Inaltu kütral mew '+v+'. Wiñotuay kom '+pos+' newen ka guardangekey '+pos+' femün.',(n?'Descansan':'Descansas')+' alrededor del kütral. Todo '+(n?'su':'tu')+' newen y fuerza vuelve y se guarda '+(n?'su':'tu')+' progreso.')]);
 }
-function introScript(){say([L('','Chuchu mew dungunge.','(Habla con tu chuchu: acércate y presiona A.)')])}
+function introScript(){say([L('','Chuchu mew dungunge. Konpafinge ka pantalla mew füllmafinge mi dunguafiel.','Habla con tu chuchu. Acercate y toca la pantalla para hablar con ella.')])}
 
 /* ---------- ruka ---------- */
 function chuchuTalk(){
-  if(S.flags.chuchu1)return say(S.flags.free1?[L('Chuchu','Petu mongeleiñ, '+K+'. Küme küdaw.','Todavía estamos vivos, '+K+'. Buen trabajo.')]:
-    [L('Chuchu','Amunge lof mew. Lonko eymi ngütrümeymew.','Ve al lof. El lonko te mandó llamar.')]);
-  say([L('Chuchu','Mari mari, '+K+'.','Hola, '+K+'.'),
+  if(S.flags.chuchu1)return say(S.flags.free1?[L('Chuchu','Petu mongeleiñ, '+K+'. Küme küdaw.','Todavía estamos vivos, Buen trabajo.'+K+'. Buen trabajo.')]:
+    [L('Chuchu','Amuyiawnge lof mew. Lonko eymi mütrümeymew.','Ve al lof. El lonko te mandó llamar.')]);
+  say([L('Chuchu','Mari mari, '+K+'.','Hola, Kallfüray.'+K+'.'),
     L(K,'Mari mari, chuchu. Chumleymi?','Hola, chuchu. ¿Cómo estás?'),
     L('Chuchu','Kümelelan. Lafken kutranküley.','No estoy bien. El mar está enfermo.'),
-    L('Chuchu','Salmonera ñi fotra lafken mew tripay. Challwa layngün.','El fango de la salmonera salió al mar. Los peces murieron.'),
-    L('Chuchu','Fewla trawün müley lof mew. Lonko eymi ngütrümeymew.','Ahora hay un trawün en el lof. El lonko te mandó llamar.'),
-    L('Chuchu','Eymi werken ngeymi: amunge, dungunge.','Tú eres werken: ve, habla.'),
-    L('Chuchu','Tüfa pifillka yenge. Pifillkatuaymi, ka püdü küpayay.','Lleva esta pifillka. La vas a tocar y vendrá el püdü.'),
-    Object.assign(L('','Pifillka · püdü','Recibes la pifillka. En batalla, su silbido llama a un animal compañero; el püdü cura a todos (cuesta newen ✦).'),{fx:()=>sfx('lvl')})],
+    L('Chuchu','Salmonera pingechi empüresa ñi pu podnechi dungu lafken mew konürkey. Pu challwa langümniefi.','la suciedad de la empresa salmonera ha entrado al mar. Está matando los peces.'),
+    L('Chuchu','Fewla trawüay pu mülechi che lof mew. Lonko eymi mütrümeymew.','Ahora la gente del lof hará un trawün. El lonko te mandó llamar.'),
+    L('Chuchu','Eymi werkenngeymi: amupunge, dungupunge.','Tú eres werken: ve, habla.'),
+    L('Chuchu','Tüfachi pifillka yenge. Pifillkatuaymi, ka püdü küpayay.','Lleva esta pifillka. La vas a tocar y vendrá el püdü.'),
+    Object.assign(L('','Llowfimi ta pifillka. Kewan mew, pifillkatuyüm eymi, küpayay kulliñ kompañ. Feyti püdu mongelkeafi kom mi wenüy (feli newen ✦)','Recibes la pifillka. En batalla, su silbido llama a un animal compañero; el püdü cura a todos tus amigos (cuesta newen ✦).'),{fx:()=>sfx('lvl')})],
     ()=>{S.flags.chuchu1=1;if(!S.obj.includes('pifillka'))S.obj.push('pifillka');if(!S.pets.includes('pudu'))S.pets.push('pudu');persist()});
 }
 /* ---------- lof ---------- */
@@ -1790,7 +1791,7 @@ function fisherTalk(){
 }
 function openChest(x,y,what){
   setTileFlag(x,y);sfx('pick');
-  if(what==='rukagift'){S.items.kulon+=2;S.gold+=10;persist();return say([L('','Epu külon, mari ngülliw!','Adentro hay dos külon y diez ngülliw.')])}
+  if(what==='rukagift'){S.items.kulon+=2;S.gold+=10;persist();return say([L('','Ponwitu mew müley epu külon ka mari ngülliw engün','Adentro hay dos külon y diez ngülliw.')])}
   if(what==='rupugift'){S.items.kofke++;S.items.diwen++;persist();return say([L('','Kofke ka diweñ!','Adentro hay un kofke y un diweñ.')])}
   if(what==='salgift'){S.items.lawen++;S.items.ngulliw+=2;persist();return say([L('','Lawen ka epu ngülliw!','Adentro hay un lawen y dos ngülliw.')])}
   if(what==='trutruka'){if(!S.obj.includes('trutruka'))S.obj.push('trutruka');persist();sfx('lvl');
