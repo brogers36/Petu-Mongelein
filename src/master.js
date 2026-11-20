@@ -13,10 +13,10 @@ const MCHK=[
   {m:'Lafkenche · completa',es:'El mar recuperado',lvl:6,at:['lafken',16,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']}];
 const MSET={
   chuchu:s=>{s.flags.chuchu1=1;s.obj.push('pifillka');s.pets.push('pudu')},
-  trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};s.roots.push('nentu')},
-  rayen:s=>{s.flags.rayen=1;s.party.push('rayen');s.pm.rayen={id:'rayen',hp:1,st:{}};s.roots.push('liftu');s.pets.push('chine');s.obj.push('wino');s.flags.wino=1},
+  trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};0},
+  rayen:s=>{s.flags.rayen=1;s.party.push('rayen');s.pm.rayen={id:'rayen',hp:1,st:{}};s.pets.push('chine');s.obj.push('wino');s.flags.wino=1},
   kamion1:s=>{s.flags.kamion1=1},
-  trari:s=>{s.flags.trari=1;s.roots.push('trari')},
+  trari:s=>{s.flags.trari=1;s.obj.push('lazu')},
   trutruka:s=>{s.obj.push('trutruka')},
   free1:s=>{s.flags.free1=1}};
 function mBuild(c){

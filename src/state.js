@@ -83,7 +83,8 @@ const ITEMS={
 const OBJS={
   trutruka:{m:'trutruka',es:'su sonido aturde a todos los enemigos (pierden su turno)'},
   wino:{m:'wiño',es:'golpe de palin: daño triple a uno'},
-  pifillka:{m:'pifillka',es:'su silbido llama a un animal compañero'}};
+  pifillka:{m:'pifillka',es:'su silbido llama a un animal compañero'},
+  lazu:{m:'lazu',es:'amarra a un enemigo: pierde dos turnos'}};
 /* animal companions, called with the pifillka; cost shared newen */
 const PETS={
   pudu:{m:'püdü',cost:3,es:'el püdü trae hierbas: +14 a todos'},

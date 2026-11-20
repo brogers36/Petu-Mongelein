@@ -22,15 +22,16 @@ Controls: arrows / WASD to move; Z, Space or Enter for A; X, Escape or Backspace
 
 ## How battles work
 
-Every standing member gets a turn each round. The turn menu lists the verbs directly:
+Classic turn-based: every standing member gets a turn each round, and the Mapudungun is in what the characters say, not in grammar tests.
 
-- **kewafiñ, liftufiñ, trarifiñ, nentufiñ, kellufiñ**: the member acts alone. Pick the target, then the form; one option is right (*-fiñ*), one is the future (*-afiñ / -yafiñ*, a stronger blow next round), and two are wrong (wrong number, or no *-fi-*). A wrong form wastes the turn.
-- **Trawün**: everyone who has not acted yet acts together. The verb must agree: two members *-fiyu*, three or more *-fiyiñ*. Those who join spend their turn, but the blow is stronger.
-- **Weupin** (bosses): answer the villain's claim. A good argument strips one of the paper sheets floating over him; while he has papers, blows barely land.
-- **Role ability**, **Iyael · lawen** (food and remedies), **Chemkün** (trutruka, wiño, pifillka and its animal companions), **Lef** (flee).
-- **Chumngechi?** explains all of this in Mapudungun inside the game.
+- **Kewan**: attack one enemy (or all, more weakly). The game picks the verb and narrates it with the right agreement: *kewafiñ* for a blow, *liftufiñ* when the target is sludge, *nentufiñ* when a weakened enemy is pulled out of the land for good.
+- **Trawün**: everyone who has not acted yet attacks together (*kewafiyu*, *kewafiyiñ*); stronger, at the cost of their turns.
+- **Weupin** (bosses only): answer the villain's claim. A good argument strips one of the paper sheets floating over him; while he has papers, blows barely land.
+- **Role ability** (Werkün, Inaltu, Lawentun…), paid with shared newen (✦), which attacks and good arguments recharge.
+- **Chemkün**: food and remedies, the trutruka, wiño and lazu, and the pifillka that calls an animal companion.
+- **Lef**: flee (not from bosses). **?** explains all of this in Mapudungun.
 
-Correct clauses recharge shared newen (✦). The gloss toggle (title screen or menu) adds Spanish under every line.
+The gloss toggle (title screen or menu) adds Spanish under every line.
 
 ## Repository layout
 

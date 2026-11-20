@@ -5,8 +5,6 @@
    ============================================================ */
 const K='Kallfüray';
 function learnRoot(r){if(!S.roots.includes(r))S.roots.push(r)}
-function newRootLines(r,m,es){sfx('lvl');return[L('',ROOTS[r].m,'Nueva raíz: '+ROOTS[r].m+' «'+ROOTS[r].es+'».'),
-  L('',conj(r,1,0)+' · '+conj(r,2,0)+' · '+conj(r,3,0),'yo · nosotros dos · nosotros (tres o más)'),L('',m,es)]}
 function levelUpCheck(){}
 function fireSave(){
   healAll();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
@@ -40,11 +38,9 @@ function lonkoTalk(){
     L('Lonko','Don Ruperto Lodo ñi salmonera taiñ lafken weñefi.','La salmonera de Don Ruperto Lodo nos robó el mar.'),
     L('Lonko','Amumu, epu weche! Petu mongeleiñ: rumel ñamlayay taiñ lafken.','¡Vayan, jóvenes! Todavía estamos vivos: nuestro mar nunca se perderá.'),
     Object.assign(L('','Nawel kellualu ngey.','Nawel se une. Ahora pueden actuar juntos (trawün): si actúan dos, el verbo termina en -fiyu; si actúan tres o más, en -fiyiñ.'),{fx:()=>sfx('lvl')}),
-    L('Nawel','Kewan mew, kiñeke antü nieiñ. Iñche kewafiñ. Trawün mew: iñchiu kewafiyu.','En la pelea cada uno tiene su turno. Yo solo: kewafiñ. Juntos (trawün): kewafiyu, los dos.'),
-    L('Nawel','Weda dungu pilmi, kakelu kimlayay. Chumngechi? pinge kewan mew.','Si dices una forma incorrecta, los demás no te entienden y pierdes el turno. En la pelea, elige «Chumngechi?» si tienes dudas.'),
-    L('Nawel','Nentu- kimfimi? Fey mew nentuafiyu kayñe.','¿Conoces nentu- («sacar»)? Con eso vamos a sacar a los enemigos.')].concat(
-    newRootLines('nentu','Kayñe nentungey: ñamüy.','A un enemigo debilitado lo sacan de la tierra y no vuelve. Entre varios se puede sacar antes.')),
-    ()=>{S.flags.trawun=1;joinParty('nawel');learnRoot('nentu');ents=ents.filter(e=>e.id!=='nawel0');persist()});
+    L('Nawel','Kewan mew, kiñeke antü nieiñ. Trawün mew kom kewafiyiñ: doy newentu.','En la pelea cada uno tiene su turno. Con Trawün atacamos todos juntos: mucho más fuerte.'),
+    Object.assign(L('','Nawel kellualu ngey.','Nawel se une. En batalla, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')})],
+    ()=>{S.flags.trawun=1;joinParty('nawel');ents=ents.filter(e=>e.id!=='nawel0');persist()});
 }
 function shop(){
   say([L('Ngillakafe','Mari mari! Chem ngillayaymi?','¡Hola! ¿Qué vas a comprar?')],list);
@@ -82,20 +78,19 @@ function kidTalk(){
 }
 /* ---------- rupu / lafken ---------- */
 function rayenJoins(){
-  joinParty('rayen');learnRoot('liftu');persist();
+  joinParty('rayen');persist();
   say([L('Rayen','Chaltu may, lamngen. Iñche Rayen; pewenche ngen, lawentuchefe ngen.','Gracias, hermana. Soy Rayen; soy pewenche, soy lawentuchefe.'),
     L('Rayen','Tüfa lafken mew lawen kintukefun... welu fewla fotra müten müley.','Antes buscaba lawen en esta costa... pero ahora solo hay fango.'),
     L('Rayen','Fotra kewangekelay: liftungeay!','Al fango no se le pega: ¡hay que limpiarlo!'),
-    Object.assign(L('','Rayen kellualu ngey.','Rayen se une. Su newen, Lawentun, cura a todos.'),{fx:()=>sfx('lvl')})].concat(
-    newRootLines('liftu','Kurü fotra liftungey.','El fango negro se limpia con liftu-: así se va mucho más rápido que a golpes.')));
+    Object.assign(L('','Rayen kellualu ngey.','Rayen se une. Su newen, Lawentun, cura a todos. Cuando atacan al fango, lo limpian (liftu-) en vez de pegarle.'),{fx:()=>sfx('lvl')})]);
 }
 function fisherTalk(){
   if(S.flags.free1)return say([L('Challwafe','Lafken ka kümeley. Chaltu may!','El mar está bien otra vez. ¡Gracias!')]);
-  if(S.flags.trari)return say([L('Challwafe','Kayñe trariafimi, ka ñüküfküleay.','Si amarras al enemigo, se quedará quieto.')]);
-  S.flags.trari=1;learnRoot('trari');persist();
+  if(S.flags.trari)return say([L('Challwafe','Lazu mew kayñe trariafimi.','Con el lazo puedes amarrar a un enemigo.')]);
+  S.flags.trari=1;if(!S.obj.includes('lazu'))S.obj.push('lazu');persist();sfx('lvl');
   say([L('Challwafe','Mari mari. Kuyfi tüfa lafken mew challwatukefun.','Hola. Antes yo pescaba en este mar.'),
-    L('Challwafe','Tüfa lazu yenge: kayñe trariafimi.','Lleva este lazo: vas a amarrar a los enemigos.')].concat(
-    newRootLines('trari','Trariley kayñe.','Un enemigo amarrado pierde dos turnos. A las máquinas y a los jefes no se los puede amarrar.')));
+    L('Challwafe','Tüfa lazu yenge: kayñe trariafimi.','Lleva este lazo: vas a amarrar a los enemigos.'),
+    L('','Lazu!','Reciben un lazo. En batalla (Chemkün): amarra a un enemigo, que pierde dos turnos. No sirve con máquinas ni jefes.')]);
 }
 function openChest(x,y,what){
   setTileFlag(x,y);sfx('pick');

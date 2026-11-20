@@ -5,7 +5,6 @@ function openPause(){
   choose({m:'Menu',es:'Menú'},[
     {m:'Iyael · lawen',g:gl('Comida y remedios'),v:'items'},
     {m:'Pu kellualu',g:gl('El grupo: estado de cada uno'),v:'stats'},
-    {m:'Dungun',g:gl('Raíces y terminaciones'),v:'words'},
     {m:'Chemkün · kulliñ',g:gl('Objetos y animales compañeros'),v:'obj'},
     {m:'Glosa: '+(glossOn()?'castellano':'ngelay'),g:glossOn()?'Mostrar solo mapudungun':'Mostrar la glosa en castellano',v:'lang'},
     {m:'Ül: '+(AU.muted?'ngelay':'müley'),g:'N',v:'mus'},
