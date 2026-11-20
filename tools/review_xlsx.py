@@ -1,0 +1,107 @@
+"""Extract every Mapudungun line from the sources, grouped by stage, into docs/review_<stage>.xlsx
+plus docs/review_all.xlsx (one tab per stage, with a summary).  Run: python3 tools/review_xlsx.py
+Each row: speaker, Mapudungun, Spanish gloss, context, Estado (dropdown), Corrección, Nota.
+"""
+import re,os,json
+from openpyxl import Workbook
+from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.utils import get_column_letter
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+SRC=lambda f:open(os.path.join(ROOT,'src',f),encoding='utf-8').read()
+LPAT=re.compile(r"L\('((?:[^'\\]|\\.)*)',\s*((?:'(?:[^'\\]|\\.)*'|[^,'][^,]*?)(?:\s*\+\s*(?:'(?:[^'\\]|\\.)*'|[^,'][^,]*?))*),\s*'((?:[^'\\]|\\.)*)'")
+def clean(m):
+    m=m.strip()
+    parts=re.findall(r"'((?:[^'\\]|\\.)*)'|([A-Za-z_][\w.()\[\]']*)",m)
+    out=''
+    for lit,code in parts:
+        if lit!='' or code=='':out+=lit
+        else:out+='{'+code+'}'
+    return out.replace("\\'","'")
+FIX={'{numW(n)} ngeymün: {n}-fiyu-fiyiñ.':'Epu ngeymün: -fiyu. / Küla ngeymün: -fiyiñ.','Müley {numW(n)} {nm0}!':'Müley kiñe/epu/küla kayñe!  (o el nombre del enemigo)','{names} {conj3(r,n)}!':'Kallfüray engu Nawel kewafingu!  (3ª persona: -fi / -fingu / -fingün)','Kom {numW(n)} {nm0}!':''}
+FIXES={'¡Hay ':'¡Hay N enemigos!','Son ':'Son dos: -fiyu / son tres: -fiyiñ.'}
+def lines(src,start=None,end=None):
+    a=src.index(start) if start else 0
+    b=src.index(end,a) if end else len(src)
+    rows=[]
+    for m in LPAT.finditer(src[a:b]):
+        who,mm,es=m.groups();mm=clean(mm);who=who.replace("'+K+'",'Kallfüray').replace("{K}",'Kallfüray')
+        mm=mm.replace('{K}','Kallfüray')
+        if not re.search(r'[A-Za-zñü]',mm):continue
+        if mm in ('...',''):continue
+        mm=FIX.get(mm,mm);es=FIXES.get(es,es)
+        rows.append((who,mm,es))
+    return rows
+def fn(src,name):
+    a=src.index('function '+name+'(');b=src.find('\nfunction ',a+1);return src[a:b if b>0 else None]
+sc=SRC('scripts.js');bt=SRC('battle.js');mp=SRC('maps.js');cu=SRC('cutlogic.js');st=SRC('state.js');pa=SRC('pause.js');ml=SRC('maplogic.js')
+STAGES=[
+ ('0 Apertura','Escena inicial (radio, celular, bus, comercial, llegada)',lines(cu)),
+ ('1 Ruka','La ruka de Kallfüray: la chuchu, el cofre',lines(fn(sc,'chuchuTalk'))+lines(fn(sc,'introScript'))+lines(fn(sc,'fireSave'))+[r for r in lines(fn(sc,'openChest')) if 'külon' in r[1]]+lines(mp,"ruka:{","lof:{")),
+ ('2 Lof','La comunidad: lonko, Nawel, almacén, pescadora, palin, vecino, niña',lines(fn(sc,'lonkoTalk'))+lines(fn(sc,'shop'))+lines(fn(sc,'fisherwTalk'))+lines(fn(sc,'palinTalk'))+lines(fn(sc,'vecinoTalk'))+lines(fn(sc,'kidTalk'))+lines(mp,"lof:{","rupu:{")),
+ ('3 Rüpü','El camino de la costa: letreros, guardias, Rayen, el camión, cofres',lines(mp,"rupu:{","lafken:{")+lines(fn(sc,'rayenJoins'))+[r for r in lines(fn(sc,'openChest')) if 'chiñe' in r[1].lower() or 'Kofke' in r[1] or 'Amutunge' in r[1]]),
+ ('4 Lafken','La orilla: el pescador (trari-), la trutruka',lines(mp,"lafken:{","salmonera:{")+lines(fn(sc,'fisherTalk'))+[r for r in lines(fn(sc,'openChest')) if 'Trutruka' in r[1]]),
+ ('5 Salmonera','El recinto, Don Ruperto (diálogo previo, weupin, segunda forma), el final del capítulo',lines(mp,"salmonera:{")+lines(bt,"const BOSSARG={")+lines(fn(bt,'bossStage'))+lines(fn(sc,'postBoss'))+[r for r in lines(fn(sc,'openChest')) if 'Lawen ka' in r[1]]+[(w,m,e) for w,m,e in lines(fn(bt,'enemyPhase')) if 'Ruperto' in m or 'Jajaja' in m or 'Guardia' in m or 'abogado' in m or 'cigarro' in m]),
+ ('6 Batalla','Sistema de batalla: menús, formas verbales, objetos, animales, enemigos',lines(bt,None,"const BOSSARG={")),
+ ('7 Menús','Pausa, inventario, objetos, texto genérico del mapa',lines(pa)+lines(st)+lines(ml)),
+]
+# de-duplicate within stage; drop from later stages what an earlier one already has
+seen=set()
+for i,(name,desc,rows) in enumerate(STAGES):
+    out=[];
+    for r in rows:
+        k=(r[1],r[2])
+        if k in seen:continue
+        seen.add(k);out.append(r)
+    STAGES[i]=(name,desc,out)
+# battle: add generated verb forms
+ROOTS={'kewa':'pelear, golpear','kellu':'ayudar','liftu':'limpiar','trari':'amarrar','nentu':'sacar'}
+gen=[]
+for r,es in ROOTS.items():
+    for n,suf,g in [(1,'ñ','yo'),(2,'yu','nosotros dos'),(3,'yiñ','nosotros, tres o más')]:
+        fut=r+('ya' if r.endswith('a') else 'a')+'fi'+suf
+        gen.append(('(forma generada)',r+'fi'+suf,es+' · '+g+' · presente'))
+        gen.append(('(forma generada)',fut,es+' · '+g+' · futuro -a-'))
+    gen.append(('(distractor intransitivo)',r+'n · '+r+'yu · '+r+'iñ','sin -fi- (se ofrece como opción incorrecta)'))
+    gen.append(('(narración 3ª persona)',r+'fi · '+r+'fingu · '+r+'fingün','él/ella · ellos dos · ellos lo hacen (golpe preparado)'))
+STAGES[6]=(STAGES[6][0],STAGES[6][1],STAGES[6][2]+gen)
+
+HDR=['#','Hablante','Mapudungun','Glosa (castellano)','Contexto','Estado','Corrección','Nota']
+thin=Side(style='thin',color='BBBBBB');BD=Border(left=thin,right=thin,top=thin,bottom=thin)
+def sheet(wb,name,desc,rows):
+    ws=wb.create_sheet(name[:31]);ws.sheet_properties.tabColor='2F8D4A'
+    ws['A1']=name+' · '+desc;ws['A1'].font=Font(name='Arial',bold=True,size=12,color='1E5A32')
+    ws['A2']='Marca Estado en cada fila (OK / Corregir / Duda); escribe la forma correcta en Corrección. Solo las columnas F–H se rellenan; el resto viene del código.';ws['A2'].font=Font(name='Arial',italic=True,size=9,color='555555')
+    for j,h in enumerate(HDR,1):
+        c=ws.cell(row=4,column=j,value=h);c.font=Font(name='Arial',bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='2F8D4A');c.alignment=Alignment(vertical='center',wrap_text=True);c.border=BD
+    for i,(who,mm,es) in enumerate(rows,1):
+        r=4+i;vals=[i,who,mm,es,'','','','']
+        for j,v in enumerate(vals,1):
+            c=ws.cell(row=r,column=j,value=v);c.font=Font(name='Arial',size=10);c.alignment=Alignment(wrap_text=True,vertical='top');c.border=BD
+        for j in (6,7,8):ws.cell(row=r,column=j).fill=PatternFill('solid',fgColor='FFFFE0')
+    n=len(rows)
+    dv=DataValidation(type='list',formula1='"OK,Corregir,Duda"',allow_blank=True);ws.add_data_validation(dv);dv.add(f'F5:F{4+n}')
+    for col,w in zip('ABCDEFGH',[5,18,52,52,22,11,40,30]):ws.column_dimensions[col].width=w
+    ws.freeze_panes='A5'
+    return n
+def build(path,stages):
+    wb=Workbook();ws=wb.active;ws.title='Resumen'
+    ws['A1']='Petu Mongeleiñ · revisión del mapudungun';ws['A1'].font=Font(name='Arial',bold=True,size=14,color='1E5A32')
+    ws['A2']='Generado desde src/*.js por tools/review_xlsx.py. Ninguna línea ha sido revisada todavía; las formas generadas por conj() aparecen en la hoja 6 Batalla.';ws['A2'].font=Font(name='Arial',italic=True,size=9)
+    for j,h in enumerate(['Etapa','Líneas','OK','Corregir','Duda','Sin revisar'],1):
+        c=ws.cell(row=4,column=j,value=h);c.font=Font(name='Arial',bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='2F8D4A');c.border=BD
+    for i,(name,desc,rows) in enumerate(stages):
+        n=sheet(wb,name,desc,rows);r=5+i;sn="'"+name[:31]+"'"
+        ws.cell(row=r,column=1,value=name);ws.cell(row=r,column=2,value=f'=COUNTA({sn}!C5:C{4+n})')
+        ws.cell(row=r,column=3,value=f'=COUNTIF({sn}!F5:F{4+n},"OK")');ws.cell(row=r,column=4,value=f'=COUNTIF({sn}!F5:F{4+n},"Corregir")')
+        ws.cell(row=r,column=5,value=f'=COUNTIF({sn}!F5:F{4+n},"Duda")');ws.cell(row=r,column=6,value=f'=B{r}-C{r}-D{r}-E{r}')
+        for j in range(1,7):ws.cell(row=r,column=j).font=Font(name='Arial',size=10);ws.cell(row=r,column=j).border=BD
+    R=5+len(stages);ws.cell(row=R,column=1,value='Total').font=Font(name='Arial',bold=True)
+    for j,col in zip(range(2,7),'BCDEF'):ws.cell(row=R,column=j,value=f'=SUM({col}5:{col}{R-1})').font=Font(name='Arial',bold=True)
+    for col,w in zip('ABCDEF',[22,10,10,12,10,12]):ws.column_dimensions[col].width=w
+    wb.save(path)
+os.makedirs(os.path.join(ROOT,'docs'),exist_ok=True)
+build(os.path.join(ROOT,'docs','review_all.xlsx'),STAGES)
+for name,desc,rows in STAGES:
+    build(os.path.join(ROOT,'docs','review_'+name.split(' ',1)[1].lower().replace('ü','u').replace('ú','u')+'.xlsx'),[(name,desc,rows)])
+for name,desc,rows in STAGES:print(name,len(rows))

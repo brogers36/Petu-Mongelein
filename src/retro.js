@@ -191,7 +191,24 @@ function drawNgen(c,x,y,s,t,v){
 const ECACHE={};
 function enemyCanvas(t,size,fr){
   const key=t+size+'_'+fr;if(ECACHE[key])return ECACHE[key];
-  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look){const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
+  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
+  if(t==='ruperto'){ // cartoon tycoon: pinstripe suit, gold chain, cigar, $ tie pin, enormous grin
+    const [cv,cc]=mk(size,size),s=size/16,Q=(x,y,w,h,col)=>R(cc,x*s,y*s,Math.max(1,w*s),Math.max(1,h*s),col),E2=(x,y,rx,ry,col)=>ell(cc,x*s,y*s,rx*s,ry*s,col),b=fr?.3:0;
+    E2(8,15,6.5,1,'rgba(0,0,0,.35)');
+    E2(8,10.5+b,5.2,4.2,'#2a2a34');for(let k=0;k<7;k++)Q(3.5+k*1.5,7.5+b,.3,6,'#4a4a58');            // pinstripe belly
+    Q(5.8,7+b,4.4,5,'#f4f4f4');Q(7.4,7.5+b,1.2,4.5,'#c02020');E2(8,10+b,.8,.6,'#f0c020');              // shirt, red tie, gold pin
+    Q(4.5,11.5+b,2,3.5,'#2a2a34');Q(9.5,11.5+b,2,3.5,'#2a2a34');Q(4.2,14.5+b,2.6,1,'#101010');Q(9.2,14.5+b,2.6,1,'#101010');
+    for(let k=0;k<6;k++)E2(5.6+k*1,6.6+b,.45,.45,'#f0c020');                                        // gold chain
+    E2(8,4.2+b,3.4,3.2,'#f0b898');E2(8,2.2+b,3,1.4,'#8a8a90');Q(5.2,2.4+b,.8,2,'#8a8a90');Q(10,2.4+b,.8,2,'#8a8a90');   // face, grey hair
+    E2(8.2,1.1+b,2.6,.9,'#1a1a1e');Q(5.4,1.2+b,5.4,.6,'#1a1a1e');Q(6.2,-.6+b,3.6,2,'#1a1a1e');Q(6.2,.9+b,3.6,.4,'#c02020'); // top hat
+    E2(6.6,4+b,.9,.8,'#ffffff');E2(9.4,4+b,.9,.8,'#ffffff');E2(6.8,4.1+b,.4,.4,'#101010');E2(9.6,4.1+b,.4,.4,'#101010');
+    E2(9.4,4+b,1.2,1.1,'rgba(0,0,0,0)');Q(8.6,3.1+b,2,.4,'#2a2a2a');Q(5.4,3.3+b,2,.4,'#2a2a2a');                       // brows
+    E2(8,5.9+b,2.2,1,'#8a2020');Q(6,5.6+b,4,.5,'#ffffff');E2(7,5.9+b,.3,.3,'#f0c020');                                // grin with a gold tooth
+    Q(10.2,5.4+b,2.6,.7,'#6a4a2a');Q(12.8,5.3+b,.6,.8,fr?'#ff8040':'#ff3020');                                       // cigar
+    for(let k=0;k<3;k++)E2(13.4+k*.5,4.2+b-k*.9,.6+k*.3,.5+k*.3,'rgba(200,200,210,.5)');
+    E2(2.6,9.5+b,1.4,1.1,'#f0b898');Q(1.4,8.6+b,2.8,2.2,'#4ad070');OV&&0;                                             // a fist full of bills
+    Q(1.6,9+b,2.4,.3,'#2a8a4a');Q(1.6,9.9+b,2.4,.3,'#2a8a4a');
+    return ECACHE[key]=cv}
   if(t==='dron'){const [cv,cc]=mk(size,size),s=size/16,Q=(x,y,w,h,col)=>R(cc,x*s,y*s,Math.max(1,w*s),Math.max(1,h*s),col);
     Q(5,7,6,3,'#2a2e36');Q(6,6,4,1,'#4a5260');Q(7,10,2,1,'#101216');R(cc,8*s-1,8*s,2,2,fr?'#ff3030':'#801010');
     Q(1,5,4,1,'#181a20');Q(11,5,4,1,'#181a20');Q(2,4,2,1,fr?'#c0c8d8':'#5a6270');Q(12,4,2,1,fr?'#5a6270':'#c0c8d8');Q(4,6,1,2,'#181a20');Q(11,6,1,2,'#181a20');return ECACHE[key]=cv}

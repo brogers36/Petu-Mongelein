@@ -110,7 +110,8 @@ function openChest(x,y,what){
 /* ---------- the boss and the recovery of the shore ---------- */
 function postBoss(o){
   S.flags.free1=1;healAll();persist();
-  say([L('Don Ruperto Lodo','Amutuan... welu wiñoan!','Me voy... ¡pero volveré!'),
+  say([L('Don Ruperto Lodo','Tañi helicóptero! Tañi helicóptero! Amutuan... welu wiñoan! Allkümün: WIÑOAN!','¡Mi helicóptero! ¡Mi helicóptero! Me voy... ¡pero volveré! Óiganme: ¡VOLVERÉ!'),
+    L('','Don Ruperto helicóptero mew pürapuy. Ñi papel kom püle üngüy.','Don Ruperto se sube a su helicóptero. Sus papeles vuelan por todas partes.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),
     L('Lonko','Taiñ lafken wiñotuy!','¡Nuestro mar volvió!'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),

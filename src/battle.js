@@ -226,9 +226,11 @@ function enemyPhase(){
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
     if(e.t==='ruperto'){
-      if(B.turn%3===1&&aliveE().length<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia, küpange!','¡Guardia, ven! (aparece '+ne.label+')'));continue}
-      if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Ley kelluenew!','¡La ley me ayuda! (saca otro papel: +1 protección)'));continue}
-      hit(e);continue}
+      if(B.turn%3===1&&aliveE().length<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia! Guardia! Chew müleymi?! Küpange!','¡Guardia! ¡Guardia! ¿¡Dónde estás!? ¡Ven! (aparece '+ne.label+')'));continue}
+      if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado doy nien! Ley kelluenew!','¡Jajaja! ¡Tengo más abogados! ¡La ley me ayuda! (saca otro papel: +1 protección)'));continue}
+      if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+12);ls.push(Object.assign(L(e.label,'Jajaja! Ngülliw, ngülliw, ngülliw! Rakian...','¡Jajaja! ¡Plata, plata, plata! Voy a contar... (se distrae contando billetes y recupera 12)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#4ad070',12)}}));continue}
+      if(Math.random()<.25){ls.push(L(e.label,'Rüf weda ngeymün! Tañi cigarro ñamüy!','¡Son unos malvados! ¡Se me cayó el puro! (pierde el turno)'));continue}
+      hit(e,1,'wiño mew kewafi');continue}
     if(e.t==='ruperto2'){
       if(B.turn%3===0&&aliveE().length<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.7)-def(x));m.hp=Math.max(0,m.hp-d)}
@@ -246,7 +248,8 @@ function enemyPhase(){
 function bossStage(cb){
   const b=B.en.find(e=>e.t==='ruperto'&&e.dead&&!e.staged);
   if(b){b.staged=1;const ne=mkEnemy('ruperto2');ne.label='Fotra Ruperto';
-    return say([L('Don Ruperto Lodo','Ha... ha... Iñche ta fotra ngen!','Ja... ja... ¡Yo soy el fango!'),
+    return say([L('Don Ruperto Lodo','Jajaja... jaja... ja. Afi, pimün? Ngelay!','Jajaja... jaja... ja. ¿Creen que se acabó? ¡No!'),
+      L('Don Ruperto Lodo','Iñche ñi fotra, iñche ñi lafken, iñche ñi newen! Iñche ta fotra ngen!','¡Mi fango, mi mar, mi poder! ¡Yo soy el fango!'),
       Object.assign(L('','Don Ruperto fotra ngey!','Don Ruperto se deshace en el lodo de la salmonera... y el lodo se levanta, enorme: Fotra Ruperto.'),{fx:()=>{sfx('lvl');B.flash=16;B.shake=12}})],
       ()=>{B.en=B.en.filter(e=>e.t!=='ruperto'||!e.dead).concat([ne]);for(const e of B.en)if(e.t==='guardia'){e.dead=true;e.fadeT=20}B.en=B.en.filter(e=>!e.dead||e.fadeT>0);cb()})}
   if(!aliveE().length)return victory();
@@ -279,20 +282,20 @@ function defeat(){
 /* ---------- weupin arguments (pending Brandon's review: docs/review.md) ---------- */
 const BOSSARG={
   ruperto:[
-    {m:'Tüfa mapu iñche ñi mapu. Ngillan.',es:'Esta tierra es mía. La compré.',o:[
+    {m:'Jajaja! Tüfa mapu iñche ñi mapu! Ngillan! Kom ngillan! Lafken ka ngillan!',es:'¡Jajaja! ¡Esta tierra es mía! ¡La compré! ¡Compré todo! ¡Hasta el mar compré!',o:[
       {m:'Mapu ngillangekelay. Iñchiñ mapuche ngeiñ: mapu ñi che.',es:'La tierra no se compra. Somos mapuche: gente de la tierra.',ok:1},
-      {m:'Kümey, ngillafimi.',es:'Bueno, la compraste.',re:'Feley! Eymi ka feypimi.',reEs:'¡Así es! Tú misma lo dices.'},
-      {m:'Eymi weda che ngeymi.',es:'Eres mala persona.',re:'Ha! Fey ta küme dungu ngelay.',reEs:'¡Ja! Eso no es un argumento.'}]},
-    {m:'Salmonera küdaw elukey kom che mew.',es:'La salmonera le da trabajo a toda la gente.',o:[
-      {m:'Lafken lladküy: challwa layngün, ko kurüngey.',es:'El mar está triste: los peces murieron, el agua se volvió negra.',ok:1},
-      {m:'Küdaw ayüken.',es:'Me gusta el trabajo.',re:'Feley! Küdawaymi iñche mew.',reEs:'¡Claro! Vas a trabajar para mí.'},
-      {m:'Salmon ayüfiñ.',es:'Me gusta el salmón.',re:'Iñche ka!',reEs:'¡A mí también!'}]},
-    {m:'Ley kelluenew. Kom papel nien.',es:'La ley me ayuda. Tengo todos los papeles.',o:[
-      {m:'Ad mapu doy fütra ley ngey. Taiñ pu kuyfikeche tüfa mapu nieyngün.',es:'El ad mapu es una ley más grande. Nuestros antepasados tenían esta tierra.',ok:1},
-      {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaymi.',reEs:'Entonces no hables.'},
-      {m:'Papel ayülan.',es:'No me gustan los papeles.',re:'Ha! Iñche ayüfiñ.',reEs:'¡Ja! A mí sí me gustan.'}]}],
+      {m:'Kümey, ngillafimi.',es:'Bueno, la compraste.',re:'Feley! Eymi ka feypimi! Jajaja!',reEs:'¡Así es! ¡Tú misma lo dices! ¡Jajaja!'},
+      {m:'Eymi weda che ngeymi.',es:'Eres mala persona.',re:'Jajaja! Fey ta küme dungu ngelay. Ka: kimnien.',reEs:'¡Jajaja! Eso no es un argumento. Además: ya lo sé.'}]},
+    {m:'Salmonera küdaw elukey kom che mew! Iñche küme wentru ngen! Ayüenew kom che!',es:'¡La salmonera le da trabajo a toda la gente! ¡Yo soy un hombre bueno! ¡Todos me quieren!',o:[
+      {m:'Lafken lladküy: challwa layngün, ko kurüngey. Tami küdaw lafken langümi.',es:'El mar está triste: los peces murieron, el agua se volvió negra. Tu trabajo mató el mar.',ok:1},
+      {m:'Küdaw ayüken.',es:'Me gusta el trabajo.',re:'Feley! Wüle küdawaymi iñche mew! Jajaja!',reEs:'¡Claro! ¡Mañana trabajas para mí! ¡Jajaja!'},
+      {m:'Salmon ayüfiñ.',es:'Me gusta el salmón.',re:'Iñche ka! Welu iñche ñi salmon ngey.',reEs:'¡A mí también! Pero el salmón es mío.'}]},
+    {m:'Ley kelluenew! Kom papel nien! Mari abogado nien! Kiñe helicóptero ka nien!',es:'¡La ley me ayuda! ¡Tengo todos los papeles! ¡Tengo diez abogados! ¡Y un helicóptero!',o:[
+      {m:'Ad mapu doy fütra ley ngey. Taiñ pu kuyfikeche tüfa mapu nieyngün. Tami papel chem pilay.',es:'El ad mapu es una ley más grande. Nuestros antepasados tenían esta tierra. Tus papeles no dicen nada.',ok:1},
+      {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaymi! Jajaja!',reEs:'¡Entonces no hables! ¡Jajaja!'},
+      {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaymi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'}]}],
   ruperto2:[
-    {m:'Fotra ta kom püle müleay!',es:'¡El fango estará en todas partes!',o:[
+    {m:'Fotra ta kom püle müleay! Fotra mew kom ngülliw ngey!',es:'¡El fango estará en todas partes! ¡El fango es puro dinero!',o:[
       {m:'Liftuafiyiñ tami fotra: lafken ka kümeleay.',es:'Vamos a limpiar tu fango: el mar volverá a estar bien.',ok:1},
-      {m:'Fotra ayülan.',es:'No me gusta el fango.',re:'Ha! Ayülaymi, welu müleay.',reEs:'¡Ja! No te gusta, pero estará.'},
-      {m:'Lefaiñ.',es:'Vamos a huir.',re:'Feley, lefnge!',reEs:'¡Eso, huye!'}]}]};
+      {m:'Fotra ayülan.',es:'No me gusta el fango.',re:'Jajaja! Ayülaymi, welu müleay.',reEs:'¡Jajaja! No te gusta, pero estará.'},
+      {m:'Lefaiñ.',es:'Vamos a huir.',re:'Feley, lefnge! Jajaja!',reEs:'¡Eso, huye! ¡Jajaja!'}]}]};

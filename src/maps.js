@@ -46,7 +46,9 @@ salmonera:{name:'Salmonera Lodomar',g:{es:'El recinto de la salmonera'},floor:',
    {kind:'enemy',x:15,y:11,party:['guardia','guardia','dron']},
    {kind:'enemy',x:19,y:6,party:['fotra','guardia2']},
    {kind:'enemy',x:24,y:4,fixed:1,party:['ruperto','guardia'],boss:1,flag:'free1',
-     pre:[L('Don Ruperto Lodo','Buenas tardes. Chem ayüymün?','Buenas tardes. ¿Qué quieren?'),L('Kallfüray','Taiñ lafken ayüiñ.','Queremos nuestro mar.'),
-       L('Don Ruperto Lodo','Ha! Tüfa lafken iñche ñi negocio.','¡Ja! Este mar es mi negocio.'),
+     pre:[L('Don Ruperto Lodo','Jajaja! Buenas tardes, buenas tardes! Chem ayüymün? Ngülliw? Iñche fentren nien!','¡Jajaja! ¡Buenas tardes, buenas tardes! ¿Qué quieren? ¿Plata? ¡Yo tengo mucha!'),
+       L('Kallfüray','Ngülliw ayülaiñ. Taiñ lafken ayüiñ.','No queremos plata. Queremos nuestro mar.'),
+       L('Don Ruperto Lodo','Jajajaja! Lafken? Tüfa lafken iñche ñi negocio! Tüfa fotra iñche ñi ngülliw!','¡Jajajaja! ¿El mar? ¡Este mar es mi negocio! ¡Este fango es mi plata!'),
+       L('Don Ruperto Lodo','Guardia! Nentufinge tüfachi pu che! Tañi cigarro ka küpalnge!','¡Guardia! ¡Saca a esta gente! ¡Y tráeme mi puro!'),
        L('','Weupin!','Don Ruperto se esconde detrás de sus papeles: los golpes casi no le entran. Rebátanlo con weupin (un discurso) para quitarle sus excusas.')]}]}};
 for(const k in MAPS){const m=MAPS[k];if(!m.region)m.region='lafkenche';m.rows=MAPROWS[k];m.w=MAPROWS[k][0].length;m.h=MAPROWS[k].length}

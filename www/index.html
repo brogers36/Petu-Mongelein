@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='425166c-202611200957';
+window.KEWUN_BUILD='846673a-202611201122';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -636,7 +636,7 @@ const ET={
   fotra:{name:'kurü fotra',hp:18,atk:5,xp:6,gold:[3,6],bs:40,dirt:1},
   pichifotra:{name:'pichi fotra',hp:9,atk:3,xp:3,gold:[1,3],bs:30,dirt:1},
   kamion:{name:'kamion',hp:34,atk:7,xp:14,gold:[8,12],bs:56,machine:1,armor:1,mini:1},
-  ruperto:{name:'Don Ruperto Lodo',hp:150,atk:9,xp:80,gold:[80,80],boss:1,bs:56,human:1,look:'ruperto',shield:3},
+  ruperto:{name:'Don Ruperto Lodo',hp:150,atk:9,xp:80,gold:[80,80],boss:1,bs:64,human:1,shield:3},
   ruperto2:{name:'Fotra Ruperto',hp:130,atk:10,xp:0,gold:[0,0],boss:1,bs:104,dirt:1}};
 
 /* ---------- items, objects, companions ---------- */
@@ -864,7 +864,24 @@ function drawNgen(c,x,y,s,t,v){
 const ECACHE={};
 function enemyCanvas(t,size,fr){
   const key=t+size+'_'+fr;if(ECACHE[key])return ECACHE[key];
-  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look){const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
+  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
+  if(t==='ruperto'){ // cartoon tycoon: pinstripe suit, gold chain, cigar, $ tie pin, enormous grin
+    const [cv,cc]=mk(size,size),s=size/16,Q=(x,y,w,h,col)=>R(cc,x*s,y*s,Math.max(1,w*s),Math.max(1,h*s),col),E2=(x,y,rx,ry,col)=>ell(cc,x*s,y*s,rx*s,ry*s,col),b=fr?.3:0;
+    E2(8,15,6.5,1,'rgba(0,0,0,.35)');
+    E2(8,10.5+b,5.2,4.2,'#2a2a34');for(let k=0;k<7;k++)Q(3.5+k*1.5,7.5+b,.3,6,'#4a4a58');            // pinstripe belly
+    Q(5.8,7+b,4.4,5,'#f4f4f4');Q(7.4,7.5+b,1.2,4.5,'#c02020');E2(8,10+b,.8,.6,'#f0c020');              // shirt, red tie, gold pin
+    Q(4.5,11.5+b,2,3.5,'#2a2a34');Q(9.5,11.5+b,2,3.5,'#2a2a34');Q(4.2,14.5+b,2.6,1,'#101010');Q(9.2,14.5+b,2.6,1,'#101010');
+    for(let k=0;k<6;k++)E2(5.6+k*1,6.6+b,.45,.45,'#f0c020');                                        // gold chain
+    E2(8,4.2+b,3.4,3.2,'#f0b898');E2(8,2.2+b,3,1.4,'#8a8a90');Q(5.2,2.4+b,.8,2,'#8a8a90');Q(10,2.4+b,.8,2,'#8a8a90');   // face, grey hair
+    E2(8.2,1.1+b,2.6,.9,'#1a1a1e');Q(5.4,1.2+b,5.4,.6,'#1a1a1e');Q(6.2,-.6+b,3.6,2,'#1a1a1e');Q(6.2,.9+b,3.6,.4,'#c02020'); // top hat
+    E2(6.6,4+b,.9,.8,'#ffffff');E2(9.4,4+b,.9,.8,'#ffffff');E2(6.8,4.1+b,.4,.4,'#101010');E2(9.6,4.1+b,.4,.4,'#101010');
+    E2(9.4,4+b,1.2,1.1,'rgba(0,0,0,0)');Q(8.6,3.1+b,2,.4,'#2a2a2a');Q(5.4,3.3+b,2,.4,'#2a2a2a');                       // brows
+    E2(8,5.9+b,2.2,1,'#8a2020');Q(6,5.6+b,4,.5,'#ffffff');E2(7,5.9+b,.3,.3,'#f0c020');                                // grin with a gold tooth
+    Q(10.2,5.4+b,2.6,.7,'#6a4a2a');Q(12.8,5.3+b,.6,.8,fr?'#ff8040':'#ff3020');                                       // cigar
+    for(let k=0;k<3;k++)E2(13.4+k*.5,4.2+b-k*.9,.6+k*.3,.5+k*.3,'rgba(200,200,210,.5)');
+    E2(2.6,9.5+b,1.4,1.1,'#f0b898');Q(1.4,8.6+b,2.8,2.2,'#4ad070');OV&&0;                                             // a fist full of bills
+    Q(1.6,9+b,2.4,.3,'#2a8a4a');Q(1.6,9.9+b,2.4,.3,'#2a8a4a');
+    return ECACHE[key]=cv}
   if(t==='dron'){const [cv,cc]=mk(size,size),s=size/16,Q=(x,y,w,h,col)=>R(cc,x*s,y*s,Math.max(1,w*s),Math.max(1,h*s),col);
     Q(5,7,6,3,'#2a2e36');Q(6,6,4,1,'#4a5260');Q(7,10,2,1,'#101216');R(cc,8*s-1,8*s,2,2,fr?'#ff3030':'#801010');
     Q(1,5,4,1,'#181a20');Q(11,5,4,1,'#181a20');Q(2,4,2,1,fr?'#c0c8d8':'#5a6270');Q(12,4,2,1,fr?'#5a6270':'#c0c8d8');Q(4,6,1,2,'#181a20');Q(11,6,1,2,'#181a20');return ECACHE[key]=cv}
@@ -1191,8 +1208,10 @@ salmonera:{name:'Salmonera Lodomar',g:{es:'El recinto de la salmonera'},floor:',
    {kind:'enemy',x:15,y:11,party:['guardia','guardia','dron']},
    {kind:'enemy',x:19,y:6,party:['fotra','guardia2']},
    {kind:'enemy',x:24,y:4,fixed:1,party:['ruperto','guardia'],boss:1,flag:'free1',
-     pre:[L('Don Ruperto Lodo','Buenas tardes. Chem ayüymün?','Buenas tardes. ¿Qué quieren?'),L('Kallfüray','Taiñ lafken ayüiñ.','Queremos nuestro mar.'),
-       L('Don Ruperto Lodo','Ha! Tüfa lafken iñche ñi negocio.','¡Ja! Este mar es mi negocio.'),
+     pre:[L('Don Ruperto Lodo','Jajaja! Buenas tardes, buenas tardes! Chem ayüymün? Ngülliw? Iñche fentren nien!','¡Jajaja! ¡Buenas tardes, buenas tardes! ¿Qué quieren? ¿Plata? ¡Yo tengo mucha!'),
+       L('Kallfüray','Ngülliw ayülaiñ. Taiñ lafken ayüiñ.','No queremos plata. Queremos nuestro mar.'),
+       L('Don Ruperto Lodo','Jajajaja! Lafken? Tüfa lafken iñche ñi negocio! Tüfa fotra iñche ñi ngülliw!','¡Jajajaja! ¿El mar? ¡Este mar es mi negocio! ¡Este fango es mi plata!'),
+       L('Don Ruperto Lodo','Guardia! Nentufinge tüfachi pu che! Tañi cigarro ka küpalnge!','¡Guardia! ¡Saca a esta gente! ¡Y tráeme mi puro!'),
        L('','Weupin!','Don Ruperto se esconde detrás de sus papeles: los golpes casi no le entran. Rebátanlo con weupin (un discurso) para quitarle sus excusas.')]}]}};
 for(const k in MAPS){const m=MAPS[k];if(!m.region)m.region='lafkenche';m.rows=MAPROWS[k];m.w=MAPROWS[k][0].length;m.h=MAPROWS[k].length}
 
@@ -1660,19 +1679,33 @@ function updateMap(){
 })();
 
 /* ============================================================
-   INTRO CUTSCENE (five scenes; render.js draws one picture per scene)
+   INTRO CUTSCENE · six scenes (render.js draws one picture per scene)
+   Not a narrator: a community radio broadcast, then Kallfüray's phone.
+   0 night, radio   1 the bay at dawn   2 the city, the phone
+   3 the bus through the plantations   4 Don Ruperto's commercial   5 home
    ============================================================ */
 let CUT=null;
 function cutLines(){return[
-  [L('','Fewla mew, Wallmapu mew, petu mongeleiñ.','Hoy, en el Wallmapu, todavía estamos vivos.'),
-   L('','Lafken mew, mawida mew, pire mapu mew, mapudungun allküngekey.','En el mar, en el monte, en la cordillera, se escucha el mapudungun.')],
-  [L('','Welu fütra empresa kom püle konpay: salmonera, forestal, represa, minera.','Pero grandes empresas entraron por todas partes: salmoneras, forestales, represas, mineras.'),
-   L('','Ko kurüngey, mawida lay, mapu weñengey.','El agua se volvió negra, el bosque murió, la tierra fue robada.')],
-  [L('','Waria mew ka, kiñeke weche che trawüluwingün.','También en la ciudad, algunos jóvenes se reunieron.'),
-   L('','Lafkenche, wenteche, nagche, pewenche, williche, puelche: kom kiñe piwke ngeingün.','Lafkenche, wenteche, nagche, pewenche, williche, puelche: todos son un solo corazón.')],
-  [L('','Inaltu lafken mew, salmonera ñi fotra challwa langümi.','En la orilla del mar, el fango de la salmonera mató a los peces.')],
-  [L('','Kallfüray, lafkenche werken, kiñe dungu elungey:','A Kallfüray, werken lafkenche, le llegó un mensaje:'),
-   L('Chuchu','Küpange, Kallfüray. Lafken lladküy.','«Ven, Kallfüray. El mar está triste.»')]
+  [L('Radio Lafken','Mari mari kom pu che! Tüfa Radio Lafken, lof Kallfülafken mew dungukey.','¡Hola a todos! Esta es Radio Lafken, que habla desde la comunidad Kallfülafken.'),
+   L('Radio Lafken','Fachantü ñi dungu: ka epu mari challwafe challwalayngün. Lafken kurüley.','La noticia de hoy: otros veinte pescadores no pescaron. El mar está negro.'),
+   L('Radio Lafken','Salmonera Lodomar feypi: «kom kümeley». Welu pu che feypilay.','La salmonera Lodomar dice: «todo está bien». Pero la gente no dice eso.')],
+  [L('Radio Lafken','Nagche mapu mew, forestal mawida katrüy. Pewenche mapu mew, represa dewmangey.','En tierra nagche, la forestal cortó el bosque. En tierra pewenche, se construye una represa.'),
+   L('Radio Lafken','Puel mapu mew ka, Newken mew, petrolera konpay.','Y al otro lado de la cordillera, en Neuquén, entró la petrolera.'),
+   L('Radio Lafken','Welu kom püle pu che witrapürayngün. Petu mongeleiñ!','Pero por todas partes la gente se está levantando. ¡Todavía estamos vivos!')],
+  [L('','Temuko waria mew. Kallfüray, lafkenche werken, universidad mew chillkatukey.','En la ciudad de Temuco. Kallfüray, werken lafkenche, estudia en la universidad.'),
+   L('','Ñi selular dungüy.','Suena su celular.'),
+   L('Chuchu','Kallfüray, küpatunge. Lafken lladküy. Lonko eymi ngütrümeymew.','Kallfüray, vuelve. El mar está triste. El lonko te manda llamar.'),
+   L('Kallfüray','Amutuan, chuchu. Fachantü müten.','Me voy, chuchu. Hoy mismo.')],
+  [L('','Mikro mew, rüpü lafken püle.','En el bus, camino a la costa.'),
+   L('','Mawida ngewelay: pino müten, pino müten. «PROPIEDAD PRIVADA».','Ya no hay bosque: solo pino, solo pino. «PROPIEDAD PRIVADA».'),
+   L('Kallfüray','Tüfa kom taiñ mapu ngefuy.','Todo esto era tierra nuestra.')],
+  [L('','Mikro ñi radio mew, kiñe propaganda:','En la radio del bus, un comercial:'),
+   L('Don Ruperto Lodo','Jajaja! Iñche Don Ruperto Lodo! Salmonera Lodomar: ngülliw, ngülliw, ngülliw!','¡Jajaja! ¡Yo soy Don Ruperto Lodo! Salmonera Lodomar: ¡plata, plata, plata!'),
+   L('Don Ruperto Lodo','Lafken? Iñche ñi lafken. Mapu? Iñche ñi mapu. Kom iñche ñi!','¿El mar? Mi mar. ¿La tierra? Mi tierra. ¡Todo mío!'),
+   L('Kallfüray','...Ngelay. Tüfa kom taiñ.','...No. Todo esto es nuestro.')],
+  [L('','Lof Kallfülafken mew akuy. Chuchu ruka mew üngümniey.','Llega al lof Kallfülafken. La chuchu la espera en la ruka.'),
+   L('Chuchu','Na küme mi küpan, Kallfüray.','Qué bueno que viniste, Kallfüray.'),
+   L('','PETU MONGELEIÑ','PETU MONGELEIÑ · Todavía estamos vivos')]
 ];}
 function startCut(){mode='cut';CUT={i:0,t:0,L:cutLines()};$('skip').style.display='block';playSong('epew');nextCut()}
 function nextCut(){if(!CUT)return;if(CUT.i>=CUT.L.length)return endCut();CUT.t=0;const ls=CUT.L[CUT.i];say(ls,()=>{if(!CUT)return;CUT.i++;nextCut()})}
@@ -1793,7 +1826,8 @@ function openChest(x,y,what){
 /* ---------- the boss and the recovery of the shore ---------- */
 function postBoss(o){
   S.flags.free1=1;healAll();persist();
-  say([L('Don Ruperto Lodo','Amutuan... welu wiñoan!','Me voy... ¡pero volveré!'),
+  say([L('Don Ruperto Lodo','Tañi helicóptero! Tañi helicóptero! Amutuan... welu wiñoan! Allkümün: WIÑOAN!','¡Mi helicóptero! ¡Mi helicóptero! Me voy... ¡pero volveré! Óiganme: ¡VOLVERÉ!'),
+    L('','Don Ruperto helicóptero mew pürapuy. Ñi papel kom püle üngüy.','Don Ruperto se sube a su helicóptero. Sus papeles vuelan por todas partes.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),
     L('Lonko','Taiñ lafken wiñotuy!','¡Nuestro mar volvió!'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
@@ -2067,9 +2101,11 @@ function enemyPhase(){
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
     if(e.t==='ruperto'){
-      if(B.turn%3===1&&aliveE().length<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia, küpange!','¡Guardia, ven! (aparece '+ne.label+')'));continue}
-      if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Ley kelluenew!','¡La ley me ayuda! (saca otro papel: +1 protección)'));continue}
-      hit(e);continue}
+      if(B.turn%3===1&&aliveE().length<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia! Guardia! Chew müleymi?! Küpange!','¡Guardia! ¡Guardia! ¿¡Dónde estás!? ¡Ven! (aparece '+ne.label+')'));continue}
+      if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado doy nien! Ley kelluenew!','¡Jajaja! ¡Tengo más abogados! ¡La ley me ayuda! (saca otro papel: +1 protección)'));continue}
+      if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+12);ls.push(Object.assign(L(e.label,'Jajaja! Ngülliw, ngülliw, ngülliw! Rakian...','¡Jajaja! ¡Plata, plata, plata! Voy a contar... (se distrae contando billetes y recupera 12)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#4ad070',12)}}));continue}
+      if(Math.random()<.25){ls.push(L(e.label,'Rüf weda ngeymün! Tañi cigarro ñamüy!','¡Son unos malvados! ¡Se me cayó el puro! (pierde el turno)'));continue}
+      hit(e,1,'wiño mew kewafi');continue}
     if(e.t==='ruperto2'){
       if(B.turn%3===0&&aliveE().length<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.7)-def(x));m.hp=Math.max(0,m.hp-d)}
@@ -2087,7 +2123,8 @@ function enemyPhase(){
 function bossStage(cb){
   const b=B.en.find(e=>e.t==='ruperto'&&e.dead&&!e.staged);
   if(b){b.staged=1;const ne=mkEnemy('ruperto2');ne.label='Fotra Ruperto';
-    return say([L('Don Ruperto Lodo','Ha... ha... Iñche ta fotra ngen!','Ja... ja... ¡Yo soy el fango!'),
+    return say([L('Don Ruperto Lodo','Jajaja... jaja... ja. Afi, pimün? Ngelay!','Jajaja... jaja... ja. ¿Creen que se acabó? ¡No!'),
+      L('Don Ruperto Lodo','Iñche ñi fotra, iñche ñi lafken, iñche ñi newen! Iñche ta fotra ngen!','¡Mi fango, mi mar, mi poder! ¡Yo soy el fango!'),
       Object.assign(L('','Don Ruperto fotra ngey!','Don Ruperto se deshace en el lodo de la salmonera... y el lodo se levanta, enorme: Fotra Ruperto.'),{fx:()=>{sfx('lvl');B.flash=16;B.shake=12}})],
       ()=>{B.en=B.en.filter(e=>e.t!=='ruperto'||!e.dead).concat([ne]);for(const e of B.en)if(e.t==='guardia'){e.dead=true;e.fadeT=20}B.en=B.en.filter(e=>!e.dead||e.fadeT>0);cb()})}
   if(!aliveE().length)return victory();
@@ -2120,23 +2157,23 @@ function defeat(){
 /* ---------- weupin arguments (pending Brandon's review: docs/review.md) ---------- */
 const BOSSARG={
   ruperto:[
-    {m:'Tüfa mapu iñche ñi mapu. Ngillan.',es:'Esta tierra es mía. La compré.',o:[
+    {m:'Jajaja! Tüfa mapu iñche ñi mapu! Ngillan! Kom ngillan! Lafken ka ngillan!',es:'¡Jajaja! ¡Esta tierra es mía! ¡La compré! ¡Compré todo! ¡Hasta el mar compré!',o:[
       {m:'Mapu ngillangekelay. Iñchiñ mapuche ngeiñ: mapu ñi che.',es:'La tierra no se compra. Somos mapuche: gente de la tierra.',ok:1},
-      {m:'Kümey, ngillafimi.',es:'Bueno, la compraste.',re:'Feley! Eymi ka feypimi.',reEs:'¡Así es! Tú misma lo dices.'},
-      {m:'Eymi weda che ngeymi.',es:'Eres mala persona.',re:'Ha! Fey ta küme dungu ngelay.',reEs:'¡Ja! Eso no es un argumento.'}]},
-    {m:'Salmonera küdaw elukey kom che mew.',es:'La salmonera le da trabajo a toda la gente.',o:[
-      {m:'Lafken lladküy: challwa layngün, ko kurüngey.',es:'El mar está triste: los peces murieron, el agua se volvió negra.',ok:1},
-      {m:'Küdaw ayüken.',es:'Me gusta el trabajo.',re:'Feley! Küdawaymi iñche mew.',reEs:'¡Claro! Vas a trabajar para mí.'},
-      {m:'Salmon ayüfiñ.',es:'Me gusta el salmón.',re:'Iñche ka!',reEs:'¡A mí también!'}]},
-    {m:'Ley kelluenew. Kom papel nien.',es:'La ley me ayuda. Tengo todos los papeles.',o:[
-      {m:'Ad mapu doy fütra ley ngey. Taiñ pu kuyfikeche tüfa mapu nieyngün.',es:'El ad mapu es una ley más grande. Nuestros antepasados tenían esta tierra.',ok:1},
-      {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaymi.',reEs:'Entonces no hables.'},
-      {m:'Papel ayülan.',es:'No me gustan los papeles.',re:'Ha! Iñche ayüfiñ.',reEs:'¡Ja! A mí sí me gustan.'}]}],
+      {m:'Kümey, ngillafimi.',es:'Bueno, la compraste.',re:'Feley! Eymi ka feypimi! Jajaja!',reEs:'¡Así es! ¡Tú misma lo dices! ¡Jajaja!'},
+      {m:'Eymi weda che ngeymi.',es:'Eres mala persona.',re:'Jajaja! Fey ta küme dungu ngelay. Ka: kimnien.',reEs:'¡Jajaja! Eso no es un argumento. Además: ya lo sé.'}]},
+    {m:'Salmonera küdaw elukey kom che mew! Iñche küme wentru ngen! Ayüenew kom che!',es:'¡La salmonera le da trabajo a toda la gente! ¡Yo soy un hombre bueno! ¡Todos me quieren!',o:[
+      {m:'Lafken lladküy: challwa layngün, ko kurüngey. Tami küdaw lafken langümi.',es:'El mar está triste: los peces murieron, el agua se volvió negra. Tu trabajo mató el mar.',ok:1},
+      {m:'Küdaw ayüken.',es:'Me gusta el trabajo.',re:'Feley! Wüle küdawaymi iñche mew! Jajaja!',reEs:'¡Claro! ¡Mañana trabajas para mí! ¡Jajaja!'},
+      {m:'Salmon ayüfiñ.',es:'Me gusta el salmón.',re:'Iñche ka! Welu iñche ñi salmon ngey.',reEs:'¡A mí también! Pero el salmón es mío.'}]},
+    {m:'Ley kelluenew! Kom papel nien! Mari abogado nien! Kiñe helicóptero ka nien!',es:'¡La ley me ayuda! ¡Tengo todos los papeles! ¡Tengo diez abogados! ¡Y un helicóptero!',o:[
+      {m:'Ad mapu doy fütra ley ngey. Taiñ pu kuyfikeche tüfa mapu nieyngün. Tami papel chem pilay.',es:'El ad mapu es una ley más grande. Nuestros antepasados tenían esta tierra. Tus papeles no dicen nada.',ok:1},
+      {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaymi! Jajaja!',reEs:'¡Entonces no hables! ¡Jajaja!'},
+      {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaymi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'}]}],
   ruperto2:[
-    {m:'Fotra ta kom püle müleay!',es:'¡El fango estará en todas partes!',o:[
+    {m:'Fotra ta kom püle müleay! Fotra mew kom ngülliw ngey!',es:'¡El fango estará en todas partes! ¡El fango es puro dinero!',o:[
       {m:'Liftuafiyiñ tami fotra: lafken ka kümeleay.',es:'Vamos a limpiar tu fango: el mar volverá a estar bien.',ok:1},
-      {m:'Fotra ayülan.',es:'No me gusta el fango.',re:'Ha! Ayülaymi, welu müleay.',reEs:'¡Ja! No te gusta, pero estará.'},
-      {m:'Lefaiñ.',es:'Vamos a huir.',re:'Feley, lefnge!',reEs:'¡Eso, huye!'}]}]};
+      {m:'Fotra ayülan.',es:'No me gusta el fango.',re:'Jajaja! Ayülaymi, welu müleay.',reEs:'¡Jajaja! No te gusta, pero estará.'},
+      {m:'Lefaiñ.',es:'Vamos a huir.',re:'Feley, lefnge! Jajaja!',reEs:'¡Eso, huye! ¡Jajaja!'}]}]};
 
 /* ============================================================
    RENDER (everything drawn at 256x224 into LO, then blitted at 2x; text drawn crisp on top)
@@ -2208,36 +2245,64 @@ function renderEndCut(){
 function renderCut(){
   if(ECUT)return renderEndCut();
   if(!CUT)return;const t=++CUT.t,i=CUT.i,c=lx;
-  if(i===0){paintLand(c,frame,false);
-    const gr=c.createLinearGradient(0,0,0,LH);gr.addColorStop(0,'rgba(255,190,110,.16)');gr.addColorStop(.5,'rgba(255,160,90,.05)');gr.addColorStop(1,'rgba(40,20,60,.18)');c.fillStyle=gr;c.fillRect(0,0,LW,LH);
-    for(let k=0;k<4;k++){const x=180+k*22-frame*.015%10;c.fillStyle='rgba(255,230,170,'+(.05+.02*Math.sin(frame/40+k))+')';c.beginPath();c.moveTo(x,0);c.lineTo(x+14,0);c.lineTo(x-40,LH);c.lineTo(x-58,LH);c.closePath();c.fill()}
-    for(let k=0;k<3;k++){const bx=((frame*.22+k*90)%(LW+40))-20,by=36+k*12+Math.sin(frame/22+k)*3,w2=Math.sin(frame/6+k)>0?2:3;R(c,bx-w2,by,w2,1,'#2a2030');R(c,bx+1,by,w2,1,'#2a2030')}}
-  else if(i===1){paintLand(c,frame,true);const a=Math.min(1,t/240);
-    for(let k=0;k<6;k++){const x=LW-((t*.55+k*45)%(LW+150))+75,y=40+k*26;for(const [r,al] of [[60,.12],[42,.14],[26,.16]])ell(c,x,y,r,r*.55,'rgba(215,215,228,'+(al*a+.05)+')')}
-    c.fillStyle='rgba(190,190,205,'+(a*.28)+')';c.fillRect(0,0,LW,LH)}
-  else if(i===2){bands(c,0,170,['#060414','#0c0a24','#141034','#1c1644','#261e54']);
-    for(let k=0;k<50;k++)if((frame+k*11)%60<48)R(c,(k*97)%LW,(k*37)%100,1,1,'#fff');
-    ell(c,210,35,11,11,'#f4f0d8');ell(c,214,32,9,9,'#0c0a24');
-    for(let k=0;k<16;k++){const bw=13+(k*13)%15,bx=k*17-5,bh=50+((k*53)%70),by=180-bh;R(c,bx,by,bw,bh+50,k%2?'#1c1a32':'#242240');R(c,bx+bw-2,by,2,bh+50,'#16142a');if(k%3===0)R(c,bx+bw/2,by-7,1,7,'#242240');
-      for(let wy=by+4;wy<175;wy+=6)for(let wx=bx+2;wx<bx+bw-3;wx+=4)if(h2(wx,wy,3)<.42)R(c,wx,wy,2,3,h2(wx,wy,4)<.5?'#f8d870':'#c8a850')}
-    R(c,0,180,LW,44,'#22203a');R(c,60,160,136,3,'#4a4668');for(let k=0;k<17;k++)R(c,62+k*8,163,1,17,'#3a3656');R(c,60,180,136,2,'#4a4668');
-    {const hs=ctCharSprite(heroLook(),'up',0);c.drawImage(hs,101,66,54,96)}
-    for(let k=0;k<44;k++){const rx=(k*53+frame*2.6)%(LW+30)-15,ry=(k*91+frame*5.2)%LH;R(c,rx,ry,1,7,'rgba(170,190,230,.33)');R(c,rx,ry+5,1,2,'rgba(210,225,250,.45)')}
-    if(frame%300<4)c.fillStyle='rgba(205,215,255,.22)',c.fillRect(0,0,LW,LH);
-    for(let k=0;k<5;k++){const a=((frame/60+k*.2)%1);OV.push(()=>txt(['ü','ñ','ng','tr','ll'][k],113+k*8+Math.sin(a*6+k)*4,86-a*45,'rgba(255,240,200,'+(1-a)*.85+')',16,'center'))}}
-  else if(i===3){bands(c,0,LH,['#123a66','#0e3058','#0a2648','#081e3a','#06162c','#040c1c']);
-    for(let k=0;k<5;k++){const x=18+k*54+Math.round(Math.sin(frame/50+k)*12);c.fillStyle='rgba(130,190,255,'+(0.06+0.04*Math.sin(frame/35+k*2))+')';c.beginPath();c.moveTo(x,0);c.lineTo(x+20,0);c.lineTo(x+60,LH);c.lineTo(x+20,LH);c.closePath();c.fill()}
-    for(let k=0;k<24;k++){const y=LH-((frame*.3+k*31)%LH);ell(c,(k*67)%LW+Math.sin(frame/20+k)*2,y,1+(k%2),1+(k%2),'#8ac0f0')}
-    const gl=Math.max(.15,.6+.25*Math.sin(frame/30)-Math.min(.35,t/400));c.globalAlpha=gl;drawNgen(c,128,200,3.5,frame);c.globalAlpha=1;
-    [[30,60,'pichifotra'],[200,45,'fotra'],[55,165,'fotra'],[210,160,'pichifotra']].forEach(([x,y,tp],k)=>{if(t>k*30){c.globalAlpha=.4;c.drawImage(enemyCanvas(tp,24,Math.floor(frame/12)%2),x-15,y-15);c.globalAlpha=1}});
-    [[40,100],[190,85],[75,190],[230,200],[20,150]].forEach(([x,y],k)=>{if(t>k*25&&(frame+k*13)%90<75){R(c,x,y,3,2,'#ff3a2a');R(c,x+7,y,3,2,'#ff3a2a')}})}
-  else{paintLand(c,frame,false);
-    const gr2=c.createLinearGradient(0,0,0,LH);gr2.addColorStop(0,'rgba(255,130,60,.2)');gr2.addColorStop(.6,'rgba(200,90,70,.1)');gr2.addColorStop(1,'rgba(60,20,50,.22)');c.fillStyle=gr2;c.fillRect(0,0,LW,LH);
-    for(let k=0;k<7;k++){const fx2=30+(k*37)%200+Math.sin(frame/30+k*2)*8,fy2=120+(k*23)%80+Math.sin(frame/19+k)*5;if((frame+k*25)%80<55){R(c,fx2,fy2,1,1,'#ffe9a0');ell(c,fx2,fy2,2.5,2.5,'rgba(255,230,140,.18)')}}
+  const sea=(y0,y1,cols,dark)=>{bands(c,y0,y1,cols);for(let k=0;k<40;k++){const x=(k*61+frame*.4)%LW,y=y0+((k*23)%(y1-y0));R(c,x,y,6+(k%3)*3,1,dark?'rgba(120,150,200,.25)':'rgba(230,240,255,.35)')}};
+  const cages=(y,dark)=>{for(let k=0;k<4;k++){const x=30+k*60+Math.sin(frame/40+k)*2;ell(c,x,y,22,7,dark?'#1a1612':'#2a2016');ell(c,x,y-1,20,5.5,dark?'#2a2018':'#4a3a26');for(let q=0;q<10;q++){const a2=q/10*6.283;R(c,Math.round(x+Math.cos(a2)*20),Math.round(y-1+Math.sin(a2)*5.5),1,1,'#c8c8c0')}}};
+  if(i===0){ // night; the lof above the sea; a ruka with an antenna and radio waves
+    bands(c,0,110,['#04061a','#070a24','#0a0e2e','#0e1238']);for(let k=0;k<60;k++)if((frame+k*11)%70<60)R(c,(k*97)%LW,(k*37)%95,1,1,k%5?'#dde':'#fff');
+    ell(c,214,28,9,9,'#f4f0d8');ell(c,218,25,8,8,'#070a24');
+    sea(110,150,['#0a1a3a','#081634','#06122c','#040e24'],true);cages(128,true);
+    bands(c,150,LH,['#101a14','#0c160f','#08120b','#060d08']);
+    const rk=rukaCanvas(3,2);c.drawImage(rk.cvs,40,100,rk.cvs.width*1.4,rk.cvs.height*1.4);
+    R(c,64,78,2,30,'#5a5a66');R(c,54,80,22,1,'#5a5a66');R(c,58,86,14,1,'#5a5a66');
+    for(let k=0;k<4;k++){const r=((t*1.2+k*22)%90);c.strokeStyle='rgba(255,230,150,'+(1-r/90)*.8+')';c.lineWidth=1;c.beginPath();c.arc(65,78,r,-2.6,-.5);c.stroke()}
+    R(c,52,150,10,6,'rgba(255,220,120,'+(.6+.3*Math.sin(frame/9))+')');
+    for(let k=0;k<3;k++){const x=150+k*34;ell(c,x,172,6,2,'rgba(0,0,0,.4)');const sp=ctCharSprite(['fisher','fisherw','vecino'][k],'left',0);c.drawImage(sp,x-9,142,18,32)}}
+  else if(i===1){ // dawn over the bay: black water, cages, dead fish on the sand
+    bands(c,0,100,['#2a1a3a','#5a2a4a','#9a4a4a','#d08050','#f0b070']);ell(c,60,96,14,14,'#ffe8a0');
+    sea(100,160,['#2a2a30','#1e2026','#161a22','#10141c'],true);
+    for(let k=0;k<18;k++){const x=(k*41+frame*.2)%LW,y=104+(k*13)%52;ell(c,x,y,5+(k%3)*2,1.5,'rgba(20,14,10,.6)')}
+    cages(126,true);
+    bands(c,160,LH,['#d8c8a0','#ccbc94','#c0b088','#b4a47c']);
+    for(let k=0;k<9;k++){const x=14+k*27,y=168+(k*7)%40;ell(c,x,y,5,2,'#8a9aa0');ell(c,x-4,y,1.5,1.5,'#d0d8dc');R(c,x+4,y-2,2,4,'#8a9aa0')}
+    for(let k=0;k<12;k++){const fy=(frame*.6+k*41)%(LH+20)-10,fx2=(k*53)%LW;if(fy>60)R(c,fx2,fy,1,4,'rgba(60,70,60,.4)')}
+    {const sp=ctCharSprite('fisherw','down',0);ell(c,200,206,8,2.5,'rgba(0,0,0,.3)');c.drawImage(sp,186,160,27,48)}}
+  else if(i===2){ // Temuco, daytime: buildings, a bus, Kallfüray with her phone
+    bands(c,0,120,['#8ab8e0','#9cc4e4','#aed0ea','#c0dcf0']);
+    for(let k=0;k<14;k++){const bw=16+(k*13)%18,bx=k*19-6,bh=40+((k*53)%80),by=150-bh;R(c,bx,by,bw,bh,k%2?'#8a8898':'#a0a0b0');R(c,bx+bw-2,by,2,bh,'#6a6878');
+      for(let wy=by+4;wy<148;wy+=6)for(let wx=bx+2;wx<bx+bw-3;wx+=4)R(c,wx,wy,2,3,h2(wx,wy,3)<.5?'#50586a':'#c8d8ec')}
+    R(c,0,150,LW,74,'#4a4a50');R(c,0,150,LW,3,'#9a9aa0');for(let k=0;k<12;k++)R(c,k*24+((frame/2)%24),188,12,2,'#d8d8b0');
+    {const bx=((frame*.9)%(LW+80))-60;R(c,bx,152,54,26,'#d8b030');R(c,bx+3,155,48,10,'#9ad0f0');R(c,bx,176,54,3,'#2a2a2a');ell(c,bx+10,180,4,4,'#101010');ell(c,bx+44,180,4,4,'#101010');OV.push(()=>txt('TEMUKO',bx+27,172,'#3a2a10',7,'center'))}
+    const sp=ctCharSprite('kallfuray','down',0);ell(c,70,214,12,3,'rgba(0,0,0,.3)');c.drawImage(sp,43,118,54,96);
+    R(c,92,160,14,22,'#202024');R(c,94,162,10,18,'#e8f4ff');const bz=Math.sin(frame/3)*1.2;R(c,95,165+bz,8,3,'#60c060');R(c,95,170+bz,8,3,'#60c060');
+    for(let k=0;k<3;k++)if(t>k*20){c.strokeStyle='rgba(80,200,80,'+(.8-k*.25)+')';c.beginPath();c.arc(99,158,5+k*4,-2.4,-.7);c.stroke()}
+    OV.push(()=>txt('Chuchu',99,152,'#ffffff',8,'center'))}
+  else if(i===3){ // the bus window: rows of pine, a PROPIEDAD PRIVADA sign, hills
+    bands(c,0,90,['#b8d0e8','#c8dcee','#d8e8f4']);bands(c,90,130,['#4a6a4a','#3e5c3e']);
+    for(let k=0;k<30;k++){const x=((k*18-frame*1.6)%(LW+30)+LW+30)%(LW+30)-15,hh=40+(k%3)*6;R(c,x+3,130-hh,2,hh,'#3a2a18');for(let q=0;q<4;q++){const w=4+q*3;R(c,x+4-w/2,130-hh+8+q*8,w,6,q%2?'#2a5a2a':'#1e4a22')}}
+    for(let k=0;k<16;k++){const x=((k*18-frame*1.6)%(LW+30)+LW+30)%(LW+30)-15;R(c,x+3,130,2,22,'#4a3a2a')}
+    R(c,0,130,LW,22,'#6a5a3a');for(let k=0;k<20;k++){const x=((k*24-frame*1.6)%(LW+30)+LW+30)%(LW+30)-15;R(c,x,140,8,1,'#8a7a5a')}
+    {const x=((120-frame*1.6)%(LW+120)+LW+120)%(LW+120)-60;R(c,x+14,100,2,32,'#5a5a5a');R(c,x,96,30,16,'#f0f0e8');R(c,x,96,30,2,'#c02020');OV.push(()=>{txt('PROPIEDAD',x+15,104,'#202020',6,'center');txt('PRIVADA',x+15,110,'#c02020',6,'center')})}
+    R(c,0,152,LW,72,'#2a2a30');R(c,0,152,LW,4,'#1a1a20');R(c,0,218,LW,6,'#1a1a20');
+    for(let k=0;k<5;k++){R(c,10+k*52,160,40,52,'#5a4a3a');R(c,10+k*52,160,40,6,'#7a6a5a')}
+    {const sp=ctCharSprite('kallfuray','right',0);c.drawImage(sp,108,150,36,64)}
+    R(c,0,0,LW,LH,'rgba(120,150,180,'+(.06+.03*Math.sin(frame/7))+')')}
+  else if(i===4){ // the commercial: a flashy ad screen with Don Ruperto grinning over the cages
+    const fl=frame%40<20;bands(c,0,LH,fl?['#f8d040','#f0b020','#e89010']:['#f0c030','#e8a010','#e08000']);
+    for(let k=0;k<16;k++){const a2=k/16*6.283,r1=60,r2=200;c.fillStyle='rgba(255,255,200,'+(k%2?.18:.08)+')';c.beginPath();c.moveTo(128,112);c.lineTo(128+Math.cos(a2+frame/60)*r2,112+Math.sin(a2+frame/60)*r2);c.lineTo(128+Math.cos(a2+frame/60+.2)*r2,112+Math.sin(a2+frame/60+.2)*r2);c.closePath();c.fill()}
+    sea(140,190,['#3a4a6a','#2e3e5e','#223252','#1a2846'],true);cages(165,false);
+    const rp=enemyCanvas('ruperto',96,Math.floor(frame/14)%2);c.drawImage(rp,80,30);
+    for(let k=0;k<10;k++){const y=((frame*1.5+k*37)%(LH+20))-10,x=(k*71)%LW;ell(c,x,y,3,4,'#e8c030');ell(c,x-.5,y-.5,1.5,2,'#fff0a0')}
+    OV.push(()=>{txt('SALMONERA LODOMAR',128,22,fl?'#ffffff':'#3a2000',12,'center');txt('$ $ $',128,206,'#3a2000',12,'center')});
+    R(c,0,0,LW,LH,'rgba(0,0,0,'+(.04+.04*Math.sin(frame/2))+')')}
+  else{ // home: the ruka above the sea, the chuchu waiting at the door, evening
+    paintLand(c,frame,false);
+    const gr2=c.createLinearGradient(0,0,0,LH);gr2.addColorStop(0,'rgba(255,170,90,.18)');gr2.addColorStop(1,'rgba(90,40,70,.2)');c.fillStyle=gr2;c.fillRect(0,0,LW,LH);
     const rk=rukaCanvas(3,2);ell(c,195,175,40,5,'rgba(0,0,0,.3)');c.drawImage(rk.cvs,150,120,rk.cvs.width*1.7,rk.cvs.height*1.7);
     for(let k=0;k<6;k++){const a=((frame+k*22)%140)/140;ell(c,150+(rk.smoke[0]+rk.ox)*1.7+Math.sin(a*6+k)*3,120+(rk.smoke[1]+rk.oy)*1.7-a*45,2+a*6,2+a*5,'rgba(210,210,220,'+(.5-a*.45)+')')}
-    ell(c,96,186,12,3,'rgba(0,0,0,.3)');{const ks=ctCharSprite('kuku','down',0);c.drawImage(ks,69,90,54,96)}}
-  cutFx(c,i===2||i===3);
+    ell(c,150,186,12,3,'rgba(0,0,0,.3)');{const ks=ctCharSprite('kuku','left',0);c.drawImage(ks,123,90,54,96)}
+    const wx=Math.min(84,t*.6);ell(c,wx+27,210,12,3,'rgba(0,0,0,.3)');{const hs=ctCharSprite('kallfuray','right',wx<84?Math.floor(frame/6)%4:0);c.drawImage(hs,wx,114,54,96)}
+    if(t>150){const a=Math.min(1,(t-150)/60);OV.push(()=>txt('PETU MONGELEIÑ',128,40,'rgba(255,240,200,'+a+')',22,'center'))}}
+  cutFx(c,i===0||i===1);
 }
 /* ---------- map ---------- */
 const DYN=new Set(['@','^','Ñ','D','F','C','K','S','I','X','v','P','m','g','p','k','L','G','B','O','q','Q','N','J','H','E','A','j']);

@@ -1,17 +1,31 @@
 /* ============================================================
-   INTRO CUTSCENE (five scenes; render.js draws one picture per scene)
+   INTRO CUTSCENE · six scenes (render.js draws one picture per scene)
+   Not a narrator: a community radio broadcast, then Kallfüray's phone.
+   0 night, radio   1 the bay at dawn   2 the city, the phone
+   3 the bus through the plantations   4 Don Ruperto's commercial   5 home
    ============================================================ */
 let CUT=null;
 function cutLines(){return[
-  [L('','Fewla mew, Wallmapu mew, petu mongeleiñ.','Hoy, en el Wallmapu, todavía estamos vivos.'),
-   L('','Lafken mew, mawida mew, pire mapu mew, mapudungun allküngekey.','En el mar, en el monte, en la cordillera, se escucha el mapudungun.')],
-  [L('','Welu fütra empresa kom püle konpay: salmonera, forestal, represa, minera.','Pero grandes empresas entraron por todas partes: salmoneras, forestales, represas, mineras.'),
-   L('','Ko kurüngey, mawida lay, mapu weñengey.','El agua se volvió negra, el bosque murió, la tierra fue robada.')],
-  [L('','Waria mew ka, kiñeke weche che trawüluwingün.','También en la ciudad, algunos jóvenes se reunieron.'),
-   L('','Lafkenche, wenteche, nagche, pewenche, williche, puelche: kom kiñe piwke ngeingün.','Lafkenche, wenteche, nagche, pewenche, williche, puelche: todos son un solo corazón.')],
-  [L('','Inaltu lafken mew, salmonera ñi fotra challwa langümi.','En la orilla del mar, el fango de la salmonera mató a los peces.')],
-  [L('','Kallfüray, lafkenche werken, kiñe dungu elungey:','A Kallfüray, werken lafkenche, le llegó un mensaje:'),
-   L('Chuchu','Küpange, Kallfüray. Lafken lladküy.','«Ven, Kallfüray. El mar está triste.»')]
+  [L('Radio Lafken','Mari mari kom pu che! Tüfa Radio Lafken, lof Kallfülafken mew dungukey.','¡Hola a todos! Esta es Radio Lafken, que habla desde la comunidad Kallfülafken.'),
+   L('Radio Lafken','Fachantü ñi dungu: ka epu mari challwafe challwalayngün. Lafken kurüley.','La noticia de hoy: otros veinte pescadores no pescaron. El mar está negro.'),
+   L('Radio Lafken','Salmonera Lodomar feypi: «kom kümeley». Welu pu che feypilay.','La salmonera Lodomar dice: «todo está bien». Pero la gente no dice eso.')],
+  [L('Radio Lafken','Nagche mapu mew, forestal mawida katrüy. Pewenche mapu mew, represa dewmangey.','En tierra nagche, la forestal cortó el bosque. En tierra pewenche, se construye una represa.'),
+   L('Radio Lafken','Puel mapu mew ka, Newken mew, petrolera konpay.','Y al otro lado de la cordillera, en Neuquén, entró la petrolera.'),
+   L('Radio Lafken','Welu kom püle pu che witrapürayngün. Petu mongeleiñ!','Pero por todas partes la gente se está levantando. ¡Todavía estamos vivos!')],
+  [L('','Temuko waria mew. Kallfüray, lafkenche werken, universidad mew chillkatukey.','En la ciudad de Temuco. Kallfüray, werken lafkenche, estudia en la universidad.'),
+   L('','Ñi selular dungüy.','Suena su celular.'),
+   L('Chuchu','Kallfüray, küpatunge. Lafken lladküy. Lonko eymi ngütrümeymew.','Kallfüray, vuelve. El mar está triste. El lonko te manda llamar.'),
+   L('Kallfüray','Amutuan, chuchu. Fachantü müten.','Me voy, chuchu. Hoy mismo.')],
+  [L('','Mikro mew, rüpü lafken püle.','En el bus, camino a la costa.'),
+   L('','Mawida ngewelay: pino müten, pino müten. «PROPIEDAD PRIVADA».','Ya no hay bosque: solo pino, solo pino. «PROPIEDAD PRIVADA».'),
+   L('Kallfüray','Tüfa kom taiñ mapu ngefuy.','Todo esto era tierra nuestra.')],
+  [L('','Mikro ñi radio mew, kiñe propaganda:','En la radio del bus, un comercial:'),
+   L('Don Ruperto Lodo','Jajaja! Iñche Don Ruperto Lodo! Salmonera Lodomar: ngülliw, ngülliw, ngülliw!','¡Jajaja! ¡Yo soy Don Ruperto Lodo! Salmonera Lodomar: ¡plata, plata, plata!'),
+   L('Don Ruperto Lodo','Lafken? Iñche ñi lafken. Mapu? Iñche ñi mapu. Kom iñche ñi!','¿El mar? Mi mar. ¿La tierra? Mi tierra. ¡Todo mío!'),
+   L('Kallfüray','...Ngelay. Tüfa kom taiñ.','...No. Todo esto es nuestro.')],
+  [L('','Lof Kallfülafken mew akuy. Chuchu ruka mew üngümniey.','Llega al lof Kallfülafken. La chuchu la espera en la ruka.'),
+   L('Chuchu','Na küme mi küpan, Kallfüray.','Qué bueno que viniste, Kallfüray.'),
+   L('','PETU MONGELEIÑ','PETU MONGELEIÑ · Todavía estamos vivos')]
 ];}
 function startCut(){mode='cut';CUT={i:0,t:0,L:cutLines()};$('skip').style.display='block';playSong('epew');nextCut()}
 function nextCut(){if(!CUT)return;if(CUT.i>=CUT.L.length)return endCut();CUT.t=0;const ls=CUT.L[CUT.i];say(ls,()=>{if(!CUT)return;CUT.i++;nextCut()})}
