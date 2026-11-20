@@ -7,21 +7,21 @@ const HPQ=4,SPMAX=6,PARTYMAX=4;
 /* ---------- party roster: territory + role ----------
    join: the chapter in which the member joins (later chapters are not built yet). */
 const MEMBERS={
-  kallfuray:{name:'Kallfüray',look:'kallfuray',fem:1,terr:'lafkenche',role:'werken',hp:30,atk:5,def:1,abil:'werkun',
+  kallfuray:{name:'Kallfüray',look:'kallfuray',fem:1,terr:'lafkenche',role:'werken',hp:30,atk:5,def:1,abil:'werkun',word:'winotu',
     es:'Lafkenche · werken (vocera de su lof)'},
-  nawel:{name:'Nawel',look:'nawel',terr:'wenteche',role:'weychafe',hp:40,atk:7,def:2,abil:'inaltu',
+  nawel:{name:'Nawel',look:'nawel',terr:'wenteche',role:'weychafe',hp:40,atk:7,def:2,abil:'inaltu',word:'nukuf',
     es:'Wenteche · weychafe (defensor de la tierra)'},
-  rayen:{name:'Rayen',look:'rayen',fem:1,terr:'pewenche',role:'lawentuchefe',hp:26,atk:4,def:1,abil:'lawentun',
+  rayen:{name:'Rayen',look:'rayen',fem:1,terr:'pewenche',role:'lawentuchefe',hp:26,atk:4,def:1,abil:'lawentun',word:'monge',
     es:'Pewenche · lawentuchefe (conoce y da el lawen)'},
-  llankapan:{name:'Llankapan',look:'llankapan',terr:'nagche',role:'kimeltuchefe',hp:30,atk:5,def:1,abil:'kimeltun',
+  llankapan:{name:'Llankapan',look:'llankapan',terr:'nagche',role:'kimeltuchefe',hp:30,atk:5,def:1,abil:'kimeltun',word:'kim',
     es:'Nagche · kimeltuchefe (profesor)'},
-  nanku:{name:'Ñanku',look:'nanku',terr:'williche',role:'ngütramkafe',hp:28,atk:5,def:1,abil:'epewtun',
+  nanku:{name:'Ñanku',look:'nanku',terr:'williche',role:'ngütramkafe',hp:28,atk:5,def:1,abil:'epewtun',word:'allkutu',
     es:'Williche · ngütramkafe (cuenta las historias, en la radio comunitaria)'},
   wenuray:{name:'Wenuray',look:'wenuray',fem:1,terr:'puelche',role:'ngürekafe',hp:32,atk:5,def:2,abil:'ngürekan',
     es:'Puelche (Neuquén) · ngürekafe (tejedora)'}};
 const TERR={lafkenche:'Lafkenche',nagche:'Nagche',wenteche:'Wenteche',pewenche:'Pewenche',williche:'Williche',puelche:'Puelche'};
 
-function mStats(id){const b=MEMBERS[id],l=S.lvl-1;return{max:b.hp+l*5+(S.gear.makun?4:0),atk:b.atk+l+(S.gear.futrawino?2:0),def:b.def+Math.floor(l/2)+(S.gear.makun?1:0)}}
+function mStats(id){const b=MEMBERS[id],l=S.lvl-1;return{max:b.hp+l*5+(S.gear.makun?4:0),atk:b.atk+l+(S.gear.trarilonko?2:0),def:b.def+Math.floor(l/2)+(S.gear.makun?1:0)}}
 const pm=id=>S.pm[id];
 const party=()=>S.party.map(id=>S.pm[id]);
 const alivePM=()=>party().filter(m=>m.hp>0);
@@ -33,34 +33,35 @@ function healAll(){for(const id of S.party){S.pm[id].hp=maxHP(id);S.pm[id].st={}
 function joinParty(id){if(S.party.includes(id))return;S.party.push(id);S.pm[id]={id,hp:maxHP(id),st:{}}}
 function newState(){return{gloss:LANG,map:'ruka',x:6,y:7,lvl:1,xp:0,gold:20,
   party:['kallfuray'],pm:{kallfuray:{id:'kallfuray',hp:30,st:{}}},
-  items:{kulon:2,diwen:1,ngulliw:0,kofke:0,lawen:0},gear:{},roots:['kewa','kellu'],obj:[],pets:[],flags:{},sp:0,keys:0,
+  items:{kulon:2,diwen:1,ngulliw:0,kofke:0,lawen:0},gear:{},obj:[],pets:[],flags:{},sp:0,keys:0,
   pw:{speed:0,pewen:0,gold:0},save:{map:'ruka',x:6,y:7}}}
 function persist(){try{if(M){S.map=CUR;S.x=P.x;S.y=P.y}localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function loadSave(){try{const t=localStorage.getItem(SAVE_KEY);return t?JSON.parse(t):null}catch(e){return null}}
 const heroLook=()=>MEMBERS[S.party[0]].look;
 const lead=()=>MEMBERS[S.party[0]].name;
 
-/* ---------- verbs: every command is a full transitive clause ----------
-   root + (future -a- / -ya- after a) + 3rd-person object -fi- + subject person/number.
-   The subject is the party members who act together (trawün): 1 → -ñ, 2 → -yu, 3+ → -yiñ. */
-const ROOTS={
-  kewa:{m:'kewa-',es:'pelear, golpear',ally:0},
-  kellu:{m:'kellu-',es:'ayudar (a un compañero)',ally:1},
-  liftu:{m:'liftu-',es:'limpiar',ally:0},
-  trari:{m:'trari-',es:'amarrar',ally:0},
-  nentu:{m:'nentu-',es:'sacar, echar fuera',ally:0}};
-const SUBJ=['ñ','yu','yiñ'],SUBJG=['yo','nosotros dos','nosotros (tres o más)'];
+/* ---------- words of power (newen dungu) ----------
+   The lonko gives each member a word according to their role. Nobody hits anyone:
+   a word cleanses (liftu-) the contamination an enemy carries, and balance returns.
+   Every member also has the shared word "Liftunge!". A role word works twice as well
+   on the kind of enemy it is meant for (human / machine / dirt) and weakly elsewhere. */
+const WORDS={
+  liftu:{m:'Liftunge!',es:'«¡Límpiate!»: limpia a cualquier enemigo',kind:null},
+  winotu:{m:'Wiñotunge!',es:'«¡Vuelve!»: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
+  nukuf:{m:'Ñüküfkülenge!',es:'«¡Quédate quieto!»: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
+  monge:{m:'Mongenge!',es:'«¡Vive!»: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
+  kim:{m:'Kimnge!',es:'«¡Entiende!»: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
+  allkutu:{m:'Allkütunge!',es:'«¡Escucha!»: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
+  trawu:{m:'Trawünge!',es:'«¡Júntate!»: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
 const nIdx=n=>n<=1?0:n===2?1:2;
-function conj(r,n,fut){return r+(fut?(r.endsWith('a')?'ya':'a'):'')+'fi'+SUBJ[nIdx(n)]}
-function conjIntr(r,n){return r+(['n','yu','iñ'][nIdx(n)])}
-/* Spanish gloss of a form */
-const VGL={kewa:['le pego','le pegamos (los dos)','le pegamos'],kellu:['lo ayudo','lo ayudamos (los dos)','lo ayudamos'],
-  liftu:['lo limpio','lo limpiamos (los dos)','lo limpiamos'],trari:['lo amarro','lo amarramos (los dos)','lo amarramos'],
-  nentu:['lo saco','lo sacamos (los dos)','lo sacamos']};
-const VGLF={kewa:['le voy a pegar','le vamos a pegar (los dos)','le vamos a pegar'],kellu:['lo voy a ayudar','lo vamos a ayudar (los dos)','lo vamos a ayudar'],
-  liftu:['lo voy a limpiar','lo vamos a limpiar (los dos)','lo vamos a limpiar'],trari:['lo voy a amarrar','lo vamos a amarrar (los dos)','lo vamos a amarrar'],
-  nentu:['lo voy a sacar','lo vamos a sacar (los dos)','lo vamos a sacar']};
-
+const WORDGL={human:'persona',machine:'máquina',dirt:'fango'};
+function memberWords(id){return['liftu',MEMBERS[id].word]}
+const enemyKind=T=>T.human?'human':T.machine?'machine':T.dirt?'dirt':null;
+/* how a cleansed enemy leaves (no one is killed) */
+function goneLine(e){const T=ET[e.t],k=enemyKind(T);
+  if(k==='human')return L('',e.label+' wiñotuy ñi pu che mew.',e.label+' vuelve en sí y se va con su gente.');
+  if(k==='machine')return L('',e.label+' ñüküfi.',e.label+' se apaga.');
+  return L('',e.label+' lifngey: mapu mew wiñotuy.',e.label+' queda limpio: vuelve a la tierra.')}
 /* ---------- enemies (all firms fictional) ---------- */
 const ET={
   guardia:{name:'guardia',hp:16,atk:5,xp:5,gold:[3,6],bs:40,human:1,look:'guardia'},
@@ -81,19 +82,19 @@ const ITEMS={
   lawen:{m:'lawen',es:'remedio: levanta a un compañero caído (+12)',p:20,heal:12,rev:1}};
 /* cultural objects: each can be used once per battle */
 const OBJS={
-  trutruka:{m:'trutruka',es:'su sonido aturde a todos los enemigos (pierden su turno)'},
-  wino:{m:'wiño',es:'golpe de palin: daño triple a uno'},
+  trutruka:{m:'trutruka',es:'su sonido detiene a todos los enemigos (pierden su turno)'},
+  foye:{m:'foye',es:'rama de foye (canelo): limpia a todos los enemigos a la vez'},
   pifillka:{m:'pifillka',es:'su silbido llama a un animal compañero'},
   lazu:{m:'lazu',es:'amarra a un enemigo: pierde dos turnos'}};
 /* animal companions, called with the pifillka; cost shared newen */
 const PETS={
   pudu:{m:'püdü',cost:3,es:'el püdü trae hierbas: +14 a todos'},
   chine:{m:'chiñe',cost:3,es:'el chiñe espanta con su olor: los enemigos quedan débiles y pueden perder el turno'},
-  pangi:{m:'pangi',cost:4,es:'el pangi (puma) ataca: daño enorme a uno'},
-  namku:{m:'ñamku',cost:3,es:'el ñamku baja del cielo: derriba a los que vuelan'}};
+  pangi:{m:'pangi',cost:4,es:'el pangi (puma) ruge: el enemigo más fuerte pierde mucha contaminación'},
+  namku:{m:'ñamku',cost:3,es:'el ñamku baja del cielo: hace bajar a los que vuelan y los limpia'}};
 const GEAR={
   makun:{m:'makuñ',es:'poncho: +4 newen máximo y defensa +1 para todos',p:40},
-  futrawino:{m:'fütra wiño',es:'wiño grande: fuerza +2 para todos',p:60}};
+  trarilonko:{m:'trarilonko',es:'cintillo: las palabras de poder limpian más (+2)',p:60}};
 function itemOpts(){return Object.keys(ITEMS).map(k=>({m:ITEMS[k].m+' ×'+S.items[k],g:gl(ITEMS[k].es),v:k,dis:!S.items[k]}))}
 function useItem(k,id){const it=ITEMS[k],m=S.pm[id];if(!S.items[k])return null;
   if(m.hp<=0&&!it.rev)return null;S.items[k]--;

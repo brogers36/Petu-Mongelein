@@ -20,31 +20,31 @@ Open `www/index.html` in a browser (or the GitHub Pages address). Progress is sa
 
 Controls: arrows / WASD to move; Z, Space or Enter for A; X, Escape or Backspace for B; M for the menu; N to mute. On a phone: tap to talk or advance, hold and drag to walk, long-press for the menu, two-finger tap to go back. The phone app runs in landscape.
 
-## How battles work
+## How encounters work
 
-Classic turn-based: every standing member gets a turn each round, and the Mapudungun is in what the characters say, not in grammar tests.
+Nobody fights. Each enemy carries contamination; the party cleanses it with words of power (newen dungu) that the lonko gives them according to their role, and balance returns. A cleansed person goes back to their own people, a machine falls silent, sludge returns to the earth. Bosses, once cleansed, are taken by Ñuke Mapu (the ground opens, roots pull them down, flowers grow where they stood).
 
-- **Kewan**: attack one enemy (or all, more weakly). The game picks the verb and narrates it with the right agreement: *kewafiñ* for a blow, *liftufiñ* when the target is sludge, *nentufiñ* when a weakened enemy is pulled out of the land for good.
-- **Trawün**: everyone who has not acted yet attacks together (*kewafiyu*, *kewafiyiñ*); stronger, at the cost of their turns.
-- **Weupin** (bosses only): answer the villain's claim. A good argument strips one of the paper sheets floating over him; while he has papers, blows barely land.
-- **Role ability** (Werkün, Inaltu, Lawentun…), paid with shared newen (✦), which attacks and good arguments recharge.
-- **Chemkün**: food and remedies, the trutruka, wiño and lazu, and the pifillka that calls an animal companion.
-- **Lef**: flee (not from bosses). **?** explains all of this in Mapudungun.
+Turn menu: `Liftunge! · <role word> · Trawün · Weupin (bosses) · <ability> · Chemkün · Lef · ?`
 
-The gloss toggle (title screen or menu) adds Spanish under every line.
+- **Liftunge!** cleanses any enemy. The **role word** works twice as well on its kind: *Wiñotunge!* (werken) sends people home, and a weakened person leaves at once; *Ñüküfkülenge!* (weychafe) stops machines for a turn; *Mongenge!* (lawentuchefe) brings sludge back to life. Later members: *Kimnge!*, *Allkütunge!*, *Trawünge!*.
+- **Trawün**: everyone who has not acted yet speaks together and cleanses all enemies at once.
+- **Weupin** (bosses): answer the villain's claim; a good argument strips one of the paper sheets floating over him, and while he has papers, words barely reach him.
+- **Role ability** (Werkün, Inaltu, Lawentun…) paid with shared newen (✦), which every word and good argument recharges.
+- **Chemkün**: food and remedies, the trutruka (stops everyone), the foye branch (cleanses all), the lazu (binds one), and the pifillka, which calls an animal companion that appears on screen: püdü heals, chiñe weakens, pangi roars, ñamku brings down drones.
+- **?** explains all of this in Mapudungun.
 
 ## Repository layout
 
 Same as Kewün ñi Newen: `src/*.js` are concatenated by `build.py` into `www/index.html`.
 
 ```
-src/state.js     party roster, verb roots and the clause generator conj(), enemies, items, objects, companions
-src/battle.js    party turns, trawün, weupin, abilities, objects, companions, bosses
+src/state.js     party roster, words of power, enemies, items, objects, companions
+src/battle.js    turns, words, trawün, weupin, abilities, objects, companions, Ñuke Mapu
 src/maps.js      chapter maps (tile grids come from tools/maps.py → src/maprows.js)
 src/scripts.js   dialogue, shop, chests, recruitment, the boss aftermath
 src/cutlogic.js  opening scene
 src/master.js    testing tools (master copy only)
-docs/review.md   every Mapudungun line, with the forms to check first
+docs/review_all.xlsx  every Mapudungun line by stage (tools/review_xlsx.py; tools/apply_review.py applies corrections)
 ```
 
 ## Building

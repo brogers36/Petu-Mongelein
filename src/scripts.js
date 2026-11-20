@@ -4,7 +4,6 @@
    gloss is switched on. All new Mapudungun is listed in docs/review.md.
    ============================================================ */
 const K='Kallfüray';
-function learnRoot(r){if(!S.roots.includes(r))S.roots.push(r)}
 function levelUpCheck(){}
 function fireSave(){
   healAll();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
@@ -39,9 +38,13 @@ function lonkoTalk(){
     L('Lonko','Don Ruperto Lodo ñi salmonera taiñ lafken weñefi.','La salmonera de Don Ruperto Lodo nos robó el mar.'),
     L('Lonko','Amumu, epu weche! Petu mongeleiñ: rumel ñamlayay taiñ lafken.','¡Vayan, jóvenes! Todavía estamos vivos: nuestro mar nunca se perderá.'),
     Object.assign(L('','Nawel kellualu ngey.','Nawel se une. Ahora pueden actuar juntos (trawün): si actúan dos, el verbo termina en -fiyu; si actúan tres o más, en -fiyiñ.'),{fx:()=>sfx('lvl')}),
-    L('Nawel','Kewan mew, kiñeke antü nieiñ. Trawün mew kom kewafiyiñ: doy newentu.','En la pelea cada uno tiene su turno. Con Trawün atacamos todos juntos: mucho más fuerte.'),
-    Object.assign(L('','Nawel kellualu ngey.','Nawel se une. En batalla, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')})],
-    ()=>{S.flags.trawun=1;joinParty('nawel');ents=ents.filter(e=>e.id!=='nawel0');persist()});
+    L('Lonko','Kewalayaymu. Newen dungu mew liftuaymu kom weda dungu.','No van a pelear. Con palabras de poder van a limpiar todo lo malo.'),
+    L('Lonko','Kallfüray, eymi werken: tami dungu «Wiñotunge!». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotunge!». Las personas volverán con su gente.'),
+    L('Lonko','Nawel, eymi weychafe: tami dungu «Ñüküfkülenge!». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülenge!». Las máquinas se quedarán quietas.'),
+    L('Lonko','Kom eymu: «Liftunge!». Ka tüfa foye yemu.','Y para los dos: «Liftunge!». Lleven también esta rama de foye.'),
+    Object.assign(L('','Newen dungu · foye','Reciben las palabras de poder y una rama de foye (en Chemkün: limpia a todos los enemigos, una vez por encuentro). En un encuentro, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')}),
+    Object.assign(L('','Nawel kellualu ngey.','Nawel se une.'),{fx:()=>sfx('lvl')})],
+    ()=>{S.flags.trawun=1;joinParty('nawel');if(!S.obj.includes('foye'))S.obj.push('foye');ents=ents.filter(e=>e.id!=='nawel0');persist()});
 }
 function shop(){
   say([L('Ngillakafe','Mari mari! Chem ngillayaymi?','¡Hola! ¿Qué vas a comprar?')],list);
@@ -66,10 +69,7 @@ function fisherwTalk(){
   say([L('Lafkenche zomo','Kiñe challwa rume pelan lafken mew.','No veo ni un solo pez en el mar.'),L('Lafkenche zomo','Ko kurüngey. Kuyfi kom challwa müleyngün.','El agua se volvió negra. Antes había toda clase de peces.')]);
 }
 function palinTalk(){
-  if(!S.flags.wino){S.flags.wino=1;if(!S.obj.includes('wino'))S.obj.push('wino');persist();
-    return say([L('Pichi weche','Palin ayükeiñ!','¡Nos gusta el palin!'),L('Pichi weche','Tüfa wiño yenge, lamngen. Tüfa wiño mew kayñe kewayafimi.','Lleva este wiño, hermana. Con este wiño les pegarás a los enemigos.'),
-      Object.assign(L('','Wiño!','Reciben un wiño. En batalla: un golpe triple a un enemigo, una vez por pelea.'),{fx:()=>sfx('lvl')})])}
-  say([L('Pichi weche','Ayüwün! Palin ayükeiñ!','¡Qué alegría! ¡Nos gusta el palin!')]);
+  say([L('Pichi weche','Palin ayükeiñ! Wiño mew küme aukantukeiñ.','¡Nos gusta el palin! Con el wiño jugamos bien.'),L('Pichi weche','Eymi ka aukantuaymi, lamngen?','¿Tú también vas a jugar, hermana?')]);
 }
 function vecinoTalk(){
   say([L('Wenüy','Radio mew allkün: kiñe forestal ka konpay Nagche mapu mew.','Escuché en la radio: una forestal también entró en tierra nagche.'),L('Wenüy','Petu mongeleiñ, welu newentuaiñ.','Todavía estamos vivos, pero tenemos que hacer fuerza.')]);
@@ -82,8 +82,8 @@ function rayenJoins(){
   joinParty('rayen');persist();
   say([L('Rayen','Chaltu may, lamngen. Iñche Rayen; pewenche ngen, lawentuchefe ngen.','Gracias, hermana. Soy Rayen; soy pewenche, soy lawentuchefe.'),
     L('Rayen','Tüfa lafken mew lawen kintukefun... welu fewla fotra müten müley.','Antes buscaba lawen en esta costa... pero ahora solo hay fango.'),
-    L('Rayen','Fotra kewangekelay: liftungeay!','Al fango no se le pega: ¡hay que limpiarlo!'),
-    Object.assign(L('','Rayen kellualu ngey.','Rayen se une. Su newen, Lawentun, cura a todos. Cuando atacan al fango, lo limpian (liftu-) en vez de pegarle.'),{fx:()=>sfx('lvl')})]);
+    L('Rayen','Tañi dungu «Mongenge!»: fotra mongetuay, mapu mew wiñotuay.','Mi palabra es «Mongenge!»: el fango volverá a vivir y volverá a la tierra.'),
+    Object.assign(L('','Rayen kellualu ngey.','Rayen se une. Su newen, Lawentun, cura a todos; su palabra limpia el doble al fango.'),{fx:()=>sfx('lvl')})]);
 }
 function fisherTalk(){
   if(S.flags.free1)return say([L('Challwafe','Lafken ka kümeley. Chaltu may!','El mar está bien otra vez. ¡Gracias!')]);
@@ -91,7 +91,7 @@ function fisherTalk(){
   S.flags.trari=1;if(!S.obj.includes('lazu'))S.obj.push('lazu');persist();sfx('lvl');
   say([L('Challwafe','Mari mari. Kuyfi tüfa lafken mew challwatukefun.','Hola. Antes yo pescaba en este mar.'),
     L('Challwafe','Tüfa lazu yenge: kayñe trariafimi.','Lleva este lazo: vas a amarrar a los enemigos.'),
-    L('','Lazu!','Reciben un lazo. En batalla (Chemkün): amarra a un enemigo, que pierde dos turnos. No sirve con máquinas ni jefes.')]);
+    L('','Lazu!','Reciben un lazo. En un encuentro (Chemkün): amarra a un enemigo, que pierde dos turnos. No sirve con máquinas ni jefes.')]);
 }
 function openChest(x,y,what){
   setTileFlag(x,y);sfx('pick');
@@ -108,8 +108,7 @@ function openChest(x,y,what){
 /* ---------- the boss and the recovery of the shore ---------- */
 function postBoss(o){
   S.flags.free1=1;healAll();persist();
-  say([L('Don Ruperto Lodo','Tañi helicóptero! Tañi helicóptero! Amutuan... welu wiñoan! Allkümün: WIÑOAN!','¡Mi helicóptero! ¡Mi helicóptero! Me voy... ¡pero volveré! Óiganme: ¡VOLVERÉ!'),
-    L('','Don Ruperto helicóptero mew pürapuy. Ñi papel kom püle üngüy.','Don Ruperto se sube a su helicóptero. Sus papeles vuelan por todas partes.'),
+  say([L('','Fotra ngewelay. Don Ruperto ñi papel müten mapu mew tranaley.','Ya no hay fango. Solo quedan los papeles de Don Ruperto tirados en la tierra.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),
     L('Lonko','Taiñ lafken wiñotuy!','¡Nuestro mar volvió!'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),

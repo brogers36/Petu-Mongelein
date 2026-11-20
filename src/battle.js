@@ -1,8 +1,9 @@
 /* ============================================================
-   BATTLE · party turns, clauses, weupin, cultural objects, companions
-   Round: every standing member gets a turn, in party order. A member can
-   pull the others who have not acted yet into a trawün (acting together);
-   the verb must then agree with how many act: -fiñ / -fiyu / -fiyiñ.
+   BATTLE · words of power, weupin, objects, animal companions
+   Nobody fights with their hands. Each member speaks a word of power that
+   cleanses the contamination an enemy carries; a cleansed enemy leaves
+   (people go back to their own, machines fall silent, sludge returns to the
+   earth). Bosses, once cleansed, are taken by Ñuke Mapu.
    ============================================================ */
 let B=null;
 const quizPend=()=>false;
@@ -17,7 +18,7 @@ function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,h
 function startBattle(party0,o){
   mode='battle';banner.style.display='none';held.up=held.down=held.left=held.right=0;
   B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
-    queue:[],charge:null,used:{},buff:0,guard:null,argI:0};
+    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null};
   relabel();sfx('enc');playSong(rsong(o.boss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
   say([L('','Müley '+numW(n)+' '+nm0+'!','¡Hay '+n+' '+(same?nm0:'enemigos ('+party0.map(t=>ET[t].name).join(', ')+')')+'!')],newRound);
@@ -39,80 +40,63 @@ function battleMenu(){
   const id=B.queue[0],me=MEMBERS[id];B.cursor=null;B.pcur=id;
   const boss=aliveE().find(e=>ET[e.t].boss);
   const rest=B.queue.slice(1).filter(x=>S.pm[x].hp>0);
-  const ab=ABIL[me.abil];
-  const opts=[{m:'Kewan',g:gl('Atacar (al fango se lo limpia; a un enemigo débil se lo saca)'),v:'k'}];
-  if(rest.length)opts.push({m:'Trawün',g:gl('Atacar juntos: '+[id].concat(rest).map(mName).join(', ')+' (más fuerte)'),v:'t'});
-  if(boss)opts.push({m:'Weupin',g:gl('Rebatir a '+boss.label+' y quitarle sus papeles'),v:'w'});
+  const ab=ABIL[me.abil],opts=[];
+  for(const w of memberWords(id))opts.push({m:WORDS[w].m,g:gl(WORDS[w].es),v:'w:'+w});
+  if(rest.length)opts.push({m:'Trawün',g:gl('Hablar todos juntos: '+[id].concat(rest).map(mName).join(', ')+' limpian a todos los enemigos'),v:'t'});
+  if(boss)opts.push({m:'Weupin',g:gl('Rebatir a '+boss.label+' y quitarle sus papeles'),v:'u'});
   opts.push({m:ab.m+' · '+ab.cost+'✦',g:gl(ab.es),v:'a',dis:(S.sp||0)<ab.cost});
   opts.push({m:'Chemkün',g:gl('Comida, remedios, objetos y animales'),v:'c'});
   opts.push({m:'Lef',g:gl('Huir'),v:'r'});
-  opts.push({m:'?',g:gl('Cómo se pelea'),v:'h'});
+  opts.push({m:'?',g:gl('Cómo se juega'),v:'h'});
   choose({m:me.name+' ñi antü.',es:'Turno de '+me.name+' (newen ✦ '+(S.sp||0)+'/'+SPMAX+')'},opts,v=>{
-    if(v==='k')return pickTarget([id]);
-    if(v==='t')return pickTarget([id].concat(rest));
-    if(v==='w')return weupin(boss);
+    if(v&&v.startsWith('w:'))return pickTarget([id],v.slice(2));
+    if(v==='t')return doWord([id].concat(rest),'liftu',{en:aliveE().map(e=>B.en.indexOf(e)),all:1});
+    if(v==='u')return weupin(boss);
     if(v==='a')return doAbil(id);
     if(v==='h')return battleHelp();
     if(v==='c')return pickItem();
-    if(v==='r'){if(B.o.boss||B.o.mini){sfx('bad');return say([L('','Lefkelayiñ! Tüfa fütra kewan.','¡No huimos! Esta es una pelea grande.')],battleMenu)}
+    if(v==='r'){if(B.o.boss||B.o.mini){sfx('bad');return say([L('','Lefkelayiñ! Tüfa fütra dungu.','¡No huimos! Esto es importante.')],battleMenu)}
       if(Math.random()<.65)return say([L('','Lefiyiñ!','Huimos corriendo.')],()=>endBattle('flee'));
       sfx('bad');B.queue.shift();return say([L('','Pepi leflayiñ!','¡No pudimos huir!')],nextActor)}
   },false);
 }
 function battleHelp(){
-  say([L('','Kewan: kiñe che kewafi kayñe. Fotra liftungekey.','Kewan: un miembro ataca. Al fango no se le pega, se lo limpia; a un enemigo casi vencido se lo saca de la tierra para siempre.'),
-    L('','Trawün: kom kewafiyiñ, doy newentu.','Trawün: los que faltan por actuar atacan juntos; gastan su turno, pero el golpe es mucho más fuerte.'),
-    L('','Fütra kayñe: weupin. Ñi papel nentuafimi.','A los jefes hay que rebatirlos con weupin: cada buen argumento les quita un papel. Con papeles, los golpes casi no entran.'),
-    L('','Küme kewan mew newen (✦) küpay.','Cada ataque y cada buen argumento dan newen (✦) para las habilidades y para los animales de la pifillka (en Chemkün).')],battleMenu);
+  say([L('','Kewalayiñ. Newen dungu mew liftukeiñ.','Nadie pelea con las manos. Con las palabras de poder (newen dungu) limpiamos la contaminación que cada enemigo lleva.'),
+    L('','Liftunge! kom kayñe liftukefi. Kake dungu kiñeke kayñe mew doy newen niey.','«Liftunge!» limpia a cualquiera. La palabra de cada rol limpia el doble a su clase de enemigo: Wiñotunge! a las personas, Ñüküfkülenge! a las máquinas, Mongenge! al fango.'),
+    L('','Lifngelu kayñe amutukey: che wiñotuy, makina ñüküfi, fotra mapu mew wiñotuy.','Un enemigo limpio se va: la persona vuelve con su gente, la máquina se apaga, el fango vuelve a la tierra. Nadie muere.'),
+    L('','Trawün: kom dunguiñ, kom kayñe liftungey.','Trawün: los que faltan por actuar hablan juntos y limpian a todos los enemigos a la vez.'),
+    L('','Fütra kayñe: weupin. Lifngelu, Ñuke Mapu nükefi.','A los jefes hay que rebatirlos con weupin para quitarles sus papeles. Cuando quedan limpios, Ñuke Mapu se los lleva.'),
+    L('','Küme dungu mew newen (✦) küpay.','Cada palabra y cada buen argumento dan newen (✦) para las habilidades y para los animales de la pifillka (en Chemkün).')],battleMenu);
 }
-/* ---------- attack: the verb is chosen for the player and narrated in Mapudungun ---------- */
-function attackRoot(e){const T=ET[e.t];if(T.dirt)return'liftu';if(!T.boss&&!T.machine&&e.hp<=e.max*.35)return'nentu';return'kewa'}
-function pickTarget(ids){
-  const al=aliveE(),back=battleMenu;
-  if(al.length===1)return doAttack(ids,{en:[B.en.indexOf(al[0])]});
-  const opts=al.map(e=>({m:e.label,g:gl(ET[e.t].dirt?'fango: se limpia':e.hp<=e.max*.35&&!ET[e.t].boss&&!ET[e.t].machine?'débil: se lo saca':''),v:B.en.indexOf(e)})).concat([{m:'Kom',g:gl('a todos (más suave)'),v:'all'}]);
-  choose({m:'Iney?',es:'¿A quién?'},opts,v=>{B.cursor=null;if(v===null)return back();doAttack(ids,{en:v==='all'?al.map(e=>B.en.indexOf(e)):[v],all:v==='all'})},true,false,(i,o)=>{B.cursor=o.v});
+function pickTarget(ids,w){
+  const al=aliveE();
+  if(al.length===1)return doWord(ids,w,{en:[B.en.indexOf(al[0])]});
+  const K=WORDS[w].kind;
+  const opts=al.map(e=>({m:e.label,g:gl(K&&enemyKind(ET[e.t])===K?'esta palabra es para él':''),v:B.en.indexOf(e)})).concat([{m:'Kom',g:gl('a todos (más suave)'),v:'all'}]);
+  choose({m:WORDS[w].m+' Iney mew?',es:'¿A quién se lo dices?'},opts,v=>{B.cursor=null;if(v===null)return battleMenu();doWord(ids,w,{en:v==='all'?al.map(e=>B.en.indexOf(e)):[v],all:v==='all'})},true,false,(i,o)=>{B.cursor=o.v});
 }
-function doAttack(ids,tgt){
-  const first=B.en[tgt.en[0]],r=tgt.all?'kewa':attackRoot(first);
-  S.sp=Math.min(SPMAX,(S.sp||0)+1);B.queue=B.queue.filter(x=>!ids.includes(x));
-  doClause(r,tgt,ids,false,nextActor,ids.length>1?1.4:1,conj(r,ids.length,0));
-}
-const conj3=(r,n)=>r+'fi'+['','ngu','ngün'][nIdx(n)];
 function power(ids){const base=ids.reduce((a,x)=>a+atk(x),0);return base*[1,1.15,1.3][nIdx(ids.length)]*(B.buff>0?1.3:1)}
-function hurt(e,d,fx){
+function cleanse(e,d,fx){
   const T=ET[e.t];
-  if(e.shield>0){d=Math.max(1,Math.round(d*.25));fx.push(L('',e.label+' ñi papel kellueyew. Weupin mew nentuafimi!',e.label+': sus papeles lo protegen (el golpe casi no entra). Quítaselos con weupin.'))}
+  if(e.shield>0){d=Math.max(1,Math.round(d*.25));fx.push(L('',e.label+' ñi papel kellueyew. Weupin mew nentuafimi!',e.label+': sus papeles lo protegen (la palabra casi no entra). Quítaselos con weupin.'))}
   if(e.armor)d=Math.max(1,Math.round(d*.4));
   if(T.fly&&e.gr<=0)d=Math.max(1,Math.round(d*.5));
   e.hp-=d;e.pend=(e.pend||0)+d;return d}
-function doClause(r,tgt,ids,charged,cb,mult,form){
-  mult=mult||1;const n=ids.length,ni=nIdx(n),fx=[],names=ids.map(mName).join(n===2?' engu ':', ');
-  const head=charged?L('',names+' '+conj3(r,n)+'!','Ahora sí, '+names+': '+VGL[r][ni]+' (el golpe preparado).'):
-    L(names,(form||conj(r,n,0))+'!',VGL[r][ni]+'.');
-  head.fx=()=>{sfx('cast');B.flash=8};
-  const lines=[head];let targets=[];
-  if(ROOTS[r].ally){const m=S.pm[tgt.ally];
-    if(m.hp<=0){m.hp=Math.round(maxHP(tgt.ally)*.4);fx.push(L('',mName(tgt.ally)+' witrapüray!',mName(tgt.ally)+' se levanta (+'+m.hp+').'))}
-    else{const h=Math.round(power(ids)*1.6*mult);m.hp=Math.min(maxHP(tgt.ally),m.hp+h);fx.push(L('',mName(tgt.ally)+' +'+h,mName(tgt.ally)+' recupera '+h+'.'))}
-    lines.push(...fx);lines[lines.length-1].fx=()=>{sfx('heal')};return say(lines,cb)}
-  targets=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead);
-  if(!targets.length){lines.push(L('','Ngelay.','Ya no está.'));return say(lines,cb)}
-  const spread=targets.length>1?.6:1,P0=power(ids)*mult*spread;
-  for(const e of targets){const T=ET[e.t];
-    if(r==='kewa'){let d=Math.round(P0+rnd(3));if(T.dirt)d=Math.max(1,Math.round(d*.5));d=hurt(e,d,fx);
-      fx.push(L('',e.label+' −'+d+(e.hp<=0?' · ñamüy!':''),''));if(T.dirt&&!fx.dirtHint){fx.push(L('','Fotra kewangekelay: liftungekey!','Al fango no se le pega: ¡se lo limpia (liftu-)!'));fx.dirtHint=1}}
-    else if(r==='liftu'){if(!T.dirt){fx.push(L('',e.label+': fotra ngelay.',e.label+' no es fango: no hay nada que limpiar.'));continue}
-      let d=Math.round(P0*2.2+rnd(4));d=hurt(e,d,fx);fx.push(L('',e.label+' −'+d+(e.hp<=0?' · lifngey!':''),e.hp<=0?'Queda limpio: desaparece.':''))}
-    else if(r==='trari'){if(T.boss||T.machine){fx.push(L('',e.label+' traringelay.',T.machine?'A una máquina no se la amarra.':e.label+' es demasiado fuerte para amarrarlo.'));continue}
-      if(n>=2||Math.random()<.7){e.sl=2;fx.push(L('',e.label+' trariley.',e.label+' queda amarrado: pierde dos turnos.'))}else fx.push(L('',e.label+' lefi.',e.label+' se escapa de la cuerda.'))}
-    else if(r==='nentu'){e.hp=0;e.pend=Math.max(1,e.hp);fx.push(L('',e.label+' nentungey!',e.label+' es sacado de la tierra: no vuelve.'))}}
-  const eff=fx.length?fx:[L('','...','')];
-  eff[0].fx=()=>{for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='liftu'?'#a0e8ff':'#ffffff',10);
-    if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');e.pend=0}
-    if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}}};
-  lines.push(...eff);
-  say(lines,()=>{for(const e of targets)if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(cb)});
+function doWord(ids,w,tgt){
+  S.sp=Math.min(SPMAX,(S.sp||0)+1);B.queue=B.queue.filter(x=>!ids.includes(x));
+  const n=ids.length,W=WORDS[w],names=ids.map(mName).join(n===2?' engu ':', '),fx=[];
+  const head=L(names,n>1?'Kom: '+W.m:W.m,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8};
+  const targets=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead);
+  if(!targets.length)return say([head,L('','Ngewelay.','Ya no está.')],nextActor);
+  const spread=targets.length>1?(n>1?.8:.6):1,P0=power(ids)*spread;
+  for(const e of targets){const T=ET[e.t],k=enemyKind(T);let mult=W.kind?(W.kind===k?2:.7):1;
+    if(w==='winotu'&&k==='human'&&!T.boss&&e.hp<=e.max*.5){e.hp=0;e.pend=1;fx.push(L('',e.label+' allkütuy...',e.label+' escucha... y se va.'));continue}
+    if(w==='nukuf'&&k==='machine'&&!T.boss){e.stun=Math.max(e.stun,1)}
+    const d=cleanse(e,Math.round(P0*mult+rnd(3)),fx);
+    fx.push(L('',e.label+' −'+d+(w==='nukuf'&&k==='machine'&&!T.boss&&e.hp>0?' · ñüküfküley':''),''))}
+  fx[0].fx=()=>{for(const e of targets){const p=epos(e);spark(p.x,p.y,'#a0e8ff',12);if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#c8f0ff');sfx('heal');e.pend=0}}};
+  const gone=targets.filter(e=>e.hp<=0&&!ET[e.t].boss).map(goneLine);
+  say([head].concat(fx,gone),()=>{for(const e of targets)if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)});
 }
 function spark(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.6;B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:30+rnd(15),col})}}
 function epos(e){return{x:e.px||128,y:e.py||100}}
@@ -147,7 +131,7 @@ function weupin(e){
       if(e.shield>0){e.shield--;if(e.seals)e.seals.pop()}
       const l=L('',e.label+' −'+d+'. '+(e.shield>0?numW(e.shield)+' papel petu niey.':'Papel ngewelay!'),e.shield>0?'El argumento le pega. Le quedan '+e.shield+' papeles.':'¡Sin papeles ni excusas! Ahora los golpes sí le entran.');
       l.fx=()=>{const p=epos(e);e.hit=14;pop(p.x,p.y-10,'-'+e.pend,'#ffe080');e.pend=0;sfx('lvl');B.flash=12;B.shake=6};ls.push(l);
-      if(!e.shield&&!B.shHint){B.shHint=1;ls.push(L('',e.label+' ñi permiso ñamüy! Fewla kewafiyiñ!','¡Sus permisos se perdieron! ¡Ahora sí le pegamos!'))}}
+      if(!e.shield&&!B.shHint){B.shHint=1;ls.push(L('',e.label+' ñi permiso ñamüy! Fewla liftuafiyiñ!','¡Sus permisos se perdieron! ¡Ahora sí lo limpiamos!'))}}
     else{sfx('bad');e.hp=Math.min(e.max,e.hp+8);ls.push(L(e.label,o.re||'Ha! Fey ta küme dungu ngelay.',(o.reEs||'¡Ja! Eso no es un buen argumento.')+' (recupera 8)'))}
     say(ls,()=>{if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)})},true,true));
 }
@@ -170,30 +154,31 @@ function useObj(k){
   B.used[k]=1;B.queue.shift();const ls=[];
   if(k==='trutruka'){const l=L(mName(id),'Trutruka!','El sonido largo de la trutruka retumba.');l.fx=()=>sfx('trut');ls.push(l);
     for(const e of aliveE()){if(ET[e.t].boss){e.weak=Math.max(e.weak,2)}else e.stun=1}
-    ls.push(L('','Kom kayñe ñüküfküley: kewalayay.','Los enemigos se quedan quietos: pierden su turno (los jefes solo se debilitan).'))}
+    ls.push(L('','Kom kayñe ñüküfküley.','Los enemigos se quedan quietos: pierden su turno (los jefes solo se debilitan).'))}
   if(k==='lazu'){const al=aliveE().filter(e=>!ET[e.t].boss&&!ET[e.t].machine);
     if(!al.length){B.used[k]=0;B.queue.unshift(id);sfx('bad');return say([L('','Traringelay.','Aquí no hay a quién amarrar (máquinas y jefes no se amarran).')],battleMenu)}
     return choose({m:'Lazu: iney?',es:'¿A quién amarras?'},al.map(e=>({m:e.label,v:B.en.indexOf(e)})),i=>{B.cursor=null;if(i===null){B.used[k]=0;B.queue.unshift(id);return battleMenu()}
       const e=B.en[i];e.sl=2;say([Object.assign(L(mName(id),'Trarifiñ '+e.label+'!','¡Lo amarro! ('+e.label+' pierde dos turnos)'),{fx:()=>sfx('block')})],nextActor)},true,false,(i,o)=>{B.cursor=o.v})}
-  if(k==='wino'){const al=aliveE();
-    return choose({m:'Wiño',es:'¿A quién?'},al.map(e=>({m:e.label,v:B.en.indexOf(e)})),i=>{B.cursor=null;if(i===null){B.used[k]=0;B.queue.unshift(id);return battleMenu()}
-      const e=B.en[i],fx=[];let d=hurt(e,atk(id)*3+rnd(4),fx);const l=L(mName(id),'Wiño mew kewafiñ!','¡Le pego con el wiño! ('+e.label+' −'+d+')');
-      l.fx=()=>{const p=epos(e);e.hit=12;pop(p.x,p.y-10,'-'+d,'#ffffff');e.pend=0;sfx('hit');B.shake=8};
-      say([l].concat(fx),()=>{if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)})},true,false,(i,o)=>{B.cursor=o.v})}
+  if(k==='foye'){const l=L(mName(id),'Foye!','Alza la rama de foye: su olor limpio llega a todos.');l.fx=()=>{sfx('cast');B.flash=10;for(const e of aliveE()){const q=epos(e);spark(q.x,q.y,'#b0ffb0',14)}};ls.push(l);
+    const fx=[];for(const e of aliveE()){const d=cleanse(e,Math.round(atk(id)*1.5+6),fx);fx.push(L('',e.label+' −'+d,''))}
+    fx[0]&&(fx[0].fx=()=>{for(const e of aliveE()){if(e.pend){const q=epos(e);e.hit=10;pop(q.x,q.y-10,'-'+e.pend,'#c8f0ff');e.pend=0}}sfx('heal')});
+    const gone=aliveE().filter(e=>e.hp<=0&&!ET[e.t].boss).map(goneLine);
+    return say(ls.concat(fx,gone),()=>{for(const e of B.en)if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)})}
   say(ls,nextActor);
 }
 function callPet(id,p){
-  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();
+  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:104,tt:0};
   const ls=[Object.assign(L(mName(id),'Küpape '+pt.m+'!','¡Que venga el '+pt.m+'! (suena la pifillka)'),{fx:()=>sfx('trut')})];
   if(p==='pudu'){for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+14)}
     ls.push(Object.assign(L('','Püdü küpay.','El püdü llega saltando con hierbas en la boca: todos +14.'),{fx:()=>{sfx('heal');spark(200,90,'#a0ffa0',16)}}))}
   if(p==='chine'){for(const e of aliveE()){e.weak=3;if(!ET[e.t].boss&&Math.random()<.4)e.stun=1}
     ls.push(Object.assign(L('','Chiñe küpay!','El chiñe levanta la cola... ¡qué olor! Los enemigos quedan débiles.'),{fx:()=>{for(const e of aliveE()){const q=epos(e);spark(q.x,q.y,'#c8e070',10)}}}))}
-  if(p==='pangi'){const e=aliveE().sort((a,b)=>b.hp-a.hp)[0],fx=[];const d=hurt(e,20+S.lvl*4,fx);
-    ls.push(Object.assign(L('','Pangi küpay!','El pangi salta sobre '+e.label+' (−'+d+').'),{fx:()=>{const q=epos(e);e.hit=14;pop(q.x,q.y-10,'-'+d,'#ffd060');e.pend=0;sfx('hit');B.shake=10}}),...fx)}
-  if(p==='namku'){for(const e of aliveE()){const fx=[];const d=ET[e.t].fly?hurt(e,14+S.lvl*3,fx)*1:hurt(e,4,fx);e.gr=3;ls.push(L('',e.label+' −'+d,''))}
+  if(p==='pangi'){const e=aliveE().sort((a,b)=>b.hp-a.hp)[0],fx=[];const d=cleanse(e,20+S.lvl*4,fx);
+    ls.push(Object.assign(L('','Pangi wirarüy!','El pangi ruge frente a '+e.label+' (−'+d+').'),{fx:()=>{const q=epos(e);e.hit=14;pop(q.x,q.y-10,'-'+d,'#ffd060');e.pend=0;sfx('hit');B.shake=10}}),...fx)}
+  if(p==='namku'){for(const e of aliveE()){const fx=[];const d=ET[e.t].fly?cleanse(e,14+S.lvl*3,fx)*1:cleanse(e,4,fx);e.gr=3;ls.push(L('',e.label+' −'+d,''))}
     ls[1].fx=()=>{for(const e of B.en){if(e.pend){const q=epos(e);e.hit=10;pop(q.x,q.y-10,'-'+e.pend,'#ffffff');e.pend=0}}sfx('hit')}}
-  say(ls,()=>{for(const e of B.en)if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)});
+  const gone=aliveE().filter(e=>e.hp<=0&&!ET[e.t].boss).map(goneLine);
+  say(ls.concat(gone),()=>{for(const e of B.en)if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)});
 }
 /* ---------- enemies ---------- */
 function pickVictim(){const al=S.party.filter(x=>S.pm[x].hp>0);if(B.guard&&S.pm[B.guard].hp>0)return B.guard;return al[rnd(al.length)]}
@@ -202,7 +187,7 @@ function enemyPhase(){
   const hit=(e,mult,verb)=>{const v=pickVictim();if(!v)return;const T=ET[e.t],m=S.pm[v];
     let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));
     m.hp=Math.max(0,m.hp-d);
-    const l=L('',e.label+' '+(verb||'kewafi')+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
+    const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantükufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
     l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y,'-'+d,'#ff6050');B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
   for(const e of aliveE()){const T=ET[e.t];
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
@@ -212,11 +197,11 @@ function enemyPhase(){
       if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado doy nien! Ley kelluenew!','¡Jajaja! ¡Tengo más abogados! ¡La ley me ayuda! (saca otro papel: +1 protección)'));continue}
       if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+12);ls.push(Object.assign(L(e.label,'Jajaja! Ngülliw, ngülliw, ngülliw! Rakian...','¡Jajaja! ¡Plata, plata, plata! Voy a contar... (se distrae contando billetes y recupera 12)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#4ad070',12)}}));continue}
       if(Math.random()<.25){ls.push(L(e.label,'Rüf weda ngeymün! Tañi cigarro ñamüy!','¡Son unos malvados! ¡Se me cayó el puro! (pierde el turno)'));continue}
-      hit(e,1,'wiño mew kewafi');continue}
+      hit(e,1,'wirarfi');continue}
     if(e.t==='ruperto2'){
       if(B.turn%3===0&&aliveE().length<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.7)-def(x));m.hp=Math.max(0,m.hp-d)}
-        ls.push(Object.assign(L('','Fotra Ruperto kom kewafi!','¡Una ola de fango negro golpea a todos!'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
+        ls.push(Object.assign(L('','Fotra Ruperto kom fotrantükufi!','¡Una ola de fango negro cae sobre todos!'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
       hit(e,1.2);continue}
     if(T.machine&&T.fly&&Math.random()<.3){ls.push(L('',e.label+' lelifi kom.',e.label+' los graba a todos con su cámara (nada más).'));continue}
     hit(e)}
@@ -234,6 +219,11 @@ function bossStage(cb){
       L('Don Ruperto Lodo','Iñche ñi fotra, iñche ñi lafken, iñche ñi newen! Iñche ta fotra ngen!','¡Mi fango, mi mar, mi poder! ¡Yo soy el fango!'),
       Object.assign(L('','Don Ruperto fotra ngey!','Don Ruperto se deshace en el lodo de la salmonera... y el lodo se levanta, enorme: Fotra Ruperto.'),{fx:()=>{sfx('lvl');B.flash=16;B.shake=12}})],
       ()=>{B.en=B.en.filter(e=>e.t!=='ruperto'||!e.dead).concat([ne]);for(const e of B.en)if(e.t==='guardia'){e.dead=true;e.fadeT=20}B.en=B.en.filter(e=>!e.dead||e.fadeT>0);cb()})}
+  const fb=B.en.find(e=>ET[e.t].boss&&e.dead&&e.t==='ruperto2'&&!e.taken);
+  if(fb){fb.taken=1;fb.dead=false;fb.hp=0;fb.sink=1;
+    return say([Object.assign(L('','Mapu nengümi...','La tierra tiembla...'),{fx:()=>{B.shake=14;sfx('cast')}}),
+      Object.assign(L('','Ñuke Mapu Fotra Ruperto nüfi. Fotra mapu mew wiñotuy.','Ñuke Mapu toma a Fotra Ruperto. El fango vuelve a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl')}}),
+      L('','Rayen mew choyüy. Lafken lifngey.','Brotan flores. El mar queda limpio.')],()=>{fb.dead=true;fb.fadeT=1;victory()})}
   if(!aliveE().length)return victory();
   cb();
 }

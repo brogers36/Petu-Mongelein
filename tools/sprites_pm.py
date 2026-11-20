@@ -162,3 +162,72 @@ try:
     for i in ims:sheet.paste(i,(x,Hh-i.height));x+=i.width+10
     sheet.save('/home/claude/tests/bosses.png')
 except Exception as e:print('preview skipped',e)
+
+# ---------------------------------------------------------------- animal companions (base 24 x 20, drawn 2x)
+def pudu(fr):
+    g=G(24,20);b=1 if fr else 0
+    g.e(13,11+b,7,4.5,'b');g.e(13,9+b,6,3,'B')                 # body, back
+    g.e(5,8+b,3.4,3,'b');g.r(2,6+b,4,3,'b');g.p(1,7+b,'n')      # head, muzzle
+    g.p(3,6+b,'k');g.p(4,5+b,'b');g.p(6,4+b,'b');g.p(7,3+b,'h');g.p(5,4+b,'h')  # eye, small antlers
+    g.r(4,2+b,1,3,'h');g.r(7,3+b,1,2,'h')
+    for x in (8,11,15,18):g.r(x,15+b-(1 if fr and x in(8,15) else 0),2,4,'b');g.p(x,19,'k')
+    g.p(20,9+b,'B');g.r(6,10+b,4,2,'w')                          # tail, belly
+    g.outline('o');return g.rows()
+def chine(fr):
+    g=G(24,20);b=1 if fr else 0
+    g.e(12,13+b,8,5,'k');g.r(6,10+b,12,3,'w');g.r(5,11+b,14,1,'w')   # body with the white stripe
+    g.e(5,12+b,3.2,2.8,'k');g.r(3,10+b,4,2,'w');g.p(1,13+b,'n');g.p(3,12+b,'e')
+    for i in range(6):g.r(16+i,10+b-i,2,2+i//2,'k')               # raised tail
+    g.r(17,5+b,5,2,'w');g.r(19,4+b,3,1,'w')
+    for x in (7,10,14,17):g.r(x,17+b,2,3,'k')
+    g.outline('o');return g.rows()
+def pangi(fr):
+    g=G(28,20);b=1 if fr else 0
+    g.e(15,12+b,9,5,'t');g.e(15,10+b,8,3.5,'T')
+    g.e(5,8+b,4,3.5,'t');g.r(2,8+b,3,3,'t');g.p(1,9+b,'n');g.p(3,7+b,'e');g.p(4,5+b,'t');g.p(6,5+b,'t')
+    g.r(2,10+b,3,2,'w')                                           # muzzle
+    if fr:g.r(2,10,3,1,'m')                                       # roar
+    for x in (9,12,18,21):g.r(x,15+b,2,5,'t');g.p(x,19,'T')
+    for i in range(6):g.p(23+i//2,11+b-i,'t')                      # tail
+    g.outline('o');return g.rows()
+def namku(fr):
+    g=G(30,18);b=1 if fr else 0
+    g.e(15,10,5,3.5,'w');g.e(15,9,4,2,'g')                        # white chest, grey back
+    g.e(16,5,2.6,2.4,'w');g.p(19,5,'y');g.p(15,4,'e')              # head, yellow beak
+    for i in range(10):                                            # wings (up or down)
+        g.r(4+i,(10-i if fr else 6+i//2)-b,1,3,'g' if i%2 else 'G')
+        g.r(26-i,(10-i if fr else 6+i//2)-b,1,3,'g' if i%2 else 'G')
+    g.r(12,13,6,2,'g');g.r(11,15,8,1,'G')                          # tail feathers
+    g.outline('o');return g.rows()
+PM_PAL.update({
+ 'pudu':{'o':'#1a1208','b':'#8a5a30','B':'#6a4220','n':'#1a1008','k':'#101010','h':'#3a2a1a','w':'#e8d8b8'},
+ 'chine':{'o':'#101010','k':'#1c1c1c','w':'#f0f0f0','n':'#2a2020','e':'#ffffff'},
+ 'pangi':{'o':'#2a1a08','t':'#c89a58','T':'#a07a40','n':'#2a1a10','e':'#1a1a10','w':'#f0e8d8','m':'#8a2020'},
+ 'namku':{'o':'#1a1a20','w':'#f0f0f0','g':'#6a6a74','G':'#8a8a94','y':'#f0c020','e':'#101010'}})
+PM_HI.update({'pudu':{'glow':'','tex':{'b':'speck','B':'speck'}},'chine':{'glow':'','tex':{'k':'strand'}},'pangi':{'glow':'','tex':{'t':'speck'}},'namku':{'glow':'','tex':{'g':'streak'}}})
+PAL.update(PM_PAL);HI.update(PM_HI)
+for name,fn in [('pudu',pudu),('chine',chine),('pangi',pangi),('namku',namku)]:
+    D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':1,'aura':0}
+    fr=[hires(name,f,PM_PAL[name]) for f in D[name]['f']];allc=[]
+    for p_,rows in fr:
+        for v in p_.values():
+            if v not in allc:allc.append(v)
+    cmap={c:CH[i] for i,c in enumerate(allc[:len(CH)])}
+    D[name+'@b']={'pal':{v:k for k,v in cmap.items()},'f':[[''.join('.' if ch=='.' else cmap[p_[ch]] for ch in r) for r in rows] for p_,rows in fr],'big':1,'aura':0}
+open(OUT,'w',encoding='utf-8').write('const SPR2='+json.dumps(D,ensure_ascii=False)+';\n')
+try:
+    from PIL import Image
+    ims=[]
+    for name in ['pudu','chine','pangi','namku']:
+        d=D[name+'@b']
+        for f in d['f']:
+            w,h=len(f[0]),len(f);im=Image.new('RGBA',(w,h),(60,80,120,255))
+            for y,r in enumerate(f):
+                for x,ch in enumerate(r):
+                    if ch!='.':im.putpixel((x,y),tuple(int(d['pal'][ch][i:i+2],16) for i in (1,3,5))+(255,))
+            ims.append(im.resize((w*4,h*4),Image.NEAREST))
+    W=sum(i.width for i in ims)+10*len(ims);Hh=max(i.height for i in ims)
+    sheet=Image.new('RGBA',(W,Hh),(60,80,120,255));x=0
+    for i in ims:sheet.paste(i,(x,Hh-i.height));x+=i.width+10
+    sheet.save('/home/claude/tests/pets.png')
+except Exception as e:print('preview skipped',e)

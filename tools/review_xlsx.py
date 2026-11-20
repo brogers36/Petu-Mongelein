@@ -18,7 +18,7 @@ def clean(m):
         if lit!='' or code=='':out+=lit
         else:out+='{'+code+'}'
     return out.replace("\\'","'")
-FIX={'{numW(n)} ngeymün: {n}-fiyu-fiyiñ.':'Epu ngeymün: -fiyu. / Küla ngeymün: -fiyiñ.','Müley {numW(n)} {nm0}!':'Müley kiñe/epu/küla kayñe!  (o el nombre del enemigo)','{names} {conj3(r,n)}!':'Kallfüray engu Nawel kewafingu!  (3ª persona: -fi / -fingu / -fingün)','Kom {numW(n)} {nm0}!':''}
+FIX={'{e.label} −{d}{w}nukuf{k}machine{T.boss}{e.hp} · ñüküfküley':'dron −7 · ñüküfküley  (tras Ñüküfkülenge! a una máquina)','{e.label} {vb} {mName(v)} (−{d}){m.hp}. {mName(v)} tranay..':'guardia wirarfi Kallfüray (−4). Kallfüray tranay.  (verbos: wirarfi = persona; fotrantükufi = fango o máquina)','{e.label} −{d}':'kurü fotra −12','{numW(n)} ngeymün: {n}-fiyu-fiyiñ.':'Epu ngeymün: -fiyu. / Küla ngeymün: -fiyiñ.','Müley {numW(n)} {nm0}!':'Müley kiñe/epu/küla kayñe!  (o el nombre del enemigo)','{names} {conj3(r,n)}!':'Kallfüray engu Nawel kewafingu!  (3ª persona: -fi / -fingu / -fingün)','Kom {numW(n)} {nm0}!':''}
 FIXES={'¡Hay ':'¡Hay N enemigos!','Son ':'Son dos: -fiyu / son tres: -fiyiñ.'}
 def lines(src,start=None,end=None):
     a=src.index(start) if start else 0
@@ -37,12 +37,12 @@ def fn(src,name):
 sc=SRC('scripts.js');bt=SRC('battle.js');mp=SRC('maps.js');cu=SRC('cutlogic.js');st=SRC('state.js');pa=SRC('pause.js');ml=SRC('maplogic.js')
 STAGES=[
  ('0 Apertura','Escena inicial (radio, celular, bus, comercial, llegada)',lines(cu)),
- ('1 Ruka','La ruka de Kallfüray: la chuchu, el cofre',lines(fn(sc,'chuchuTalk'))+lines(fn(sc,'introScript'))+lines(fn(sc,'fireSave'))+[r for r in lines(fn(sc,'openChest')) if 'külon' in r[1]]+lines(mp,"ruka:{","lof:{")),
- ('2 Lof','La comunidad: lonko, Nawel, almacén, pescadora, palin, vecino, niña',lines(fn(sc,'lonkoTalk'))+lines(fn(sc,'shop'))+lines(fn(sc,'fisherwTalk'))+lines(fn(sc,'palinTalk'))+lines(fn(sc,'vecinoTalk'))+lines(fn(sc,'kidTalk'))+lines(mp,"lof:{","rupu:{")),
- ('3 Rüpü','El camino de la costa: letreros, guardias, Rayen, el camión, cofres',lines(mp,"rupu:{","lafken:{")+lines(fn(sc,'rayenJoins'))+[r for r in lines(fn(sc,'openChest')) if 'chiñe' in r[1].lower() or 'Kofke' in r[1] or 'Amutunge' in r[1]]),
+ ('1 Ruka','La ruka de Kallfüray: la chuchu, el cofre',lines(fn(sc,'chuchuTalk'))+lines(fn(sc,'introScript'))+[('(kütral · 1 / 2 / 3+)','Inaltu kütral mew ürkütuymi/ürkütuymu/ürkütuymün. Wiñotuay kom tami/tamu/tamün newen ka guardangekey tami/tamu/tamün femün.','Descansas/descansan alrededor del kütral. Todo tu/su newen y fuerza vuelve y se guarda tu/su progreso. (la forma se elige según cuántos van)')]+[r for r in lines(fn(sc,'openChest')) if 'külon' in r[1]]+lines(mp,"ruka:{","lof:{")),
+ ('2 Lof','La comunidad: lonko, Nawel, almacén, pescadora, palin, vecino, niña',lines(fn(sc,'lonkoTalk'))+lines(fn(sc,'shop'))+lines(fn(sc,'fisherwTalk'))+lines(fn(sc,'vecinoTalk'))+lines(fn(sc,'kidTalk'))+lines(mp,"lof:{","rupu:{")),
+ ('3 Rüpü','El camino de la costa: letreros, guardias, Rayen, el camión, cofres',lines(mp,"rupu:{","lafken:{")+lines(fn(sc,'rayenJoins'))+lines(fn(sc,'palinTalk'))+[r for r in lines(fn(sc,'openChest')) if 'chiñe' in r[1].lower() or 'Kofke' in r[1] or 'Amutunge' in r[1]]),
  ('4 Lafken','La orilla: el pescador (trari-), la trutruka',lines(mp,"lafken:{","salmonera:{")+lines(fn(sc,'fisherTalk'))+[r for r in lines(fn(sc,'openChest')) if 'Trutruka' in r[1]]),
  ('5 Salmonera','El recinto, Don Ruperto (diálogo previo, weupin, segunda forma), el final del capítulo',lines(mp,"salmonera:{")+lines(bt,"const BOSSARG={")+lines(fn(bt,'bossStage'))+lines(fn(sc,'postBoss'))+[r for r in lines(fn(sc,'openChest')) if 'Lawen ka' in r[1]]+[(w,m,e) for w,m,e in lines(fn(bt,'enemyPhase')) if 'Ruperto' in m or 'Jajaja' in m or 'Guardia' in m or 'abogado' in m or 'cigarro' in m]),
- ('6 Batalla','Sistema de batalla: menús, formas verbales, objetos, animales, enemigos',lines(bt,None,"const BOSSARG={")),
+ ('6 Batalla','Encuentros: menús, palabras de poder, objetos, animales, enemigos',lines(bt,None,"const BOSSARG={")+lines(fn(st,'goneLine'))),
  ('7 Menús','Pausa, inventario, objetos, texto genérico del mapa',lines(pa)+lines(st)+lines(ml)),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
@@ -54,18 +54,25 @@ for i,(name,desc,rows) in enumerate(STAGES):
         if k in seen:continue
         seen.add(k);out.append(r)
     STAGES[i]=(name,desc,out)
-# battle: add generated verb forms
-ROOTS={'kewa':'pelear, golpear','kellu':'ayudar','liftu':'limpiar','trari':'amarrar','nentu':'sacar'}
-gen=[]
-for r,es in ROOTS.items():
-    for n,suf,g in [(1,'ñ','yo'),(2,'yu','nosotros dos'),(3,'yiñ','nosotros, tres o más')]:
-        fut=r+('ya' if r.endswith('a') else 'a')+'fi'+suf
-        gen.append(('(forma generada)',r+'fi'+suf,es+' · '+g+' · presente'))
-        gen.append(('(forma generada)',fut,es+' · '+g+' · futuro -a-'))
-    gen.append(('(distractor intransitivo)',r+'n · '+r+'yu · '+r+'iñ','sin -fi- (se ofrece como opción incorrecta)'))
-    gen.append(('(narración 3ª persona)',r+'fi · '+r+'fingu · '+r+'fingün','él/ella · ellos dos · ellos lo hacen (golpe preparado)'))
+# battle: the words of power
+import re as _re
+wsrc=SRC('state.js');gen=[]
+for m in _re.finditer(r"(\w+):\{m:'([^']+)',es:'([^']+)',kind",wsrc):gen.append(('(newen dungu)',m.group(2),m.group(3)))
 STAGES[6]=(STAGES[6][0],STAGES[6][1],STAGES[6][2]+gen)
-
+# carry over Brandon's finished review: rows whose text already carries his correction are marked OK
+import sys
+CARRY={}
+if len(sys.argv)>1:
+    from openpyxl import load_workbook as _lw
+    _wb=_lw(sys.argv[1])
+    for _n in _wb.sheetnames:
+        if _n=='Resumen':continue
+        for r in _wb[_n].iter_rows(min_row=5,values_only=True):
+            idx,who,m,es,ctx,est,corr,nota=(list(r)+[None]*8)[:8]
+            if not m or not est:continue
+            key=(corr or m).strip() if est=='Corregir' else m.strip()
+            CARRY[key]=(est if est!='Corregir' else 'OK',nota);CARRY[key.rstrip('.!')]=CARRY[key]
+            if 'ürkütuymi/mu/mün' in key:CARRY['Inaltu kütral mew ürkütuymi/ürkütuymu/ürkütuymün. Wiñotuay kom tami/tamu/tamün newen ka guardangekey tami/tamu/tamün femün.']=CARRY[key]
 HDR=['#','Hablante','Mapudungun','Glosa (castellano)','Contexto','Estado','Corrección','Nota']
 thin=Side(style='thin',color='BBBBBB');BD=Border(left=thin,right=thin,top=thin,bottom=thin)
 def sheet(wb,name,desc,rows):
@@ -75,7 +82,7 @@ def sheet(wb,name,desc,rows):
     for j,h in enumerate(HDR,1):
         c=ws.cell(row=4,column=j,value=h);c.font=Font(name='Arial',bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='2F8D4A');c.alignment=Alignment(vertical='center',wrap_text=True);c.border=BD
     for i,(who,mm,es) in enumerate(rows,1):
-        r=4+i;vals=[i,who,mm,es,'','','','']
+        r=4+i;cv=CARRY.get(mm.strip()) or CARRY.get(mm.strip().rstrip('.!'));vals=[i,who,mm,es,'',cv[0] if cv else '','',(cv[1] or '') if cv else '']
         for j,v in enumerate(vals,1):
             c=ws.cell(row=r,column=j,value=v);c.font=Font(name='Arial',size=10);c.alignment=Alignment(wrap_text=True,vertical='top');c.border=BD
         for j in (6,7,8):ws.cell(row=r,column=j).fill=PatternFill('solid',fgColor='FFFFE0')
@@ -87,7 +94,7 @@ def sheet(wb,name,desc,rows):
 def build(path,stages):
     wb=Workbook();ws=wb.active;ws.title='Resumen'
     ws['A1']='Petu Mongeleiñ · revisión del mapudungun';ws['A1'].font=Font(name='Arial',bold=True,size=14,color='1E5A32')
-    ws['A2']='Generado desde src/*.js por tools/review_xlsx.py. Ninguna línea ha sido revisada todavía; las formas generadas por conj() aparecen en la hoja 6 Batalla.';ws['A2'].font=Font(name='Arial',italic=True,size=9)
+    ws['A2']='Generado desde src/*.js por tools/review_xlsx.py. Las filas marcadas OK ya llevan las correcciones de Brandon; las demás están sin revisar. Las palabras de poder están en la hoja 6 Batalla.';ws['A2'].font=Font(name='Arial',italic=True,size=9)
     for j,h in enumerate(['Etapa','Líneas','OK','Corregir','Duda','Sin revisar'],1):
         c=ws.cell(row=4,column=j,value=h);c.font=Font(name='Arial',bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='2F8D4A');c.border=BD
     for i,(name,desc,rows) in enumerate(stages):

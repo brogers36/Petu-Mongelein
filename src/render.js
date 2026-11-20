@@ -467,6 +467,16 @@ function renderBattle(){
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
     ell(c,cx,base,sz/2.6,3,'rgba(0,0,0,.32)');
+    if(e.sink){ // Ñuke Mapu takes the boss: the ground opens, roots rise and pull him down, flowers grow where he stood
+      const st=Math.min(e.sink++,160),f=st/160,sinkY=Math.round(f*f*(cvs.height+10)),w=cvs.width;
+      ell(c,cx,base+2,sz/2.2+f*10,5+f*4,'#1a1008');ell(c,cx,base+1,sz/2.4+f*8,3+f*3,'#2e1c0e');
+      c.save();c.beginPath();c.rect(cx-w,0,w*2,base+2);c.clip();c.drawImage(cvs,cx-Math.floor(w/2),y+sinkY+Math.round(Math.sin(frame)*(f>.2?1:0)));c.restore();
+      for(let k=0;k<9;k++){const rx=cx-w/2+k*w/8,h=Math.min(cvs.height,st*1.4+k*7),sw=Math.sin(frame/9+k)*2;
+        c.strokeStyle=k%2?'#3a6a2a':'#2a4e1e';c.lineWidth=2;c.beginPath();c.moveTo(rx,base+2);c.quadraticCurveTo(rx+sw*2,base-h/2,rx+sw,base-h+Math.min(h,sinkY));c.stroke()}
+      if(f>.6){for(let k=0;k<7;k++){const fx2=cx-w/2+k*w/6+Math.round(Math.sin(k*7)*3),fy=base-((st-96)%40<20?1:0)-rnd(0);const col=['#ff6a8a','#ffd040','#ffffff','#c080ff'][k%4];
+        R(c,fx2-1,fy-4,3,3,col);R(c,fx2,fy-5,1,1,'#fff8c0');R(c,fx2,fy-1,1,3,'#3a8a2a')}}
+      if(frame%6===0&&f<.9)spark(cx+rnd(w)-w/2,base,'#9ad070',2);
+      return}
     if(e.dead){e.fadeT--;c.globalAlpha=Math.max(0,e.fadeT/20)}
     if(e.hit>0&&e.hit--%4<2)c.globalAlpha=.25;
     let ly=0,ls=1;if(e.lunge>0){e.lunge--;ly=Math.round(Math.sin(e.lunge/16*Math.PI)*10);}
@@ -498,6 +508,9 @@ function renderBattle(){
   if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0);
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);
+  if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>176)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
+    ell(c,pt.x+sp.width/2,pt.y+sp.height,sp.width/2.4,3,'rgba(0,0,0,.3)');c.drawImage(sp,pt.x,pt.y-bob-(pt.t==='namku'?30+Math.round(Math.sin(frame/13)*6):0));
+    if(pt.tt>260){pt.x+=4;if(pt.x>LW+40)B.pet=null}}
   // party panel (right column)
   {const px=176,pw=78,rowH=28,ph=8+S.party.length*rowH+12;
     R(c,px-1,3,pw+2,ph+2,'#000');R(c,px,4,pw,ph,'#e8e8f8');R(c,px+1,5,pw-2,ph-2,'#7880d0');R(c,px+2,6,pw-4,ph-4,'#18186a');

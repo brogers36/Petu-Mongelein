@@ -13,8 +13,8 @@ const MCHK=[
   {m:'Lafkenche · completa',es:'El mar recuperado',lvl:6,at:['lafken',16,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']}];
 const MSET={
   chuchu:s=>{s.flags.chuchu1=1;s.obj.push('pifillka');s.pets.push('pudu')},
-  trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};0},
-  rayen:s=>{s.flags.rayen=1;s.party.push('rayen');s.pm.rayen={id:'rayen',hp:1,st:{}};s.pets.push('chine');s.obj.push('wino');s.flags.wino=1},
+  trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};s.obj.push('foye')},
+  rayen:s=>{s.flags.rayen=1;s.party.push('rayen');s.pm.rayen={id:'rayen',hp:1,st:{}};s.pets.push('chine')},
   kamion1:s=>{s.flags.kamion1=1},
   trari:s=>{s.flags.trari=1;s.obj.push('lazu')},
   trutruka:s=>{s.obj.push('trutruka')},
@@ -22,7 +22,7 @@ const MSET={
 function mBuild(c){
   const s=newState();
   for(const k of c.set)MSET[k](s);
-  s.roots=[...new Set(s.roots)];s.obj=[...new Set(s.obj)];s.pets=[...new Set(s.pets)];
+  s.obj=[...new Set(s.obj)];s.pets=[...new Set(s.pets)];
   s.lvl=c.lvl;s.items.kofke+=c.lvl;s.items.lawen+=1;
   s.gold=60*c.lvl;s.save={map:c.at[0],x:c.at[1],y:c.at[2]};
   return s}
