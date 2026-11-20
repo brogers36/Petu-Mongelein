@@ -40,6 +40,8 @@ function lonkoTalk(){
     L('Lonko','Don Ruperto Lodo ñi salmonera taiñ lafken weñefi.','La salmonera de Don Ruperto Lodo nos robó el mar.'),
     L('Lonko','Amumu, epu weche! Petu mongeleiñ: rumel ñamlayay taiñ lafken.','¡Vayan, jóvenes! Todavía estamos vivos: nuestro mar nunca se perderá.'),
     Object.assign(L('','Nawel kellualu ngey.','Nawel se une. Ahora pueden actuar juntos (trawün): si actúan dos, el verbo termina en -fiyu; si actúan tres o más, en -fiyiñ.'),{fx:()=>sfx('lvl')}),
+    L('Nawel','Kewan mew, kiñeke antü nieiñ. Iñche kewafiñ. Trawün mew: iñchiu kewafiyu.','En la pelea cada uno tiene su turno. Yo solo: kewafiñ. Juntos (trawün): kewafiyu, los dos.'),
+    L('Nawel','Weda dungu pilmi, kakelu kimlayay. Chumngechi? pinge kewan mew.','Si dices una forma incorrecta, los demás no te entienden y pierdes el turno. En la pelea, elige «Chumngechi?» si tienes dudas.'),
     L('Nawel','Nentu- kimfimi? Fey mew nentuafiyu kayñe.','¿Conoces nentu- («sacar»)? Con eso vamos a sacar a los enemigos.')].concat(
     newRootLines('nentu','Kayñe nentungey: ñamüy.','A un enemigo debilitado lo sacan de la tierra y no vuelve. Entre varios se puede sacar antes.')),
     ()=>{S.flags.trawun=1;joinParty('nawel');learnRoot('nentu');ents=ents.filter(e=>e.id!=='nawel0');persist()});

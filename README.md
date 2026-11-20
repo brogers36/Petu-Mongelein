@@ -22,13 +22,15 @@ Controls: arrows / WASD to move; Z, Space or Enter for A; X, Escape or Backspace
 
 ## How battles work
 
-Every standing member gets a turn each round.
+Every standing member gets a turn each round. The turn menu lists the verbs directly:
 
-- **Dungun** builds a full clause: pick a verb root, the object, and who acts together (trawün). The verb must agree with the subject: one member *-fiñ*, two *-fiyu*, three or more *-fiyiñ*, with *-fi-* marking the third-person object. The future *-a-* (*kewayafiyu*) prepares a stronger blow for the next round. A wrong form wastes the turns of everyone who joined.
-- **Weupin** (bosses): answer the villain's claims in an oratory exchange. A good argument strips one of the boss's "papers" (the shield that makes blows nearly useless); a bad one lets the boss recover.
-- **Role abilities** use shared newen (✦), which every correct clause recharges: Werkün (werken), Inaltu (weychafe), Lawentun (lawentuchefe), and so on.
-- **Cultural objects**, once per battle: trutruka (stuns everyone), wiño (triple blow), pifillka (calls an animal companion: püdü heals, chiñe weakens, later pangi and ñamku).
-- **Iyael · lawen**: külon, diweñ, ngülliw, kofke, lawen (lawen lifts a fallen member).
+- **kewafiñ, liftufiñ, trarifiñ, nentufiñ, kellufiñ**: the member acts alone. Pick the target, then the form; one option is right (*-fiñ*), one is the future (*-afiñ / -yafiñ*, a stronger blow next round), and two are wrong (wrong number, or no *-fi-*). A wrong form wastes the turn.
+- **Trawün**: everyone who has not acted yet acts together. The verb must agree: two members *-fiyu*, three or more *-fiyiñ*. Those who join spend their turn, but the blow is stronger.
+- **Weupin** (bosses): answer the villain's claim. A good argument strips one of the paper sheets floating over him; while he has papers, blows barely land.
+- **Role ability**, **Iyael · lawen** (food and remedies), **Chemkün** (trutruka, wiño, pifillka and its animal companions), **Lef** (flee).
+- **Chumngechi?** explains all of this in Mapudungun inside the game.
+
+Correct clauses recharge shared newen (✦). The gloss toggle (title screen or menu) adds Spanish under every line.
 
 ## Repository layout
 

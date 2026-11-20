@@ -480,7 +480,9 @@ function renderBattle(){
       c.drawImage(tcv,cx-Math.floor(cvs.width/2),y+ly);
     }
     if(e.dead)return;
-    if(e.seals&&e.seals.length){const cyS=y+cvs.height/2;
+    if(e.seals&&e.seals.length){for(let k=0;k<e.seals.length;k++){const px=cx-e.seals.length*7+k*14,py=y-14+Math.sin(frame/14+k)*2;
+        R(c,px,py,11,13,'#f8f4e0');R(c,px,py,11,1,'#d8d0b0');for(let q=0;q<4;q++)R(c,px+2,py+3+q*2,7-(q%2)*2,1,'#8a8070');R(c,px+7,py+9,3,3,'#c02020')}}
+    if(false){const cyS=y+cvs.height/2;
       for(let k=0;k<e.seals.length;k++){
         c.save();c.strokeStyle=['rgba(255,240,170,.85)','rgba(190,230,255,.65)','rgba(255,200,230,.5)'][k%3];c.lineWidth=1.5;
         c.setLineDash([6,8]);c.lineDashOffset=(frame*(k%2?1.4:-1.1))%14;

@@ -50,5 +50,5 @@ salmonera:{name:'Salmonera Lodomar',g:{es:'El recinto de la salmonera'},floor:',
        L('Kallfüray','Ngülliw ayülaiñ. Taiñ lafken ayüiñ.','No queremos plata. Queremos nuestro mar.'),
        L('Don Ruperto Lodo','Jajajaja! Lafken? Tüfa lafken iñche ñi negocio! Tüfa fotra iñche ñi ngülliw!','¡Jajajaja! ¿El mar? ¡Este mar es mi negocio! ¡Este fango es mi plata!'),
        L('Don Ruperto Lodo','Guardia! Nentufinge tüfachi pu che! Tañi cigarro ka küpalnge!','¡Guardia! ¡Saca a esta gente! ¡Y tráeme mi puro!'),
-       L('','Weupin!','Don Ruperto se esconde detrás de sus papeles: los golpes casi no le entran. Rebátanlo con weupin (un discurso) para quitarle sus excusas.')]}]}};
+       L('Nawel','Papel mew ellkawküley! Weupin mew nentuafiyiñ ñi papel.','¡Se esconde detrás de sus papeles! Con weupin (un discurso) le vamos a quitar los papeles; mientras los tenga, los golpes casi no le entran.')]}]}};
 for(const k in MAPS){const m=MAPS[k];if(!m.region)m.region='lafkenche';m.rows=MAPROWS[k];m.w=MAPROWS[k][0].length;m.h=MAPROWS[k].length}
