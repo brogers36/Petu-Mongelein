@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.brogers36.petumongelein",
+  "appName": "Petu Mongeleiñ",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0b100d"
+  },
+  "server": {
+    "url": "https://brogers36.github.io/Petu-Mongelein/www/"
+  }
+}
