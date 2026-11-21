@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='32c1477-202611210913';
+window.KEWUN_BUILD='3e23f37-202611210924';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -43,6 +43,7 @@ html,body{margin:0;height:100%;background:#0b100d;color:#f4ecd8;font-family:ui-m
 #ui>*{pointer-events:auto}
 .box{position:absolute;left:3%;right:3%;bottom:3%;background:#18186af2;border:3px solid #e8e8f8;border-radius:6px;padding:.7em .9em;box-shadow:inset 0 0 0 3px #7880d0,0 0 0 2px #000;image-rendering:pixelated}
 #dlg{display:none;cursor:pointer;min-height:24%}
+body.inb .box{bottom:21.5%;min-height:16%}
 #dlg .who{color:#f8e070;font-weight:bold;margin-bottom:.2em}
 #dlg .m{font-size:1.18em;font-weight:bold;color:#fff;margin-bottom:.25em}
 #dlg .g{color:#c8d8ff;font-style:italic;line-height:1.35}
@@ -1932,7 +1933,7 @@ function postBoss(o){
 }
 function goTitle(){
   persist();active=null;menu.style.display='none';dlg.style.display='none';banner.style.display='none';B=null;
-  mode='title';$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');
+  mode='title';document.body.classList.remove('inb');$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');
 }
 /* engine hooks from the Kewün engine that this game does not use (yet) */
 function digFind(){}function kulonBush(){}function pickSpot(){}function portalMenu(){}function pzTouch(){}
@@ -2119,7 +2120,7 @@ function relabel(){const cnt={},seen={};B.en.forEach(e=>cnt[e.t]=(cnt[e.t]||0)+1
   B.en.forEach(e=>{seen[e.t]=(seen[e.t]||0)+1;if(e.label)return;e.label=ET[e.t].name+(cnt[e.t]>1?' '+'ABCDE'[seen[e.t]-1]:'')})}
 function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,hit:0,dead:false,fadeT:0,gr:0,armor:T.armor?1:0,shield:T.shield||0,seals:T.shield?Array(T.shield).fill('p'):null}}
 function startBattle(party0,o){
-  mode='battle';banner.style.display='none';held.up=held.down=held.left=held.right=0;
+  mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
   B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
     queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
@@ -2206,7 +2207,7 @@ function doWord(ids,w,tgt){
 function spark(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.6;B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:30+rnd(15),col})}}
 function epos(e){return{x:e.px||128,y:e.py||100}}
 function pop(x,y,txt,col){B.pops.push({x,y,txt,col,t:50})}
-function ppos(id){const i=S.party.indexOf(id);return{x:200,y:60+i*28}}
+function ppos(id){const i=S.party.indexOf(id),n=S.party.length,gap=n>4?20:24;return{x:196+i*5,y:58+i*gap}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},
@@ -2284,7 +2285,7 @@ function useObj(k){
   say(ls,nextActor);
 }
 function callPet(id,p){
-  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:104,tt:0};
+  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:110,tt:0};
   const ls=[Object.assign(L(mName(id),'Küpape '+pt.m+'!','¡Que venga el '+pt.m+'! (suena la pifillka)'),{fx:()=>sfx('trut')})];
   if(p==='pudu'){for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+14)}
     ls.push(Object.assign(L('','Püdü küpay.','El püdü llega saltando con hierbas en la boca: todos +14.'),{fx:()=>{sfx('heal');spark(200,90,'#a0ffa0',16)}}))}
@@ -2305,7 +2306,7 @@ function enemyPhase(){
     let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));if(B.weave>0)d=Math.max(1,Math.round(d/2));
     m.hp=Math.max(0,m.hp-d);
     const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantükufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
-    l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y,'-'+d,'#ff6050');B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
+    l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y-20,'-'+d,'#ff6050');S.pm[v].hitT=16;B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
   for(const e of aliveE()){const T=ET[e.t];
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
@@ -2383,7 +2384,7 @@ function victory(){
   say(ls,()=>endBattle('win'));
 }
 function endBattle(how){
-  const o=B.o;mode='map';grace=how==='flee'?90:30;
+  const o=B.o;mode='map';document.body.classList.remove('inb');grace=how==='flee'?90:30;
   if(how==='win'&&o.ent){ents=ents.filter(e=>e!==o.ent);if(o.ent.flag)S.flags[o.ent.flag]=1}
   B=null;persist();
   if(how!=='win'||!AU.song||AU.name!=='win')playSong(mapSong());
@@ -2394,7 +2395,7 @@ function endBattle(how){
 function defeat(){
   const lost=Math.floor(S.gold/4);S.gold-=lost;playSong('intro');
   say([L('','Wewngeiñ...','Nos vencieron... La gente del lof los encuentra y los lleva junto al kütral.'+(lost?' Pierden '+numP(lost)+' ngülliw.':''))],()=>{
-    healAll();mode='map';B=null;const sv=S.save;AU.name=null;loadMap(sv.map,sv.x,sv.y)});
+    healAll();mode='map';document.body.classList.remove('inb');B=null;const sv=S.save;AU.name=null;loadMap(sv.map,sv.x,sv.y)});
 }
 /* ---------- weupin arguments (pending Brandon's review: docs/review.md) ---------- */
 const BOSSARG={
@@ -2895,7 +2896,7 @@ function renderBattle(){
   const al=B.en.filter(e=>!e.dead||e.fadeT>0),n=al.length,base=138;
   al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,Math.floor(frame/12)%2);
     const bossI=al.findIndex(x=>ET[x.t].boss),others=al.filter(x=>!ET[x.t].boss),oi=others.indexOf(e);
-    const cx=bossI<0?Math.round(168*(i+1)/(n+1)):ET[e.t].boss?112:Math.round(8+(oi+1)*64/(others.length+1));let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
+    const cx=bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?104:Math.round(8+(oi+1)*60/(others.length+1));let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
@@ -2994,20 +2995,39 @@ function renderBattle(){
   if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0);
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);
-  if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>176)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
+  if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>150)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
     ell(c,pt.x+sp.width/2,pt.y+sp.height,sp.width/2.4,3,'rgba(0,0,0,.3)');c.drawImage(sp,pt.x,pt.y-bob-(pt.t==='namku'?30+Math.round(Math.sin(frame/13)*6):0));
     if(pt.tt>260){pt.x+=4;if(pt.x>LW+40)B.pet=null}}
   // party panel (right column)
-  {const px=176,pw=78,rowH=28,ph=8+S.party.length*rowH+12;
-    R(c,px-1,3,pw+2,ph+2,'#000');R(c,px,4,pw,ph,'#e8e8f8');R(c,px+1,5,pw-2,ph-2,'#7880d0');R(c,px+2,6,pw-4,ph-4,'#18186a');
-    S.party.forEach((id,i)=>{const m=S.pm[id],mx=maxHP(id),y=10+i*rowH,cur=B.pcur===id,inq=B.queue&&B.queue.includes(id);
-      if(cur&&frame%30<22)R(c,px+3,y-3,pw-6,rowH-2,'#3a44a8');
-      const sp=ctCharSprite(MEMBERS[id].look,'down',cur?Math.floor(frame/8)%4:0);c.globalAlpha=m.hp>0?1:.35;c.drawImage(sp,0,0,18,20,px+4,y-2,14,16);c.globalAlpha=1;
-      R(c,px+21,y+10,pw-26,4,'#181018');R(c,px+22,y+11,pw-28,2,'#4a1a1f');R(c,px+22,y+11,Math.max(0,Math.round((pw-28)*m.hp/mx)),2,m.hp/mx>.3?'#60d060':'#f07028');
-      OV.push(()=>{txt(MEMBERS[id].name,px+21,y+6,m.hp>0?(inq?'#ffffff':'#a8a8c8'):'#a07070',10);txt(String(Math.max(0,m.hp)),px+pw-5,y+21,'#c8d0ff',9,'right')})});
-    const sy=8+S.party.length*rowH;for(let k=0;k<SPMAX;k++)R(c,px+6+k*11,sy,9,4,k<(S.sp||0)?'#f8d848':'#3a3448');
-    if(B.buff>0)OV.push(()=>txt('↑'+B.buff,px+pw-4,sy+12,'#ffe27a',9,'right'));
-    if(B.charge)OV.push(()=>txt('-a- ⏳',px+4,sy+12,'#a0e0ff',9))}
+  // the party stands in a column on the right, facing the enemies (drawn after the pet so it is in front)
+  S.party.forEach((id,i)=>{const m=S.pm[id],p=ppos(id),cur=B.pcur===id,inq=B.queue&&B.queue.includes(id);
+    let x=p.x,y=p.y;if(cur){x-=8+Math.round(Math.abs(Math.sin(frame/9))*2)}
+    if(B.intro>0)x+=Math.round(B.intro*1.5);
+    const fr=cur?Math.floor(frame/8)%4:(m.hp>0&&frame%40<4?1:0);
+    const sp=ctCharSprite(MEMBERS[id].look,'left',fr);
+    ell(c,x,y+1,7,2.4,'rgba(0,10,20,.3)');
+    if(m.hp<=0){c.save();c.translate(x+2,y-4);c.rotate(Math.PI/2);c.globalAlpha=.8;c.drawImage(sp,-sp.width/2,-sp.height/2+6);c.restore();c.globalAlpha=1}
+    else{if(m.hitT>0){m.hitT--;if(m.hitT%4<2)c.globalAlpha=.3;x+=m.hitT%2?2:-2}c.drawImage(sp,x-Math.floor(sp.width/2),y-sp.height+2);c.globalAlpha=1}
+    if(cur&&frame%20<15){const ay=y-sp.height-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,x-5+k,ay+k,11-k*2,1,'#ffe040');R(c,x-6+k,ay+k,1,1,'#181018');R(c,x+5-k,ay+k,1,1,'#181018')}R(c,x-6,ay-1,13,1,'#181018')}
+    if(B.guard===id)OV.push(()=>txt('⛨',x-16,y-10,'#a0e0ff',10));
+    if(B.spice&&B.spice[id])OV.push(()=>txt('✶',x-14,y-18,'#ff8040',9));
+    void inq});
+  // status strip across the bottom: enemies on the left, the party on the right
+  {const sy=178,sh=44,panel=(x,w)=>{R(c,x-1,sy-1,w+2,sh+2,'#000');R(c,x,sy,w,sh,'#e8e8f8');R(c,x+1,sy+1,w-2,sh-2,'#7880d0');R(c,x+2,sy+2,w-4,sh-4,'#18186a');
+      const g=c.createLinearGradient(0,sy,0,sy+sh);g.addColorStop(0,'rgba(120,130,255,.25)');g.addColorStop(1,'rgba(0,0,40,.25)');c.fillStyle=g;c.fillRect(x+2,sy+2,w-4,sh-4)};
+    panel(3,92);panel(98,155);
+    const live=B.en.filter(e=>!e.dead||e.fadeT>0).slice(0,4);
+    live.forEach((e,i)=>{const y=sy+9+i*8,lab=e.label.length>12?e.label.slice(0,11)+'.':e.label;OV.push(()=>txt(lab,7,y,'#ffffff',7));
+      R(c,70,y-4,22,3,'#181018');R(c,71,y-3,20,1,'#4a1a1f');R(c,71,y-3,Math.max(0,Math.round(20*e.hp/e.max)),1,'#f07028')});
+    const spy=sy+sh-7;for(let k=0;k<SPMAX;k++)R(c,8+k*8,spy,6,3,k<(S.sp||0)?'#f8d848':'#3a3448');
+    OV.push(()=>txt('newen',8+SPMAX*8+3,spy+3,'#f8d848',6));
+    if(B.buff>0)OV.push(()=>txt('↑'+B.buff,91,spy+3,'#ffe27a',7,'right'));
+    if(B.charge)OV.push(()=>txt('...',80,spy+3,'#a0e0ff',7,'right'));
+    const rh=Math.min(9,Math.floor((sh-6)/Math.max(1,S.party.length))),fs=rh>=9?8:7;
+    S.party.forEach((id,i)=>{const m=S.pm[id],mx=maxHP(id),y=sy+8+i*rh,cur=B.pcur===id,inq=B.queue&&B.queue.includes(id),col=m.hp<=0?'#a07070':cur?'#ffe27a':inq?'#ffffff':'#a8a8c8';
+      if(cur&&frame%30<22)R(c,100,y-6,151,rh,'#3a44a8');
+      OV.push(()=>{txt((cur?'>':' ')+MEMBERS[id].name,102,y,col,fs);txt(Math.max(0,m.hp)+' /',184,y,col,fs,'right');txt(String(mx),206,y,col,fs,'right')});
+      R(c,210,y-4,36,3,'#181018');R(c,211,y-3,34,1,'#4a1a1f');R(c,211,y-3,Math.max(0,Math.round(34*m.hp/mx)),1,m.hp/mx>.3?'#60d060':'#f07028')})}
   {const sk=Math.max(0,...B.en.map(e=>e.sink||0));
    if(sk>170){const f=Math.min(1,(sk-170)/70),sinkers=B.en.filter(e=>e.sink),cx0=Math.round(sinkers.reduce((a,e)=>a+(e.px||84),0)/Math.max(1,sinkers.length));
      // colours come from the ground the battle is drawn on, so the mound belongs to whatever map this is

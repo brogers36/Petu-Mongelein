@@ -123,7 +123,7 @@ function postBoss(o){
 }
 function goTitle(){
   persist();active=null;menu.style.display='none';dlg.style.display='none';banner.style.display='none';B=null;
-  mode='title';$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');
+  mode='title';document.body.classList.remove('inb');$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');
 }
 /* engine hooks from the Kewün engine that this game does not use (yet) */
 function digFind(){}function kulonBush(){}function pickSpot(){}function portalMenu(){}function pzTouch(){}

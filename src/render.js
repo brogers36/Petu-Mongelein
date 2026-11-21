@@ -463,7 +463,7 @@ function renderBattle(){
   const al=B.en.filter(e=>!e.dead||e.fadeT>0),n=al.length,base=138;
   al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,Math.floor(frame/12)%2);
     const bossI=al.findIndex(x=>ET[x.t].boss),others=al.filter(x=>!ET[x.t].boss),oi=others.indexOf(e);
-    const cx=bossI<0?Math.round(168*(i+1)/(n+1)):ET[e.t].boss?112:Math.round(8+(oi+1)*64/(others.length+1));let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
+    const cx=bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?104:Math.round(8+(oi+1)*60/(others.length+1));let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
@@ -562,20 +562,39 @@ function renderBattle(){
   if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0);
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);
-  if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>176)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
+  if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>150)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
     ell(c,pt.x+sp.width/2,pt.y+sp.height,sp.width/2.4,3,'rgba(0,0,0,.3)');c.drawImage(sp,pt.x,pt.y-bob-(pt.t==='namku'?30+Math.round(Math.sin(frame/13)*6):0));
     if(pt.tt>260){pt.x+=4;if(pt.x>LW+40)B.pet=null}}
   // party panel (right column)
-  {const px=176,pw=78,rowH=28,ph=8+S.party.length*rowH+12;
-    R(c,px-1,3,pw+2,ph+2,'#000');R(c,px,4,pw,ph,'#e8e8f8');R(c,px+1,5,pw-2,ph-2,'#7880d0');R(c,px+2,6,pw-4,ph-4,'#18186a');
-    S.party.forEach((id,i)=>{const m=S.pm[id],mx=maxHP(id),y=10+i*rowH,cur=B.pcur===id,inq=B.queue&&B.queue.includes(id);
-      if(cur&&frame%30<22)R(c,px+3,y-3,pw-6,rowH-2,'#3a44a8');
-      const sp=ctCharSprite(MEMBERS[id].look,'down',cur?Math.floor(frame/8)%4:0);c.globalAlpha=m.hp>0?1:.35;c.drawImage(sp,0,0,18,20,px+4,y-2,14,16);c.globalAlpha=1;
-      R(c,px+21,y+10,pw-26,4,'#181018');R(c,px+22,y+11,pw-28,2,'#4a1a1f');R(c,px+22,y+11,Math.max(0,Math.round((pw-28)*m.hp/mx)),2,m.hp/mx>.3?'#60d060':'#f07028');
-      OV.push(()=>{txt(MEMBERS[id].name,px+21,y+6,m.hp>0?(inq?'#ffffff':'#a8a8c8'):'#a07070',10);txt(String(Math.max(0,m.hp)),px+pw-5,y+21,'#c8d0ff',9,'right')})});
-    const sy=8+S.party.length*rowH;for(let k=0;k<SPMAX;k++)R(c,px+6+k*11,sy,9,4,k<(S.sp||0)?'#f8d848':'#3a3448');
-    if(B.buff>0)OV.push(()=>txt('↑'+B.buff,px+pw-4,sy+12,'#ffe27a',9,'right'));
-    if(B.charge)OV.push(()=>txt('-a- ⏳',px+4,sy+12,'#a0e0ff',9))}
+  // the party stands in a column on the right, facing the enemies (drawn after the pet so it is in front)
+  S.party.forEach((id,i)=>{const m=S.pm[id],p=ppos(id),cur=B.pcur===id,inq=B.queue&&B.queue.includes(id);
+    let x=p.x,y=p.y;if(cur){x-=8+Math.round(Math.abs(Math.sin(frame/9))*2)}
+    if(B.intro>0)x+=Math.round(B.intro*1.5);
+    const fr=cur?Math.floor(frame/8)%4:(m.hp>0&&frame%40<4?1:0);
+    const sp=ctCharSprite(MEMBERS[id].look,'left',fr);
+    ell(c,x,y+1,7,2.4,'rgba(0,10,20,.3)');
+    if(m.hp<=0){c.save();c.translate(x+2,y-4);c.rotate(Math.PI/2);c.globalAlpha=.8;c.drawImage(sp,-sp.width/2,-sp.height/2+6);c.restore();c.globalAlpha=1}
+    else{if(m.hitT>0){m.hitT--;if(m.hitT%4<2)c.globalAlpha=.3;x+=m.hitT%2?2:-2}c.drawImage(sp,x-Math.floor(sp.width/2),y-sp.height+2);c.globalAlpha=1}
+    if(cur&&frame%20<15){const ay=y-sp.height-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,x-5+k,ay+k,11-k*2,1,'#ffe040');R(c,x-6+k,ay+k,1,1,'#181018');R(c,x+5-k,ay+k,1,1,'#181018')}R(c,x-6,ay-1,13,1,'#181018')}
+    if(B.guard===id)OV.push(()=>txt('⛨',x-16,y-10,'#a0e0ff',10));
+    if(B.spice&&B.spice[id])OV.push(()=>txt('✶',x-14,y-18,'#ff8040',9));
+    void inq});
+  // status strip across the bottom: enemies on the left, the party on the right
+  {const sy=178,sh=44,panel=(x,w)=>{R(c,x-1,sy-1,w+2,sh+2,'#000');R(c,x,sy,w,sh,'#e8e8f8');R(c,x+1,sy+1,w-2,sh-2,'#7880d0');R(c,x+2,sy+2,w-4,sh-4,'#18186a');
+      const g=c.createLinearGradient(0,sy,0,sy+sh);g.addColorStop(0,'rgba(120,130,255,.25)');g.addColorStop(1,'rgba(0,0,40,.25)');c.fillStyle=g;c.fillRect(x+2,sy+2,w-4,sh-4)};
+    panel(3,92);panel(98,155);
+    const live=B.en.filter(e=>!e.dead||e.fadeT>0).slice(0,4);
+    live.forEach((e,i)=>{const y=sy+9+i*8,lab=e.label.length>12?e.label.slice(0,11)+'.':e.label;OV.push(()=>txt(lab,7,y,'#ffffff',7));
+      R(c,70,y-4,22,3,'#181018');R(c,71,y-3,20,1,'#4a1a1f');R(c,71,y-3,Math.max(0,Math.round(20*e.hp/e.max)),1,'#f07028')});
+    const spy=sy+sh-7;for(let k=0;k<SPMAX;k++)R(c,8+k*8,spy,6,3,k<(S.sp||0)?'#f8d848':'#3a3448');
+    OV.push(()=>txt('newen',8+SPMAX*8+3,spy+3,'#f8d848',6));
+    if(B.buff>0)OV.push(()=>txt('↑'+B.buff,91,spy+3,'#ffe27a',7,'right'));
+    if(B.charge)OV.push(()=>txt('...',80,spy+3,'#a0e0ff',7,'right'));
+    const rh=Math.min(9,Math.floor((sh-6)/Math.max(1,S.party.length))),fs=rh>=9?8:7;
+    S.party.forEach((id,i)=>{const m=S.pm[id],mx=maxHP(id),y=sy+8+i*rh,cur=B.pcur===id,inq=B.queue&&B.queue.includes(id),col=m.hp<=0?'#a07070':cur?'#ffe27a':inq?'#ffffff':'#a8a8c8';
+      if(cur&&frame%30<22)R(c,100,y-6,151,rh,'#3a44a8');
+      OV.push(()=>{txt((cur?'>':' ')+MEMBERS[id].name,102,y,col,fs);txt(Math.max(0,m.hp)+' /',184,y,col,fs,'right');txt(String(mx),206,y,col,fs,'right')});
+      R(c,210,y-4,36,3,'#181018');R(c,211,y-3,34,1,'#4a1a1f');R(c,211,y-3,Math.max(0,Math.round(34*m.hp/mx)),1,m.hp/mx>.3?'#60d060':'#f07028')})}
   {const sk=Math.max(0,...B.en.map(e=>e.sink||0));
    if(sk>170){const f=Math.min(1,(sk-170)/70),sinkers=B.en.filter(e=>e.sink),cx0=Math.round(sinkers.reduce((a,e)=>a+(e.px||84),0)/Math.max(1,sinkers.length));
      // colours come from the ground the battle is drawn on, so the mound belongs to whatever map this is

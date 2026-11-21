@@ -16,7 +16,7 @@ function relabel(){const cnt={},seen={};B.en.forEach(e=>cnt[e.t]=(cnt[e.t]||0)+1
   B.en.forEach(e=>{seen[e.t]=(seen[e.t]||0)+1;if(e.label)return;e.label=ET[e.t].name+(cnt[e.t]>1?' '+'ABCDE'[seen[e.t]-1]:'')})}
 function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,hit:0,dead:false,fadeT:0,gr:0,armor:T.armor?1:0,shield:T.shield||0,seals:T.shield?Array(T.shield).fill('p'):null}}
 function startBattle(party0,o){
-  mode='battle';banner.style.display='none';held.up=held.down=held.left=held.right=0;
+  mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
   B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
     queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
@@ -103,7 +103,7 @@ function doWord(ids,w,tgt){
 function spark(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.6;B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:30+rnd(15),col})}}
 function epos(e){return{x:e.px||128,y:e.py||100}}
 function pop(x,y,txt,col){B.pops.push({x,y,txt,col,t:50})}
-function ppos(id){const i=S.party.indexOf(id);return{x:200,y:60+i*28}}
+function ppos(id){const i=S.party.indexOf(id),n=S.party.length,gap=n>4?20:24;return{x:196+i*5,y:58+i*gap}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},
@@ -181,7 +181,7 @@ function useObj(k){
   say(ls,nextActor);
 }
 function callPet(id,p){
-  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:104,tt:0};
+  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:110,tt:0};
   const ls=[Object.assign(L(mName(id),'Küpape '+pt.m+'!','¡Que venga el '+pt.m+'! (suena la pifillka)'),{fx:()=>sfx('trut')})];
   if(p==='pudu'){for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+14)}
     ls.push(Object.assign(L('','Püdü küpay.','El püdü llega saltando con hierbas en la boca: todos +14.'),{fx:()=>{sfx('heal');spark(200,90,'#a0ffa0',16)}}))}
@@ -202,7 +202,7 @@ function enemyPhase(){
     let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));if(B.weave>0)d=Math.max(1,Math.round(d/2));
     m.hp=Math.max(0,m.hp-d);
     const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantükufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
-    l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y,'-'+d,'#ff6050');B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
+    l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y-20,'-'+d,'#ff6050');S.pm[v].hitT=16;B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
   for(const e of aliveE()){const T=ET[e.t];
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
@@ -280,7 +280,7 @@ function victory(){
   say(ls,()=>endBattle('win'));
 }
 function endBattle(how){
-  const o=B.o;mode='map';grace=how==='flee'?90:30;
+  const o=B.o;mode='map';document.body.classList.remove('inb');grace=how==='flee'?90:30;
   if(how==='win'&&o.ent){ents=ents.filter(e=>e!==o.ent);if(o.ent.flag)S.flags[o.ent.flag]=1}
   B=null;persist();
   if(how!=='win'||!AU.song||AU.name!=='win')playSong(mapSong());
@@ -291,7 +291,7 @@ function endBattle(how){
 function defeat(){
   const lost=Math.floor(S.gold/4);S.gold-=lost;playSong('intro');
   say([L('','Wewngeiñ...','Nos vencieron... La gente del lof los encuentra y los lleva junto al kütral.'+(lost?' Pierden '+numP(lost)+' ngülliw.':''))],()=>{
-    healAll();mode='map';B=null;const sv=S.save;AU.name=null;loadMap(sv.map,sv.x,sv.y)});
+    healAll();mode='map';document.body.classList.remove('inb');B=null;const sv=S.save;AU.name=null;loadMap(sv.map,sv.x,sv.y)});
 }
 /* ---------- weupin arguments (pending Brandon's review: docs/review.md) ---------- */
 const BOSSARG={
