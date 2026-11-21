@@ -181,80 +181,134 @@ def kosechadora(fr):
     g.outline('o')
     return g.rows()
 
-# ---------------------------------------------------------------- Plastiko Filu (72 x 34): a serpent of trash with a jaw of broken bottles
+# ---------------------------------------------------------------- Plastiko Filu (84 x 60): a dragon woven from bottles, wings of lattice, jaws of glass
 def plastiko(fr):
-    g=G(72,34);b=1 if fr else 0
-    g.e(36,32,34,1.8,'o')
-    g.e(36,31,30,1.4,'F')                                                             # oily water
-    segs=[(16,22),(25,18),(34,15),(43,16),(52,20),(60,24)]
-    for i,(x,y) in enumerate(segs):
-        yy=y+(1 if (i+fr)%2 else 0)
-        g.r(x-5,yy-7,10,14,'t');g.r(x-4,yy-7,2,14,'T');g.r(x+3,yy-7,2,14,'q');g.r(x-3,yy-9,6,2,'c');g.r(x-2,yy-10,4,1,'c')
-        g.r(x-5,yy-2,10,3,'l' if i%2 else 'L')
-        g.p(x-1,yy+5,'F');g.p(x+1,yy+7,'F');g.r(x-5,yy+4,10,2,'f')                    # slime at the base
-    for i,(x,y) in enumerate(segs[:-1]):
-        nx=segs[i+1][0];g.e((x+nx)//2,y+2+b,5,3.4,'w' if i%2 else 'W');g.p((x+nx)//2-1,y-2+b,'w');g.p((x+nx)//2+2,y-1+b,'W')
-    # tail: fishing line, net, a hook
-    g.r(63,22+b,8,2,'n');g.r(66,19+b,2,8,'n');g.r(69,25+b,3,1,'n');g.p(71,24+b,'n');g.p(70,21+b,'n');g.p(69,18+b,'n');g.p(68,27+b,'z');g.p(69,28+b,'z')
-    # head: crumpled bag with a gaping jaw, jagged bottle-glass teeth, glowing cap eyes
-    g.e(10,12+b,9,7,'W');g.e(8,9+b,5,4,'w');g.r(1,13+b,11,4,'W');g.r(2,10+b,3,2,'w')
-    g.e(6,8+b,1.8,1.8,'c');g.e(13,8+b,1.8,1.8,'c');g.p(6,8+b,'E');g.p(13,8+b,'E');g.p(5,8+b,'E');g.p(14,8+b,'E')
-    g.r(1,16+b,15,2,'k');g.r(0,18+b,14,3,'r');g.r(0,21+b,12,1,'k')                          # open mouth
-    for i in range(7):g.r(1+i*2,16+b,1,2+(i%2),'g')                                          # upper teeth of glass
-    for i in range(6):g.p(2+i*2,21+b-(i%2),'g')
-    g.r(0,19+b,3,1,'R');g.p(3,20+b,'R')                                                   # a shred of red plastic tongue
-    g.r(14,10+b,4,1,'k');g.r(15,12+b,4,1,'k')                                             # creases
-    g.p(4,23+b,'F');g.p(9,24+b,'F')                                                      # dripping
+    g=G(84,60);b=1 if fr else 0
+    import random;rnd=random.Random(3)
+    g.e(46,57,26,2,'o');g.e(46,57,22,1.3,'F')
+    BOT='tgybpr'                                   # bottle colours: teal, green, yellow, blue, pink, red
+    def weave(x0,y0,w,h,bw=3,bh=6):                 # rows of upright bottles bound with twine
+        for yy in range(y0,y0+h):
+            for xx in range(x0,x0+w):
+                if g.get(xx,yy)!='Z':continue
+                col=(xx-x0)//bw;row=(yy-y0)//bh;ix=(xx-x0)%bw;iy=(yy-y0)%bh
+                c=BOT[(col*7+row*3+(col*row)%5)%6]
+                if iy==0:g.p(xx,yy,'n' if ix!=bw//2 else 'q')          # twine row with the cap
+                elif ix==0:g.p(xx,yy,c.upper())                          # highlight edge
+                elif ix==bw-1 and bw>2:g.p(xx,yy,'k2');g.p(xx,yy,c)
+                else:g.p(xx,yy,c)
+                if iy==bh-1 and ix==bw//2:g.p(xx,yy,c.upper())
+    def tri(p0,p1,p2,ch):
+        (x0,y0),(x1,y1),(x2,y2)=p0,p1,p2
+        for yy in range(min(y0,y1,y2),max(y0,y1,y2)+1):
+            for xx in range(min(x0,x1,x2),max(x0,x1,x2)+1):
+                d=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+                if d==0:continue
+                l1=((y1-y2)*(xx-x2)+(x2-x1)*(yy-y2))/d;l2=((y2-y0)*(xx-x2)+(x0-x2)*(yy-y2))/d;l3=1-l1-l2
+                if l1>=0 and l2>=0 and l3>=0:g.p(xx,yy,ch)
+    # wings (behind): fans of twine spars, panes of translucent plastic in a lattice
+    PANE={'t':'T','g':'G','y':'Y','b':'B','p':'P','r':'R'}
+    def wing(cx,cy,pts):
+        for i in range(len(pts)-1):tri((cx,cy),pts[i],pts[i+1],'Z')
+        for yy in range(60):
+            for xx in range(84):
+                if g.get(xx,yy)=='Z':
+                    if (xx+yy)%7==0 or (xx-yy)%9==0:g.p(xx,yy,'n')
+                    else:g.p(xx,yy,PANE[BOT[((xx//5)+(yy//6)*2)%6]])
+        for (ex,ey) in pts:ln(g,cx,cy,ex,ey,'N')
+        for i in range(len(pts)-1):ln(g,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],'n')
+    wing(40,30,[(30,3-b),(40,0-b),(50,2-b),(56,10)])
+    wing(52,30,[(58,2-b),(70,1-b),(80,8-b),(83,20)])
+    # the body: long arched neck down to a heavy chest, haunches, and a tail curling right
+    g.e(44,38+b,19,13,'Z');g.r(26,30+b,36,16,'Z')                  # chest
+    for i in range(10):g.r(22+i*2,46+b+i//3,5,4,'Z')               # belly line to the haunches
+    g.e(60,44+b,10,8,'Z')                                          # haunch
+    for i in range(14):g.r(66+i,48+b+(i//3 if i<9 else 3-(i-9)//2),4,3,'Z')   # tail
+    g.r(80,45+b,3,3,'Z');g.r(81,43+b,2,2,'Z')
+    # neck rising to the left, arched
+    for i in range(16):
+        t=i/15;X=round(30-18*t+4*t*t*2);Y=round(32-20*t)+b
+        g.r(X-4,Y-3,8,7,'Z')
+    weave(0,0,84,60)
+    # scales of twine along the spine
+    for i in range(12):g.p(28+i*4,30+b-(i%2),'N');g.p(29+i*4,29+b-(i%2),'N')
+    # legs with claws
+    g.r(34,46+b,7,10,'Z');g.r(56,47+b,7,9,'Z');weave(34,46,7,10);weave(56,47,7,9)
+    g.r(32,55,10,3,'q');g.r(54,55,10,3,'q');g.r(33,56,10,1,'Q')
+    for x in (31,34,37,53,56,59):g.p(x,57,'w');g.p(x-1,58,'w')
+    # head: a horned skull of bottles, jaw open with glass fangs, a blue-white eye
+    g.e(14,12+b,10,6,'Z');g.r(4,10+b,14,7,'Z');g.e(8,15+b,6,2.4,'Z')
+    weave(0,4,30,24)
+    g.r(2,17+b,16,2,'k');g.r(0,19+b,14,4,'r');g.r(1,23+b,12,1,'k')         # open jaws
+    for i in range(7):g.r(2+i*2,17+b,1,2+(i%2),'g2');g.r(2+i*2,17+b,1,2+(i%2),'w')
+    for i in range(6):g.p(1+i*2,23+b-(i%2),'w')
+    g.r(0,21+b,4,1,'R')                                                      # tongue
+    g.e(16,10+b,2,1.6,'E');g.p(16,10+b,'k');g.p(17,10+b,'e')                 # eye
+    g.r(19,5+b,2,5,'q');g.r(21,2+b,2,4,'q');g.p(23,1+b,'Q');g.r(14,5+b,2,4,'q');g.p(15,3+b,'Q')   # horns
+    g.r(10,9+b,3,1,'n');g.r(5,12+b,4,1,'n')                                   # twine on the muzzle
+    # drips of oily water, a stuck fish skeleton on the flank
+    g.p(40,53+b,'F');g.p(47,54+b,'F')
+    g.r(46,40+b,6,1,'w');g.p(45,39+b,'w');g.p(45,41+b,'w');g.r(48,39+b,1,3,'w');g.p(52,40+b,'w')
     g.outline('o')
     return g.rows()
 
-# ---------------------------------------------------------------- Trufken Fücha (52 x 52): a giant of ash, embers burning in the cracks
+# ---------------------------------------------------------------- Trufken Fücha (56 x 68): a towering golem of charred crust, fire in the cracks and the mouth
 def trufkenfucha(fr):
-    g=G(52,52);b=1 if fr else 0
-    g.e(26,49,24,2.6,'o');g.e(26,49,21,1.8,'a')
-    # heap of a body, two long arms planted on the ground
-    g.e(26,34+b,19,14,'a');g.r(8,30+b,36,16,'a');g.e(26,22+b,15,9,'a')
-    g.e(18,20+b,8,6,'A');g.e(14,17+b,4,3,'B')                                             # lighter flank
-    g.e(31,38+b,12,7,'d')                                                                  # dark underbelly
-    g.r(1,24+b,8,22,'a');g.r(43,22+b,8,24,'a');g.r(2,24+b,2,22,'A');g.r(44,22+b,2,24,'A')   # arms
-    g.e(5,46,5,3,'a');g.e(47,46,5,3,'a');g.r(0,44,10,3,'a');g.r(42,44,10,3,'a')           # fists
-    for x in (1,3,5,7):g.p(x,43,'d')
-    for x in (43,45,47,49):g.p(x,42,'d')
-    # head: a heavy sloping skull with a burning mouth
-    g.e(26,11+b,11,8,'a');g.r(15,10+b,22,7,'a');g.e(26,16+b,9,3,'A')
-    g.r(16,14+b,20,1,'k');g.r(17,15+b,18,2,'e');g.r(18,17+b,16,1,'k')                       # mouth
-    for i in range(8):g.p(17+i*2+(fr%2),15+b,'E')
-    g.r(16,7+b,8,3,'k');g.r(28,7+b,8,3,'k');g.r(17,8+b,6,2,'e');g.r(29,8+b,6,2,'e');g.p(19,8+b,'E');g.p(31,8+b,'E')   # eyes
-    g.r(15,6+b,9,1,'d');g.r(28,6+b,9,1,'d')                                                # brow
-    # cracks with embers
-    import random;rnd=random.Random(7)
-    for (x0,y0,L,dx) in [(10,29,8,1),(31,25,9,1),(20,37,8,-1),(37,39,7,1),(4,29,7,0),(46,27,7,0),(23,21,7,1),(14,40,5,1),(28,44,4,-1)]:
+    g=G(56,68);b=1 if fr else 0
+    import random;rnd=random.Random(11)
+    g.e(28,65,24,2.4,'o');g.e(28,65,20,1.6,'d')
+    # legs: thick columns of crust
+    g.r(13,46+b,11,18,'a');g.r(32,46+b,11,18,'a');g.r(15,46+b,2,18,'A');g.r(34,46+b,2,18,'A')
+    g.r(11,60,15,5,'d');g.r(30,60,15,5,'d');g.r(11,60,15,1,'a');g.r(30,60,15,1,'a')
+    # torso: broad shoulders tapering to the waist, pectoral slabs
+    g.e(28,30+b,22,12,'a');g.r(8,26+b,40,16,'a');g.e(28,42+b,16,8,'a')
+    g.e(20,30+b,8,5,'A');g.e(36,30+b,8,5,'A');g.e(28,38+b,6,3,'d')            # pecs, dark hollow
+    g.e(28,44+b,9,4,'d')
+    # shoulders with jagged spikes
+    g.e(8,27+b,7,6,'a');g.e(48,27+b,7,6,'a')
+    for (x,y,h) in [(3,22,5),(6,19,8),(10,21,5),(46,21,5),(50,18,9),(53,22,5)]:
+        for k in range(h):g.r(x+(k//3),y+b+h-k-1,2-(k//4),1,'a' if k%2 else 'A')
+    # arms: hanging heavy, forearms thick, fists like boulders
+    g.r(1,30+b,9,22,'a');g.r(46,30+b,9,22,'a');g.r(2,30+b,2,22,'A');g.r(47,30+b,2,22,'A')
+    g.e(5,54+b,6,5,'a');g.e(51,54+b,6,5,'a');g.r(0,52+b,11,5,'a');g.r(45,52+b,11,5,'a')
+    for x in (1,4,7):g.r(x,56+b,2,2,'d')
+    for x in (47,50,53):g.r(x,56+b,2,2,'d')
+    # head: a squared, hooded skull sunk between the shoulders; hollow eyes and a furnace mouth
+    g.r(20,8+b,16,18,'a');g.e(28,8+b,8,3.4,'a');g.r(18,12+b,20,10,'a')
+    g.r(19,10+b,2,12,'A');g.r(35,10+b,2,12,'A')
+    g.r(21,12+b,5,3,'k');g.r(30,12+b,5,3,'k');g.r(22,13+b,3,2,'e');g.r(31,13+b,3,2,'e');g.p(23,13+b,'E');g.p(32,13+b,'E')   # eyes
+    g.r(20,11+b,6,1,'d');g.r(30,11+b,6,1,'d')
+    g.r(23,17+b,10,7,'k');g.r(24,18+b,8,6,'e');g.r(25,19+b,6,4,'E');g.r(26,20+b,4,2,'W')     # the mouth: a furnace
+    for i in range(5):g.p(23+i*2,17+b,'k');g.p(24+i*2,24+b,'k')
+    # charred crust: plates and the cracks of fire between them
+    def crack(x0,y0,L,drift):
         x=x0
         for i in range(L):
-            y=y0+b+i;x+= (dx if i%2 else 0)+rnd.choice((-1,0,0,1));g.p(x,y,'k');g.p(x+1,y,'e' if i%3 else 'E')
-            if i%4==2:g.p(x-1,y,'k')
-    # charred tree limb stuck in its shoulder, half-burnt branches
-    g.r(38,4+b,3,14,'d');g.r(40,0+b,2,6,'d');g.r(35,2+b,4,2,'d');g.p(34,1+b,'d');g.r(41,6+b,4,2,'d')
-    g.p(39,5+b,'E');g.p(41,8+b,'E')
-    # ash floating off
-    for i in range(6):g.p(6+i*8+(fr%2)*2,2+(i%3),'u')
+            y=y0+b+i;x+=rnd.choice((-1,0,0,1))+(drift if i%3==0 else 0)
+            if g.get(x,y) in 'aA':g.p(x,y,'k');g.p(x+1,y,'e' if i%3 else 'E')
+    for (x0,y0,L,dr) in [(12,28,10,1),(40,27,11,-1),(26,32,7,0),(16,40,8,1),(38,41,9,-1),(4,34,9,0),(50,33,10,0),(15,50,9,1),(35,52,10,-1),(23,28,5,0),(30,47,5,1),(8,46,5,0),(46,45,6,0)]:crack(x0,y0,L,dr)
+    for i in range(70):                                              # scattered pits and embers in the crust
+        x,y=rnd.randint(2,53),rnd.randint(8,62)
+        if g.get(x,y)=='a':g.p(x,y,'d' if i%3 else 'E')
+    # sparks rising
+    for i in range(7):g.p(4+i*8+(fr%2)*3,2+(i*5)%6,'E' if i%2 else 'e')
     g.outline('o')
     return g.rows()
 
 PM_PAL={
- 'plastiko':{'o':'#060c10','t':'#4a8aa0','T':'#8ac8d8','q':'#1e4a5c','c':'#1a3a80','l':'#8a1818','L':'#9a7a10','w':'#9aa0a8','W':'#5c6670','n':'#6a8088','k':'#060606','r':'#5a0a12','R':'#c01828','g':'#d8f4f0','E':'#7aff50','z':'#b0b0b8','f':'#2a3a18','F':'#141c0a'},
+ 'plastiko':{'o':'#08100c','t':'#3aa8b8','T':'#8ae0ec','g':'#48b048','G':'#90e080','y':'#e0c030','Y':'#fff080','b':'#2a60c8','B':'#70a0ff','p':'#d050a0','P':'#ff90d0','r':'#c83028','R':'#ff6050','n':'#4a3418','N':'#7a5a2c','q':'#5a4a30','Q':'#9a8a60','k':'#060606','w':'#f0f4f0','E':'#d0f0ff','e':'#60b0ff','F':'#1a2410','Z':'#3aa8b8'},
  'taladra':{'o':'#0a0a0e','d':'#141008','D':'#3a3024','p':'#1c2a3e','P':'#101a28','v':'#1c1c22','V':'#ff8a1c','w':'#d8d8dc','n':'#5a1020','s':'#e0b090','S':'#b07050',
             'c':'#c83a10','C':'#ff7a30','k':'#0a0a0a','K':'#303038','z':'#9a9aa4','Z':'#5a5a64','u':'#8a8a92','g':'#c8a020','G':'#f0d060','y':'#e8e0c8','Y':'#fff8e8','m':'#3a0808','R':'#e0102a','E':'#ff3a20','e':'#ffe060','t':'#5a3a20','T':'#8a6038'},
  'kosechadora':{'o':'#0a0a0e','d':'#1a1a1c','D':'#4a4a4e','r':'#8a5a14','R':'#c08a2a','c':'#20262e','C':'#3a4250','q':'#5a4a28','Q':'#8a7a40','k':'#161618','z':'#a0a0a8','Z':'#60606a','u':'#6a6a70','e':'#ff2020','E':'#ffd040'},
  'ruperto':{'o':'#0a080e','d':'#0a0a0c','D':'#2a2a30','p':'#1a1a24','P':'#30303e','c':'#1c1826','C':'#2e2838','q':'#100c18','w':'#e0e0e4','n':'#9a0c1c','N':'#5a0810','z':'#f0c020',
             's':'#dca888','S':'#a87050','m':'#3aa858','M':'#1e6a34','g':'#8a8a92','G':'#b8b8c0','h':'#0e0c12','H':'#28242e','k':'#080808','E':'#ffe040','e':'#c02010',
             'r':'#4a0810','t':'#8a1828','a':'#5a3a1e','O':'#ff6020','u':'#9a9aa0','f':'#243018','F':'#101808'},
- 'trufkenfucha':{'o':'#0a0806','a':'#3a3632','A':'#56524c','B':'#6a665e','d':'#1e1c1a','k':'#0a0806','e':'#ff5a10','E':'#ffd040','u':'#8a8680'},
+ 'trufkenfucha':{'o':'#060404','a':'#2c2826','A':'#48423e','B':'#5a544e','d':'#161210','k':'#080604','e':'#ff5a10','E':'#ffc830','W':'#fff6c0','u':'#8a8680'},
  'ruperto2':{'o':'#0a0806','f':'#2a2016','F':'#161008','m':'#4a3a26','M':'#6a5a40','w':'#e8e0d0','y':'#a0b0b0','k':'#101010','h':'#1a1a1e','H':'#34343a','n':'#8a1818',
              'E':'#ffe060','z':'#f0c020','c':'#6a4a2a','O':'#ff5020','u':'#9a9a9a'},
  'kamion':{'o':'#101014','w':'#d8d8d0','W':'#f0f0e8','d':'#2a2a2a','D':'#8a8a8a','n':'#c02020','r':'#c83a2a','R':'#e85a4a','c':'#9ac8e8','C':'#d0e8f8','y':'#f0d040','k':'#101010','e':'#ffffff','u':'#9a9a9a'}}
-PM_HI={'plastiko':{'glow':'E','tex':{'t':'streak','W':'speck','w':'speck','q':'streak'}},'taladra':{'glow':'ER','tex':{'v':'speck','s':'speck','S':'speck','g':'strand','t':'strand'}},'kosechadora':{'glow':'eE','tex':{'r':'crack','q':'speck','d':'speck'}},'ruperto':{'glow':'OEe','tex':{'c':'streak','C':'streak','p':'streak','s':'speck','S':'speck','f':'pore'}},
-       'trufkenfucha':{'glow':'eE','tex':{'a':'pore','A':'pore','d':'pore','B':'speck'}},
+PM_HI={'plastiko':{'glow':'Ee','tex':{'t':'streak','g':'streak','y':'streak','b':'streak','p':'streak','r':'streak','n':'strand','q':'speck'}},'taladra':{'glow':'ER','tex':{'v':'speck','s':'speck','S':'speck','g':'strand','t':'strand'}},'kosechadora':{'glow':'eE','tex':{'r':'crack','q':'speck','d':'speck'}},'ruperto':{'glow':'OEe','tex':{'c':'streak','C':'streak','p':'streak','s':'speck','S':'speck','f':'pore'}},
+       'trufkenfucha':{'glow':'eEW','tex':{'a':'crack','A':'pore','d':'pore','B':'speck'}},
        'ruperto2':{'glow':'EO','tex':{'f':'pore','F':'pore','m':'speck'}},
        'kamion':{'glow':'y','tex':{'w':'streak','d':'speck'}}}
 PAL.update(PM_PAL);HI.update(PM_HI)
