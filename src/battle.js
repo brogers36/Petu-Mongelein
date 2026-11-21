@@ -221,8 +221,11 @@ function bossStage(cb){
       ()=>{B.en=B.en.filter(e=>e.t!=='ruperto'||!e.dead).concat([ne]);for(const e of B.en)if(e.t==='guardia'){e.dead=true;e.fadeT=20}B.en=B.en.filter(e=>!e.dead||e.fadeT>0);cb()})}
   const fb=B.en.find(e=>ET[e.t].boss&&e.dead&&e.t==='ruperto2'&&!e.taken);
   if(fb){fb.taken=1;fb.dead=false;fb.hp=0;fb.sink=1;
+    // hold the text while Ñuke Mapu works: A does nothing for 2.5 s
+    const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
+    setTimeout(()=>hold(2500),0);
     return say([Object.assign(L('','Mapu nengümi...','La tierra tiembla...'),{fx:()=>{B.shake=14;sfx('cast')}}),
-      Object.assign(L('','Ñuke Mapu Fotra Ruperto nüfi. Fotra mapu mew wiñotuy.','Ñuke Mapu toma a Fotra Ruperto. El fango vuelve a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl')}}),
+      Object.assign(L('','Ñuke Mapu Fotra Ruperto nüfi. Fotra mapu mew wiñotuy.','Ñuke Mapu toma a Fotra Ruperto. El fango vuelve a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),
       L('','Rayen mew choyüy. Lafken lifngey.','Brotan flores. El mar queda limpio.')],()=>{fb.dead=true;fb.fadeT=1;victory()})}
   if(!aliveE().length)return victory();
   cb();

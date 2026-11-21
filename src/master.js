@@ -39,7 +39,7 @@ function mMenu(){
   const en=false;
   if(mode==='battle'){
     return choose({m:'Maestro'},[{m:en?'Win this battle':'Ganar esta pelea',v:'win'},{m:en?'Back':'Volver',v:'x'}],v=>{
-      if(v==='win'&&B){B.en.forEach(e=>{e.hp=0;e.dead=true});victory()}else battleMenu()},true);
+      if(v==='win'&&B){B.en.forEach(e=>{e.hp=0;if(!ET[e.t].boss){e.dead=true;e.fadeT=20}});const r1=B.en.find(e=>e.t==='ruperto'&&!e.dead);if(r1){r1.dead=true;r1.fadeT=20}bossStage(()=>{B.en.forEach(e=>{e.hp=0;e.dead=true;e.fadeT=20});bossStage(victory)})}else battleMenu()},true);
   }
   if(mode!=='map')return;
   choose({m:'Maestro'},[
