@@ -46,14 +46,14 @@ const lead=()=>MEMBERS[S.party[0]].name;
    Every member also has the shared word "Liftunge!". A role word works twice as well
    on the kind of enemy it is meant for (human / machine / dirt) and weakly elsewhere. */
 const WORDS={
-  liftu:{m:'Liftun',say:['Liftunge!','Liftumu!','Liftumün!'],es:'limpiar: limpia a cualquier enemigo',kind:null},
-  winotu:{m:'Wiñotun',say:['Wiñotunge!','Wiñotumu!','Wiñotumün!'],es:'volver: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
-  nukuf:{m:'Ñüküfkülen',say:['Ñüküfkülenge!','Ñüküfkülemu!','Ñüküfkülemün!'],es:'quedarse quieto: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
-  monge:{m:'Mongen',say:['Mongenge!','Mongemu!','Mongemün!'],es:'vivir: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
-  kim:{m:'Kimün',say:['Kimnge!','Kimmu!','Kimmün!'],es:'entender: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
-  allkutu:{m:'Allkütun',say:['Allkütunge!','Allkütumu!','Allkütumün!'],es:'escuchar: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
-  trawu:{m:'Trawün',say:['Trawünge!','Trawümu!','Trawümün!'],es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
-const nIdx=n=>n<=1?0:n===2?1:2;   // 2s -nge / 2d -mu / 2p -mün, by how many are addressed
+  liftu:{m:'Liftun',say:['Liftungeaymi!','Liftungeaymu!','Liftungeaymün!'],es:'limpiar: limpia a cualquier enemigo',kind:null},
+  winotu:{m:'Wiñotun',say:['Wiñotuaymi!','Wiñotuaymu!','Wiñotuaymün!'],es:'volver: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
+  nukuf:{m:'Ñüküfkülen',say:['Ñüküfküleaymi!','Ñüküfküleaymu!','Ñüküfküleaymün!'],es:'quedarse quieto: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
+  monge:{m:'Mongen',say:['Mongeaymi!','Mongeaymu!','Mongeaymün!'],es:'vivir: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
+  kim:{m:'Kimün',say:['Kimaymi!','Kimaymu!','Kimaymün!'],es:'entender: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
+  allkutu:{m:'Allkütun',say:['Allkütuaymi!','Allkütuaymu!','Allkütuaymün!'],es:'escuchar: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
+  trawu:{m:'Trawün',say:['Trawüaymi!','Trawüaymu!','Trawüaymün!'],es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
+const nIdx=n=>n<=1?0:n===2?1:2;   // what is said to the enemy: future 2s/2d/2p (-a-ymi/-ymu/-ymün), passive -nge- for liftun
 const WORDGL={human:'persona',machine:'máquina',dirt:'fango'};
 function memberWords(id){return['liftu',MEMBERS[id].word]}
 const enemyKind=T=>T.human?'human':T.machine?'machine':T.dirt?'dirt':null;
