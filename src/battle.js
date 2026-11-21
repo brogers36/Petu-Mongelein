@@ -85,7 +85,8 @@ function cleanse(e,d,fx){
 function doWord(ids,w,tgt){
   S.sp=Math.min(SPMAX,(S.sp||0)+1);B.queue=B.queue.filter(x=>!ids.includes(x));
   const n=ids.length,W=WORDS[w],names=ids.map(mName).join(n===2?' engu ':', '),fx=[];
-  const head=L(names,n>1?'Kom: '+W.say:W.say,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8};
+  const nt=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead).length,shout=W.say[nIdx(nt)];
+  const head=L(names,n>1?'Kom: '+shout:shout,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8};
   const targets=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead);
   if(!targets.length)return say([head,L('','Ngewelay.','Ya no está.')],nextActor);
   let spiced=0;for(const x of ids)if(B.spice&&B.spice[x]){spiced=1;delete B.spice[x]}
