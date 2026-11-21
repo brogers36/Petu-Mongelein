@@ -467,15 +467,14 @@ function renderBattle(){
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
     ell(c,cx,base,sz/2.6,3,'rgba(0,0,0,.32)');
-    if(e.sink){ // Ñuke Mapu takes the boss: the ground opens, roots rise and pull him down, flowers grow where he stood
-      const st=Math.min(e.sink++,160),f=st/160,sinkY=Math.round(f*f*(cvs.height+10)),w=cvs.width;
-      ell(c,cx,base+2,sz/2.2+f*10,5+f*4,'#1a1008');ell(c,cx,base+1,sz/2.4+f*8,3+f*3,'#2e1c0e');
-      c.save();c.beginPath();c.rect(cx-w,0,w*2,base+2);c.clip();c.drawImage(cvs,cx-Math.floor(w/2),y+sinkY+Math.round(Math.sin(frame)*(f>.2?1:0)));c.restore();
-      for(let k=0;k<9;k++){const rx=cx-w/2+k*w/8,h=Math.min(cvs.height,st*1.4+k*7),sw=Math.sin(frame/9+k)*2;
-        c.strokeStyle=k%2?'#3a6a2a':'#2a4e1e';c.lineWidth=2;c.beginPath();c.moveTo(rx,base+2);c.quadraticCurveTo(rx+sw*2,base-h/2,rx+sw,base-h+Math.min(h,sinkY));c.stroke()}
-      if(f>.6){for(let k=0;k<7;k++){const fx2=cx-w/2+k*w/6+Math.round(Math.sin(k*7)*3),fy=base-((st-96)%40<20?1:0)-rnd(0);const col=['#ff6a8a','#ffd040','#ffffff','#c080ff'][k%4];
-        R(c,fx2-1,fy-4,3,3,col);R(c,fx2,fy-5,1,1,'#fff8c0');R(c,fx2,fy-1,1,3,'#3a8a2a')}}
-      if(frame%6===0&&f<.9)spark(cx+rnd(w)-w/2,base,'#9ad070',2);
+    if(e.sink){ // Ñuke Mapu: the ground opens under this enemy, roots wrap him and pull him down
+      const st=Math.min(e.sink++,160),f=st/160,w=cvs.width,sinkY=Math.round(Math.max(0,f-.25)/.75*(cvs.height+8));
+      ell(c,cx,base+2,sz/2.2+f*8,4+f*3,'#1a1008');ell(c,cx,base+1,sz/2.4+f*6,3+f*2,'#2e1c0e');
+      c.save();c.beginPath();c.rect(cx-w,0,w*2,base+2);c.clip();c.drawImage(cvs,cx-Math.floor(w/2)+(f<.3?Math.round(Math.sin(frame*1.3)*2):0),y+sinkY);c.restore();
+      const nR=Math.max(5,Math.round(w/7));
+      for(let k=0;k<nR;k++){const rx=cx-w/2+2+k*(w-4)/(nR-1),h=Math.min(cvs.height*.95,st*1.6+k*5),sw=Math.sin(frame/9+k)*2;
+        c.strokeStyle=k%2?'#3a6a2a':'#2a4e1e';c.lineWidth=k%3?2:3;c.beginPath();c.moveTo(rx,base+2);c.quadraticCurveTo(rx+sw*3+(k%2?-6:6),base-h/2+sinkY/2,cx+(rx-cx)*.5,base-h+sinkY);c.stroke()}
+      if(frame%5===0&&f<.95)spark(cx+rnd(w)-w/2,base,'#9ad070',2);
       return}
     if(e.dead){e.fadeT--;c.globalAlpha=Math.max(0,e.fadeT/20)}
     if(e.hit>0&&e.hit--%4<2)c.globalAlpha=.25;
@@ -522,6 +521,12 @@ function renderBattle(){
     const sy=8+S.party.length*rowH;for(let k=0;k<SPMAX;k++)R(c,px+6+k*11,sy,9,4,k<(S.sp||0)?'#f8d848':'#3a3448');
     if(B.buff>0)OV.push(()=>txt('↑'+B.buff,px+pw-4,sy+12,'#ffe27a',9,'right'));
     if(B.charge)OV.push(()=>txt('-a- ⏳',px+4,sy+12,'#a0e0ff',9))}
+  {const sk=Math.max(0,...B.en.map(e=>e.sink||0));
+   if(sk>110){const f=Math.min(1,(sk-110)/50),cx0=Math.round(B.en.filter(e=>e.sink).reduce((a,e)=>a+(e.px||84),0)/Math.max(1,B.en.filter(e=>e.sink).length)),W=Math.round(70+40*f),H=Math.round(22*f);
+     ell(c,cx0,base+2,W,8,'#2a4a1e');ell(c,cx0,base-H*.3,W*.92,H+6,'#3a7a2a');ell(c,cx0,base-H*.5,W*.8,H,'#4a9a34');ell(c,cx0-W*.25,base-H*.7,W*.35,H*.45,'#5ab040');
+     for(let k=0;k<Math.round(14*f);k++){const a=k*2.4,fx2=Math.round(cx0+Math.cos(a)*W*.7*((k%5)/5+.3)),fy=Math.round(base-H*.4-Math.abs(Math.sin(a))*H*.7),col=['#ff6a8a','#ffd040','#ffffff','#c080ff','#ff9a40'][k%5];
+       R(c,fx2,fy,1,3,'#2a6a1e');R(c,fx2-1,fy-3,3,3,col);R(c,fx2,fy-2,1,1,'#fff8c0')}
+     for(let k=0;k<Math.round(10*f);k++){const gx=Math.round(cx0-W*.8+k*W*.16),gy=base-2-Math.round(Math.abs(Math.sin(k*1.7))*H*.6);R(c,gx,gy-3,1,3,'#6ac050')}}}
   B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,20,'center'))}
   if(B.flash>0){c.fillStyle='rgba(255,255,255,'+(B.flash/16)+')';c.fillRect(0,0,LW,LH);B.flash--}
   if(B.red>0){c.fillStyle='rgba(255,0,0,'+(B.red/30)+')';c.fillRect(0,0,LW,LH);B.red--}

@@ -198,7 +198,7 @@ function enemyPhase(){
       if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+12);ls.push(Object.assign(L(e.label,'Jajaja! Ngülliw, ngülliw, ngülliw! Rakian...','¡Jajaja! ¡Plata, plata, plata! Voy a contar... (se distrae contando billetes y recupera 12)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#4ad070',12)}}));continue}
       if(Math.random()<.25){ls.push(L(e.label,'Rüf weda ngeymün! Tañi cigarro ñamüy!','¡Son unos malvados! ¡Se me cayó el puro! (pierde el turno)'));continue}
       hit(e,1,'wirarfi');continue}
-    if(e.t==='ruperto2'){
+    if(false){
       if(B.turn%3===0&&aliveE().length<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.7)-def(x));m.hp=Math.max(0,m.hp-d)}
         ls.push(Object.assign(L('','Fotra Ruperto kom fotrantükufi!','¡Una ola de fango negro cae sobre todos!'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
@@ -213,20 +213,16 @@ function enemyPhase(){
 }
 /* bosses with a second form */
 function bossStage(cb){
-  const b=B.en.find(e=>e.t==='ruperto'&&e.dead&&!e.staged);
-  if(b){b.staged=1;const ne=mkEnemy('ruperto2');ne.label='Fotra Ruperto';
-    return say([L('Don Ruperto Lodo','Jajaja... jaja... ja. Afi, pimün? Ngelay!','Jajaja... jaja... ja. ¿Creen que se acabó? ¡No!'),
-      L('Don Ruperto Lodo','Iñche ñi fotra, iñche ñi lafken, iñche ñi newen! Iñche ta fotra ngen!','¡Mi fango, mi mar, mi poder! ¡Yo soy el fango!'),
-      Object.assign(L('','Don Ruperto fotra ngey!','Don Ruperto se deshace en el lodo de la salmonera... y el lodo se levanta, enorme: Fotra Ruperto.'),{fx:()=>{sfx('lvl');B.flash=16;B.shake=12}})],
-      ()=>{B.en=B.en.filter(e=>e.t!=='ruperto'||!e.dead).concat([ne]);for(const e of B.en)if(e.t==='guardia'){e.dead=true;e.fadeT=20}B.en=B.en.filter(e=>!e.dead||e.fadeT>0);cb()})}
-  const fb=B.en.find(e=>ET[e.t].boss&&e.dead&&e.t==='ruperto2'&&!e.taken);
-  if(fb){fb.taken=1;fb.dead=false;fb.hp=0;fb.sink=1;
-    // hold the text while Ñuke Mapu works: A does nothing for 2.5 s
+  // Ñuke Mapu takes a cleansed boss together with whatever minions are still with him
+  const fb=B.en.find(e=>ET[e.t].boss&&e.dead&&!e.taken);
+  if(fb){const grp=[fb].concat(B.en.filter(e=>e!==fb&&!e.dead));
+    for(const e of grp){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
-    setTimeout(()=>hold(2500),0);
-    return say([Object.assign(L('','Mapu nengümi...','La tierra tiembla...'),{fx:()=>{B.shake=14;sfx('cast')}}),
-      Object.assign(L('','Ñuke Mapu Fotra Ruperto nüfi. Fotra mapu mew wiñotuy.','Ñuke Mapu toma a Fotra Ruperto. El fango vuelve a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),
-      L('','Rayen mew choyüy. Lafken lifngey.','Brotan flores. El mar queda limpio.')],()=>{fb.dead=true;fb.fadeT=1;victory()})}
+    setTimeout(()=>hold(3200),0);
+    const who=grp.length>1?fb.label+' ka ñi pu '+(ET[grp[1].t].human?'guardia':'makina'):fb.label;
+    return say([Object.assign(L('','Mapu nengümi... folil tripay!','La tierra tiembla... ¡salen raíces!'),{fx:()=>{B.shake=14;sfx('cast')}}),
+      Object.assign(L('','Ñuke Mapu '+who+' nüfi. Mapu mew wiñotuyngün.','Ñuke Mapu toma a '+(grp.length>1?fb.label+' y a los suyos':fb.label)+'. Vuelven a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),
+      L('','Lif wingkul choyüy: kachu, rayen.','Donde estaban, crece un montículo limpio: pasto y flores.')],()=>{for(const e of grp){e.dead=true;e.fadeT=1}victory()})}
   if(!aliveE().length)return victory();
   cb();
 }

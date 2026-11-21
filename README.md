@@ -22,7 +22,7 @@ Controls: arrows / WASD to move; Z, Space or Enter for A; X, Escape or Backspace
 
 ## How encounters work
 
-Nobody fights. Each enemy carries contamination; the party cleanses it with words of power (newen dungu) that the lonko gives them according to their role, and balance returns. A cleansed person goes back to their own people, a machine falls silent, sludge returns to the earth. Bosses, once cleansed, are taken by Ñuke Mapu (the ground opens, roots pull them down, flowers grow where they stood).
+Nobody fights. Each enemy carries contamination; the party cleanses it with words of power (newen dungu) that the lonko gives them according to their role, and balance returns. A cleansed person goes back to their own people, a machine falls silent, sludge returns to the earth. When a boss is cleansed, Ñuke Mapu takes him and whatever minions are still with him: roots wrap them and pull them into the earth, and a clean knoll of grass and flowers grows where they stood.
 
 Turn menu: `Liftunge! · <role word> · Trawün · Weupin (bosses) · <ability> · Chemkün · Lef · ?`
 

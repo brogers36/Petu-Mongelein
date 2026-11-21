@@ -70,7 +70,7 @@ const ET={
   fotra:{name:'kurü fotra',hp:18,atk:5,xp:6,gold:[3,6],bs:40,dirt:1},
   pichifotra:{name:'pichi fotra',hp:9,atk:3,xp:3,gold:[1,3],bs:30,dirt:1},
   kamion:{name:'kamion',hp:34,atk:7,xp:14,gold:[8,12],bs:56,machine:1,armor:1,mini:1},
-  ruperto:{name:'Don Ruperto Lodo',hp:150,atk:9,xp:80,gold:[80,80],boss:1,bs:64,human:1,shield:3},
+  ruperto:{name:'Don Ruperto Lodo',hp:190,atk:9,xp:80,gold:[80,80],boss:1,bs:64,human:1,shield:3},
   ruperto2:{name:'Fotra Ruperto',hp:130,atk:10,xp:0,gold:[0,0],boss:1,bs:104,dirt:1}};
 
 /* ---------- items, objects, companions ---------- */

@@ -9,7 +9,7 @@ const MCHK=[
   {m:'Lafkenche · camino',es:'Kallfüray y Nawel en el camino de la costa',lvl:2,at:['rupu',1,7],set:['chuchu','trawun']},
   {m:'Lafkenche · Rayen',es:'Frente a los guardias que tienen a Rayen',lvl:3,at:['rupu',24,7],set:['chuchu','trawun']},
   {m:'Lafkenche · orilla',es:'Los tres en la orilla de las jaulas',lvl:4,at:['lafken',1,9],set:['chuchu','trawun','rayen','kamion1']},
-  {m:'Lafkenche · jefe',es:'Frente a Don Ruperto Lodo (weupin, dos formas)',lvl:5,at:['salmonera',21,5],set:['chuchu','trawun','rayen','kamion1','trari','trutruka']},
+  {m:'Lafkenche · jefe',es:'Frente a Don Ruperto Lodo (weupin, Ñuke Mapu)',lvl:5,at:['salmonera',21,5],set:['chuchu','trawun','rayen','kamion1','trari','trutruka']},
   {m:'Lafkenche · completa',es:'El mar recuperado',lvl:6,at:['lafken',16,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']}];
 const MSET={
   chuchu:s=>{s.flags.chuchu1=1;s.obj.push('pifillka');s.pets.push('pudu')},
@@ -39,7 +39,7 @@ function mMenu(){
   const en=false;
   if(mode==='battle'){
     return choose({m:'Maestro'},[{m:en?'Win this battle':'Ganar esta pelea',v:'win'},{m:en?'Back':'Volver',v:'x'}],v=>{
-      if(v==='win'&&B){B.en.forEach(e=>{e.hp=0;if(!ET[e.t].boss){e.dead=true;e.fadeT=20}});const r1=B.en.find(e=>e.t==='ruperto'&&!e.dead);if(r1){r1.dead=true;r1.fadeT=20}bossStage(()=>{B.en.forEach(e=>{e.hp=0;e.dead=true;e.fadeT=20});bossStage(victory)})}else battleMenu()},true);
+      if(v==='win'&&B){B.en.forEach(e=>{e.hp=0;if(!ET[e.t].boss){e.dead=true;e.fadeT=20}});const r1=B.en.find(e=>ET[e.t].boss&&!e.dead);if(r1){r1.dead=true;r1.fadeT=20}bossStage(victory)}else battleMenu()},true);
   }
   if(mode!=='map')return;
   choose({m:'Maestro'},[
