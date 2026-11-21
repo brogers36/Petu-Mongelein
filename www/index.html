@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='8cdeb2b-202611202235';
+window.KEWUN_BUILD='32c1477-202611210913';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -223,11 +223,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'E2 E3 E2 E3 E2 E3 E2 E3 | D2 D3 D2 D3 D2 D3 D2 D3 | C2 C3 C2 C3 C2 C3 C2 C3 | A2 A3 A2 A3 A2 A3 A2 A3 | C2 C3 C2 C3 C2 C3 C2 C3 | D2 D3 D2 D3 D2 D3 D2 D3 | E2 E3 E2 E3 E2 E3 E2 E3 | B2 B3 B2 B3 B2 B3 B2 B3'},
   {w:'square',v:.04,t:'B4 . B4 . B4 . B4 . | A4 . A4 . A4 . A4 . | G4 . G4 . G4 . G4 . | E4 . E4 . E4 . E4 .'},
   {d:1,v:.55,t:'k h s h k k s h'}]}),
- boss:mkSong({bpm:160,loop:1,ch:[
-  {w:'square',v:.12,t:'D5 - F5 - A5 - G#5 - | A5 - - - D5 - - - | C5 - E5 - G5 - F5 - | E5 - - - A4 - - - | Bb4 - D5 - F5 - E5 - | F5 - G5 - A5 - - - | D6 - C6 - A5 - F5 - | E5 - - - A5 - - -'},
-  {w:'sawtooth',v:.07,t:'D2 D2 D3 D2 D2 D3 D2 D3 | D2 D2 D3 D2 D2 D3 D2 D3 | C2 C2 C3 C2 C2 C3 C2 C3 | A1 A1 A2 A1 A1 A2 A1 A2 | Bb1 Bb1 Bb2 Bb1 Bb1 Bb2 Bb1 Bb2 | F2 F2 F3 F2 F2 F3 F2 F3 | D2 D2 D3 D2 D2 D3 D2 D3 | A1 A1 A2 A1 A1 A2 C#3 E3'},
-  {w:'triangle',v:.45,t:'D3 - - - D3 - - - | D3 - - - D3 - - - | C3 - - - C3 - - - | A2 - - - A2 - - - | Bb2 - - - Bb2 - - - | F2 - - - F2 - - - | D3 - - - D3 - - - | A2 - - - A2 - - -'},
-  {d:1,v:.6,t:'k k s h k k s s'}]}),
+ boss:mkSong({bpm:184,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | G2 - - - - - - - G2 - - - G2 G2 A#2 G2 | D3 - - - - - - - D3 - - - D3 D3 - - | E2 . E2 . E2 . E2 . E2 E2 . E2 E2 . F2 E2 | E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | E2 - - - - - - - E2 - - - E2 E2 F2 E2 | F2 - - - - - - - F2 - - - F2 F2 - - | A2 . A2 . A2 . A2 . A2 A2 . A2 A2 . D3 A2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | D3 - - - - - - - D3 - - - D3 D3 F3 D3 | A3 - - - - - - - A3 - - - A3 A3 - - | B2 . B2 . B2 . B2 . B2 B2 . B2 B2 . C3 B2 | B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | B2 - - - - - - - B2 - - - B2 B2 C3 B2 | C3 - - - - - - - C3 - - - C3 C3 - - | E3 . E3 . E3 . E3 . E3 E3 . E3 E3 . A3 E3 |'},
+  {w:'square',v:.07,t:'E5 - - - B5 - B5 - D6 - E5 - G5 - E5 - | G5 - - - A5 - - - A5 - - - A#5 - A5 - | D6 - - - G5 - F5 - D6 - G5 - E5 - A#5 - | E5 - B5 - B5 - - - E5 - - - B5 - - - | E5 - - - G5 - - - - - A#5 - B5 - F5 - | E5 - - - - - B5 - - - A5 - - - G5 - | F5 - A5 - F5 - - - D6 - G5 - A5 - A#5 - | A5 - - - - - F5 - A5 - G5 - A#5 - - - |'},
+  {w:'triangle',v:.6,t:'E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | G1 - - - - - - - G1 - - - G1 G1 G1 G1 | D2 - - - - - - - D2 - - - D2 D2 - - | E1 . E1 . E1 . E1 . E1 E1 . E1 E1 . E1 E1 | E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | E1 - - - - - - - E1 - - - E1 E1 E1 E1 | F1 - - - - - - - F1 - - - F1 F1 - - | A1 . A1 . A1 . A1 . A1 A1 . A1 A1 . A1 A1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  ngen:mkSong({bpm:72,loop:1,ch:[
   {w:'triangle',v:.55,t:'C5 - - - F5 - - - | A5 - G5 - F5 - - - | D5 - - - F5 - - - | E5 - - - C5 - - - | C5 - - - F5 - A5 - | C6 - - - A5 - - - | G5 - F5 - D5 - E5 - | F5 - - - - - - -'},
   {w:'square',v:.045,t:'F4 A4 C5 A4 F4 A4 C5 A4 | F4 A4 C5 A4 F4 A4 C5 A4 | D4 F4 Bb4 F4 D4 F4 Bb4 F4 | E4 G4 C5 G4 E4 G4 C5 G4'},
@@ -262,11 +263,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'A2 A3 A2 A2 A3 A2 | G2 G3 G2 G2 G3 G2 | F2 F3 F2 F2 F3 F2 | E2 E3 E2 E2 E3 E2'},
   {w:'square',v:.04,t:'A4 C5 E5 A4 C5 E5 | G4 B4 D5 G4 B4 D5 | F4 A4 C5 F4 A4 C5 | E4 G#4 B4 E4 G#4 B4'},
   {d:1,v:.55,t:'k . h k s h | k . h k s s'}]}),
- nagBoss:mkSong({bpm:138,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'E5 - F5 - E5 - D5 - | E5 - - - B4 - - - | E5 - F5 - G5 - F5 - | E5 - D5 - C5 - B4 - | C5 - D5 - E5 - F5 - | G5 - F5 - E5 - D5 - | F5 - - - E5 - - - | E5 - - - - - - -'},
-  {w:'triangle',v:.55,t:'E2 E2 E3 E2 F2 F2 F3 F2 | E2 E2 E3 E2 D2 D2 D3 D2 | C2 C2 C3 C2 D2 D2 D3 D2 | E2 E2 E3 E2 F2 E2 D2 E2'},
-  {w:'square',v:.05,t:'E4 . . G4 . . B4 . | F4 . . A4 . . C5 .'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s s'}]}),
+ nagBoss:mkSong({bpm:176,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'G2 G2 - - G2 G2 - - G2 G2 G2 G2 G2 - - - | G2 . G2 . G2 . G2 . G2 G2 . G2 G2 . C#3 G2 | G2 G2 - - G2 G2 - - G2 G2 G2 G2 G2 - - - | G#2 G#2 - - G#2 G#2 - - G#2 G#2 G#2 G#2 G#2 - F3 G#2 | G#2 G#2 - - G#2 G#2 - - G#2 G#2 G#2 G#2 G#2 - - - | G#2 - - - - - - - G#2 - - - G#2 G#2 F3 G#2 | C3 - - - - - - - C3 - - - C3 C3 - - | G2 . G2 . G2 . G2 . G2 G2 . G2 G2 . F3 G2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'D3 D3 - - D3 D3 - - D3 D3 D3 D3 D3 - - - | D3 . D3 . D3 . D3 . D3 D3 . D3 D3 . G#3 D3 | D3 D3 - - D3 D3 - - D3 D3 D3 D3 D3 - - - | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - C4 D#3 | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - - - | D#3 - - - - - - - D#3 - - - D#3 D#3 C4 D#3 | G3 - - - - - - - G3 - - - G3 G3 - - | D3 . D3 . D3 . D3 . D3 D3 . D3 D3 . C4 D3 |'},
+  {w:'square',v:.07,t:'G5 - - - G5 - - - A#5 - A#5 - C6 - C#6 - | G5 - - - G#5 - G#5 - A#5 - C#6 - C#6 - C#6 - | G5 - - - C6 - - - D6 - - - F6 - C#6 - | G#5 - F6 - C6 - F6 - C6 - - - C6 - - - | G#5 - F6 - C6 - C#6 - C6 - A#5 - - - - - | G#5 - F6 - C#6 - C6 - C#6 - G5 - G5 - D7 - | C6 - G5 - A#6 - G5 - - - A#5 - G6 - - - | G5 - G#5 - G#5 - C#7 - - - G6 - - - D7 - |'},
+  {w:'triangle',v:.6,t:'G1 G1 - - G1 G1 - - G1 G1 G1 G1 G1 - - - | G1 . G1 . G1 . G1 . G1 G1 . G1 G1 . G1 G1 | G1 G1 - - G1 G1 - - G1 G1 G1 G1 G1 - - - | G#1 G#1 - - G#1 G#1 - - G#1 G#1 G#1 G#1 G#1 - G#1 G#1 | G#1 G#1 - - G#1 G#1 - - G#1 G#1 G#1 G#1 G#1 - - - | G#1 - - - - - - - G#1 - - - G#1 G#1 G#1 G#1 | C2 - - - - - - - C2 - - - C2 C2 - - | G1 . G1 . G1 . G1 . G1 G1 . G1 G1 . G1 G1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  nagNgen:mkSong({bpm:88,loop:1,ch:[
   {w:'triangle',v:.5,t:'G5 - D5 - B4 - D5 - | E5 - - - D5 - - - | C5 - E5 - G5 - E5 - | D5 - - - - - - - | G5 - A5 - B5 - G5 - | A5 - - - F#5 - D5 - | E5 - F#5 - G5 - A5 - | G5 - - - - - - -'},
   {w:'square',v:.05,t:'B3 D4 G4 D4 B3 D4 G4 D4 | C4 E4 G4 E4 C4 E4 G4 E4 | A3 C4 E4 C4 A3 C4 E4 C4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4'},
@@ -302,11 +304,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'D2 D3 D2 D3 D2 D3 D2 D3 | C2 C3 C2 C3 C2 C3 C2 C3 | Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 | C2 C3 C2 C3 A1 A2 A1 A2'},
   {w:'square',v:.04,t:'F4 A4 D5 A4 F4 A4 D5 A4 | E4 G4 C5 G4 E4 G4 C5 G4 | D4 F4 Bb4 F4 D4 F4 Bb4 F4 | E4 G4 C5 G4 C#4 E4 A4 E4'},
   {d:1,v:.55,t:'k h s h k h s s'}]}),
- pewBoss:mkSong({bpm:150,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'C5 - Db5 - C5 - G4 - | Ab4 - G4 - F4 - G4 - | C5 - Db5 - Eb5 - F5 - | G5 - - - F5 - Eb5 - | Db5 - - - C5 - Bb4 - | C5 - - - G4 - - - | Ab4 - Bb4 - C5 - Db5 - | C5 - - - - - - -'},
-  {w:'triangle',v:.55,t:'C2 C2 C3 C2 C2 C2 C3 C2 | Ab1 Ab1 Ab2 Ab1 Ab1 Ab1 Ab2 Ab1 | Bb1 Bb1 Bb2 Bb1 Bb1 Bb1 Bb2 Bb1 | C2 C2 C3 C2 Db2 Db2 Db3 Db2'},
-  {w:'square',v:.05,t:'C4 . . Eb4 . . G4 . | Db4 . . F4 . . Ab4 .'},
-  {d:1,v:.55,t:'k k s h k k s s | k h s h k k s k'}]}),
+ pewBoss:mkSong({bpm:192,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'D2 D2 D2 - D2 D2 D2 - D2 D2 D2 - D2 D2 D2 - | F2 F2 F2 - F2 F2 F2 - F2 F2 F2 - F2 F2 G#2 F2 | C3 . C3 . C3 . C3 . C3 C3 . C3 C3 . C3 C3 | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - D#2 C3 | F2 - - - - - - - F2 - - - F2 F2 - - | G2 - - - - - - - G2 - - - G2 G2 G#2 G2 | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - - - | G#2 G#2 - - G#2 G#2 - - G#2 G#2 G#2 G#2 G#2 - C3 G#2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - | C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - C3 C3 D#3 C3 | G3 . G3 . G3 . G3 . G3 G3 . G3 G3 . G3 G3 | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - A#2 G3 | C3 - - - - - - - C3 - - - C3 C3 - - | D3 - - - - - - - D3 - - - D3 D3 D#3 D3 | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - - - | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - G3 D#3 |'},
+  {w:'square',v:.07,t:'D5 - - - G#5 - D5 - A5 - - - D#5 - - - | F5 - C6 - D5 - - - F5 - A5 - G5 - - - | C6 - C6 - G#5 - D#5 - F5 - D#5 - G5 - A5 - | C6 - - - C6 - G#5 - C6 - F5 - G#5 - - - | F5 - - - - - - - D#5 - G#5 - A5 - G#6 - | G5 - - - C7 - - - G5 - - - G#5 - G#5 - | C6 - - - D5 - G#5 - - - - - F6 - C6 - | G#5 - G5 - C6 - G#5 - - - A5 - F5 - F5 - |'},
+  {w:'triangle',v:.6,t:'D1 D1 D1 - D1 D1 D1 - D1 D1 D1 - D1 D1 D1 - | F1 F1 F1 - F1 F1 F1 - F1 F1 F1 - F1 F1 F1 F1 | C2 . C2 . C2 . C2 . C2 C2 . C2 C2 . C2 C2 | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - C2 C2 | F1 - - - - - - - F1 - - - F1 F1 - - | G1 - - - - - - - G1 - - - G1 G1 G1 G1 | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - - - | G#1 G#1 - - G#1 G#1 - - G#1 G#1 G#1 G#1 G#1 - G#1 G#1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  pewNgen:mkSong({bpm:84,loop:1,ch:[
   {w:'triangle',v:.5,t:'A5 - F#5 - D5 - E5 - | F#5 - - - E5 - - - | D5 - E5 - F#5 - A5 - | B5 - - - - - - - | A5 - B5 - A5 - F#5 - | E5 - - - D5 - E5 - | F#5 - E5 - D5 - B4 - | D5 - - - - - - -'},
   {w:'square',v:.05,t:'F#4 A4 D5 A4 F#4 A4 D5 A4 | E4 A4 C#5 A4 E4 A4 C#5 A4 | D4 G4 B4 G4 D4 G4 B4 G4 | E4 A4 C#5 A4 F#4 A4 D5 A4'},
@@ -342,11 +345,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'B2 B3 B2 B2 B3 B2 | A2 A3 A2 A2 A3 A2 | G2 G3 G2 G2 G3 G2 | F#2 F#3 F#2 F#2 F#3 F#2'},
   {w:'square',v:.04,t:'B4 D5 F#5 B4 D5 F#5 | A4 C#5 E5 A4 C#5 E5 | G4 B4 D5 G4 B4 D5 | F#4 A#4 C#5 F#4 A#4 C#5'},
   {d:1,v:.55,t:'k . h k s h | k . h k s s'}]}),
- wilBoss:mkSong({bpm:144,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'B4 - D5 - F5 - Ab5 - | G5 - - - F5 - - - | E5 - G5 - Bb5 - Db6 - | C6 - - - B5 - - - | B4 - C5 - D5 - Eb5 - | F5 - - - Eb5 - D5 - | C5 - B4 - Ab4 - G4 - | B4 - - - - - - -'},
-  {w:'triangle',v:.55,t:'B1 B1 B2 B1 B1 B1 B2 B1 | G1 G1 G2 G1 G1 G1 G2 G1 | E1 E1 E2 E1 E1 E1 E2 E1 | F1 F1 F2 F1 F#1 F#1 F#2 F#1'},
-  {w:'square',v:.05,t:'D4 . . F4 . . Ab4 . | Db4 . . E4 . . G4 .'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s c'}]}),
+ wilBoss:mkSong({bpm:180,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - | C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - C3 C3 A#2 C3 | D3 - - - - - - - D3 - - - D3 D3 - - | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . A#2 A#2 | A2 A2 - - A2 A2 - - A2 A2 A2 A2 A2 - - - | D#3 . D#3 . D#3 . D#3 . D#3 D#3 . D#3 D#3 . D#3 D#3 | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - - - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - D#3 C3 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - | G3 G3 G3 - G3 G3 G3 - G3 G3 G3 - G3 G3 F3 G3 | A3 - - - - - - - A3 - - - A3 A3 - - | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . F3 F3 | E3 E3 - - E3 E3 - - E3 E3 E3 E3 E3 - - - | A#3 . A#3 . A#3 . A#3 . A#3 A#3 . A#3 A#3 . A#3 A#3 | A#3 A#3 - - A#3 A#3 - - A#3 A#3 A#3 A#3 A#3 - - - | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - A#3 G3 |'},
+  {w:'square',v:.07,t:'A5 - - - A5 - - - G6 - C6 - A#5 - C6 - | C6 - - - G6 - - - C6 - D#6 - C6 - - - | D6 - A#5 - D6 - G6 - G6 - - - G6 - C6 - | A#5 - - - C6 - - - D#6 - D6 - D#6 - D6 - | A5 - - - D6 - D#6 - - - E7 - A#5 - A#5 - | D#6 - D#7 - G7 - G6 - - - A#6 - C6 - - - | D#6 - - - - - C6 - E6 - - - G7 - D7 - | C6 - A5 - C6 - C6 - A#5 - A6 - - - A#5 - |'},
+  {w:'triangle',v:.6,t:'A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - | C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - C2 C2 C2 C2 | D2 - - - - - - - D2 - - - D2 D2 - - | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 | A1 A1 - - A1 A1 - - A1 A1 A1 A1 A1 - - - | D#2 . D#2 . D#2 . D#2 . D#2 D#2 . D#2 D#2 . D#2 D#2 | D#2 D#2 - - D#2 D#2 - - D#2 D#2 D#2 D#2 D#2 - - - | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - C2 C2 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  wilNgen:mkSong({bpm:92,loop:1,ch:[
   {w:'triangle',v:.5,t:'E5 - A5 - C#6 - B5 - | A5 - - - E5 - - - | F#5 - A5 - D6 - C#6 - | B5 - - - - - - - | E5 - A5 - C#6 - E6 - | D6 - - - C#6 - B5 - | A5 - B5 - C#6 - B5 - | A5 - - - - - - -'},
   {w:'square',v:.05,t:'C#4 E4 A4 E4 C#4 E4 A4 E4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4 | E4 G#4 B4 G#4 E4 G#4 B4 G#4 | C#4 E4 A4 E4 E4 G#4 B4 G#4'},
@@ -382,11 +386,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'D3 D4 D3 D3 D4 D3 | C3 C4 C3 C3 C4 C3 | A#2 A#3 A#2 A#2 A#3 A#2 | A2 A3 A2 A2 A3 A2'},
   {w:'square',v:.04,t:'D5 F5 A5 D5 F5 A5 | C5 E5 G5 C5 E5 G5 | A#4 D5 F5 A#4 D5 F5 | A4 C#5 E5 A4 C#5 E5'},
   {d:1,v:.55,t:'k . h k s h | k . h k s s'}]}),
- puelBoss:mkSong({bpm:148,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'D5 - F5 - G#5 - B5 - | A5 - - - G5 - - - | C5 - D#5 - F#5 - A5 - | G#5 - - - G5 - - - | D5 - D#5 - F5 - F#5 - | G#5 - - - G5 - F5 - | D#5 - D5 - B4 - A#4 - | D5 - - - - - - -'},
-  {w:'triangle',v:.55,t:'D2 D2 D3 D2 D2 D2 D3 D2 | A#1 A#1 A#2 A#1 A#1 A#1 A#2 A#1 | C2 C2 C3 C2 C2 C2 C3 C2 | A1 A1 A2 A1 G#1 G#1 G#2 G#1'},
-  {w:'square',v:.05,t:'F4 . . G#4 . . B4 . | D#4 . . F#4 . . A4 .'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s c'}]}),
+ puelBoss:mkSong({bpm:188,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'F2 F2 F2 - F2 F2 F2 - F2 F2 F2 - F2 F2 F2 - | D#3 - - - - - - - D#3 - - - D#3 D#3 F#2 D#3 | A#2 A#2 A#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - | F2 F2 - - F2 F2 - - F2 F2 F2 F2 F2 - F#2 F2 | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . A#2 A#2 | F2 - - - - - - - F2 - - - F2 F2 F#2 F2 | F2 - - - - - - - F2 - - - F2 F2 - - | F2 F2 - - F2 F2 - - F2 F2 F2 F2 F2 - D#3 F2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - | A#3 - - - - - - - A#3 - - - A#3 A#3 C#3 A#3 | F3 F3 F3 - F3 F3 F3 - F3 F3 F3 - F3 F3 F3 - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - C#3 C3 | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . F3 F3 | C3 - - - - - - - C3 - - - C3 C3 C#3 C3 | C3 - - - - - - - C3 - - - C3 C3 - - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - A#3 C3 |'},
+  {w:'square',v:.07,t:'F5 - F#5 - A#5 - D#6 - D#6 - D#6 - D#6 - B5 - | D#6 - F#5 - F5 - - - F5 - F#5 - F#5 - - - | A#5 - F#5 - B5 - - - C6 - C6 - F#5 - - - | F5 - G#5 - A#5 - F#5 - G#5 - G#5 - D#6 - - - | A#5 - G#5 - G#6 - F#6 - - - C6 - B5 - B5 - | F5 - - - D#7 - - - B5 - D#6 - D#6 - - - | F5 - G#5 - C6 - G#5 - - - C6 - - - F6 - | F5 - - - G#5 - F5 - D#6 - - - C6 - D#6 - |'},
+  {w:'triangle',v:.6,t:'F1 F1 F1 - F1 F1 F1 - F1 F1 F1 - F1 F1 F1 - | D#2 - - - - - - - D#2 - - - D#2 D#2 D#2 D#2 | A#1 A#1 A#1 - A#1 A#1 A#1 - A#1 A#1 A#1 - A#1 A#1 A#1 - | F1 F1 - - F1 F1 - - F1 F1 F1 F1 F1 - F1 F1 | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 | F1 - - - - - - - F1 - - - F1 F1 F1 F1 | F1 - - - - - - - F1 - - - F1 F1 - - | F1 F1 - - F1 F1 - - F1 F1 F1 F1 F1 - F1 F1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  puelNgen:mkSong({bpm:88,loop:1,ch:[
   {w:'triangle',v:.5,t:'D5 - G5 - B5 - A5 - | G5 - - - D5 - - - | E5 - G5 - C6 - B5 - | A5 - - - - - - - | D5 - G5 - B5 - D6 - | C6 - - - B5 - A5 - | G5 - A5 - B5 - A5 - | G5 - - - - - - -'},
   {w:'square',v:.05,t:'B3 D4 G4 D4 B3 D4 G4 D4 | C4 E4 G4 E4 C4 E4 G4 E4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4 | B3 D4 G4 D4 D4 F#4 A4 F#4'},
@@ -412,11 +417,12 @@ const SONGS={
   {w:'triangle',v:.52,t:'E2 E3 E2 E2 E3 E2 | A2 A3 A2 A2 A3 A2 | F#2 F#3 F#2 F#2 F#3 F#2 | B2 B3 B2 B2 B3 B2'},
   {w:'sine',v:.1,t:'E4 G4 B4 E4 G4 B4 | A3 C4 E4 A3 C4 E4 | F#3 A3 C#4 F#3 A3 C#4 | B3 D#4 F#4 B3 D#4 F#4'},
   {d:1,v:.5,t:'k . h k s h | k . h k s s'}]}),
- deepBoss:mkSong({bpm:140,loop:1,ch:[
-  {w:'sawtooth',v:.07,dist:1,t:'E2 E2 . E2 G2 . Bb2 Bb2 | A2 A2 . A2 E2 . A2 A2 | C2 C2 . C2 Eb2 . G2 G2 | B1 B1 . B1 D2 . F#2 F#2'},
-  {w:'triangle',v:.5,t:'E5 - - - D5 - Bb4 - | A4 - - - C5 - E5 - | G4 - Bb4 - Eb5 - D5 - | B4 - - - F#4 - - - | E5 - G5 - Bb5 - A5 - | G5 - - - E5 - - - | Eb5 - D5 - C5 - Bb4 - | B4 - - - - - - -'},
-  {w:'sine',v:.14,t:'E4 Bb4 E5 Bb4 E4 Bb4 E5 Bb4 | A3 E4 A4 E4 A3 E4 A4 E4'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s c'}]}),
+ deepBoss:mkSong({bpm:172,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - | C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - C2 C2 C#2 C2 | A#2 - - - - - - - A#2 - - - A#2 A#2 - - | C2 . C2 . C2 . C2 . C2 C2 . C2 C2 . F#2 C2 | C#2 C#2 C#2 - C#2 C#2 C#2 - C#2 C#2 C#2 - C#2 C#2 C#2 - | F#2 . F#2 . F#2 . F#2 . F#2 F#2 . F#2 F#2 . F#2 F#2 | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - - - | F2 . F2 . F2 . F2 . F2 F2 . F2 F2 . A#2 F2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - | G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - G2 G2 G#2 G2 | F3 - - - - - - - F3 - - - F3 F3 - - | G2 . G2 . G2 . G2 . G2 G2 . G2 G2 . C#3 G2 | G#2 G#2 G#2 - G#2 G#2 G#2 - G#2 G#2 G#2 - G#2 G#2 G#2 - | C#3 . C#3 . C#3 . C#3 . C#3 C#3 . C#3 C#3 . C#3 C#3 | G2 G2 - - G2 G2 - - G2 G2 G2 G2 G2 - - - | C3 . C3 . C3 . C3 . C3 C3 . C3 C3 . F3 C3 |'},
+  {w:'square',v:.07,t:'C5 - - - C#5 - - - G5 - - - D#5 - - - | C5 - - - A#5 - C5 - D#5 - - - A#5 - G5 - | A#5 - - - G5 - - - D#5 - C5 - F#5 - - - | C5 - - - D#5 - A#5 - C#5 - - - G5 - - - | C#5 - C5 - F5 - C5 - C#6 - D#5 - C#6 - A#5 - | F#5 - D#5 - F#5 - F6 - F6 - G5 - F6 - - - | C5 - F5 - - - - - F5 - - - - - G6 - | F5 - F#6 - D#6 - D#5 - F5 - F6 - F5 - - - |'},
+  {w:'triangle',v:.6,t:'C1 C1 C1 - C1 C1 C1 - C1 C1 C1 - C1 C1 C1 - | C1 C1 C1 - C1 C1 C1 - C1 C1 C1 - C1 C1 C1 C1 | A#1 - - - - - - - A#1 - - - A#1 A#1 - - | C1 . C1 . C1 . C1 . C1 C1 . C1 C1 . C1 C1 | C#1 C#1 C#1 - C#1 C#1 C#1 - C#1 C#1 C#1 - C#1 C#1 C#1 - | F#1 . F#1 . F#1 . F#1 . F#1 F#1 . F#1 F#1 . F#1 F#1 | C1 C1 - - C1 C1 - - C1 C1 C1 C1 C1 - - - | F1 . F1 . F1 . F1 . F1 F1 . F1 F1 . F1 F1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  ngoy:mkSong({bpm:138,loop:1,ch:[
   {w:'sawtooth',v:.085,dist:1,t:'E2 E2 . E2 G2 . E2 E2 | D2 D2 . D2 A2 . D2 D2 | C2 C2 . C2 G2 . C2 C2 | B1 B1 . B1 D2 . B1 B1 | E2 E2 . E2 G2 . E2 E2 | D2 D2 . D2 A2 . D2 D2 | C2 C2 . C2 G2 . C2 C2 | B1 B1 B1 B1 B2 B2 B2 B2'},
   {w:'sawtooth',v:.055,dist:1,t:'E4 - G4 - B4 - A4 G4 | D4 - F#4 - A4 - G4 F#4 | C4 - E4 - G4 - A4 B4 | B3 - D4 - F#4 - A4 B4 | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .'},
@@ -429,19 +435,18 @@ const SONGS={
   {w:'sawtooth',v:.075,dist:1,t:'. . . . . . | . . . . . . | . . . . . . | . . . . . . | E5 G5 B5 D6 B5 G5 | A5 C6 E6 G6 E6 C6 | D6 F6 A6 F6 D6 A5 | B5 D#6 F#6 A6 B6 D#7'},
   {w:'sawtooth',v:.05,dist:1,t:'E4 G4 B4 E4 G4 B4 | C4 E4 G4 C4 E4 G4 | E4 G4 B4 E4 G4 B4 | A3 C4 E4 B3 D#4 F#4'},
   {d:1,v:.6,t:'k k s k k k | k k s k k s | k k s k k k | k s k s k s'}]}),
- ngoyBoss:mkSong({bpm:150,loop:1,ch:[
-  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 . E2 Bb2 . E2 E2 | E2 E2 . E2 A2 . G2 G2 | C2 C2 . C2 F#2 . C2 C2 | B1 B1 . B1 Bb1 . B1 B1 | E2 E2 . E2 Bb2 . E2 E2 | E2 E2 . E2 A2 . G2 G2 | F2 F2 . F2 B2 . F2 F2 | B1 B1 B1 Bb1 B1 B1 Bb1 B1'},
-  {w:'sawtooth',v:.06,dist:1,t:'E5 - - Bb4 - - G4 - | A4 - - - G4 - F4 - | E4 - G4 - Bb4 - Db5 - | C5 - - B4 - - - - | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .'},
-  {w:'sawtooth',v:.075,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | E5 F5 E5 Bb4 E5 G5 F#5 G5 | A5 Bb5 A5 G5 F5 E5 Db5 C5 | B4 C5 Db5 D5 Eb5 E5 F5 F#5 | G5 F#5 F5 E5 Bb4 B4 E5 E5'},
-  {w:'square',v:.04,t:'E4 Bb4 E5 Bb4 E4 Bb4 E5 Bb4 | C4 G4 C5 G4 C4 G4 C5 G4'},
-  {d:1,v:.6,t:'k h s h k k s h | k h s h k s s c'}]}),
- ngoyFinal:mkSong({bpm:164,loop:1,ch:[
-  {w:'sawtooth',v:.085,dist:1,t:'E2 E2 . E2 C2 C2 . C2 | D2 D2 . D2 B1 B1 . B1 | A1 A1 . A1 C2 C2 . C2 | D2 D2 D2 D2 B1 B1 B1 B1 | E2 E2 . E2 C2 C2 . C2 | D2 D2 . D2 B1 B1 . B1 | A1 A1 . A1 C2 C2 . C2 | D2 D2 D2 D2 B1 B1 B1 B1 | E2 . . . E2 . . . | C2 . . . C2 . . . | A1 A1 . A1 B1 B1 . B1 | E2 E2 E2 E2 E2 E2 E2 E2'},
-  {w:'sawtooth',v:.06,dist:1,t:'B4 - E5 - G5 - F#5 E5 | D5 - - C5 B4 - - - | A4 - C5 - E5 - G5 F#5 | F#5 - - - B4 - - - | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | G5 - - - F#5 - - - | E5 - - - D5 - - - | C5 - B4 - A4 - B4 - | B4 - - - - - - -'},
-  {w:'sawtooth',v:.075,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | E5 G5 B5 E6 G6 E6 B5 G5 | F#5 A5 D6 F#6 A6 F#6 D6 A5 | A5 C6 E6 A6 G6 E6 C6 A5 | B5 D#6 F#6 B6 A6 F#6 D#6 B5 | E6 - D6 E6 G6 - F#6 G6 | B6 - A6 G6 F#6 - E6 D6 | C6 D6 E6 G6 A6 B6 C7 E7 | B6 - - - - - - -'},
-  {w:'sawtooth',v:.055,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | G5 B5 D6 G6 B6 G6 D6 B5 | A5 C6 F6 A6 C7 A6 F6 C6 | C6 E6 G6 C7 B6 G6 E6 C6 | D#6 F#6 B6 D#7 C7 B6 F#6 D#6 | G6 - F#6 G6 B6 - A6 B6 | D7 - C7 B6 A6 - G6 F6 | E6 F6 G6 B6 C7 D7 E7 G7 | D#7 - - - - - - -'},
-  {w:'triangle',v:.4,t:'E3 - - - C3 - - - | D3 - - - B2 - - - | A2 - - - C3 - - - | D3 - - - B2 - - -'},
-  {d:1,v:.6,t:'k k h k s k h k | k k h k s k s s | k k h k s k h k | k s s k s s k s'}]}),
+ ngoyBoss:mkSong({bpm:196,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - | B2 . B2 . B2 . B2 . B2 B2 . B2 B2 . E3 B2 | A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - G2 C3 | F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - | G2 - - - - - - - G2 - - - G2 G2 C3 G2 | G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - | F#2 F#2 - - F#2 F#2 - - F#2 F#2 F#2 F#2 F#2 - G2 F#2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - | F#3 . F#3 . F#3 . F#3 . F#3 F#3 . F#3 F#3 . B3 F#3 | E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - D3 G3 | C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - | D3 - - - - - - - D3 - - - D3 D3 G3 D3 | D3 D3 D3 - D3 D3 D3 - D3 D3 D3 - D3 D3 D3 - | C#3 C#3 - - C#3 C#3 - - C#3 C#3 C#3 C#3 C#3 - D3 C#3 |'},
+  {w:'square',v:.07,t:'F#5 - E6 - C6 - G5 - C#6 - - - F#5 - - - | B5 - G5 - F#5 - - - G5 - G5 - C6 - A5 - | A5 - - - G5 - C6 - C#6 - F#5 - C6 - - - | C6 - G5 - B5 - - - B5 - - - B5 - - - | F#5 - E7 - C6 - B6 - - - B6 - B5 - - - | G5 - - - C#6 - E6 - - - - - C#7 - - - | G5 - - - B5 - B5 - B6 - - - G5 - - - | F#5 - G5 - - - B5 - B5 - G6 - F#5 - A6 - |'},
+  {w:'triangle',v:.6,t:'F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - | B1 . B1 . B1 . B1 . B1 B1 . B1 B1 . B1 B1 | A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - C2 C2 | F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - | G1 - - - - - - - G1 - - - G1 G1 G1 G1 | G1 G1 G1 - G1 G1 G1 - G1 G1 G1 - G1 G1 G1 - | F#1 F#1 - - F#1 F#1 - - F#1 F#1 F#1 F#1 F#1 - F#1 F#1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
+ ngoyFinal:mkSong({bpm:200,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | F2 F2 - - F2 F2 - - F2 F2 F2 F2 F2 - F2 F2 | E2 E2 - - E2 E2 - - E2 E2 E2 E2 E2 - - - | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . D3 A#2 | E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | F2 - - - - - - - F2 - - - F2 F2 A#2 F2 | A2 - - - - - - - A2 - - - A2 A2 - - | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . A#2 A#2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - C3 C3 | B2 B2 - - B2 B2 - - B2 B2 B2 B2 B2 - - - | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . A3 F3 | B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | C3 - - - - - - - C3 - - - C3 C3 F3 C3 | E3 - - - - - - - E3 - - - E3 E3 - - | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . F3 F3 |'},
+  {w:'square',v:.07,t:'E5 - D6 - A5 - F5 - D6 - G5 - A#5 - A5 - | F5 - G5 - E5 - - - E5 - D6 - A5 - E5 - | E5 - E5 - A5 - - - A#5 - - - A#5 - - - | A#5 - E5 - A5 - - - F5 - - - A#5 - A#5 - | E5 - G5 - F5 - B5 - B5 - F5 - G5 - D6 - | F5 - F5 - F6 - A6 - - - B5 - B5 - D7 - | A5 - F5 - - - A#5 - A#6 - - - B6 - G6 - | A#5 - F5 - E5 - B5 - - - G6 - - - A#6 - |'},
+  {w:'triangle',v:.6,t:'E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | F1 F1 - - F1 F1 - - F1 F1 F1 F1 F1 - F1 F1 | E1 E1 - - E1 E1 - - E1 E1 E1 E1 E1 - - - | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 | E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | F1 - - - - - - - F1 - - - F1 F1 F1 F1 | A1 - - - - - - - A1 - - - A1 A1 - - | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
   win:mkSong({bpm:176,loop:0,ch:[
   {w:'sawtooth',v:.09,dist:1,t:'E3 E3 . E3 E3 . G3 - | A3 A3 . A3 A3 . C4 - | D4 - - - C4 - - - | B3 - - - B3 B3 B3 B3 | E4 - - - - - - - | . . . .'},
   {w:'sawtooth',v:.08,dist:1,t:'B3 B3 . B3 B3 . D4 - | E4 E4 . E4 E4 . G4 - | A4 - - - G4 - - - | F#4 - - - F#4 F#4 F#4 F#4 | B4 - - - - - - - | . . . .'},
@@ -471,7 +476,9 @@ function playNote(ch,e,t,sd){
       g.gain.setValueAtTime(ch.v*(e.n==='h'?.35:e.n==='c'?.6:.7),t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+dur+.01)}
     return}
   const o=c.createOscillator(),g=c.createGain();o.type=ch.w;o.frequency.value=nf(e.n);
-  const dur=e.len*sd;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.008);g.gain.linearRampToValueAtTime(ch.v*.65,t+Math.min(.12,dur*.5));
+  let dur=e.len*sd;
+  if(ch.dist){const o2=c.createOscillator();o2.type=ch.w;o2.frequency.value=nf(e.n)*1.006;o2.connect(g);o2.start(t);o2.stop(t+dur);
+    if(e.len===1){dur=sd*.55;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AU.dist);o.start(t);o.stop(t+dur);return}}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.008);g.gain.linearRampToValueAtTime(ch.v*.65,t+Math.min(.12,dur*.5));
   g.gain.setValueAtTime(ch.v*.65,t+dur*.85);g.gain.linearRampToValueAtTime(0,t+dur*.98);
   if(e.len>=3&&ch.w==='square'){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=nf(e.n)*.008;l.connect(lg);lg.connect(o.frequency);l.start(t+.15);l.stop(t+dur)}
   o.connect(g);g.connect(ch.dist&&AU.dist?AU.dist:AU.mus);o.start(t);o.stop(t+dur);
@@ -613,13 +620,13 @@ const lead=()=>MEMBERS[S.party[0]].name;
    Every member also has the shared word "Liftunge!". A role word works twice as well
    on the kind of enemy it is meant for (human / machine / dirt) and weakly elsewhere. */
 const WORDS={
-  liftu:{m:'Liftunge!',es:'«¡Límpiate!»: limpia a cualquier enemigo',kind:null},
-  winotu:{m:'Wiñotunge!',es:'«¡Vuelve!»: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
-  nukuf:{m:'Ñüküfkülenge!',es:'«¡Quédate quieto!»: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
-  monge:{m:'Mongenge!',es:'«¡Vive!»: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
-  kim:{m:'Kimnge!',es:'«¡Entiende!»: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
-  allkutu:{m:'Allkütunge!',es:'«¡Escucha!»: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
-  trawu:{m:'Trawünge!',es:'«¡Júntate!»: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
+  liftu:{m:'Liftun',say:'Liftunge!',es:'limpiar: limpia a cualquier enemigo',kind:null},
+  winotu:{m:'Wiñotun',say:'Wiñotunge!',es:'volver: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
+  nukuf:{m:'Ñüküfkülen',say:'Ñüküfkülenge!',es:'quedarse quieto: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
+  monge:{m:'Mongen',say:'Mongenge!',es:'vivir: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
+  kim:{m:'Kimün',say:'Kimnge!',es:'entender: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
+  allkutu:{m:'Allkütun',say:'Allkütunge!',es:'escuchar: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
+  trawu:{m:'Trawün',say:'Trawünge!',es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
 const nIdx=n=>n<=1?0:n===2?1:2;
 const WORDGL={human:'persona',machine:'máquina',dirt:'fango'};
 function memberWords(id){return['liftu',MEMBERS[id].word]}
@@ -642,7 +649,7 @@ const ET={
   trufken:{name:'trufken',hp:22,atk:6,xp:8,gold:[4,8],bs:40,dirt:1},
   pichitrufken:{name:'pichi trufken',hp:11,atk:4,xp:4,gold:[2,4],bs:30,dirt:1},
   kosechadora:{name:'kosechadora',hp:60,atk:9,xp:22,gold:[14,20],bs:64,machine:1,armor:1,mini:1},
-  taladra:{name:'Doña Taladra Serrucho',hp:230,atk:11,xp:120,gold:[120,120],boss:1,bs:64,human:1,shield:3},
+  taladra:{name:'Doña Taladra Serrucho',hp:230,atk:11,xp:120,gold:[120,120],boss:1,bs:64,human:1,shield:3,tree:1},
   plastiko:{name:'Plastiko Filu',hp:170,atk:10,xp:90,gold:[60,60],bs:96,dirt:1,mini:1,sboss:1},
   trufkenfucha:{name:'Trufken Fücha',hp:210,atk:12,xp:130,gold:[90,90],bs:104,dirt:1,mini:1,sboss:1},
   ruperto2:{name:'Fotra Ruperto',hp:130,atk:10,xp:0,gold:[0,0],boss:1,bs:104,dirt:1}};
@@ -878,11 +885,11 @@ function drawNgen(c,x,y,s,t,v){
 
 /* ---------- enemies (designed on a 16-unit grid, cel-shaded at any size) ---------- */
 const ECACHE={};
-function enemyCanvas(t,size,fr){
-  const key=t+size+'_'+fr;if(ECACHE[key])return ECACHE[key];
+function enemyCanvas(t,size,fr,noaura){
+  const key=t+size+'_'+fr+(noaura?'n':'');if(ECACHE[key])return ECACHE[key];
   if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
   if(typeof SPR2!=='undefined'&&SPR2[t]){const d=SPR2[t],hb=size>=40&&SPR2[t+'@b'],k=hb?1:size>=40?(d.big||1):1,base=hb?tplCanvas(t+'@b',fr,1):tplCanvas(t,fr,k);
-    if(!d.aura)return ECACHE[key]=base;
+    if(!d.aura||noaura)return ECACHE[key]=base;
     const pd=6*k,[cv,cc]=mk(base.width+pd*2,base.height+pd);
     for(const [r,al] of [[1,.10],[.8,.12],[.6,.14]]){cc.fillStyle='rgba('+d.aura+','+al+')';cc.beginPath();cc.ellipse(cv.width/2,cv.height*.45,cv.width/2*r,cv.height/2*r,0,0,6.283);cc.fill()}
     cc.drawImage(base,pd,pd);return ECACHE[key]=cv}
@@ -2115,7 +2122,7 @@ function startBattle(party0,o){
   mode='battle';banner.style.display='none';held.up=held.down=held.left=held.right=0;
   B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
     queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null};
-  relabel();sfx('enc');playSong(rsong(o.boss?'boss':'battle'));
+  relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
   say([L('','Müley '+numW(n)+' '+nm0+'!','¡Hay '+n+' '+(same?nm0:'enemigos ('+party0.map(t=>ET[t].name).join(', ')+')')+'!')],newRound);
 }
@@ -2142,7 +2149,7 @@ function battleMenu(){
   if(boss)opts.push({m:'Weupin',g:gl('Rebatir a '+boss.label+' y quitarle sus papeles'),v:'u'});
   opts.push({m:ab.m+' · '+ab.cost+'✦',g:gl(ab.es),v:'a',dis:(S.sp||0)<ab.cost});
   opts.push({m:'Chemkün',g:gl('Comida, remedios, objetos y animales'),v:'c'});
-  opts.push({m:'Lef',g:gl('Huir'),v:'r'});
+  opts.push({m:'Lefmawün',g:gl('Huir'),v:'r'});
   opts.push({m:'?',g:gl('Cómo se juega'),v:'h'});
   choose({m:me.name+' ñi antü.',es:'Turno de '+me.name+' (newen ✦ '+(S.sp||0)+'/'+SPMAX+')'},opts,v=>{
     if(v&&v.startsWith('w:'))return pickTarget([id],v.slice(2));
@@ -2158,7 +2165,7 @@ function battleMenu(){
 }
 function battleHelp(){
   say([L('','Kewalayiñ. Newen dungu mew liftukeiñ.','Nadie pelea con las manos. Con las palabras de poder (newen dungu) limpiamos la contaminación que cada enemigo lleva.'),
-    L('','Liftunge! kom kayñe liftukefi. Kake dungu kiñeke kayñe mew doy newen niey.','«Liftunge!» limpia a cualquiera. La palabra de cada rol limpia el doble a su clase de enemigo: Wiñotunge! a las personas, Ñüküfkülenge! a las máquinas, Mongenge! al fango.'),
+    L('','Liftun: kom kayñe liftukefi. Kake dungu kiñeke kayñe mew doy newen niey.','«Liftun» limpia a cualquiera. La palabra de cada rol limpia el doble a su clase de enemigo: Wiñotun a las personas, Ñüküfkülen a las máquinas, Mongen al fango.'),
     L('','Lifngelu kayñe amutukey: che wiñotuy, makina ñüküfi, fotra mapu mew wiñotuy.','Un enemigo limpio se va: la persona vuelve con su gente, la máquina se apaga, el fango vuelve a la tierra. Nadie muere.'),
     L('','Trawün: kom dunguiñ, kom kayñe liftungey.','Trawün: los que faltan por actuar hablan juntos y limpian a todos los enemigos a la vez.'),
     L('','Fütra kayñe: weupin. Lifngelu, Ñuke Mapu nükefi.','A los jefes hay que rebatirlos con weupin para quitarles sus papeles. Cuando quedan limpios, Ñuke Mapu se los lleva.'),
@@ -2169,7 +2176,7 @@ function pickTarget(ids,w){
   if(al.length===1)return doWord(ids,w,{en:[B.en.indexOf(al[0])]});
   const K=WORDS[w].kind;
   const opts=al.map(e=>({m:e.label,g:gl(K&&enemyKind(ET[e.t])===K?'esta palabra es para él':''),v:B.en.indexOf(e)})).concat([{m:'Kom',g:gl('a todos (más suave)'),v:'all'}]);
-  choose({m:WORDS[w].m+' Iney mew?',es:'¿A quién se lo dices?'},opts,v=>{B.cursor=null;if(v===null)return battleMenu();doWord(ids,w,{en:v==='all'?al.map(e=>B.en.indexOf(e)):[v],all:v==='all'})},true,false,(i,o)=>{B.cursor=o.v});
+  choose({m:WORDS[w].m+': iney mew?',es:'¿A quién se lo dices?'},opts,v=>{B.cursor=null;if(v===null)return battleMenu();doWord(ids,w,{en:v==='all'?al.map(e=>B.en.indexOf(e)):[v],all:v==='all'})},true,false,(i,o)=>{B.cursor=o.v});
 }
 function power(ids){const base=ids.reduce((a,x)=>a+atk(x),0);return base*[1,1.15,1.3][nIdx(ids.length)]*(B.buff>0?1.3:1)}
 function cleanse(e,d,fx){
@@ -2181,7 +2188,7 @@ function cleanse(e,d,fx){
 function doWord(ids,w,tgt){
   S.sp=Math.min(SPMAX,(S.sp||0)+1);B.queue=B.queue.filter(x=>!ids.includes(x));
   const n=ids.length,W=WORDS[w],names=ids.map(mName).join(n===2?' engu ':', '),fx=[];
-  const head=L(names,n>1?'Kom: '+W.m:W.m,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8};
+  const head=L(names,n>1?'Kom: '+W.say:W.say,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8};
   const targets=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead);
   if(!targets.length)return say([head,L('','Ngewelay.','Ya no está.')],nextActor);
   let spiced=0;for(const x of ids)if(B.spice&&B.spice[x]){spiced=1;delete B.spice[x]}
@@ -2203,7 +2210,7 @@ function ppos(id){const i=S.party.indexOf(id);return{x:200,y:60+i*28}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},
-  inaltu:{m:'Inaltu',cost:2,es:'el weychafe se pone delante: esta ronda los golpes van a él, y aguanta el doble'},
+  inaltu:{m:'Inaltun',cost:2,es:'el weychafe se pone delante: esta ronda los golpes van a él, y aguanta el doble'},
   lawentun:{m:'Lawentun',cost:3,es:'la lawentuchefe cura a todos (+12) y levanta a los caídos'},
   kimeltun:{m:'Kimeltun',cost:2,es:'el kimeltuchefe muestra el punto débil del enemigo'},
   epewtun:{m:'Epewtun',cost:3,es:'un epew confunde a los enemigos'},
@@ -2341,6 +2348,17 @@ function enemyPhase(){
 function bossStage(cb){
   // Ñuke Mapu takes a cleansed boss together with whatever minions are still with him
   const fb=B.en.find(e=>ET[e.t].boss&&e.dead&&!e.taken);
+  if(fb&&ET[fb.t].tree){ // a forester's end: she takes root and becomes a tree; the forest gathers round
+    const mins=B.en.filter(e=>e!==fb&&!e.dead);for(const e of mins){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
+    fb.taken=1;fb.dead=false;fb.hp=0;
+    const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
+    const ls=[];
+    if(mins.length){setTimeout(()=>hold(1800),0);ls.push(Object.assign(L('',fb.label+' ñi pu operario weda fotra ngeyngün! Folil nüfi engün.','Los operarios se convierten en desechos tóxicos; las raíces se los llevan.'),{fx:()=>{sfx('bad');B.flash=6;B.shake=8}}))}
+    ls.push(Object.assign(L('',fb.label+' ñi namun mew folil tripay. Ñi trawa mamüll ngetuy.','De los pies de '+fb.label+' salen raíces. Su piel se vuelve corteza.'),{fx:()=>{fb.tree=1;B.shake=10;sfx('cast');hold(2600)}}),
+      Object.assign(L('','Ñi lipang row ngetuy; ñi lonko mew tapül choyüy.','Sus brazos se hacen ramas; de su cabeza brotan hojas.'),{fx:()=>{sfx('lvl');hold(2400)}}),
+      Object.assign(L('','Rayen choyüy ñi inafül. Pu kulliñ küpayngün; pu üñüm ñi row mew anüyngün.','A su alrededor brotan flores. Los animales se acercan; los pájaros se posan en sus ramas.'),{fx:()=>{B.flash=10;sfx('heal');hold(3000)}}),
+      L('','Ñuke Mapu '+fb.label+' nüfi: fewla mawida ñi mamüll ngey.','Ñuke Mapu toma a '+fb.label+': ahora es un árbol del bosque.'));
+    return say(ls,()=>{for(const e of mins){e.dead=true;e.fadeT=1}fb.dead=true;fb.fadeT=1;victory()})}
   if(fb){const grp=[fb].concat(B.en.filter(e=>e!==fb&&!e.dead));
     for(const e of grp){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
@@ -2882,6 +2900,39 @@ function renderBattle(){
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
     ell(c,cx,base,sz/2.6,3,'rgba(0,0,0,.32)');
+    if(e.tree){ // she takes root: bark climbs the figure, a trunk and branches grow out of her, flowers and animals gather
+      const st=e.tree++,w=cvs.width,h=cvs.height,bark=Math.min(1,st/70),grow=st<50?0:Math.min(1,(st-50)/120),bloom=st<150?0:Math.min(1,(st-150)/120);
+      const ramp=CTLEAF[(M&&M.trees&&CTLEAF[M.trees])?M.trees:'mawida'],hs=(a,b)=>h2(a*7+cx,b*13+base,1);
+      // roots spreading from her feet
+      for(let k=0;k<7;k++){const rl=Math.min(30,st*.6)*(.6+(k%3)*.2),a=Math.PI+(k+.5)*Math.PI/7;
+        c.strokeStyle=k%2?'#4a3018':'#2e1c0c';c.lineWidth=k%3?2:3;c.beginPath();c.moveTo(cx,base);c.quadraticCurveTo(cx+Math.cos(a)*rl*.6,base+2+Math.sin(a*2)*3,cx+Math.cos(a)*rl,base+3+(k%2)*2);c.stroke()}
+      // the figure, bark creeping up from the ground
+      {const na=enemyCanvas(e.t,sz,Math.floor(frame/12)%2,1),[tcv,tg]=mk(w,h);tg.drawImage(na,Math.round((w-na.width)/2),h-na.height);tg.globalCompositeOperation='source-atop';
+        const bh=Math.round(h*bark);tg.fillStyle='rgba(74,46,22,.92)';tg.fillRect(0,h-bh,w,bh);
+        for(let k=0;k<Math.round(bh/3);k++){tg.fillStyle=k%2?'rgba(42,26,12,.8)':'rgba(120,80,44,.5)';tg.fillRect((k*13)%w,h-bh+k*3,2+(k%3),2)}
+        c.globalAlpha=1-grow*.9;c.drawImage(tcv,cx-Math.floor(w/2),y);c.globalAlpha=1}
+      // trunk growing out of her, branches, then the crown
+      if(grow>0){const tw=Math.round(10+14*grow),th=Math.round(h*.72*grow),ty=base-th;
+        R(c,cx-tw/2,ty,tw,th,'#4a2e16');R(c,cx-tw/2,ty,3,th,'#6a4422');R(c,cx+tw/2-3,ty,3,th,'#2a1a0c');
+        for(let k=0;k<Math.round(th/6);k++)R(c,cx-tw/2+2+((k*7)%(tw-4)),ty+k*6,1,3,k%2?'#2a1a0c':'#8a5a30');
+        c.strokeStyle='#4a2e16';c.lineWidth=4;
+        for(const [dx,dy] of [[-1,-.55],[1,-.5],[-.6,-.95],[.7,-.9]]){const bl=Math.round(34*Math.max(0,grow-.35)/.65);if(bl<2)continue;
+          c.beginPath();c.moveTo(cx,ty+8);c.quadraticCurveTo(cx+dx*bl*.5,ty+8+dy*bl*.5-6,cx+dx*bl,ty+8+dy*bl);c.stroke()}
+        const cr=Math.max(0,grow-.5)/.5;if(cr>0){const rr=Math.round(38*cr);
+          for(let k=0;k<5;k++){const ox=[0,-22,22,-11,12][k]*cr,oy=[-8,4,4,-18,-16][k]*cr;ell(c,cx+ox,ty+2+oy,rr*[.9,.6,.6,.55,.55][k],rr*[.6,.42,.42,.4,.4][k],ramp[1+(k%2)])}
+          for(let k=0;k<4;k++){const ox=[-8,10,0,-16][k]*cr,oy=[-10,-12,-22,0][k]*cr;ell(c,cx+ox,ty+oy,rr*.42,rr*.3,ramp[3+(k%2)])}
+          for(let k=0;k<Math.round(40*cr);k++){const a=k*2.4,rx=cx+Math.cos(a)*rr*.75*hs(k,1),ry=ty-2+Math.sin(a)*rr*.5*hs(k,2);R(c,Math.round(rx),Math.round(ry),2,1,ramp[4+(k%2)])}
+          // birds settling on the branches
+          if(bloom>0){for(let k=0;k<4;k++){const tgt=[[cx-26,ty-6],[cx+24,ty-4],[cx-12,ty-26],[cx+14,ty-22]][k],t=Math.min(1,Math.max(0,(bloom-k*.15)/.5));if(t<=0)continue;
+              const sx=Math.round(-20+(tgt[0]+20)*t),sy=Math.round(-10+(tgt[1]+10)*t+Math.sin(t*9)*6*(1-t)),fl=t<1?Math.floor(frame/4)%2:0,bc=['#e8e8f0','#c03030','#404048','#f0c040'][k];
+              R(c,sx,sy,4,2,bc);R(c,sx+4,sy,1,1,'#f0a020');R(c,sx-2-fl,sy-1-fl,3,1,bc);R(c,sx+3,sy-1,2,1,bc);R(c,sx+2,sy-1,1,1,'#181018')}}}}
+      // flowers around her, animals arriving
+      if(bloom>0){for(let k=0;k<Math.round(14*bloom);k++){const fx2=Math.round(cx-50+hs(k,6)*100),fy=Math.round(base+2+hs(k,7)*8),col=['#ff6a90','#ffd040','#f8f8f0','#c080ff','#ff9a50'][k%5];
+          R(c,fx2,fy-5,1,6,ramp[2]);R(c,fx2-1,fy-8,3,3,col);R(c,fx2,fy-9,1,1,col);R(c,fx2,fy-5,1,1,col);R(c,fx2-2,fy-7,1,1,col);R(c,fx2+2,fy-7,1,1,col);R(c,fx2,fy-7,1,1,'#fff8c0')}
+        const an=[['pudu',-1,-56,0],['chine',1,26,.25],['pudu',-1,-82,.5]];
+        for(const [t,dir,ox,d0] of an){const t2=Math.min(1,Math.max(0,(bloom-d0)/.5));if(t2<=0)continue;const sp=enemyCanvas(t,40,t2<1?Math.floor(frame/8)%2:0),ax=Math.round(dir<0?-50+(cx+ox+50)*t2:LW+(cx+ox-LW)*t2);
+          ell(c,ax+sp.width/2,base+2,sp.width/2.6,3,'rgba(0,0,0,.3)');c.drawImage(sp,ax,base-sp.height+2)}}
+      return}
     if(e.sink){ // Ñuke Mapu: the enemy turns into toxic waste, then roots wrap it and drag it into the earth
       const st=e.sink++,w=cvs.width,h=cvs.height,T1=60,T2=100,T3=240;
       const melt=Math.min(1,st/T1);                       // 0..1 turning into waste

@@ -46,13 +46,13 @@ const lead=()=>MEMBERS[S.party[0]].name;
    Every member also has the shared word "Liftunge!". A role word works twice as well
    on the kind of enemy it is meant for (human / machine / dirt) and weakly elsewhere. */
 const WORDS={
-  liftu:{m:'Liftunge!',es:'«¡Límpiate!»: limpia a cualquier enemigo',kind:null},
-  winotu:{m:'Wiñotunge!',es:'«¡Vuelve!»: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
-  nukuf:{m:'Ñüküfkülenge!',es:'«¡Quédate quieto!»: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
-  monge:{m:'Mongenge!',es:'«¡Vive!»: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
-  kim:{m:'Kimnge!',es:'«¡Entiende!»: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
-  allkutu:{m:'Allkütunge!',es:'«¡Escucha!»: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
-  trawu:{m:'Trawünge!',es:'«¡Júntate!»: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
+  liftu:{m:'Liftun',say:'Liftunge!',es:'limpiar: limpia a cualquier enemigo',kind:null},
+  winotu:{m:'Wiñotun',say:'Wiñotunge!',es:'volver: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
+  nukuf:{m:'Ñüküfkülen',say:'Ñüküfkülenge!',es:'quedarse quieto: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
+  monge:{m:'Mongen',say:'Mongenge!',es:'vivir: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
+  kim:{m:'Kimün',say:'Kimnge!',es:'entender: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
+  allkutu:{m:'Allkütun',say:'Allkütunge!',es:'escuchar: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
+  trawu:{m:'Trawün',say:'Trawünge!',es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
 const nIdx=n=>n<=1?0:n===2?1:2;
 const WORDGL={human:'persona',machine:'máquina',dirt:'fango'};
 function memberWords(id){return['liftu',MEMBERS[id].word]}
@@ -75,7 +75,7 @@ const ET={
   trufken:{name:'trufken',hp:22,atk:6,xp:8,gold:[4,8],bs:40,dirt:1},
   pichitrufken:{name:'pichi trufken',hp:11,atk:4,xp:4,gold:[2,4],bs:30,dirt:1},
   kosechadora:{name:'kosechadora',hp:60,atk:9,xp:22,gold:[14,20],bs:64,machine:1,armor:1,mini:1},
-  taladra:{name:'Doña Taladra Serrucho',hp:230,atk:11,xp:120,gold:[120,120],boss:1,bs:64,human:1,shield:3},
+  taladra:{name:'Doña Taladra Serrucho',hp:230,atk:11,xp:120,gold:[120,120],boss:1,bs:64,human:1,shield:3,tree:1},
   plastiko:{name:'Plastiko Filu',hp:170,atk:10,xp:90,gold:[60,60],bs:96,dirt:1,mini:1,sboss:1},
   trufkenfucha:{name:'Trufken Fücha',hp:210,atk:12,xp:130,gold:[90,90],bs:104,dirt:1,mini:1,sboss:1},
   ruperto2:{name:'Fotra Ruperto',hp:130,atk:10,xp:0,gold:[0,0],boss:1,bs:104,dirt:1}};

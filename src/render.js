@@ -468,6 +468,39 @@ function renderBattle(){
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
     ell(c,cx,base,sz/2.6,3,'rgba(0,0,0,.32)');
+    if(e.tree){ // she takes root: bark climbs the figure, a trunk and branches grow out of her, flowers and animals gather
+      const st=e.tree++,w=cvs.width,h=cvs.height,bark=Math.min(1,st/70),grow=st<50?0:Math.min(1,(st-50)/120),bloom=st<150?0:Math.min(1,(st-150)/120);
+      const ramp=CTLEAF[(M&&M.trees&&CTLEAF[M.trees])?M.trees:'mawida'],hs=(a,b)=>h2(a*7+cx,b*13+base,1);
+      // roots spreading from her feet
+      for(let k=0;k<7;k++){const rl=Math.min(30,st*.6)*(.6+(k%3)*.2),a=Math.PI+(k+.5)*Math.PI/7;
+        c.strokeStyle=k%2?'#4a3018':'#2e1c0c';c.lineWidth=k%3?2:3;c.beginPath();c.moveTo(cx,base);c.quadraticCurveTo(cx+Math.cos(a)*rl*.6,base+2+Math.sin(a*2)*3,cx+Math.cos(a)*rl,base+3+(k%2)*2);c.stroke()}
+      // the figure, bark creeping up from the ground
+      {const na=enemyCanvas(e.t,sz,Math.floor(frame/12)%2,1),[tcv,tg]=mk(w,h);tg.drawImage(na,Math.round((w-na.width)/2),h-na.height);tg.globalCompositeOperation='source-atop';
+        const bh=Math.round(h*bark);tg.fillStyle='rgba(74,46,22,.92)';tg.fillRect(0,h-bh,w,bh);
+        for(let k=0;k<Math.round(bh/3);k++){tg.fillStyle=k%2?'rgba(42,26,12,.8)':'rgba(120,80,44,.5)';tg.fillRect((k*13)%w,h-bh+k*3,2+(k%3),2)}
+        c.globalAlpha=1-grow*.9;c.drawImage(tcv,cx-Math.floor(w/2),y);c.globalAlpha=1}
+      // trunk growing out of her, branches, then the crown
+      if(grow>0){const tw=Math.round(10+14*grow),th=Math.round(h*.72*grow),ty=base-th;
+        R(c,cx-tw/2,ty,tw,th,'#4a2e16');R(c,cx-tw/2,ty,3,th,'#6a4422');R(c,cx+tw/2-3,ty,3,th,'#2a1a0c');
+        for(let k=0;k<Math.round(th/6);k++)R(c,cx-tw/2+2+((k*7)%(tw-4)),ty+k*6,1,3,k%2?'#2a1a0c':'#8a5a30');
+        c.strokeStyle='#4a2e16';c.lineWidth=4;
+        for(const [dx,dy] of [[-1,-.55],[1,-.5],[-.6,-.95],[.7,-.9]]){const bl=Math.round(34*Math.max(0,grow-.35)/.65);if(bl<2)continue;
+          c.beginPath();c.moveTo(cx,ty+8);c.quadraticCurveTo(cx+dx*bl*.5,ty+8+dy*bl*.5-6,cx+dx*bl,ty+8+dy*bl);c.stroke()}
+        const cr=Math.max(0,grow-.5)/.5;if(cr>0){const rr=Math.round(38*cr);
+          for(let k=0;k<5;k++){const ox=[0,-22,22,-11,12][k]*cr,oy=[-8,4,4,-18,-16][k]*cr;ell(c,cx+ox,ty+2+oy,rr*[.9,.6,.6,.55,.55][k],rr*[.6,.42,.42,.4,.4][k],ramp[1+(k%2)])}
+          for(let k=0;k<4;k++){const ox=[-8,10,0,-16][k]*cr,oy=[-10,-12,-22,0][k]*cr;ell(c,cx+ox,ty+oy,rr*.42,rr*.3,ramp[3+(k%2)])}
+          for(let k=0;k<Math.round(40*cr);k++){const a=k*2.4,rx=cx+Math.cos(a)*rr*.75*hs(k,1),ry=ty-2+Math.sin(a)*rr*.5*hs(k,2);R(c,Math.round(rx),Math.round(ry),2,1,ramp[4+(k%2)])}
+          // birds settling on the branches
+          if(bloom>0){for(let k=0;k<4;k++){const tgt=[[cx-26,ty-6],[cx+24,ty-4],[cx-12,ty-26],[cx+14,ty-22]][k],t=Math.min(1,Math.max(0,(bloom-k*.15)/.5));if(t<=0)continue;
+              const sx=Math.round(-20+(tgt[0]+20)*t),sy=Math.round(-10+(tgt[1]+10)*t+Math.sin(t*9)*6*(1-t)),fl=t<1?Math.floor(frame/4)%2:0,bc=['#e8e8f0','#c03030','#404048','#f0c040'][k];
+              R(c,sx,sy,4,2,bc);R(c,sx+4,sy,1,1,'#f0a020');R(c,sx-2-fl,sy-1-fl,3,1,bc);R(c,sx+3,sy-1,2,1,bc);R(c,sx+2,sy-1,1,1,'#181018')}}}}
+      // flowers around her, animals arriving
+      if(bloom>0){for(let k=0;k<Math.round(14*bloom);k++){const fx2=Math.round(cx-50+hs(k,6)*100),fy=Math.round(base+2+hs(k,7)*8),col=['#ff6a90','#ffd040','#f8f8f0','#c080ff','#ff9a50'][k%5];
+          R(c,fx2,fy-5,1,6,ramp[2]);R(c,fx2-1,fy-8,3,3,col);R(c,fx2,fy-9,1,1,col);R(c,fx2,fy-5,1,1,col);R(c,fx2-2,fy-7,1,1,col);R(c,fx2+2,fy-7,1,1,col);R(c,fx2,fy-7,1,1,'#fff8c0')}
+        const an=[['pudu',-1,-56,0],['chine',1,26,.25],['pudu',-1,-82,.5]];
+        for(const [t,dir,ox,d0] of an){const t2=Math.min(1,Math.max(0,(bloom-d0)/.5));if(t2<=0)continue;const sp=enemyCanvas(t,40,t2<1?Math.floor(frame/8)%2:0),ax=Math.round(dir<0?-50+(cx+ox+50)*t2:LW+(cx+ox-LW)*t2);
+          ell(c,ax+sp.width/2,base+2,sp.width/2.6,3,'rgba(0,0,0,.3)');c.drawImage(sp,ax,base-sp.height+2)}}
+      return}
     if(e.sink){ // Ñuke Mapu: the enemy turns into toxic waste, then roots wrap it and drag it into the earth
       const st=e.sink++,w=cvs.width,h=cvs.height,T1=60,T2=100,T3=240;
       const melt=Math.min(1,st/T1);                       // 0..1 turning into waste

@@ -65,11 +65,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'E2 E3 E2 E3 E2 E3 E2 E3 | D2 D3 D2 D3 D2 D3 D2 D3 | C2 C3 C2 C3 C2 C3 C2 C3 | A2 A3 A2 A3 A2 A3 A2 A3 | C2 C3 C2 C3 C2 C3 C2 C3 | D2 D3 D2 D3 D2 D3 D2 D3 | E2 E3 E2 E3 E2 E3 E2 E3 | B2 B3 B2 B3 B2 B3 B2 B3'},
   {w:'square',v:.04,t:'B4 . B4 . B4 . B4 . | A4 . A4 . A4 . A4 . | G4 . G4 . G4 . G4 . | E4 . E4 . E4 . E4 .'},
   {d:1,v:.55,t:'k h s h k k s h'}]}),
- boss:mkSong({bpm:160,loop:1,ch:[
-  {w:'square',v:.12,t:'D5 - F5 - A5 - G#5 - | A5 - - - D5 - - - | C5 - E5 - G5 - F5 - | E5 - - - A4 - - - | Bb4 - D5 - F5 - E5 - | F5 - G5 - A5 - - - | D6 - C6 - A5 - F5 - | E5 - - - A5 - - -'},
-  {w:'sawtooth',v:.07,t:'D2 D2 D3 D2 D2 D3 D2 D3 | D2 D2 D3 D2 D2 D3 D2 D3 | C2 C2 C3 C2 C2 C3 C2 C3 | A1 A1 A2 A1 A1 A2 A1 A2 | Bb1 Bb1 Bb2 Bb1 Bb1 Bb2 Bb1 Bb2 | F2 F2 F3 F2 F2 F3 F2 F3 | D2 D2 D3 D2 D2 D3 D2 D3 | A1 A1 A2 A1 A1 A2 C#3 E3'},
-  {w:'triangle',v:.45,t:'D3 - - - D3 - - - | D3 - - - D3 - - - | C3 - - - C3 - - - | A2 - - - A2 - - - | Bb2 - - - Bb2 - - - | F2 - - - F2 - - - | D3 - - - D3 - - - | A2 - - - A2 - - -'},
-  {d:1,v:.6,t:'k k s h k k s s'}]}),
+ boss:mkSong({bpm:184,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | G2 - - - - - - - G2 - - - G2 G2 A#2 G2 | D3 - - - - - - - D3 - - - D3 D3 - - | E2 . E2 . E2 . E2 . E2 E2 . E2 E2 . F2 E2 | E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | E2 - - - - - - - E2 - - - E2 E2 F2 E2 | F2 - - - - - - - F2 - - - F2 F2 - - | A2 . A2 . A2 . A2 . A2 A2 . A2 A2 . D3 A2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | D3 - - - - - - - D3 - - - D3 D3 F3 D3 | A3 - - - - - - - A3 - - - A3 A3 - - | B2 . B2 . B2 . B2 . B2 B2 . B2 B2 . C3 B2 | B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | B2 - - - - - - - B2 - - - B2 B2 C3 B2 | C3 - - - - - - - C3 - - - C3 C3 - - | E3 . E3 . E3 . E3 . E3 E3 . E3 E3 . A3 E3 |'},
+  {w:'square',v:.07,t:'E5 - - - B5 - B5 - D6 - E5 - G5 - E5 - | G5 - - - A5 - - - A5 - - - A#5 - A5 - | D6 - - - G5 - F5 - D6 - G5 - E5 - A#5 - | E5 - B5 - B5 - - - E5 - - - B5 - - - | E5 - - - G5 - - - - - A#5 - B5 - F5 - | E5 - - - - - B5 - - - A5 - - - G5 - | F5 - A5 - F5 - - - D6 - G5 - A5 - A#5 - | A5 - - - - - F5 - A5 - G5 - A#5 - - - |'},
+  {w:'triangle',v:.6,t:'E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | G1 - - - - - - - G1 - - - G1 G1 G1 G1 | D2 - - - - - - - D2 - - - D2 D2 - - | E1 . E1 . E1 . E1 . E1 E1 . E1 E1 . E1 E1 | E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | E1 - - - - - - - E1 - - - E1 E1 E1 E1 | F1 - - - - - - - F1 - - - F1 F1 - - | A1 . A1 . A1 . A1 . A1 A1 . A1 A1 . A1 A1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  ngen:mkSong({bpm:72,loop:1,ch:[
   {w:'triangle',v:.55,t:'C5 - - - F5 - - - | A5 - G5 - F5 - - - | D5 - - - F5 - - - | E5 - - - C5 - - - | C5 - - - F5 - A5 - | C6 - - - A5 - - - | G5 - F5 - D5 - E5 - | F5 - - - - - - -'},
   {w:'square',v:.045,t:'F4 A4 C5 A4 F4 A4 C5 A4 | F4 A4 C5 A4 F4 A4 C5 A4 | D4 F4 Bb4 F4 D4 F4 Bb4 F4 | E4 G4 C5 G4 E4 G4 C5 G4'},
@@ -104,11 +105,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'A2 A3 A2 A2 A3 A2 | G2 G3 G2 G2 G3 G2 | F2 F3 F2 F2 F3 F2 | E2 E3 E2 E2 E3 E2'},
   {w:'square',v:.04,t:'A4 C5 E5 A4 C5 E5 | G4 B4 D5 G4 B4 D5 | F4 A4 C5 F4 A4 C5 | E4 G#4 B4 E4 G#4 B4'},
   {d:1,v:.55,t:'k . h k s h | k . h k s s'}]}),
- nagBoss:mkSong({bpm:138,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'E5 - F5 - E5 - D5 - | E5 - - - B4 - - - | E5 - F5 - G5 - F5 - | E5 - D5 - C5 - B4 - | C5 - D5 - E5 - F5 - | G5 - F5 - E5 - D5 - | F5 - - - E5 - - - | E5 - - - - - - -'},
-  {w:'triangle',v:.55,t:'E2 E2 E3 E2 F2 F2 F3 F2 | E2 E2 E3 E2 D2 D2 D3 D2 | C2 C2 C3 C2 D2 D2 D3 D2 | E2 E2 E3 E2 F2 E2 D2 E2'},
-  {w:'square',v:.05,t:'E4 . . G4 . . B4 . | F4 . . A4 . . C5 .'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s s'}]}),
+ nagBoss:mkSong({bpm:176,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'G2 G2 - - G2 G2 - - G2 G2 G2 G2 G2 - - - | G2 . G2 . G2 . G2 . G2 G2 . G2 G2 . C#3 G2 | G2 G2 - - G2 G2 - - G2 G2 G2 G2 G2 - - - | G#2 G#2 - - G#2 G#2 - - G#2 G#2 G#2 G#2 G#2 - F3 G#2 | G#2 G#2 - - G#2 G#2 - - G#2 G#2 G#2 G#2 G#2 - - - | G#2 - - - - - - - G#2 - - - G#2 G#2 F3 G#2 | C3 - - - - - - - C3 - - - C3 C3 - - | G2 . G2 . G2 . G2 . G2 G2 . G2 G2 . F3 G2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'D3 D3 - - D3 D3 - - D3 D3 D3 D3 D3 - - - | D3 . D3 . D3 . D3 . D3 D3 . D3 D3 . G#3 D3 | D3 D3 - - D3 D3 - - D3 D3 D3 D3 D3 - - - | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - C4 D#3 | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - - - | D#3 - - - - - - - D#3 - - - D#3 D#3 C4 D#3 | G3 - - - - - - - G3 - - - G3 G3 - - | D3 . D3 . D3 . D3 . D3 D3 . D3 D3 . C4 D3 |'},
+  {w:'square',v:.07,t:'G5 - - - G5 - - - A#5 - A#5 - C6 - C#6 - | G5 - - - G#5 - G#5 - A#5 - C#6 - C#6 - C#6 - | G5 - - - C6 - - - D6 - - - F6 - C#6 - | G#5 - F6 - C6 - F6 - C6 - - - C6 - - - | G#5 - F6 - C6 - C#6 - C6 - A#5 - - - - - | G#5 - F6 - C#6 - C6 - C#6 - G5 - G5 - D7 - | C6 - G5 - A#6 - G5 - - - A#5 - G6 - - - | G5 - G#5 - G#5 - C#7 - - - G6 - - - D7 - |'},
+  {w:'triangle',v:.6,t:'G1 G1 - - G1 G1 - - G1 G1 G1 G1 G1 - - - | G1 . G1 . G1 . G1 . G1 G1 . G1 G1 . G1 G1 | G1 G1 - - G1 G1 - - G1 G1 G1 G1 G1 - - - | G#1 G#1 - - G#1 G#1 - - G#1 G#1 G#1 G#1 G#1 - G#1 G#1 | G#1 G#1 - - G#1 G#1 - - G#1 G#1 G#1 G#1 G#1 - - - | G#1 - - - - - - - G#1 - - - G#1 G#1 G#1 G#1 | C2 - - - - - - - C2 - - - C2 C2 - - | G1 . G1 . G1 . G1 . G1 G1 . G1 G1 . G1 G1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  nagNgen:mkSong({bpm:88,loop:1,ch:[
   {w:'triangle',v:.5,t:'G5 - D5 - B4 - D5 - | E5 - - - D5 - - - | C5 - E5 - G5 - E5 - | D5 - - - - - - - | G5 - A5 - B5 - G5 - | A5 - - - F#5 - D5 - | E5 - F#5 - G5 - A5 - | G5 - - - - - - -'},
   {w:'square',v:.05,t:'B3 D4 G4 D4 B3 D4 G4 D4 | C4 E4 G4 E4 C4 E4 G4 E4 | A3 C4 E4 C4 A3 C4 E4 C4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4'},
@@ -144,11 +146,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'D2 D3 D2 D3 D2 D3 D2 D3 | C2 C3 C2 C3 C2 C3 C2 C3 | Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 | C2 C3 C2 C3 A1 A2 A1 A2'},
   {w:'square',v:.04,t:'F4 A4 D5 A4 F4 A4 D5 A4 | E4 G4 C5 G4 E4 G4 C5 G4 | D4 F4 Bb4 F4 D4 F4 Bb4 F4 | E4 G4 C5 G4 C#4 E4 A4 E4'},
   {d:1,v:.55,t:'k h s h k h s s'}]}),
- pewBoss:mkSong({bpm:150,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'C5 - Db5 - C5 - G4 - | Ab4 - G4 - F4 - G4 - | C5 - Db5 - Eb5 - F5 - | G5 - - - F5 - Eb5 - | Db5 - - - C5 - Bb4 - | C5 - - - G4 - - - | Ab4 - Bb4 - C5 - Db5 - | C5 - - - - - - -'},
-  {w:'triangle',v:.55,t:'C2 C2 C3 C2 C2 C2 C3 C2 | Ab1 Ab1 Ab2 Ab1 Ab1 Ab1 Ab2 Ab1 | Bb1 Bb1 Bb2 Bb1 Bb1 Bb1 Bb2 Bb1 | C2 C2 C3 C2 Db2 Db2 Db3 Db2'},
-  {w:'square',v:.05,t:'C4 . . Eb4 . . G4 . | Db4 . . F4 . . Ab4 .'},
-  {d:1,v:.55,t:'k k s h k k s s | k h s h k k s k'}]}),
+ pewBoss:mkSong({bpm:192,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'D2 D2 D2 - D2 D2 D2 - D2 D2 D2 - D2 D2 D2 - | F2 F2 F2 - F2 F2 F2 - F2 F2 F2 - F2 F2 G#2 F2 | C3 . C3 . C3 . C3 . C3 C3 . C3 C3 . C3 C3 | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - D#2 C3 | F2 - - - - - - - F2 - - - F2 F2 - - | G2 - - - - - - - G2 - - - G2 G2 G#2 G2 | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - - - | G#2 G#2 - - G#2 G#2 - - G#2 G#2 G#2 G#2 G#2 - C3 G#2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - | C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - C3 C3 D#3 C3 | G3 . G3 . G3 . G3 . G3 G3 . G3 G3 . G3 G3 | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - A#2 G3 | C3 - - - - - - - C3 - - - C3 C3 - - | D3 - - - - - - - D3 - - - D3 D3 D#3 D3 | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - - - | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - G3 D#3 |'},
+  {w:'square',v:.07,t:'D5 - - - G#5 - D5 - A5 - - - D#5 - - - | F5 - C6 - D5 - - - F5 - A5 - G5 - - - | C6 - C6 - G#5 - D#5 - F5 - D#5 - G5 - A5 - | C6 - - - C6 - G#5 - C6 - F5 - G#5 - - - | F5 - - - - - - - D#5 - G#5 - A5 - G#6 - | G5 - - - C7 - - - G5 - - - G#5 - G#5 - | C6 - - - D5 - G#5 - - - - - F6 - C6 - | G#5 - G5 - C6 - G#5 - - - A5 - F5 - F5 - |'},
+  {w:'triangle',v:.6,t:'D1 D1 D1 - D1 D1 D1 - D1 D1 D1 - D1 D1 D1 - | F1 F1 F1 - F1 F1 F1 - F1 F1 F1 - F1 F1 F1 F1 | C2 . C2 . C2 . C2 . C2 C2 . C2 C2 . C2 C2 | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - C2 C2 | F1 - - - - - - - F1 - - - F1 F1 - - | G1 - - - - - - - G1 - - - G1 G1 G1 G1 | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - - - | G#1 G#1 - - G#1 G#1 - - G#1 G#1 G#1 G#1 G#1 - G#1 G#1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  pewNgen:mkSong({bpm:84,loop:1,ch:[
   {w:'triangle',v:.5,t:'A5 - F#5 - D5 - E5 - | F#5 - - - E5 - - - | D5 - E5 - F#5 - A5 - | B5 - - - - - - - | A5 - B5 - A5 - F#5 - | E5 - - - D5 - E5 - | F#5 - E5 - D5 - B4 - | D5 - - - - - - -'},
   {w:'square',v:.05,t:'F#4 A4 D5 A4 F#4 A4 D5 A4 | E4 A4 C#5 A4 E4 A4 C#5 A4 | D4 G4 B4 G4 D4 G4 B4 G4 | E4 A4 C#5 A4 F#4 A4 D5 A4'},
@@ -184,11 +187,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'B2 B3 B2 B2 B3 B2 | A2 A3 A2 A2 A3 A2 | G2 G3 G2 G2 G3 G2 | F#2 F#3 F#2 F#2 F#3 F#2'},
   {w:'square',v:.04,t:'B4 D5 F#5 B4 D5 F#5 | A4 C#5 E5 A4 C#5 E5 | G4 B4 D5 G4 B4 D5 | F#4 A#4 C#5 F#4 A#4 C#5'},
   {d:1,v:.55,t:'k . h k s h | k . h k s s'}]}),
- wilBoss:mkSong({bpm:144,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'B4 - D5 - F5 - Ab5 - | G5 - - - F5 - - - | E5 - G5 - Bb5 - Db6 - | C6 - - - B5 - - - | B4 - C5 - D5 - Eb5 - | F5 - - - Eb5 - D5 - | C5 - B4 - Ab4 - G4 - | B4 - - - - - - -'},
-  {w:'triangle',v:.55,t:'B1 B1 B2 B1 B1 B1 B2 B1 | G1 G1 G2 G1 G1 G1 G2 G1 | E1 E1 E2 E1 E1 E1 E2 E1 | F1 F1 F2 F1 F#1 F#1 F#2 F#1'},
-  {w:'square',v:.05,t:'D4 . . F4 . . Ab4 . | Db4 . . E4 . . G4 .'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s c'}]}),
+ wilBoss:mkSong({bpm:180,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - | C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - C3 C3 A#2 C3 | D3 - - - - - - - D3 - - - D3 D3 - - | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . A#2 A#2 | A2 A2 - - A2 A2 - - A2 A2 A2 A2 A2 - - - | D#3 . D#3 . D#3 . D#3 . D#3 D#3 . D#3 D#3 . D#3 D#3 | D#3 D#3 - - D#3 D#3 - - D#3 D#3 D#3 D#3 D#3 - - - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - D#3 C3 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - | G3 G3 G3 - G3 G3 G3 - G3 G3 G3 - G3 G3 F3 G3 | A3 - - - - - - - A3 - - - A3 A3 - - | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . F3 F3 | E3 E3 - - E3 E3 - - E3 E3 E3 E3 E3 - - - | A#3 . A#3 . A#3 . A#3 . A#3 A#3 . A#3 A#3 . A#3 A#3 | A#3 A#3 - - A#3 A#3 - - A#3 A#3 A#3 A#3 A#3 - - - | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - A#3 G3 |'},
+  {w:'square',v:.07,t:'A5 - - - A5 - - - G6 - C6 - A#5 - C6 - | C6 - - - G6 - - - C6 - D#6 - C6 - - - | D6 - A#5 - D6 - G6 - G6 - - - G6 - C6 - | A#5 - - - C6 - - - D#6 - D6 - D#6 - D6 - | A5 - - - D6 - D#6 - - - E7 - A#5 - A#5 - | D#6 - D#7 - G7 - G6 - - - A#6 - C6 - - - | D#6 - - - - - C6 - E6 - - - G7 - D7 - | C6 - A5 - C6 - C6 - A#5 - A6 - - - A#5 - |'},
+  {w:'triangle',v:.6,t:'A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - | C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - C2 C2 C2 C2 | D2 - - - - - - - D2 - - - D2 D2 - - | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 | A1 A1 - - A1 A1 - - A1 A1 A1 A1 A1 - - - | D#2 . D#2 . D#2 . D#2 . D#2 D#2 . D#2 D#2 . D#2 D#2 | D#2 D#2 - - D#2 D#2 - - D#2 D#2 D#2 D#2 D#2 - - - | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - C2 C2 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  wilNgen:mkSong({bpm:92,loop:1,ch:[
   {w:'triangle',v:.5,t:'E5 - A5 - C#6 - B5 - | A5 - - - E5 - - - | F#5 - A5 - D6 - C#6 - | B5 - - - - - - - | E5 - A5 - C#6 - E6 - | D6 - - - C#6 - B5 - | A5 - B5 - C#6 - B5 - | A5 - - - - - - -'},
   {w:'square',v:.05,t:'C#4 E4 A4 E4 C#4 E4 A4 E4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4 | E4 G#4 B4 G#4 E4 G#4 B4 G#4 | C#4 E4 A4 E4 E4 G#4 B4 G#4'},
@@ -224,11 +228,12 @@ const SONGS={
   {w:'triangle',v:.55,t:'D3 D4 D3 D3 D4 D3 | C3 C4 C3 C3 C4 C3 | A#2 A#3 A#2 A#2 A#3 A#2 | A2 A3 A2 A2 A3 A2'},
   {w:'square',v:.04,t:'D5 F5 A5 D5 F5 A5 | C5 E5 G5 C5 E5 G5 | A#4 D5 F5 A#4 D5 F5 | A4 C#5 E5 A4 C#5 E5'},
   {d:1,v:.55,t:'k . h k s h | k . h k s s'}]}),
- puelBoss:mkSong({bpm:148,loop:1,ch:[
-  {w:'sawtooth',v:.06,t:'D5 - F5 - G#5 - B5 - | A5 - - - G5 - - - | C5 - D#5 - F#5 - A5 - | G#5 - - - G5 - - - | D5 - D#5 - F5 - F#5 - | G#5 - - - G5 - F5 - | D#5 - D5 - B4 - A#4 - | D5 - - - - - - -'},
-  {w:'triangle',v:.55,t:'D2 D2 D3 D2 D2 D2 D3 D2 | A#1 A#1 A#2 A#1 A#1 A#1 A#2 A#1 | C2 C2 C3 C2 C2 C2 C3 C2 | A1 A1 A2 A1 G#1 G#1 G#2 G#1'},
-  {w:'square',v:.05,t:'F4 . . G#4 . . B4 . | D#4 . . F#4 . . A4 .'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s c'}]}),
+ puelBoss:mkSong({bpm:188,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'F2 F2 F2 - F2 F2 F2 - F2 F2 F2 - F2 F2 F2 - | D#3 - - - - - - - D#3 - - - D#3 D#3 F#2 D#3 | A#2 A#2 A#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - | F2 F2 - - F2 F2 - - F2 F2 F2 F2 F2 - F#2 F2 | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . A#2 A#2 | F2 - - - - - - - F2 - - - F2 F2 F#2 F2 | F2 - - - - - - - F2 - - - F2 F2 - - | F2 F2 - - F2 F2 - - F2 F2 F2 F2 F2 - D#3 F2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - C3 C3 C3 - | A#3 - - - - - - - A#3 - - - A#3 A#3 C#3 A#3 | F3 F3 F3 - F3 F3 F3 - F3 F3 F3 - F3 F3 F3 - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - C#3 C3 | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . F3 F3 | C3 - - - - - - - C3 - - - C3 C3 C#3 C3 | C3 - - - - - - - C3 - - - C3 C3 - - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - A#3 C3 |'},
+  {w:'square',v:.07,t:'F5 - F#5 - A#5 - D#6 - D#6 - D#6 - D#6 - B5 - | D#6 - F#5 - F5 - - - F5 - F#5 - F#5 - - - | A#5 - F#5 - B5 - - - C6 - C6 - F#5 - - - | F5 - G#5 - A#5 - F#5 - G#5 - G#5 - D#6 - - - | A#5 - G#5 - G#6 - F#6 - - - C6 - B5 - B5 - | F5 - - - D#7 - - - B5 - D#6 - D#6 - - - | F5 - G#5 - C6 - G#5 - - - C6 - - - F6 - | F5 - - - G#5 - F5 - D#6 - - - C6 - D#6 - |'},
+  {w:'triangle',v:.6,t:'F1 F1 F1 - F1 F1 F1 - F1 F1 F1 - F1 F1 F1 - | D#2 - - - - - - - D#2 - - - D#2 D#2 D#2 D#2 | A#1 A#1 A#1 - A#1 A#1 A#1 - A#1 A#1 A#1 - A#1 A#1 A#1 - | F1 F1 - - F1 F1 - - F1 F1 F1 F1 F1 - F1 F1 | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 | F1 - - - - - - - F1 - - - F1 F1 F1 F1 | F1 - - - - - - - F1 - - - F1 F1 - - | F1 F1 - - F1 F1 - - F1 F1 F1 F1 F1 - F1 F1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  puelNgen:mkSong({bpm:88,loop:1,ch:[
   {w:'triangle',v:.5,t:'D5 - G5 - B5 - A5 - | G5 - - - D5 - - - | E5 - G5 - C6 - B5 - | A5 - - - - - - - | D5 - G5 - B5 - D6 - | C6 - - - B5 - A5 - | G5 - A5 - B5 - A5 - | G5 - - - - - - -'},
   {w:'square',v:.05,t:'B3 D4 G4 D4 B3 D4 G4 D4 | C4 E4 G4 E4 C4 E4 G4 E4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4 | B3 D4 G4 D4 D4 F#4 A4 F#4'},
@@ -254,11 +259,12 @@ const SONGS={
   {w:'triangle',v:.52,t:'E2 E3 E2 E2 E3 E2 | A2 A3 A2 A2 A3 A2 | F#2 F#3 F#2 F#2 F#3 F#2 | B2 B3 B2 B2 B3 B2'},
   {w:'sine',v:.1,t:'E4 G4 B4 E4 G4 B4 | A3 C4 E4 A3 C4 E4 | F#3 A3 C#4 F#3 A3 C#4 | B3 D#4 F#4 B3 D#4 F#4'},
   {d:1,v:.5,t:'k . h k s h | k . h k s s'}]}),
- deepBoss:mkSong({bpm:140,loop:1,ch:[
-  {w:'sawtooth',v:.07,dist:1,t:'E2 E2 . E2 G2 . Bb2 Bb2 | A2 A2 . A2 E2 . A2 A2 | C2 C2 . C2 Eb2 . G2 G2 | B1 B1 . B1 D2 . F#2 F#2'},
-  {w:'triangle',v:.5,t:'E5 - - - D5 - Bb4 - | A4 - - - C5 - E5 - | G4 - Bb4 - Eb5 - D5 - | B4 - - - F#4 - - - | E5 - G5 - Bb5 - A5 - | G5 - - - E5 - - - | Eb5 - D5 - C5 - Bb4 - | B4 - - - - - - -'},
-  {w:'sine',v:.14,t:'E4 Bb4 E5 Bb4 E4 Bb4 E5 Bb4 | A3 E4 A4 E4 A3 E4 A4 E4'},
-  {d:1,v:.55,t:'k h s h k k s h | k h s h k s s c'}]}),
+ deepBoss:mkSong({bpm:172,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - | C2 C2 C2 - C2 C2 C2 - C2 C2 C2 - C2 C2 C#2 C2 | A#2 - - - - - - - A#2 - - - A#2 A#2 - - | C2 . C2 . C2 . C2 . C2 C2 . C2 C2 . F#2 C2 | C#2 C#2 C#2 - C#2 C#2 C#2 - C#2 C#2 C#2 - C#2 C#2 C#2 - | F#2 . F#2 . F#2 . F#2 . F#2 F#2 . F#2 F#2 . F#2 F#2 | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - - - | F2 . F2 . F2 . F2 . F2 F2 . F2 F2 . A#2 F2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - | G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - G2 G2 G#2 G2 | F3 - - - - - - - F3 - - - F3 F3 - - | G2 . G2 . G2 . G2 . G2 G2 . G2 G2 . C#3 G2 | G#2 G#2 G#2 - G#2 G#2 G#2 - G#2 G#2 G#2 - G#2 G#2 G#2 - | C#3 . C#3 . C#3 . C#3 . C#3 C#3 . C#3 C#3 . C#3 C#3 | G2 G2 - - G2 G2 - - G2 G2 G2 G2 G2 - - - | C3 . C3 . C3 . C3 . C3 C3 . C3 C3 . F3 C3 |'},
+  {w:'square',v:.07,t:'C5 - - - C#5 - - - G5 - - - D#5 - - - | C5 - - - A#5 - C5 - D#5 - - - A#5 - G5 - | A#5 - - - G5 - - - D#5 - C5 - F#5 - - - | C5 - - - D#5 - A#5 - C#5 - - - G5 - - - | C#5 - C5 - F5 - C5 - C#6 - D#5 - C#6 - A#5 - | F#5 - D#5 - F#5 - F6 - F6 - G5 - F6 - - - | C5 - F5 - - - - - F5 - - - - - G6 - | F5 - F#6 - D#6 - D#5 - F5 - F6 - F5 - - - |'},
+  {w:'triangle',v:.6,t:'C1 C1 C1 - C1 C1 C1 - C1 C1 C1 - C1 C1 C1 - | C1 C1 C1 - C1 C1 C1 - C1 C1 C1 - C1 C1 C1 C1 | A#1 - - - - - - - A#1 - - - A#1 A#1 - - | C1 . C1 . C1 . C1 . C1 C1 . C1 C1 . C1 C1 | C#1 C#1 C#1 - C#1 C#1 C#1 - C#1 C#1 C#1 - C#1 C#1 C#1 - | F#1 . F#1 . F#1 . F#1 . F#1 F#1 . F#1 F#1 . F#1 F#1 | C1 C1 - - C1 C1 - - C1 C1 C1 C1 C1 - - - | F1 . F1 . F1 . F1 . F1 F1 . F1 F1 . F1 F1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
  ngoy:mkSong({bpm:138,loop:1,ch:[
   {w:'sawtooth',v:.085,dist:1,t:'E2 E2 . E2 G2 . E2 E2 | D2 D2 . D2 A2 . D2 D2 | C2 C2 . C2 G2 . C2 C2 | B1 B1 . B1 D2 . B1 B1 | E2 E2 . E2 G2 . E2 E2 | D2 D2 . D2 A2 . D2 D2 | C2 C2 . C2 G2 . C2 C2 | B1 B1 B1 B1 B2 B2 B2 B2'},
   {w:'sawtooth',v:.055,dist:1,t:'E4 - G4 - B4 - A4 G4 | D4 - F#4 - A4 - G4 F#4 | C4 - E4 - G4 - A4 B4 | B3 - D4 - F#4 - A4 B4 | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .'},
@@ -271,19 +277,18 @@ const SONGS={
   {w:'sawtooth',v:.075,dist:1,t:'. . . . . . | . . . . . . | . . . . . . | . . . . . . | E5 G5 B5 D6 B5 G5 | A5 C6 E6 G6 E6 C6 | D6 F6 A6 F6 D6 A5 | B5 D#6 F#6 A6 B6 D#7'},
   {w:'sawtooth',v:.05,dist:1,t:'E4 G4 B4 E4 G4 B4 | C4 E4 G4 C4 E4 G4 | E4 G4 B4 E4 G4 B4 | A3 C4 E4 B3 D#4 F#4'},
   {d:1,v:.6,t:'k k s k k k | k k s k k s | k k s k k k | k s k s k s'}]}),
- ngoyBoss:mkSong({bpm:150,loop:1,ch:[
-  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 . E2 Bb2 . E2 E2 | E2 E2 . E2 A2 . G2 G2 | C2 C2 . C2 F#2 . C2 C2 | B1 B1 . B1 Bb1 . B1 B1 | E2 E2 . E2 Bb2 . E2 E2 | E2 E2 . E2 A2 . G2 G2 | F2 F2 . F2 B2 . F2 F2 | B1 B1 B1 Bb1 B1 B1 Bb1 B1'},
-  {w:'sawtooth',v:.06,dist:1,t:'E5 - - Bb4 - - G4 - | A4 - - - G4 - F4 - | E4 - G4 - Bb4 - Db5 - | C5 - - B4 - - - - | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .'},
-  {w:'sawtooth',v:.075,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | E5 F5 E5 Bb4 E5 G5 F#5 G5 | A5 Bb5 A5 G5 F5 E5 Db5 C5 | B4 C5 Db5 D5 Eb5 E5 F5 F#5 | G5 F#5 F5 E5 Bb4 B4 E5 E5'},
-  {w:'square',v:.04,t:'E4 Bb4 E5 Bb4 E4 Bb4 E5 Bb4 | C4 G4 C5 G4 C4 G4 C5 G4'},
-  {d:1,v:.6,t:'k h s h k k s h | k h s h k s s c'}]}),
- ngoyFinal:mkSong({bpm:164,loop:1,ch:[
-  {w:'sawtooth',v:.085,dist:1,t:'E2 E2 . E2 C2 C2 . C2 | D2 D2 . D2 B1 B1 . B1 | A1 A1 . A1 C2 C2 . C2 | D2 D2 D2 D2 B1 B1 B1 B1 | E2 E2 . E2 C2 C2 . C2 | D2 D2 . D2 B1 B1 . B1 | A1 A1 . A1 C2 C2 . C2 | D2 D2 D2 D2 B1 B1 B1 B1 | E2 . . . E2 . . . | C2 . . . C2 . . . | A1 A1 . A1 B1 B1 . B1 | E2 E2 E2 E2 E2 E2 E2 E2'},
-  {w:'sawtooth',v:.06,dist:1,t:'B4 - E5 - G5 - F#5 E5 | D5 - - C5 B4 - - - | A4 - C5 - E5 - G5 F#5 | F#5 - - - B4 - - - | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | G5 - - - F#5 - - - | E5 - - - D5 - - - | C5 - B4 - A4 - B4 - | B4 - - - - - - -'},
-  {w:'sawtooth',v:.075,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | E5 G5 B5 E6 G6 E6 B5 G5 | F#5 A5 D6 F#6 A6 F#6 D6 A5 | A5 C6 E6 A6 G6 E6 C6 A5 | B5 D#6 F#6 B6 A6 F#6 D#6 B5 | E6 - D6 E6 G6 - F#6 G6 | B6 - A6 G6 F#6 - E6 D6 | C6 D6 E6 G6 A6 B6 C7 E7 | B6 - - - - - - -'},
-  {w:'sawtooth',v:.055,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | G5 B5 D6 G6 B6 G6 D6 B5 | A5 C6 F6 A6 C7 A6 F6 C6 | C6 E6 G6 C7 B6 G6 E6 C6 | D#6 F#6 B6 D#7 C7 B6 F#6 D#6 | G6 - F#6 G6 B6 - A6 B6 | D7 - C7 B6 A6 - G6 F6 | E6 F6 G6 B6 C7 D7 E7 G7 | D#7 - - - - - - -'},
-  {w:'triangle',v:.4,t:'E3 - - - C3 - - - | D3 - - - B2 - - - | A2 - - - C3 - - - | D3 - - - B2 - - -'},
-  {d:1,v:.6,t:'k k h k s k h k | k k h k s k s s | k k h k s k h k | k s s k s s k s'}]}),
+ ngoyBoss:mkSong({bpm:196,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - | B2 . B2 . B2 . B2 . B2 B2 . B2 B2 . E3 B2 | A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - G2 C3 | F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - F#2 F#2 F#2 - | G2 - - - - - - - G2 - - - G2 G2 C3 G2 | G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - G2 G2 G2 - | F#2 F#2 - - F#2 F#2 - - F#2 F#2 F#2 F#2 F#2 - G2 F#2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - | F#3 . F#3 . F#3 . F#3 . F#3 F#3 . F#3 F#3 . B3 F#3 | E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - E3 E3 E3 - | G3 G3 - - G3 G3 - - G3 G3 G3 G3 G3 - D3 G3 | C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - C#3 C#3 C#3 - | D3 - - - - - - - D3 - - - D3 D3 G3 D3 | D3 D3 D3 - D3 D3 D3 - D3 D3 D3 - D3 D3 D3 - | C#3 C#3 - - C#3 C#3 - - C#3 C#3 C#3 C#3 C#3 - D3 C#3 |'},
+  {w:'square',v:.07,t:'F#5 - E6 - C6 - G5 - C#6 - - - F#5 - - - | B5 - G5 - F#5 - - - G5 - G5 - C6 - A5 - | A5 - - - G5 - C6 - C#6 - F#5 - C6 - - - | C6 - G5 - B5 - - - B5 - - - B5 - - - | F#5 - E7 - C6 - B6 - - - B6 - B5 - - - | G5 - - - C#6 - E6 - - - - - C#7 - - - | G5 - - - B5 - B5 - B6 - - - G5 - - - | F#5 - G5 - - - B5 - B5 - G6 - F#5 - A6 - |'},
+  {w:'triangle',v:.6,t:'F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - | B1 . B1 . B1 . B1 . B1 B1 . B1 B1 . B1 B1 | A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - A1 A1 A1 - | C2 C2 - - C2 C2 - - C2 C2 C2 C2 C2 - C2 C2 | F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - F#1 F#1 F#1 - | G1 - - - - - - - G1 - - - G1 G1 G1 G1 | G1 G1 G1 - G1 G1 G1 - G1 G1 G1 - G1 G1 G1 - | F#1 F#1 - - F#1 F#1 - - F#1 F#1 F#1 F#1 F#1 - F#1 F#1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
+ ngoyFinal:mkSong({bpm:200,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | F2 F2 - - F2 F2 - - F2 F2 F2 F2 F2 - F2 F2 | E2 E2 - - E2 E2 - - E2 E2 E2 E2 E2 - - - | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . D3 A#2 | E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - E2 E2 E2 - | F2 - - - - - - - F2 - - - F2 F2 A#2 F2 | A2 - - - - - - - A2 - - - A2 A2 - - | A#2 . A#2 . A#2 . A#2 . A#2 A#2 . A#2 A#2 . A#2 A#2 |'},
+  {w:'sawtooth',v:.07,dist:1,t:'B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | C3 C3 - - C3 C3 - - C3 C3 C3 C3 C3 - C3 C3 | B2 B2 - - B2 B2 - - B2 B2 B2 B2 B2 - - - | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . A3 F3 | B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - B2 B2 B2 - | C3 - - - - - - - C3 - - - C3 C3 F3 C3 | E3 - - - - - - - E3 - - - E3 E3 - - | F3 . F3 . F3 . F3 . F3 F3 . F3 F3 . F3 F3 |'},
+  {w:'square',v:.07,t:'E5 - D6 - A5 - F5 - D6 - G5 - A#5 - A5 - | F5 - G5 - E5 - - - E5 - D6 - A5 - E5 - | E5 - E5 - A5 - - - A#5 - - - A#5 - - - | A#5 - E5 - A5 - - - F5 - - - A#5 - A#5 - | E5 - G5 - F5 - B5 - B5 - F5 - G5 - D6 - | F5 - F5 - F6 - A6 - - - B5 - B5 - D7 - | A5 - F5 - - - A#5 - A#6 - - - B6 - G6 - | A#5 - F5 - E5 - B5 - - - G6 - - - A#6 - |'},
+  {w:'triangle',v:.6,t:'E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | F1 F1 - - F1 F1 - - F1 F1 F1 F1 F1 - F1 F1 | E1 E1 - - E1 E1 - - E1 E1 E1 E1 E1 - - - | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 | E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - E1 E1 E1 - | F1 - - - - - - - F1 - - - F1 F1 F1 F1 | A1 - - - - - - - A1 - - - A1 A1 - - | A#1 . A#1 . A#1 . A#1 . A#1 A#1 . A#1 A#1 . A#1 A#1 |'},
+  {d:1,v:.65,t:'c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | c h s k k h s k k h s k k k s h | k k s k k k s k k k s k k k s s | k h s k k h s k k h s k k k s h | k k s s k k s s k k k k s s s s |'}]}),
   win:mkSong({bpm:176,loop:0,ch:[
   {w:'sawtooth',v:.09,dist:1,t:'E3 E3 . E3 E3 . G3 - | A3 A3 . A3 A3 . C4 - | D4 - - - C4 - - - | B3 - - - B3 B3 B3 B3 | E4 - - - - - - - | . . . .'},
   {w:'sawtooth',v:.08,dist:1,t:'B3 B3 . B3 B3 . D4 - | E4 E4 . E4 E4 . G4 - | A4 - - - G4 - - - | F#4 - - - F#4 F#4 F#4 F#4 | B4 - - - - - - - | . . . .'},
@@ -313,7 +318,9 @@ function playNote(ch,e,t,sd){
       g.gain.setValueAtTime(ch.v*(e.n==='h'?.35:e.n==='c'?.6:.7),t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+dur+.01)}
     return}
   const o=c.createOscillator(),g=c.createGain();o.type=ch.w;o.frequency.value=nf(e.n);
-  const dur=e.len*sd;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.008);g.gain.linearRampToValueAtTime(ch.v*.65,t+Math.min(.12,dur*.5));
+  let dur=e.len*sd;
+  if(ch.dist){const o2=c.createOscillator();o2.type=ch.w;o2.frequency.value=nf(e.n)*1.006;o2.connect(g);o2.start(t);o2.stop(t+dur);
+    if(e.len===1){dur=sd*.55;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AU.dist);o.start(t);o.stop(t+dur);return}}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.008);g.gain.linearRampToValueAtTime(ch.v*.65,t+Math.min(.12,dur*.5));
   g.gain.setValueAtTime(ch.v*.65,t+dur*.85);g.gain.linearRampToValueAtTime(0,t+dur*.98);
   if(e.len>=3&&ch.w==='square'){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=nf(e.n)*.008;l.connect(lg);lg.connect(o.frequency);l.start(t+.15);l.stop(t+dur)}
   o.connect(g);g.connect(ch.dist&&AU.dist?AU.dist:AU.mus);o.start(t);o.stop(t+dur);

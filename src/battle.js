@@ -19,7 +19,7 @@ function startBattle(party0,o){
   mode='battle';banner.style.display='none';held.up=held.down=held.left=held.right=0;
   B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
     queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null};
-  relabel();sfx('enc');playSong(rsong(o.boss?'boss':'battle'));
+  relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
   say([L('','Müley '+numW(n)+' '+nm0+'!','¡Hay '+n+' '+(same?nm0:'enemigos ('+party0.map(t=>ET[t].name).join(', ')+')')+'!')],newRound);
 }
@@ -46,7 +46,7 @@ function battleMenu(){
   if(boss)opts.push({m:'Weupin',g:gl('Rebatir a '+boss.label+' y quitarle sus papeles'),v:'u'});
   opts.push({m:ab.m+' · '+ab.cost+'✦',g:gl(ab.es),v:'a',dis:(S.sp||0)<ab.cost});
   opts.push({m:'Chemkün',g:gl('Comida, remedios, objetos y animales'),v:'c'});
-  opts.push({m:'Lef',g:gl('Huir'),v:'r'});
+  opts.push({m:'Lefmawün',g:gl('Huir'),v:'r'});
   opts.push({m:'?',g:gl('Cómo se juega'),v:'h'});
   choose({m:me.name+' ñi antü.',es:'Turno de '+me.name+' (newen ✦ '+(S.sp||0)+'/'+SPMAX+')'},opts,v=>{
     if(v&&v.startsWith('w:'))return pickTarget([id],v.slice(2));
@@ -62,7 +62,7 @@ function battleMenu(){
 }
 function battleHelp(){
   say([L('','Kewalayiñ. Newen dungu mew liftukeiñ.','Nadie pelea con las manos. Con las palabras de poder (newen dungu) limpiamos la contaminación que cada enemigo lleva.'),
-    L('','Liftunge! kom kayñe liftukefi. Kake dungu kiñeke kayñe mew doy newen niey.','«Liftunge!» limpia a cualquiera. La palabra de cada rol limpia el doble a su clase de enemigo: Wiñotunge! a las personas, Ñüküfkülenge! a las máquinas, Mongenge! al fango.'),
+    L('','Liftun: kom kayñe liftukefi. Kake dungu kiñeke kayñe mew doy newen niey.','«Liftun» limpia a cualquiera. La palabra de cada rol limpia el doble a su clase de enemigo: Wiñotun a las personas, Ñüküfkülen a las máquinas, Mongen al fango.'),
     L('','Lifngelu kayñe amutukey: che wiñotuy, makina ñüküfi, fotra mapu mew wiñotuy.','Un enemigo limpio se va: la persona vuelve con su gente, la máquina se apaga, el fango vuelve a la tierra. Nadie muere.'),
     L('','Trawün: kom dunguiñ, kom kayñe liftungey.','Trawün: los que faltan por actuar hablan juntos y limpian a todos los enemigos a la vez.'),
     L('','Fütra kayñe: weupin. Lifngelu, Ñuke Mapu nükefi.','A los jefes hay que rebatirlos con weupin para quitarles sus papeles. Cuando quedan limpios, Ñuke Mapu se los lleva.'),
@@ -73,7 +73,7 @@ function pickTarget(ids,w){
   if(al.length===1)return doWord(ids,w,{en:[B.en.indexOf(al[0])]});
   const K=WORDS[w].kind;
   const opts=al.map(e=>({m:e.label,g:gl(K&&enemyKind(ET[e.t])===K?'esta palabra es para él':''),v:B.en.indexOf(e)})).concat([{m:'Kom',g:gl('a todos (más suave)'),v:'all'}]);
-  choose({m:WORDS[w].m+' Iney mew?',es:'¿A quién se lo dices?'},opts,v=>{B.cursor=null;if(v===null)return battleMenu();doWord(ids,w,{en:v==='all'?al.map(e=>B.en.indexOf(e)):[v],all:v==='all'})},true,false,(i,o)=>{B.cursor=o.v});
+  choose({m:WORDS[w].m+': iney mew?',es:'¿A quién se lo dices?'},opts,v=>{B.cursor=null;if(v===null)return battleMenu();doWord(ids,w,{en:v==='all'?al.map(e=>B.en.indexOf(e)):[v],all:v==='all'})},true,false,(i,o)=>{B.cursor=o.v});
 }
 function power(ids){const base=ids.reduce((a,x)=>a+atk(x),0);return base*[1,1.15,1.3][nIdx(ids.length)]*(B.buff>0?1.3:1)}
 function cleanse(e,d,fx){
@@ -85,7 +85,7 @@ function cleanse(e,d,fx){
 function doWord(ids,w,tgt){
   S.sp=Math.min(SPMAX,(S.sp||0)+1);B.queue=B.queue.filter(x=>!ids.includes(x));
   const n=ids.length,W=WORDS[w],names=ids.map(mName).join(n===2?' engu ':', '),fx=[];
-  const head=L(names,n>1?'Kom: '+W.m:W.m,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8};
+  const head=L(names,n>1?'Kom: '+W.say:W.say,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8};
   const targets=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead);
   if(!targets.length)return say([head,L('','Ngewelay.','Ya no está.')],nextActor);
   let spiced=0;for(const x of ids)if(B.spice&&B.spice[x]){spiced=1;delete B.spice[x]}
@@ -107,7 +107,7 @@ function ppos(id){const i=S.party.indexOf(id);return{x:200,y:60+i*28}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},
-  inaltu:{m:'Inaltu',cost:2,es:'el weychafe se pone delante: esta ronda los golpes van a él, y aguanta el doble'},
+  inaltu:{m:'Inaltun',cost:2,es:'el weychafe se pone delante: esta ronda los golpes van a él, y aguanta el doble'},
   lawentun:{m:'Lawentun',cost:3,es:'la lawentuchefe cura a todos (+12) y levanta a los caídos'},
   kimeltun:{m:'Kimeltun',cost:2,es:'el kimeltuchefe muestra el punto débil del enemigo'},
   epewtun:{m:'Epewtun',cost:3,es:'un epew confunde a los enemigos'},
@@ -245,6 +245,17 @@ function enemyPhase(){
 function bossStage(cb){
   // Ñuke Mapu takes a cleansed boss together with whatever minions are still with him
   const fb=B.en.find(e=>ET[e.t].boss&&e.dead&&!e.taken);
+  if(fb&&ET[fb.t].tree){ // a forester's end: she takes root and becomes a tree; the forest gathers round
+    const mins=B.en.filter(e=>e!==fb&&!e.dead);for(const e of mins){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
+    fb.taken=1;fb.dead=false;fb.hp=0;
+    const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
+    const ls=[];
+    if(mins.length){setTimeout(()=>hold(1800),0);ls.push(Object.assign(L('',fb.label+' ñi pu operario weda fotra ngeyngün! Folil nüfi engün.','Los operarios se convierten en desechos tóxicos; las raíces se los llevan.'),{fx:()=>{sfx('bad');B.flash=6;B.shake=8}}))}
+    ls.push(Object.assign(L('',fb.label+' ñi namun mew folil tripay. Ñi trawa mamüll ngetuy.','De los pies de '+fb.label+' salen raíces. Su piel se vuelve corteza.'),{fx:()=>{fb.tree=1;B.shake=10;sfx('cast');hold(2600)}}),
+      Object.assign(L('','Ñi lipang row ngetuy; ñi lonko mew tapül choyüy.','Sus brazos se hacen ramas; de su cabeza brotan hojas.'),{fx:()=>{sfx('lvl');hold(2400)}}),
+      Object.assign(L('','Rayen choyüy ñi inafül. Pu kulliñ küpayngün; pu üñüm ñi row mew anüyngün.','A su alrededor brotan flores. Los animales se acercan; los pájaros se posan en sus ramas.'),{fx:()=>{B.flash=10;sfx('heal');hold(3000)}}),
+      L('','Ñuke Mapu '+fb.label+' nüfi: fewla mawida ñi mamüll ngey.','Ñuke Mapu toma a '+fb.label+': ahora es un árbol del bosque.'));
+    return say(ls,()=>{for(const e of mins){e.dead=true;e.fadeT=1}fb.dead=true;fb.fadeT=1;victory()})}
   if(fb){const grp=[fb].concat(B.en.filter(e=>e!==fb&&!e.dead));
     for(const e of grp){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
