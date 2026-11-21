@@ -543,11 +543,28 @@ function renderBattle(){
     if(B.buff>0)OV.push(()=>txt('↑'+B.buff,px+pw-4,sy+12,'#ffe27a',9,'right'));
     if(B.charge)OV.push(()=>txt('-a- ⏳',px+4,sy+12,'#a0e0ff',9))}
   {const sk=Math.max(0,...B.en.map(e=>e.sink||0));
-   if(sk>170){const f=Math.min(1,(sk-170)/60),cx0=Math.round(B.en.filter(e=>e.sink).reduce((a,e)=>a+(e.px||84),0)/Math.max(1,B.en.filter(e=>e.sink).length)),W=Math.round(70+40*f),H=Math.round(22*f);
-     ell(c,cx0,base+2,W,8,'#2a4a1e');ell(c,cx0,base-H*.3,W*.92,H+6,'#3a7a2a');ell(c,cx0,base-H*.5,W*.8,H,'#4a9a34');ell(c,cx0-W*.25,base-H*.7,W*.35,H*.45,'#5ab040');
-     for(let k=0;k<Math.round(14*f);k++){const a=k*2.4,fx2=Math.round(cx0+Math.cos(a)*W*.7*((k%5)/5+.3)),fy=Math.round(base-H*.4-Math.abs(Math.sin(a))*H*.7),col=['#ff6a8a','#ffd040','#ffffff','#c080ff','#ff9a40'][k%5];
-       R(c,fx2,fy,1,3,'#2a6a1e');R(c,fx2-1,fy-3,3,3,col);R(c,fx2,fy-2,1,1,'#fff8c0')}
-     for(let k=0;k<Math.round(10*f);k++){const gx=Math.round(cx0-W*.8+k*W*.16),gy=base-2-Math.round(Math.abs(Math.sin(k*1.7))*H*.6);R(c,gx,gy-3,1,3,'#6ac050')}}}
+   if(sk>170){const f=Math.min(1,(sk-170)/70),sinkers=B.en.filter(e=>e.sink),cx0=Math.round(sinkers.reduce((a,e)=>a+(e.px||84),0)/Math.max(1,sinkers.length));
+     // colours come from the ground the battle is drawn on, so the mound belongs to whatever map this is
+     if(!B.kc){try{const d=c.getImageData(cx0,base+6,1,1).data;B.kc=[d[0],d[1],d[2]]}catch(e){B.kc=[90,150,70]}}
+     const [r0,g0,b0]=B.kc,sh=(k,a)=>'rgba('+Math.round(r0*k)+','+Math.round(g0*k)+','+Math.round(b0*k)+','+(a===undefined?1:a)+')';
+     const gm=[r0*.45+92*.55,g0*.45+160*.55,b0*.45+64*.55],gr=(k)=>'rgb('+Math.round(Math.min(255,gm[0]*k))+','+Math.round(Math.min(255,gm[1]*k))+','+Math.round(Math.min(255,gm[2]*k))+')';  // grass tinted by the ground it grows on
+     const W=Math.round(54+30*f),H=Math.round(15*f)+2,hs=(x,y)=>h2(x*7+cx0,y*13+base,1);
+     // soft dark ring of turned earth, fading out
+     ell(c,cx0,base+3,W*1.08,7,sh(.6,.35*f));ell(c,cx0,base+2,W,5,sh(.75,.3*f));
+     // the mound: several overlapping humps in three shades, darkest low, lightest on the upper left
+     const humps=[[0,0,1,1],[-.42,.25,.55,.7],[.4,.3,.5,.6],[-.1,-.1,.7,.8],[.2,-.05,.45,.55]];
+     for(const [ox,oy,rw,rh] of humps)ell(c,cx0+ox*W,base-H*.5+oy*H*.5,W*rw,H*rh+3,gr(.78));
+     for(const [ox,oy,rw,rh] of humps)ell(c,cx0+ox*W,base-H*.62+oy*H*.5,W*rw*.9,H*rh*.8+2,gr(.92));
+     for(const [ox,oy,rw,rh] of humps.slice(0,4))ell(c,cx0+ox*W-W*.08,base-H*.78+oy*H*.5,W*rw*.6,H*rh*.45+1,gr(1.06));
+     // dithered edge: scatter mound pixels just outside and ground pixels just inside, so there is no hard outline
+     for(let k=0;k<Math.round(90*f);k++){const a=k*.618*6.283,rr=1+hs(k,1)*.9,px=Math.round(cx0+Math.cos(a)*W*rr*(.95+hs(k,2)*.12)),py=Math.round(base-H*.5+Math.sin(a)*(H*.5+3)*rr);
+       R(c,px,py,1+(k%3===0?1:0),1,k%2?gr(.78):sh(1))}
+     // grass blades along the ridge and the foot, flowers and a few small stones
+     for(let k=0;k<Math.round(26*f);k++){const t=hs(k,3),gx=Math.round(cx0-W*.95+t*W*1.9),ridge=base-H*.5-Math.sqrt(Math.max(0,1-Math.pow((gx-cx0)/W,2)))*(H*.5+3),gy=Math.round(hs(k,4)<.5?ridge:base-1-hs(k,5)*H*.4);
+       R(c,gx,gy-3-(k%2),1,3+(k%2),k%3?gr(1.15):gr(.7));if(k%4===0)R(c,gx+1,gy-2,1,2,gr(1.15))}
+     for(let k=0;k<Math.round(13*f);k++){const t=hs(k,6),fx2=Math.round(cx0-W*.8+t*W*1.6),fy=Math.round(base-H*.45-Math.sqrt(Math.max(0,1-Math.pow((fx2-cx0)/(W*.9),2)))*H*.45*hs(k,7)),col=['#ff7a9a','#ffd650','#f8f8f0','#c890ff','#ffa060','#ffe8a0'][k%6],big=k%5===0;
+       R(c,fx2,fy-1,1,3,gr(.7));if(big){R(c,fx2-1,fy-3,3,2,col);R(c,fx2,fy-4,1,1,col);R(c,fx2,fy-2,1,1,'#fff8c0')}else{R(c,fx2-1,fy-2,2,1,col);R(c,fx2,fy-3,1,1,col)}}
+     for(let k=0;k<3;k++){const sx=Math.round(cx0+(hs(k,8)-.5)*W*1.4),sy=Math.round(base-hs(k,9)*H*.3);R(c,sx,sy,3,2,sh(.8));R(c,sx,sy,2,1,sh(1.1))}}}
   B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,20,'center'))}
   if(B.flash>0){c.fillStyle='rgba(255,255,255,'+(B.flash/16)+')';c.fillRect(0,0,LW,LH);B.flash--}
   if(B.red>0){c.fillStyle='rgba(255,0,0,'+(B.red/30)+')';c.fillRect(0,0,LW,LH);B.red--}
