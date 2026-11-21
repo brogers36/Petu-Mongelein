@@ -91,3 +91,68 @@ for k,st in STARTS.items():
     bad=[p for p in need if not any((p[0]+dx,p[1]+dy) in R for dx,dy in((1,0),(-1,0),(0,1),(0,-1)))]
     print(k,len(rows[0]),'x',len(rows),'reach',len(R),'UNREACHABLE '+str(bad) if bad else 'ok')
 open(OUT,'w',encoding='utf-8').write('const MAPROWS='+json.dumps(M,ensure_ascii=False)+';\n')
+
+# ============================ CHAPTER 2 · NAGCHE (the forestal) ============================
+# extra tiles: j stump   8 log pile   h burnt tree   a ash ground (walkable)   w dry stream bed (walkable)
+M2={}
+# --- nlof: the Nagche community, hemmed in by pine rows
+c=C(34,16)
+c.r(1,1,32,3,'T')                 # the plantation pressing in from the north
+c.r(1,8,33,1,'=');c.p(33,8,'=')   # the road east out of the lof
+c.p(0,8,'=')
+c.r(3,5,3,2,'R');c.r(9,5,3,2,'R');c.r(26,5,3,2,'R')           # rukas
+c.r(14,4,5,3,'R')                                                 # the school (bigger)
+c.r(4,11,3,2,'R');c.r(28,11,3,2,'R')
+c.p(20,6,'F');c.p(23,6,'V');c.p(7,9,'I');c.p(12,11,'U')
+c.r(16,11,6,1,'w');c.r(16,12,1,2,'w');c.r(21,10,1,1,'w')          # the dry stream bed
+c.r(9,13,3,1,'"');c.r(24,13,2,1,'"')
+for (x,y) in [(1,13),(32,13),(13,14),(22,14),(31,5)]:c.p(x,y,'T')
+M2['nlof']=c.rows()
+# --- pinal: the plantation, rows of pine with narrow corridors
+c=C(36,18)
+for y in range(1,17):
+    for x in range(1,35):
+        c.p(x,y,'T' if (y%3!=2 and x not in (9,18,27)) else ',')
+c.r(1,8,34,1,',');c.p(0,8,'=');c.p(35,8,',');c.p(35,8,'=')      # the main corridor across
+c.r(1,8,34,1,'=')
+for x in (9,18,27):
+    for y in range(1,17):c.p(x,y,',')
+c.p(5,2,'I');c.p(31,2,'C');c.p(4,14,'C');c.p(23,14,'F')
+c.r(12,11,3,1,'j');c.r(21,5,2,1,'8');c.r(30,11,3,1,'j')
+c.p(35,8,'=')
+M2['pinal']=c.rows()
+# --- mawida: what is left of the native forest, burned
+c=C(34,16,'a','h')
+c.r(1,1,32,14,'a')
+for (x,y) in [(3,3),(6,2),(12,4),(20,3),(27,2),(30,5),(5,9),(14,12),(24,10),(31,12),(9,6),(17,8),(22,13)]:c.p(x,y,'h')
+for (x,y) in [(2,12),(10,13),(28,13),(32,8)]:c.p(x,y,'T')         # a few living trees
+c.r(1,7,33,1,'w');c.p(0,7,'w');c.p(33,7,'w')                       # the dry stream across the forest
+c.r(13,6,8,1,'a')
+c.r(16,2,2,1,'8');c.p(8,10,'j');c.p(26,6,'j');c.p(19,11,'j')
+c.p(4,5,'C');c.p(29,10,'C');c.p(16,13,'F');c.p(11,9,'I')
+M2['mawida']=c.rows()
+# --- forestal: the company camp, logs and machines behind a fence
+c=C(32,13,'=','9')
+c.r(1,1,30,11,',')
+c.r(1,6,30,1,'=')
+c.r(3,2,6,2,'8');c.r(11,2,5,2,'8');c.r(3,9,7,2,'8');c.r(13,9,4,2,'8')     # log piles
+c.r(19,2,8,3,'_');c.r(27,2,4,4,'7')                                        # yard and office
+c.r(22,9,5,2,'7')
+c.p(0,6,'=');c.p(18,10,'C');c.p(2,5,'F')
+M2['forestal']=c.rows()
+OPEN2=set('.,"=_Yaw')
+def bfs2(rows,start):
+    H=len(rows);W=len(rows[0]);seen={start};st=[start]
+    while st:
+        x,y=st.pop()
+        for dx,dy in((1,0),(-1,0),(0,1),(0,-1)):
+            X,Y=x+dx,y+dy
+            if 0<=X<W and 0<=Y<H and (X,Y) not in seen and rows[Y][X] in OPEN2:seen.add((X,Y));st.append((X,Y))
+    return seen
+for k,st in {'nlof':(1,8),'pinal':(1,8),'mawida':(1,7),'forestal':(1,6)}.items():
+    rows=M2[k];Rr=bfs2(rows,st)
+    need=[(x,y) for y in range(len(rows)) for x in range(len(rows[0])) if rows[y][x] in 'FCI']
+    bad=[p for p in need if not any((p[0]+dx,p[1]+dy) in Rr for dx,dy in((1,0),(-1,0),(0,1),(0,-1)))]
+    print(k,len(rows[0]),'x',len(rows),'reach',len(Rr),'UNREACHABLE '+str(bad) if bad else 'ok')
+M.update(M2)
+open(OUT,'w',encoding='utf-8').write('const MAPROWS='+json.dumps(M,ensure_ascii=False)+';\n')

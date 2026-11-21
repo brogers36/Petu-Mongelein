@@ -10,7 +10,12 @@ const MCHK=[
   {m:'Lafkenche · Rayen',es:'Frente a los guardias que tienen a Rayen',lvl:3,at:['rupu',24,7],set:['chuchu','trawun']},
   {m:'Lafkenche · orilla',es:'Los tres en la orilla de las jaulas',lvl:4,at:['lafken',1,9],set:['chuchu','trawun','rayen','kamion1']},
   {m:'Lafkenche · jefe',es:'Frente a Don Ruperto Lodo (weupin, Ñuke Mapu)',lvl:5,at:['salmonera',21,5],set:['chuchu','trawun','rayen','kamion1','trari','trutruka']},
-  {m:'Lafkenche · completa',es:'El mar recuperado',lvl:6,at:['lafken',16,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']}];
+  {m:'Lafkenche · completa',es:'El mar recuperado',lvl:6,at:['lafken',16,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
+  {m:'Nagche · lof',es:'Llegada en bus a Kurümawida',lvl:6,at:['nlof',2,9],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
+  {m:'Nagche · pinar',es:'Los cuatro en el pinar',lvl:7,at:['pinal',1,8],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka']},
+  {m:'Nagche · bosque quemado',es:'En el bosque quemado (pangi)',lvl:8,at:['mawida',1,7],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech']},
+  {m:'Nagche · jefa',es:'Frente a Doña Taladra (weupin, Ñuke Mapu)',lvl:9,at:['forestal',21,5],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi']},
+  {m:'Nagche · completa',es:'El estero recuperado',lvl:10,at:['nlof',20,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2']}];
 const MSET={
   chuchu:s=>{s.flags.chuchu1=1;s.obj.push('pifillka');s.pets.push('pudu')},
   trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};s.obj.push('foye')},
@@ -18,7 +23,11 @@ const MSET={
   kamion1:s=>{s.flags.kamion1=1},
   trari:s=>{s.flags.trari=1;s.obj.push('lazu')},
   trutruka:s=>{s.obj.push('trutruka')},
-  free1:s=>{s.flags.free1=1}};
+  free1:s=>{s.flags.free1=1},
+  llanka:s=>{s.flags.llanka=1;s.party.push('llankapan');s.pm.llankapan={id:'llankapan',hp:1,st:{}}},
+  kosech:s=>{s.flags.kosech=1},
+  pangi:s=>{s.flags.pangi=1;s.pets.push('pangi')},
+  free2:s=>{s.flags.free2=1}};
 function mBuild(c){
   const s=newState();
   for(const k of c.set)MSET[k](s);

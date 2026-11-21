@@ -71,6 +71,11 @@ const ET={
   pichifotra:{name:'pichi fotra',hp:9,atk:3,xp:3,gold:[1,3],bs:30,dirt:1},
   kamion:{name:'kamion',hp:34,atk:7,xp:14,gold:[8,12],bs:56,machine:1,armor:1,mini:1},
   ruperto:{name:'Don Ruperto Lodo',hp:190,atk:9,xp:80,gold:[80,80],boss:1,bs:64,human:1,shield:3},
+  operario:{name:'operario',hp:20,atk:6,xp:7,gold:[4,7],bs:40,human:1,look:'operario'},
+  trufken:{name:'trufken',hp:22,atk:6,xp:8,gold:[4,8],bs:40,dirt:1},
+  pichitrufken:{name:'pichi trufken',hp:11,atk:4,xp:4,gold:[2,4],bs:30,dirt:1},
+  kosechadora:{name:'kosechadora',hp:60,atk:9,xp:22,gold:[14,20],bs:64,machine:1,armor:1,mini:1},
+  taladra:{name:'Doña Taladra Serrucho',hp:230,atk:11,xp:120,gold:[120,120],boss:1,bs:64,human:1,shield:3},
   ruperto2:{name:'Fotra Ruperto',hp:130,atk:10,xp:0,gold:[0,0],boss:1,bs:104,dirt:1}};
 
 /* ---------- items, objects, companions ---------- */

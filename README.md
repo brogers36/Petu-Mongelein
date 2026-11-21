@@ -11,7 +11,7 @@ The engine is forked from [Kewün ñi Newen](https://github.com/brogers36/Kewun-
 | Chapter | State |
 |---|---|
 | 1 · Lafkenche: the salmonera | Playable: 5 maps, three party members, Don Ruperto Lodo (weupin + second form) and the recovery of the shore |
-| 2 · Nagche: the forestal | Not built yet |
+| 2 · Nagche: the forestal | Playable: bus from the coast, Lof Kurümawida, the pine plantation (harvester mini-boss), the burned native forest (pangi joins), Forestal Pinorama and Doña Taladra Serrucho; the stream returns |
 | 3–6 · Wenteche, Pewenche, Williche, Puelche | Not built yet |
 
 ## Play
@@ -55,7 +55,7 @@ python3 build.py            # www/index.html (player version)
 python3 build.py --master   # master/index.html (testing copy, not committed)
 ```
 
-The master copy has a «Maestro · Elegir región» button that starts at any checkpoint of chapter 1, and G (or MAE on the phone) opens the master menu: jump to a map, heal, add ngülliw, switch ordinary battles off, win the current battle.
+The master copy has a «Maestro · Elegir región» button that starts at any checkpoint of chapters 1 and 2, and G (or MAE on the phone) opens the master menu: jump to a map, heal, add ngülliw, switch ordinary battles off, win the current battle.
 
 ## Phone app
 

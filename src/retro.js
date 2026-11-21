@@ -63,6 +63,8 @@ const LOOKS={
   guardia:{t:'M',p:'#3a4250',P:'#262c36',w:'#9aa2b0',r:'#f0c020',b:'#1a1e26',B:'#1a1e26',l:'#22262e',L:'#16181e',f:'#101010',s:'#d8a078',S:'#b07850'},
   guardia2:{t:'M',p:'#20242c',P:'#14161c',w:'#5a606a',r:'#e83020',b:'#0a0c10',B:'#0a0c10',l:'#16181e',L:'#0e1014',f:'#080808',s:'#c89068',S:'#a06840'},
   ruperto:{t:'M',h:'#8a8a90',H:'#c0c0c8',p:'#2a2a30',P:'#18181e',w:'#f0f0f0',r:'#a01818',b:'#8a8a90',B:'#8a8a90',l:'#2a2a30',L:'#18181e',f:'#101010',s:'#f0b898',S:'#d08868'},
+  operario:{t:'M',h:'#f0c020',H:'#c89a10',p:'#f08020',P:'#b85a10',w:'#f8f8f0',r:'#f0c020',b:'#2a2a2a',B:'#2a2a2a',l:'#3a4a6a',L:'#26324a',f:'#2a1a10',s:'#d8a078',S:'#b07850'},
+  nanaN:{t:'F',h:'#d0d0d8',H:'#f0f0f0',c:'#4a2a5a',C:'#30183c',r:'#2f8d4a',b:'#2f8d4a'},
   vecino:{t:'M',p:'#7a5a3a',P:'#5a3e26',r:'#2a64a8',b:'#2a64a8',l:'#3a3a48',L:'#26263a'},
   vecina:{t:'F',c:'#5a2a6a',C:'#3a1848',r:'#e0b040'},
   elder:{t:'M',h:'#c8c8d0',H:'#f0f0f8',p:'#5a4a3a',P:'#3a2e24',b:'#8a2458',r:'#e8d8a0',s:'#b8784c',S:'#8a5634'}};
@@ -200,6 +202,11 @@ function enemyCanvas(t,size,fr){
   if(t==='dron'){const [cv,cc]=mk(size,size),s=size/16,Q=(x,y,w,h,col)=>R(cc,x*s,y*s,Math.max(1,w*s),Math.max(1,h*s),col);
     Q(5,7,6,3,'#2a2e36');Q(6,6,4,1,'#4a5260');Q(7,10,2,1,'#101216');R(cc,8*s-1,8*s,2,2,fr?'#ff3030':'#801010');
     Q(1,5,4,1,'#181a20');Q(11,5,4,1,'#181a20');Q(2,4,2,1,fr?'#c0c8d8':'#5a6270');Q(12,4,2,1,fr?'#5a6270':'#c0c8d8');Q(4,6,1,2,'#181a20');Q(11,6,1,2,'#181a20');return ECACHE[key]=cv}
+  if(t==='trufken'||t==='pichitrufken'){const [cv,cc]=mk(size,size),s=size/16,b=fr?.4:0,E2=(x,y,rx,ry,col)=>ell(cc,x*s,y*s,rx*s,ry*s,col);
+    E2(8,12.5,7,3.4,'#1c1c1a');E2(8,10+b,6,5.2,'#3a3a34');E2(6.5,8.5+b,3.2,2.6,'#56564e');E2(10,11+b,2.4,1.6,'#2a2a26');
+    E2(6,8.4+b,1.1,1.1,'#ffb040');E2(10,8.4+b,1.1,1.1,'#ffb040');E2(6.2,8.4+b,.5,.6,'#601000');E2(10.2,8.4+b,.5,.6,'#601000');
+    for(let k=0;k<6;k++){const gx=3+k*2,gy=12+((k+fr)%2)*.5;E2(gx,gy,.5,.5,(k+fr)%3?'#ff6020':'#ffc040')}
+    for(let k=0;k<4;k++)E2(4+k*3,5.5+b-(k%2),.6+(k%2)*.3,.6,'rgba(200,200,200,.5)');return ECACHE[key]=cv}
   if(t==='fotra'||t==='pichifotra'||t==='ruperto2'){const big=t==='ruperto2',[cv,cc]=mk(size,size),s=size/16,b=fr?.4:0;
     const E2=(x,y,rx,ry,col)=>ell(cc,x*s,y*s,rx*s,ry*s,col);
     E2(8,12.5,7,3.4,'#14100c');E2(8,10+b,6,5.2,'#2a2016');E2(6.5,8.5+b,3.2,2.6,'#3c2e20');E2(10,11+b,2.4,1.6,'#1c1610');
@@ -282,8 +289,21 @@ function ctTree(v,style){
     if(h2(x,y,v+90)<.04)ti=0;
     ti=Math.max(0,Math.min(5,ti));const [rr,gg,bb]=hx(ramp[ti]),i=(y*W+x)*4;d[i]=rr;d[i+1]=gg;d[i+2]=bb;d[i+3]=255}
   c.putImageData(id,0,0);outline(cvs,'#061008');return PCACHE[k]=cvs}
+function burntTree(v){const k='burnt'+v;if(PCACHE[k])return PCACHE[k];const [cvs,c]=mk(24,30);
+  R(c,10,12,4,16,'#1a1410');R(c,10,12,1,16,'#2e2820');R(c,13,12,1,16,'#0c0a08');R(c,8,27,8,1,'#0c0a08');
+  const br=[[10,14,-6,-5],[13,10,6,-6],[11,8,-4,-7],[12,6,3,-6],[10,11,-7,-1]];c.strokeStyle='#1a1410';c.lineWidth=2;
+  for(const [x,y,dx,dy] of br.slice(0,3+v%3)){c.beginPath();c.moveTo(x+1,y);c.lineTo(x+1+dx,y+dy);c.stroke();R(c,x+1+dx,y+dy,1,1,'#3a3028')}
+  for(let q=0;q<6;q++)R(c,9+((q*5+v)%6),13+q*2,1,1,q%2?'#3a3028':'#5a2a10');
+  outline(cvs,'#060404');return PCACHE[k]=cvs}
+function pineTree(v){const k='pine'+v;if(PCACHE[k])return PCACHE[k];const W=30,Hh=44,[cvs,c]=mk(W,Hh);
+  R(c,13,34,4,9,'#3a2412');R(c,13,34,1,9,'#5a3a1e');R(c,16,34,1,9,'#241408');
+  const tiers=[[36,13],[29,11],[22,9],[15,7],[9,5]];
+  for(const [by,rw] of tiers){for(let yy=0;yy<9;yy++){const ww=Math.round(rw*(yy+2)/10),y2=by-yy+1;if(ww<1)continue;
+      R(c,15-ww,y2,ww*2,1,'#1c3a1c');R(c,15-ww,y2,Math.max(1,Math.round(ww*.9)),1,'#2a5224');if(yy%3===0)R(c,15-ww,y2,Math.max(1,Math.round(ww*.5)),1,'#3a6a2c');R(c,15+ww-1,y2,1,1,'#102610')}}
+  for(let q=0;q<10;q++){const x=8+((q*7+v*3)%14),y=10+((q*11+v)%26);R(c,x,y,1,1,'#4a7a34')}
+  outline(cvs,'#071407');return PCACHE[k]=cvs}
 function treeCanvas(v,style){
-  style=style||'lafken';if(CT&&CTLEAF[style])return ctTree(v,style);const k='tree'+style+v;if(PCACHE[k])return PCACHE[k];
+  style=style||'lafken';if(style==='pino')return pineTree(v);if(style==='quemado')return burntTree(v);if(CT&&CTLEAF[style])return ctTree(v,style);const k='tree'+style+v;if(PCACHE[k])return PCACHE[k];
   if(style==='koyam'){const [cvs,c]=mk(24,30);
     R(c,10,17,4,11,'#5a3a1e');R(c,12,17,2,11,'#3e2612');R(c,9,27,6,1,'#4a2e16');R(c,7,15,4,2,'#5a3a1e');R(c,13,14,4,2,'#5a3a1e');R(c,11,20,1,3,'#7a5230');
     const lobes=[[7,11,5.5,4.5],[16,10,5.5,4.5],[11.5,6,7,5],[12,12,6,3.5],[5+v%2,7,3.5,3],[18-v%2,6,3.5,3]];

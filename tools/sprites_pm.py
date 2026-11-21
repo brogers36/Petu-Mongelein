@@ -117,20 +117,69 @@ def kamion(fr):
     g.outline('o')
     return g.rows()
 
+# ---------------------------------------------------------------- Doña Taladra Serrucho (36 x 50): forestry tycoon with a chainsaw
+def taladra(fr):
+    g=G(36,50);b=1 if fr else 0
+    g.e(18,48,13,1.6,'o')
+    g.r(9,45,7,3,'d');g.r(20,45,7,3,'d');g.r(9,45,7,1,'D');g.r(20,45,7,1,'D')       # boots
+    g.r(10,36+b,6,10,'p');g.r(20,36+b,6,10,'p');g.r(12,36+b,1,10,'P');g.r(22,36+b,1,10,'P')   # trousers
+    g.e(18,27+b,11,10,'v');g.r(9,19+b,18,12,'v')                                     # safety vest
+    for i in range(3):g.r(9,21+b+i*4,18,1,'V')                                        # reflective stripes
+    g.r(14,18+b,8,10,'w');g.r(17,19+b,2,8,'n')                                        # shirt, tie
+    g.r(4,20+b,5,12,'v');g.r(27,20+b,5,12,'v');g.r(4,31+b,5,2,'w');g.r(27,31+b,5,2,'w')   # arms
+    g.e(6,34+b,2.6,2.2,'s');g.e(29,34+b,2.6,2.2,'s')                                 # hands
+    # chainsaw held across the right, bar pointing out
+    g.r(24,30+b,11,5,'c');g.r(24,30+b,11,1,'C');g.r(26,35+b,3,3,'C');g.r(32,28+b,1,2,'C')
+    g.r(33,30+b,3,3,'k');g.r(34,24+b,2,7,'z');g.r(35,24+b,1,7,'Z')
+    for i in range(4):g.p(34+(i%2),25+b+i*2,'k' if fr else 'Z')                      # the chain
+    if fr:g.p(33,23,'u');g.p(34,22,'u');g.p(35,21,'u')
+    # head: hard hat, big hair, lipstick grin, sunglasses
+    g.e(18,10+b,7,6.5,'s');g.r(11,9+b,14,6,'s');g.e(18,14+b,6,2.4,'S');g.e(18,13+b,5.5,2.2,'s')
+    g.r(8,8+b,3,8,'g');g.r(25,8+b,3,8,'g');g.r(9,15+b,2,3,'g');g.r(25,15+b,2,3,'g');g.p(8,8+b,'G');g.p(27,8+b,'G')   # hair at the sides
+    g.e(18,4+b,8,4,'y');g.r(9,5+b,18,3,'y');g.r(8,7+b,20,2,'y');g.r(10,4+b,16,1,'Y');g.r(16,1+b,4,2,'Y')         # hard hat
+    g.r(12,9+b,5,3,'k');g.r(19,9+b,5,3,'k');g.r(17,10+b,2,1,'k');g.p(13,9+b,'D');g.p(20,9+b,'D')             # sunglasses
+    g.r(17,12+b,2,2,'S')                                                                                        # nose
+    g.r(12,14+b,12,1,'k');g.r(12,15+b,12,2,'m');g.r(13,15+b,10,1,'w');g.p(16,15+b,'z');g.p(11,14+b,'k');g.p(24,14+b,'k');g.r(12,17+b,12,1,'k')   # grin, gold tooth
+    g.e(13,15+b,1,1,'R');g.e(23,15+b,1,1,'R')                                                                   # red lips at the corners
+    g.p(5,24+b,'z');g.p(6,27+b,'z');g.p(30,24+b,'z');g.p(31,27+b,'z')                                           # gold bracelets
+    g.outline('o')
+    return g.rows()
+
+# ---------------------------------------------------------------- the harvester (56 x 30): a logging machine with a grab arm
+def kosechadora(fr):
+    g=G(56,30);b=1 if fr else 0
+    g.e(28,28,25,1.8,'o')
+    g.r(2,22,52,4,'d');                                                           # tracks
+    for x in range(3,53,4):g.r(x,22+(1 if (x//4+fr)%2 else 0),2,2,'D')
+    g.r(6,12+b,28,10,'r');g.r(6,12+b,28,2,'R');g.r(8,14+b,10,6,'c');g.r(9,15+b,8,3,'C')      # cab, windscreen
+    g.r(20,14+b,12,6,'q');g.r(21,15+b,10,1,'Q')                                               # engine housing
+    g.r(34,10+b,4,12,'q');g.r(36,2+b,3,10,'q');g.r(36,2+b,16,3,'q');g.r(50,3+b,4,8,'q')      # boom and arm
+    g.r(48,10+b,8,2,'k');g.r(48,12+b,2,6,'k');g.r(54,12+b,2,6,'k')                           # the grab head
+    g.r(49,14+b,6,2,'z');g.r(50,16+b,4,1,'Z')                                                # the saw in the head
+    if fr:g.r(49,18,6,1,'u')
+    g.r(10,9+b,3,3,'u');g.p(11,7+b,'u');g.p(12,5+b,'u');g.p(13,3+b,'u')                     # exhaust smoke
+    g.r(12,16+b,2,2,'e')                                                                      # the driver's eyes
+    g.outline('o')
+    return g.rows()
+
 PM_PAL={
+ 'taladra':{'o':'#101014','d':'#2a1a10','D':'#4a3a30','p':'#2a4a7a','P':'#1a3058','v':'#f08020','V':'#f8f080','w':'#f6f6f6','n':'#6a2080','s':'#f0c0a0','S':'#d0906a',
+            'c':'#e85020','C':'#ff8040','k':'#101010','z':'#c0c0c8','Z':'#8a8a94','u':'#c8c8d0','g':'#f0d030','G':'#fff0a0','y':'#f8f8f8','Y':'#ffffff','m':'#6a1818','R':'#ff2040'},
+ 'kosechadora':{'o':'#101014','d':'#2a2a2a','D':'#6a6a6a','r':'#e8a020','R':'#ffd060','c':'#9ac8e8','C':'#d0e8f8','q':'#8a8a30','Q':'#b0b050','k':'#2a2a2a','z':'#c0c0c8','Z':'#8a8a94','u':'#9a9a9a','e':'#ffffff'},
+
  'ruperto':{'o':'#101014','d':'#101010','D':'#3a3a40','p':'#2a2a34','P':'#4a4a58','q':'#1c1c24','w':'#f6f6f6','n':'#c02020','N':'#8a1818','z':'#f0c020',
             's':'#f0b898','S':'#d08868','b':'#4ad070','B':'#2a8a4a','g':'#9a9aa0','G':'#c8c8d0','h':'#1a1a1e','H':'#34343a','k':'#101010','e':'#101010',
             'm':'#6a1818','t':'#c04040','c':'#6a4a2a','O':'#ff5020','u':'#c8c8d0'},
  'ruperto2':{'o':'#0a0806','f':'#2a2016','F':'#161008','m':'#4a3a26','M':'#6a5a40','w':'#e8e0d0','y':'#a0b0b0','k':'#101010','h':'#1a1a1e','H':'#34343a','n':'#8a1818',
              'E':'#ffe060','z':'#f0c020','c':'#6a4a2a','O':'#ff5020','u':'#9a9a9a'},
  'kamion':{'o':'#101014','w':'#d8d8d0','W':'#f0f0e8','d':'#2a2a2a','D':'#8a8a8a','n':'#c02020','r':'#c83a2a','R':'#e85a4a','c':'#9ac8e8','C':'#d0e8f8','y':'#f0d040','k':'#101010','e':'#ffffff','u':'#9a9a9a'}}
-PM_HI={'ruperto':{'glow':'O','tex':{'p':'streak','P':'streak','s':'speck','S':'speck'}},
+PM_HI={'taladra':{'glow':'R','tex':{'v':'streak','s':'speck','S':'speck'}},'kosechadora':{'glow':'','tex':{'r':'streak','q':'speck'}},'ruperto':{'glow':'O','tex':{'p':'streak','P':'streak','s':'speck','S':'speck'}},
        'ruperto2':{'glow':'EO','tex':{'f':'pore','F':'pore','m':'speck'}},
        'kamion':{'glow':'y','tex':{'w':'streak','d':'speck'}}}
 PAL.update(PM_PAL);HI.update(PM_HI)
 D={}
-for name,fn in [('ruperto',ruperto),('ruperto2',ruperto2),('kamion',kamion)]:
-    D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':2,'aura':{'ruperto':'240,200,60','ruperto2':'120,90,40'}.get(name,0)}
+for name,fn in [('ruperto',ruperto),('ruperto2',ruperto2),('kamion',kamion),('taladra',taladra),('kosechadora',kosechadora)]:
+    D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':2,'aura':{'ruperto':'240,200,60','ruperto2':'120,90,40','taladra':'255,120,40'}.get(name,0)}
 CH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{|}~'
 for name in list(D):
     fr=[hires(name,f,PM_PAL[name]) for f in D[name]['f']]
@@ -149,7 +198,7 @@ print('wrote',OUT,{k:(len(v['f'][0][0]),len(v['f'][0])) for k,v in D.items()})
 try:
     from PIL import Image
     ims=[]
-    for name in ['ruperto','ruperto2','kamion']:
+    for name in ['taladra','kosechadora']:
         d=D[name+'@b']
         for f in d['f']:
             w,h=len(f[0]),len(f);im=Image.new('RGBA',(w,h),(60,80,120,255))

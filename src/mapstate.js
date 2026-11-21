@@ -4,7 +4,7 @@
 const PENSPOT=[[10,2],[12,3],[14,2],[11,3],[15,3]];
 let CUR='rupu',M=null,grid=null,ents=[],LAYERS=[],GT=null,PROPS=[],RUKAS=[],SCN=[];
 const P={x:1,y:6,fx:1,fy:6,ox:1,oy:6,t:0,moving:false,dir:'down',spd:.125};
-const WALK=new Set(['.',',','"','=','_','P','m','g','p','S','q','k','A','b','@','j']);
+const WALK=new Set(['.',',','"','=','_','P','m','g','p','S','q','k','A','b','@','a','w']);
 function inB(x,y){return x>=0&&y>=0&&x<M.w&&y<M.h}
 function walk(x,y){return inB(x,y)&&WALK.has(grid[y][x])}
 function entAt(x,y,skip){return ents.find(e=>e!==skip&&e.x===x&&e.y===y)}
@@ -41,7 +41,7 @@ const PALS={
   niebla:{G0:'#3a4440',G1:'#4e5a54',G2:'#64726a',G3:'#8a988e',GY:'#708076',GL:'#9aa89e',GM:'#7a8a80',D1:'#5a5a52',D2:'#6e6e64',D3:'#88887c',FR:'#a8b8c0',FY:'#c8d8d0',FW:'#e8f4f0'}};
 const WALLS={ruka:['#6a4a26','#9a7444','#84603a','#3a2812','#140c04'],williche:['#34464e','#5e7a84','#4a626a','#1c2a30','#0a1214'],lafken:['#5a4430','#8a7058','#78604a','#3c2c20','#201810'],pewenche:['#2e2224','#5a4448','#463438','#1a1214','#0a0606'],puelmapu:['#4a3a22','#7a6240','#604c30','#2a2012','#120c04'],ngoyman:['#2e3a4a','#54667e','#425264','#1a222e','#0a0e14'],chumpall:['#0e4a56','#2a8a9a','#1a6a7a','#062a34','#02141a'],santiago:['#7e7e88','#b2b2bc','#9898a2','#44444e','#1c1c22'],nagche:['#3c4c3e','#6e8a68','#5a7058','#243026','#0e160e']};
 function applyPal(){Object.assign(PL,PL0);const p=PALS[M.pal];if(p)for(const k in p)PL[k]=C3(p[k])}
-function gtype(ch){if(ch==='~'||ch==='v'||ch==='6')return'~';if(ch==='.'||ch===','||ch==='='||ch==='_'||ch==='%'||ch==='"'||ch==='Y'||ch==='b')return ch;if(ch==='T'||ch==='W'||ch==='f')return',';return M.floor}
+function gtype(ch){if(ch==='~'||ch==='v'||ch==='6')return'~';if(ch==='a'||ch==='w'||ch==='h'||ch==='j'||ch==='8')return'a';if(ch==='.'||ch===','||ch==='='||ch==='_'||ch==='%'||ch==='"'||ch==='Y'||ch==='b')return ch;if(ch==='T'||ch==='W'||ch==='f')return',';return M.floor}
 function gAt(x,y){if(x<0||y<0||x>=M.w||y>=M.h)return null;return GT[y][x]}
 function edgeDist(tx,ty,lx,ly,pred){let d=99;const E=15.5;
   if(pred(gAt(tx-1,ty)))d=Math.min(d,lx+.5);if(pred(gAt(tx+1,ty)))d=Math.min(d,E-lx);
@@ -133,6 +133,7 @@ function buildLayers(){
   PROPS=[];RUKAS=[];
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const ch=grid[y][x];
     if(ch==='T'){const tc=treeCanvas(Math.floor(h2(x,y,2)*3),M.trees);PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height+(y===0?6:0),sh:[x*T+8,y*T+14,7,2]})}
+    else if(ch==='h'){const tc=burntTree(Math.floor(h2(x,y,26)*3));PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height,sh:[x*T+8,y*T+14,6,2]})}
     else if(ch==='#')PROPS.push({y:y+.8,cvs:rockCanvas(Math.floor(h2(x,y,2)*2)),dx:x*T,dy:y*T+2,sh:[x*T+8,y*T+14,7,2]});
     else if(ch==='V')PROPS.push({y:y+.9,cvs:boardCanvas(),dx:x*T-4,dy:y*T-6,sh:[x*T+8,y*T+15,10,2],board:1});
     else if(ch==='Z')PROPS.push({y:y+.9,loom:1,dx:x*T,dy:y*T-6,sh:[x*T+8,y*T+15,8,2]});
@@ -164,6 +165,19 @@ function drawGroundStatics(c){
       R(c,X+6,Y+3,4,12,'#181018');R(c,X+7,Y+4,2,10,'#8a5a30');R(c,X+7,Y+4,1,10,'#b07a40');
       if(L||Rr){const x0=L?X:X+7,x1=Rr?X+16:X+9;R(c,x0,Y+5,x1-x0,3,'#181018');R(c,x0,Y+6,x1-x0,1,'#a86c38');R(c,x0,Y+10,x1-x0,3,'#181018');R(c,x0,Y+11,x1-x0,1,'#a86c38')}
       if(U)R(c,X+7,Y,2,4,'#8a5a30');if(D)R(c,X+7,Y+14,2,2,'#8a5a30')}}
+  // Nagche tiles: a ash ground, w dry stream bed, j stump, 8 log pile, h burnt tree
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const ch=grid[y][x],X=x*T,Y=y*T;
+    if(ch==='a'||ch==='w'||ch==='j'||ch==='8'||ch==='h'){R(c,X,Y,16,16,'#4a4438');for(let k=0;k<10;k++){const px=X+Math.floor(h2(x*16+k,y,21)*16),py=Y+Math.floor(h2(x,y*16+k,22)*16);R(c,px,py,1+(k%3===0?1:0),1,k%4?'#3a362c':'#5e5848')}
+      if(h2(x,y,23)<.25)R(c,X+Math.floor(h2(x,y,24)*12),Y+Math.floor(h2(x,y,25)*12),3,1,'#2a2622')}
+    if(ch==='w'){const L2=grid[y][x-1]==='w',R2=grid[y][x+1]==='w',U2=grid[y-1]&&grid[y-1][x]==='w',D2=grid[y+1]&&grid[y+1][x]==='w';
+      R(c,X,Y+3,16,10,'#8a7a5a');R(c,X,Y+5,16,6,'#a08c66');for(let k=0;k<7;k++){const px=X+1+((k*5+x*3)%14),py=Y+5+((k*3+y)%6);ell(c,px,py,1.6,1,'#b8a480');R(c,px,py,1,1,'#d0bc96')}
+      if(!U2&&!L2&&!R2){}if(!U2)R(c,X,Y+3,16,1,'#5a4e3a');if(!D2)R(c,X,Y+12,16,1,'#5a4e3a');if(!L2)R(c,X,Y+3,1,10,'#5a4e3a');if(!R2)R(c,X+15,Y+3,1,10,'#5a4e3a');
+      for(let k=0;k<3;k++)R(c,X+2+k*5,Y+8+(k%2),2,1,'#6a5a40')}
+    if(ch==='j'){ell(c,X+8,Y+13,7,3,'#1a1410');R(c,X+3,Y+6,10,7,'#6a4a2a');R(c,X+3,Y+6,2,7,'#4a3018');R(c,X+11,Y+6,2,7,'#4a3018');ell(c,X+8,Y+6,5.5,2.5,'#c8a060');ell(c,X+8,Y+6,4,1.6,'#a88048');ell(c,X+8,Y+6,2,.9,'#c8a060');R(c,X+7,Y+5,1,1,'#e0c080');R(c,X+5,Y+9,1,3,'#3a2410')}
+    if(ch==='8'){const e=(a,b)=>grid[b]&&grid[b][a]==='8';for(let r=0;r<2;r++)for(let k=0;k<2;k++){const lx=X+k*8+(r?4:0),ly=Y+2+r*7;R(c,lx-4,ly,16,5,'#7a5a34');R(c,lx-4,ly,16,1,'#9a7848');R(c,lx-4,ly+4,16,1,'#4a3018')}
+      if(!e(x+1,y)){for(let r=0;r<2;r++){ell(c,X+13,Y+4+r*7,3,2.5,'#c8a060');ell(c,X+13,Y+4+r*7,2,1.6,'#a88048');ell(c,X+13,Y+4+r*7,1,.8,'#e0c080')}}
+      if(!e(x,y-1))R(c,X,Y,16,2,'#3a3028')}
+}
   // Petu Mongeleiñ tiles: 6 salmon cage, 9 metal fence, 7 shed roof
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const ch=grid[y][x],X=x*T,Y=y*T,at=(a,b)=>a>=0&&b>=0&&a<M.w&&b<M.h?grid[b][a]:'';
     if(ch==='6'){const L=at(x-1,y)==='6',U=at(x,y-1)==='6',cx=L?X:X+16,cy=U?Y:Y+16;
@@ -203,6 +217,7 @@ function loadMap(id,x,y,quiet){
   if(S.flags['pz:'+id]){for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='E')grid[yy][xx]=M.floor;if(M.pz)for(const k in M.pz.tiles)PZ.lit.add(k)}
   if(!awake(M.region))for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='A')grid[yy][xx]=M.floor;
   if(S.flags.free1)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='6')grid[yy][xx]='~';
+  if(S.flags.free2)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++){const ch=grid[yy][xx];if(ch==='w')grid[yy][xx]='~';else if(ch==='a')grid[yy][xx]=',';else if(ch==='h')grid[yy][xx]='T';else if(ch==='8')grid[yy][xx]='"'}
   if(S.flags.wind)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='X')grid[yy][xx]=M.floor;
   if(S.flags.snow)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='^')grid[yy][xx]=M.floor;
   if(S.flags.bramble)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='Ñ')grid[yy][xx]=M.floor;

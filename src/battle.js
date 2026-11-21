@@ -114,6 +114,13 @@ function doAbil(id){
   const ab=ABIL[MEMBERS[id].abil];S.sp-=ab.cost;B.queue.shift();const ls=[];
   if(MEMBERS[id].abil==='werkun'){B.buff=3;const l=L(mName(id),'Kom kiñe piwke ngeiñ!','¡Todos somos un solo corazón! (todos pegan más fuerte por tres rondas)');l.fx=()=>{sfx('lvl');B.flash=10};ls.push(l)}
   else if(MEMBERS[id].abil==='inaltu'){B.guard=id;const l=L(mName(id),'Iñche müten kewaechi!','¡Pégame solo a mí! (esta ronda los golpes van a '+mName(id)+', y aguanta el doble)');l.fx=()=>sfx('block');ls.push(l)}
+  else if(MEMBERS[id].abil==='kimeltun'){for(const e of aliveE())e.weak=Math.max(e.weak,2);
+    const kinds=aliveE().map(e=>e.label+': '+({human:'che',machine:'makina',dirt:'fotra'}[enemyKind(ET[e.t])]||'?')).join(' · ');
+    const l=L(mName(id),'Kimnge! Tüfa '+kinds+'.','El kimeltuchefe muestra qué es cada uno ('+kinds+'): quedan débiles por dos rondas.');l.fx=()=>{sfx('lvl');B.flash=8};ls.push(l)}
+  else if(MEMBERS[id].abil==='epewtun'){for(const e of aliveE())if(!ET[e.t].boss)e.stun=Math.max(e.stun,1);
+    const l=L(mName(id),'Kiñe epew nütramkayan...','Cuenta un epew: los enemigos se quedan escuchando y pierden el turno (los jefes no).');l.fx=()=>sfx('cast');ls.push(l)}
+  else if(MEMBERS[id].abil==='ngurekan'){B.weave=2;
+    const l=L(mName(id),'Ngürekan!','Teje una protección: dos rondas con la mitad del daño.');l.fx=()=>{sfx('block');B.flash=6};ls.push(l)}
   else if(MEMBERS[id].abil==='lawentun'){for(const x of S.party){const m=S.pm[x];if(m.hp<=0)m.hp=Math.round(maxHP(x)*.3);else m.hp=Math.min(maxHP(x),m.hp+12)}
     const l=L(mName(id),'Lawentufiñ kom pu che.','Curo a todos (+12; los caídos se levantan).');l.fx=()=>{sfx('heal');spark(200,90,'#80ff90',18)};ls.push(l)}
   say(ls,nextActor);
@@ -185,7 +192,7 @@ function pickVictim(){const al=S.party.filter(x=>S.pm[x].hp>0);if(B.guard&&S.pm[
 function enemyPhase(){
   const ls=[];
   const hit=(e,mult,verb)=>{const v=pickVictim();if(!v)return;const T=ET[e.t],m=S.pm[v];
-    let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));
+    let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));if(B.weave>0)d=Math.max(1,Math.round(d/2));
     m.hp=Math.max(0,m.hp-d);
     const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantükufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
     l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y,'-'+d,'#ff6050');B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
@@ -203,10 +210,16 @@ function enemyPhase(){
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.7)-def(x));m.hp=Math.max(0,m.hp-d)}
         ls.push(Object.assign(L('','Fotra Ruperto kom fotrantükufi!','¡Una ola de fango negro cae sobre todos!'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
       hit(e,1.2);continue}
+    if(e.t==='taladra'){
+      if(B.turn%3===1&&aliveE().length<4){const ne=mkEnemy('operario');B.en.push(ne);relabel();ls.push(L(e.label,'Operario! Operario! Kom katrümün!','¡Operario! ¡Operario! ¡Corten todo! (aparece '+ne.label+')'));continue}
+      if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado ka papel elueneu!','¡Jajaja! ¡Mi abogado me dio otro papel! (+1 protección)'));continue}
+      if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+14);ls.push(Object.assign(L(e.label,'Madera, madera, madera! Rakian...','¡Madera, madera, madera! Voy a contar los troncos... (se distrae y recupera 14)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#e8a020',12)}}));continue}
+      if(Math.random()<.2){ls.push(L(e.label,'Tañi motosierra arrancalay!','¡Mi motosierra no arranca! (pierde el turno)'));continue}
+      hit(e,1.1,'motosierra mew wirarfi');continue}
     if(T.machine&&T.fly&&Math.random()<.3){ls.push(L('',e.label+' lelifi kom.',e.label+' los graba a todos con su cámara (nada más).'));continue}
     hit(e)}
   for(const e of aliveE()){if(e.weak>0)e.weak--;if(e.gr>0)e.gr--}
-  if(B.buff>0)B.buff--;B.guard=null;B.turn++;
+  if(B.buff>0)B.buff--;if(B.weave>0)B.weave--;B.guard=null;B.turn++;
   say(ls.length?ls:[L('','...','')],()=>{
     if(!S.party.some(x=>S.pm[x].hp>0))return defeat();
     newRound()});
@@ -219,7 +232,7 @@ function bossStage(cb){
     for(const e of grp){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
     setTimeout(()=>hold(1800),0);
-    const who=grp.length>1?fb.label+' ka ñi pu '+(ET[grp[1].t].human?'guardia':'makina'):fb.label;
+    const who=grp.length>1?fb.label+' ka ñi pu '+(ET[grp[1].t].human?(grp[1].t==='operario'?'operario':'guardia'):'makina'):fb.label;
     return say([Object.assign(L('',who+' weda fotra ngey'+(grp.length>1?'ngün':'')+'!',(grp.length>1?fb.label+' y los suyos se convierten':fb.label+' se convierte')+' en desechos tóxicos.'),{fx:()=>{sfx('bad');B.flash=6}}),
       Object.assign(L('','Mapu nengümi... folil tripay!','La tierra tiembla... ¡salen raíces!'),{fx:()=>{B.shake=14;sfx('cast');hold(2600)}}),
       Object.assign(L('','Ñuke Mapu '+who+' nüfi. Mapu mew wiñotuyngün.','Ñuke Mapu toma a '+(grp.length>1?fb.label+' y a los suyos':fb.label)+'. Vuelven a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),
@@ -266,6 +279,19 @@ const BOSSARG={
       {m:'Ad mapu doy fütra ley ngey. Taiñ pu kuyfikeche tüfa mapu nieyngün. Tami papel chem pilay.',es:'El ad mapu es una ley más grande. Nuestros antepasados tenían esta tierra. Tus papeles no dicen nada.',ok:1},
       {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaymi! Jajaja!',reEs:'¡Entonces no hables! ¡Jajaja!'},
       {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaymi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'}]}],
+  taladra:[
+    {m:'Jajaja! Pino doy küme ngey! Pürüm tremkey, pürüm katrüngekey, pürüm ngülliw!',es:'¡Jajaja! ¡El pino es mejor! Crece rápido, se corta rápido, ¡plata rápida!',o:[
+      {m:'Pino kom ko pütokokey. Witrunko angküy, lof ko ngewelay.',es:'El pino se bebe toda el agua. El estero se secó y la comunidad no tiene agua.',ok:1},
+      {m:'Pino ayülan.',es:'No me gusta el pino.',re:'Jajaja! Eymi ayülaymi, welu ngülliw ayükey!',reEs:'¡Jajaja! A ti no te gusta, ¡pero a la plata sí!'},
+      {m:'Koyam doy küme ngey.',es:'El roble es mejor.',re:'Koyam? Ha! Koyam pataka tripantu tremkey. Iñche üngümlayan.',reEs:'¿Roble? ¡Ja! El roble tarda cien años. Yo no voy a esperar.'}]},
+    {m:'Mawida? Chem mawida? Iñche pelan mawida. Trufken müten pen!',es:'¿Bosque? ¿Qué bosque? Yo no veo bosque. ¡Solo veo ceniza!',o:[
+      {m:'Eymi kütraltufimi. Fücha pefi: koyam, foye, lemu mülefuy. Trufken tami küdaw.',es:'Tú lo quemaste. El abuelo lo vio: había roble, canelo, lingue. La ceniza es tu obra.',ok:1},
+      {m:'Trufken weda ngey.',es:'La ceniza es mala.',re:'Feley! Fey mew pino anümaiñ. Jajaja!',reEs:'¡Claro! Por eso plantamos pino. ¡Jajaja!'},
+      {m:'Kimlan.',es:'No sé.',re:'Fey mew dungulaymi. Operario!',reEs:'Entonces no hables. ¡Operario!'}]},
+    {m:'Papel nien! Ley nien! Mari abogado nien, epu helicóptero ka!',es:'¡Tengo papeles! ¡Tengo la ley! ¡Tengo diez abogados y dos helicópteros!',o:[
+      {m:'Ad mapu doy fütra ley ngey. Tüfa mapu lof ñi mapu, kuyfi mew. Tami papel chem pilay.',es:'El ad mapu es una ley más grande. Esta tierra es de la comunidad desde siempre. Tus papeles no dicen nada.',ok:1},
+      {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaymi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'},
+      {m:'Ley kimlan.',es:'No conozco la ley.',re:'Jajaja! Iñche kimnien: iñche ñi ley.',reEs:'¡Jajaja! Yo sí la conozco: es mi ley.'}]}],
   ruperto2:[
     {m:'Fotra ta kom püle müleay! Fotra mew kom ngülliw ngey!',es:'¡El fango estará en todas partes! ¡El fango es puro dinero!',o:[
       {m:'Liftuafiyiñ tami fotra: lafken ka kümeleay.',es:'Vamos a limpiar tu fango: el mar volverá a estar bien.',ok:1},

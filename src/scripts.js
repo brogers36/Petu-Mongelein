@@ -95,6 +95,7 @@ function fisherTalk(){
 }
 function openChest(x,y,what){
   setTileFlag(x,y);sfx('pick');
+  if(openChest2(x,y,what)!==false){persist();return}
   if(what==='rukagift'){S.items.kulon+=2;S.gold+=10;persist();return say([L('','Ponwitu mew müley epu külon ka mari ngülliw engün','Adentro hay dos külon y diez ngülliw.')])}
   if(what==='rupugift'){S.items.kofke++;S.items.diwen++;persist();return say([L('','Kofke ka diweñ!','Adentro hay un kofke y un diweñ.')])}
   if(what==='salgift'){S.items.lawen++;S.items.ngulliw+=2;persist();return say([L('','Lawen ka epu ngülliw!','Adentro hay un lawen y dos ngülliw.')])}
@@ -107,6 +108,7 @@ function openChest(x,y,what){
 }
 /* ---------- the boss and the recovery of the shore ---------- */
 function postBoss(o){
+  if(M.region==='nagche')return postBoss2(o);
   S.flags.free1=1;healAll();persist();
   say([L('','Fotra ngewelay. Don Ruperto ñi papel müten mapu mew tranaley.','Ya no hay fango. Solo quedan los papeles de Don Ruperto tirados en la tierra.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),
@@ -124,3 +126,72 @@ function goTitle(){
 function konew(){}function digFind(){}function kulonBush(){}function pickSpot(){}function portalMenu(){}function pzTouch(){}
 function sbossWake(){}function stoneTalk(){}function warpMenu(){}function animalTalk(){}function animalStep(){}
 function secretsDone(){return false}let PZ={n:0,lit:new Set()};
+
+/* ============================================================
+   CHAPTER 2 · NAGCHE (Forestal Pinorama)
+   ============================================================ */
+function choferTalk(to,x,y){
+  if(!S.flags.free1)return say([L('Chofer','Mikro petu amulay. Wüle!','El bus todavía no sale. ¡Mañana!')]);
+  const there=to==='nlof'?'Nagche mapu':'Lafken';
+  choose({m:'Mikro: '+there+' püle amuaymi?',es:'¿Vas en bus hacia '+(to==='nlof'?'tierra nagche':'la costa')+'?'},[{m:'May, amuan.',g:gl('Sí, voy'),v:1},{m:'Fewla no.',g:gl('Ahora no'),v:0}],v=>{
+    if(!v)return;say([L('Chofer','Pürange! Amuiñ!','¡Súbete! ¡Vamos!')],()=>{AU.name=null;loadMap(to,x,y);showBanner(M.name,G(M.g))})},true,true);
+}
+function nlonkoTalk(){
+  if(S.flags.free2)return say([L('Ñaña lonko','Witrunko wiñotuy. Mawida ka choyüay. Chaltu may, pu weche.','El estero volvió. El bosque también va a brotar. Gracias, jóvenes.')]);
+  if(S.flags.llanka)return say([L('Ñaña lonko','Pinal rume rupamün, mawida püle. Forestal ñi campamento fey mew müley.','Crucen el pinar hasta el bosque. El campamento de la forestal está ahí.')]);
+  say([L('Ñaña lonko','Mari mari, pu weche. Lafken püle küpaymün, pingey.','Hola, jóvenes. Dicen que vienen de la costa.'),
+    L('Ñaña lonko','Fachi lof mew ko ngewelay. Witrunko angküy.','En esta comunidad ya no hay agua. El estero se secó.'),
+    L('Ñaña lonko','Pino kom ko pütokoy. Forestal Pinorama mawida katrüy, ka kütraltuy.','El pino se bebe toda el agua. La Forestal Pinorama cortó el bosque y lo quemó.'),
+    L('Ñaña lonko','Chillkatuwe mew müley Llankapan, kimeltuchefe. Fey eymün kelluaymün.','En la escuela está Llankapan, el profesor. Él los va a ayudar.')]);
+}
+function llankaTalk(){
+  if(!S.flags.llanka){
+    return say([L('Llankapan','Mari mari! Iñche Llankapan, nagche ngen. Pichikeche kimeltukefiñ: mapudungun, mapu, kuyfi dungu.','¡Hola! Soy Llankapan, soy nagche. Enseño a los niños: mapudungun, la tierra, la historia.'),
+      L('Llankapan','Pu pichikeche ramtukeenew: "Chumngelu ko ngewelay?" Iñche feypikefiñ: pino mew, forestal mew.','Los niños me preguntan: "¿Por qué ya no hay agua?" Yo les digo: por el pino, por la forestal.'),
+      L('Llankapan','Welu dungu müten pilayan. Eymün engün amuan.','Pero no me voy a quedar en palabras. Voy con ustedes.'),
+      L('Llankapan','Tañi dungu: «Kimnge!». Pu che kimtuay chem ta mapu.','Mi palabra es «Kimnge!». La gente volverá a entender qué es la tierra.'),
+      Object.assign(L('','Llankapan kellualu ngey.','Llankapan se une. Su newen, Kimeltun, muestra a los enemigos y los debilita.'),{fx:()=>sfx('lvl')})],
+      ()=>{S.flags.llanka=1;joinParty('llankapan');ents=ents.filter(e=>e.id!=='llanka0');persist()})}
+}
+function nkidTalk(){say([L('Pichi zomo','Kuyfi witrunko mew aukantukefuiñ. Fewla kura müten.','Antes jugábamos en el estero. Ahora solo hay piedras.')])}
+function nkid2Talk(){say([L('Pichi wentru','Profesor feypi: pino mawida no. Mawida koyam ngey, foye ngey, lawen ngey.','El profesor dice: el pino no es bosque. El bosque es roble, es foye, es remedio.')])}
+function nelderTalk(){
+  say([L('Fücha','Kuyfi tüfa mew fütra mawida mülefuy. Lemu, koyam, foye, pewen.','Antes aquí había un gran bosque. Lingue, roble, canelo, pehuén.'),
+    L('Fücha','Kiñe antü forestal akuy. Papel nieyngün, pingey. Chem papel? Iñchiñ taiñ mapu.','Un día llegó la forestal. Dicen que tenían papeles. ¿Qué papeles? Es tierra nuestra.'),
+    L('Fücha','Kütral mew mawida afi. Trufken müten mülewey.','Con el fuego se acabó el bosque. Solo quedó ceniza.')]);
+}
+function nwomanTalk(){
+  if(S.flags.free2)return say([L('Nagche zomo','Ko wiñotuy! Fewla ka ngürekayan, ka kudawan.','¡Volvió el agua! Ahora voy a tejer y a trabajar otra vez.')]);
+  say([L('Nagche zomo','Kamion mew ko ngillakeiñ. Kiñe semana, kiñe tanke.','Compramos agua de un camión. Una semana, un tanque.'),L('Nagche zomo','Kuyfi kom ko taiñ ngefuy.','Antes toda el agua era nuestra.')]);
+}
+function mawidaKukuTalk(){
+  if(S.flags.kuku2)return say([L('Kuku','Mongenge, mawida!','¡Vive, bosque!')]);
+  S.flags.kuku2=1;S.items.lawen++;persist();sfx('pick');
+  say([L('Kuku','Tüfa mew lawen kintukefun. Fewla trufken müten.','Aquí buscaba remedios. Ahora solo hay ceniza.'),
+    L('Kuku','Welu mapu petu mongeley. Minche trufken mew folil müley.','Pero la tierra todavía vive. Debajo de la ceniza hay raíces.'),
+    L('Kuku','Tüfa lawen yemün. Tañi pu wenüy kelluaymün.','Lleven este lawen. Ayuden a mis amigos.'),
+    L('','Lawen!','Reciben un lawen.')]);
+}
+function pangiTalk(){
+  if(S.flags.pangi)return say([L('','Pangi wirarüy!','El pangi ruge.')]);
+  S.flags.pangi=1;if(!S.pets.includes('pangi'))S.pets.push('pangi');persist();
+  say([L('','Kiñe pangi trufken mew ellkawküley. Ñi mawida ngewelay.','Un pangi se esconde en la ceniza. Ya no tiene bosque.'),
+    L('Rayen','Küpange, pangi. Iñchiñ engün amuaymi. Mawida wiñoay.','Ven, pangi. Vas a ir con nosotros. El bosque volverá.'),
+    Object.assign(L('','Pangi kellualu ngey.','El pangi se une. Con la pifillka lo pueden llamar: su rugido limpia mucho al enemigo más fuerte.'),{fx:()=>sfx('lvl')})]);
+}
+function openChest2(x,y,what){
+  if(what==='pinalgift'){S.items.ngulliw+=2;S.items.kofke++;return say([L('','Epu ngülliw ka kiñe kofke!','Adentro hay dos ngülliw y un kofke.')])}
+  if(what==='pinalgift2'){S.gold+=30;return say([L('','Küla mari ngülliw!','Treinta ngülliw.')])}
+  if(what==='mawidagift'){S.items.diwen+=2;S.items.lawen++;return say([L('','Epu diweñ ka kiñe lawen!','Dos diweñ y un lawen.')])}
+  if(what==='forgift'){S.gear.trarilonko=1;sfx('lvl');return say([L('','Trarilonko!','Un trarilonko. Las palabras de poder de todos limpian más.')])}
+  return false;
+}
+function postBoss2(o){
+  S.flags.free2=1;healAll();persist();
+  say([L('','Trufken ngewelay. Doña Taladra ñi papel müten mapu mew tranaley.','Ya no hay ceniza. Solo quedan los papeles de Doña Taladra tirados en la tierra.'),
+    L('','Minche mapu mew ko dungüy... Witrunko wiñotuy!','Bajo la tierra suena el agua... ¡El estero vuelve!'),
+    L('Llankapan','Mawida choyüay. Koyam, foye, lemu: kom wiñotuay.','El bosque va a brotar. Roble, canelo, lingue: todo volverá.'),
+    L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
+    Object.assign(L('','Mawida ka choyüy.','Los pinos caen solos y el bosque nativo brota entre las cenizas. La comunidad recupera el agua.'),{fx:()=>sfx('lvl')}),
+    L('','Epu trokiñ · afi','Fin del capítulo 2. Próximo capítulo: Wenteche (en construcción).')],()=>{loadMap('nlof',20,10)});
+}
