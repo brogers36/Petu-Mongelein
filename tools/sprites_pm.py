@@ -376,22 +376,31 @@ def chine(fr):
     for x in (7,10,14,17):g.r(x,17+b,2,3,'k')
     g.outline('o');return g.rows()
 def pangi(fr):
-    # a puma: long low body, deep chest, small round head with little ears, long tail curling up at the tip
-    g=G(40,22);b=1 if fr else 0
-    g.e(21,12+b,12,5,'t');g.e(20,10+b,10,3,'T')                   # body, lighter back
-    g.e(30,13+b,6,5,'t');g.e(13,11+b,6,5,'t');g.e(13,9+b,4,2.4,'T')   # haunch, chest and shoulder
-    g.e(20,16+b,7,1.6,'w')                                          # pale belly
-    g.e(8,9+b,4.5,3.8,'t');g.e(9,8+b,3,1.6,'T')                     # round head
-    g.r(3,10+b,4,2,'w');g.p(3,10+b,'n');g.p(3,9+b,'t')              # muzzle and nose
-    g.p(6,8+b,'e');g.p(7,8+b,'E')                                   # eye
-    g.r(6,5+b,2,2,'t');g.r(10,5+b,2,2,'t');g.p(6,5+b,'T');g.p(11,5+b,'T')   # ears
-    if fr:g.r(4,12,3,1,'m');g.p(4,11,'w');g.p(6,12,'w')              # snarl
-    # legs
-    g.r(10,15+b,3,6,'t');g.r(14,16,3,5,'t');g.r(27,15+b,3,6,'t');g.r(31,16,3,5,'t')
-    for x in (10,14,27,31):g.r(x,20,3,1,'T')
-    # tail: long, sweeping back then curling up
-    pts=[(33,11),(35,10),(36,9),(37,8),(38,7),(39,5),(38,4)] if fr else [(33,12),(35,12),(36,11),(37,10),(38,9),(39,7),(38,6)]
-    for (x,y) in pts:g.p(x,y+b,'t');g.p(x,y+1+b,'T')
+    # a puma, painted pixel by pixel: tawny coat lit from above, cream belly and chin, dark tail tip and ear backs
+    g=G(44,24);b=1 if fr else 0
+    # torso: a long tube that sags a little behind the shoulders, haunch raised
+    g.e(23,13+b,13,5.2,'t');g.e(32,12+b,6.5,5.4,'t');g.e(14,12+b,7,5.4,'t')
+    g.e(23,10+b,11,2.6,'T');g.e(31,9+b,5,2,'T');g.e(14,9+b,5,2.2,'T')          # lit back
+    g.e(23,16+b,10,2,'d');g.e(22,17.5+b,7,1.1,'w');g.e(13,15+b,4,1.4,'w')        # shadowed flank, cream belly and chest
+    g.r(10,12+b,2,4,'d');g.r(27,13+b,2,3,'d')                                   # muscle creases
+    # neck and head, looking a touch down and forward
+    g.e(9,10+b,4,3.4,'t');g.e(7,8+b,4.2,3.6,'t');g.e(7,7+b,2.6,1.6,'T')
+    g.r(3,9+b,4,2,'t');g.r(2,10+b,4,2,'w');g.p(2,9+b,'t');g.p(2,10+b,'n');g.p(3,9+b,'n')   # muzzle, nose
+    g.r(3,12+b,3,1,'d');g.p(2,11+b,'d')                                          # mouth line
+    g.r(4,8+b,2,1,'E');g.p(4,8+b,'k');g.p(4,7+b,'d');g.p(5,7+b,'d');g.p(6,8+b,'w')   # eye with a dark corner and a pale ring below the brow
+    g.r(4,4+b,3,3,'t');g.r(9,4+b,3,3,'t');g.p(4,4+b,'o');g.p(11,4+b,'o');g.p(5,4+b,'k');g.p(10,4+b,'k');g.p(5,5+b,'w');g.p(10,5+b,'w');g.p(6,6+b,'t');g.p(9,6+b,'t')   # rounded ears, dark backs, pale insides
+    g.p(7,10+b,'d');g.p(8,11+b,'d')                                              # cheek shadow
+    if fr:g.r(2,12,4,1,'m');g.p(2,12,'w');g.p(5,12,'w');g.p(3,13,'w')            # snarl, teeth
+    # legs: near legs lit, far legs darker; paws
+    g.r(11,16+b,3,6,'t');g.r(13,16+b,1,6,'d');g.r(30,16+b,3,6,'t');g.r(32,16+b,1,6,'d')
+    g.r(15,17,3,5,'d');g.r(34,17,3,5,'d')
+    for x in (11,30):g.r(x,21+b,4,1,'T')
+    for x in (15,34):g.r(x,21,3,1,'d')
+    # tail: thick at the root, long sweep, dark tip
+    pts=[(37,10),(39,9),(40,8),(41,7),(42,6),(42,5),(41,4)] if fr else [(37,11),(39,11),(40,10),(41,9),(42,8),(42,6),(41,5)]
+    for n,(x,y) in enumerate(pts):
+        g.p(x,y+b,'t' if n<4 else 'd');g.p(x,y+1+b,'d' if n<4 else 'k')
+    g.p(36,11+b,'t');g.p(37,12+b,'d')
     g.outline('o');return g.rows()
 def namku(fr):
     g=G(30,18);b=1 if fr else 0
@@ -405,9 +414,9 @@ def namku(fr):
 PM_PAL.update({
  'pudu':{'o':'#1a1208','b':'#8a5a30','B':'#6a4220','n':'#1a1008','k':'#101010','h':'#3a2a1a','w':'#e8d8b8'},
  'chine':{'o':'#101010','k':'#1c1c1c','w':'#f0f0f0','n':'#2a2020','e':'#ffffff'},
- 'pangi':{'o':'#2a1a08','t':'#c8965a','T':'#a87a44','n':'#2a1a10','e':'#1a1a10','E':'#e8d070','w':'#efe6d2','m':'#8a2020'},
+ 'pangi':{'o':'#2a1a08','t':'#c89656','T':'#e2b878','d':'#8e6434','n':'#3a2418','k':'#1a1410','E':'#e8d060','w':'#f0e8d4','m':'#8a2020'},
  'namku':{'o':'#1a1a20','w':'#f0f0f0','g':'#6a6a74','G':'#8a8a94','y':'#f0c020','e':'#101010'}})
-PM_HI.update({'pudu':{'glow':'','tex':{'b':'speck','B':'speck'}},'chine':{'glow':'','tex':{'k':'strand'}},'pangi':{'glow':'','tex':{'t':'speck'}},'namku':{'glow':'','tex':{'g':'streak'}}})
+PM_HI.update({'pudu':{'glow':'','tex':{'b':'speck','B':'speck'}},'chine':{'glow':'','tex':{'k':'strand'}},'pangi':{'glow':'','tex':{}},'namku':{'glow':'','tex':{'g':'streak'}}})
 PAL.update(PM_PAL);HI.update(PM_HI)
 for name,fn in [('pudu',pudu),('chine',chine),('pangi',pangi),('namku',namku)]:
     D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':1,'aura':0}
