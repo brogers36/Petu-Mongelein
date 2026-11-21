@@ -218,9 +218,10 @@ function bossStage(cb){
   if(fb){const grp=[fb].concat(B.en.filter(e=>e!==fb&&!e.dead));
     for(const e of grp){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
-    setTimeout(()=>hold(3200),0);
+    setTimeout(()=>hold(1800),0);
     const who=grp.length>1?fb.label+' ka ñi pu '+(ET[grp[1].t].human?'guardia':'makina'):fb.label;
-    return say([Object.assign(L('','Mapu nengümi... folil tripay!','La tierra tiembla... ¡salen raíces!'),{fx:()=>{B.shake=14;sfx('cast')}}),
+    return say([Object.assign(L('',who+' weda fotra ngey'+(grp.length>1?'ngün':'')+'!',(grp.length>1?fb.label+' y los suyos se convierten':fb.label+' se convierte')+' en desechos tóxicos.'),{fx:()=>{sfx('bad');B.flash=6}}),
+      Object.assign(L('','Mapu nengümi... folil tripay!','La tierra tiembla... ¡salen raíces!'),{fx:()=>{B.shake=14;sfx('cast');hold(2600)}}),
       Object.assign(L('','Ñuke Mapu '+who+' nüfi. Mapu mew wiñotuyngün.','Ñuke Mapu toma a '+(grp.length>1?fb.label+' y a los suyos':fb.label)+'. Vuelven a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),
       L('','Lif wingkul choyüy: kachu, rayen.','Donde estaban, crece un montículo limpio: pasto y flores.')],()=>{for(const e of grp){e.dead=true;e.fadeT=1}victory()})}
   if(!aliveE().length)return victory();
