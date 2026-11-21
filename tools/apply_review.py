@@ -35,6 +35,17 @@ for n in tabs:
                 s=s[:mm.start()]+"L('"+mm.group(1)+"','"+newm+"','"+newes+"'"+s[mm.end():]
                 SRC[f]=s;hit=True;break
             if hit:break
+        if not hit and who and who.startswith('(newen dungu'): # words of power: 'menu · 2s · 2d · 2p'
+            parts=[p.strip() for p in m.split('·')]
+            if corr:
+                newp=[p.strip() for p in corr.split('·')]
+                if len(newp)==4:
+                    s2=SRC['state.js']
+                    pat=re.compile(r"m:'"+re.escape(parts[0])+r"',say:\[[^\]]*\],es:'((?:[^'\\]|\\.)*)'")
+                    mm=pat.search(s2)
+                    if mm:
+                        newes=esc(nota) if nota else mm.group(1)
+                        s2=s2[:mm.start()]+"m:'"+esc(newp[0])+"',say:["+','.join("'"+esc(x)+"'" for x in newp[1:])+"],es:'"+newes+"'"+s2[mm.end():];SRC['state.js']=s2;hit=True
         if not hit: # weupin entries: {m:'..',es:'..'} and re:'..',reEs:'..'
             for f in FILES:
                 s2=SRC[f]

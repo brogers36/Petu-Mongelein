@@ -72,7 +72,9 @@ for i,(name,desc,rows) in enumerate(STAGES):
 # battle: the words of power
 import re as _re
 wsrc=SRC('state.js');gen=[]
-for m in _re.finditer(r"(\w+):\{m:'([^']+)',es:'([^']+)',kind",wsrc):gen.append(('(newen dungu)',m.group(2),m.group(3)))
+for m in _re.finditer(r"(\w+):\{m:'([^']+)',say:\[([^\]]*)\],es:'([^']+)',kind",wsrc):
+    forms=[x.strip("'") for x in m.group(3).split(',')]
+    gen.append(('(newen dungu: menú · 2s · 2d · 2p)',' · '.join([m.group(2)]+forms),m.group(4)))
 STAGES[6]=(STAGES[6][0],STAGES[6][1],STAGES[6][2]+gen)
 # carry over Brandon's finished review: rows whose text already carries his correction are marked OK
 import sys
