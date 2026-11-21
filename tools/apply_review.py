@@ -35,6 +35,18 @@ for n in tabs:
                 s=s[:mm.start()]+"L('"+mm.group(1)+"','"+newm+"','"+newes+"'"+s[mm.end():]
                 SRC[f]=s;hit=True;break
             if hit:break
+        if not hit: # weupin entries: {m:'..',es:'..'} and re:'..',reEs:'..'
+            for f in FILES:
+                s2=SRC[f]
+                for v in variants(m):
+                    for key,ekey in (('m','es'),('re','reEs')):
+                        pat=re.compile(key+r":'"+re.escape(v)+r"',"+ekey+r":'((?:[^'\\]|\\.)*)'")
+                        mm=pat.search(s2)
+                        if not mm:continue
+                        newm=esc(corr) if corr else v;newes=esc(nota) if nota else mm.group(1)
+                        s2=s2[:mm.start()]+key+":'"+newm+"',"+ekey+":'"+newes+"'"+s2[mm.end():];SRC[f]=s2;hit=True;break
+                    if hit:break
+                if hit:break
         if hit:done+=1
         else:miss+=1;log.append(f'{n} #{idx}: no encontrado: {m[:60]}')
 for f,s in SRC.items():open(f,'w',encoding='utf-8').write(s)

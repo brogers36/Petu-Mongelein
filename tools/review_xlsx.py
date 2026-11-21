@@ -32,6 +32,13 @@ def lines(src,start=None,end=None):
         mm=FIX.get(mm,mm);es=FIXES.get(es,es)
         rows.append((who,mm,es))
     return rows
+APAT=re.compile(r"\{m:'((?:[^'\\]|\\.)*)',es:'((?:[^'\\]|\\.)*)'(?:,ok:1)?(?:,re:'((?:[^'\\]|\\.)*)',reEs:'((?:[^'\\]|\\.)*)')?")
+def args(src,start,end):
+    a=src.index(start);b=src.index(end,a);out=[]
+    for m in APAT.finditer(src[a:b]):
+        mm,es,re_,reEs=m.groups();out.append(('(weupin)',mm.replace("\\'","'"),es.replace("\\'","'")))
+        if re_:out.append(('(weupin · réplica)',re_.replace("\\'","'"),reEs.replace("\\'","'")))
+    return out
 def fn(src,name):
     a=src.index('function '+name+'(');b=src.find('\nfunction ',a+1);return src[a:b if b>0 else None]
 sc=SRC('scripts.js');bt=SRC('battle.js');mp=SRC('maps.js');cu=SRC('cutlogic.js');st=SRC('state.js');pa=SRC('pause.js');ml=SRC('maplogic.js')
@@ -41,13 +48,13 @@ STAGES=[
  ('2 Lof','La comunidad: lonko, Nawel, almacén, pescadora, palin, vecino, niña',lines(fn(sc,'lonkoTalk'))+lines(fn(sc,'shop'))+lines(fn(sc,'fisherwTalk'))+lines(fn(sc,'vecinoTalk'))+lines(fn(sc,'kidTalk'))+lines(mp,"lof:{","rupu:{")),
  ('3 Rüpü','El camino de la costa: letreros, guardias, Rayen, el camión, cofres',lines(mp,"rupu:{","lafken:{")+lines(fn(sc,'rayenJoins'))+lines(fn(sc,'palinTalk'))+[r for r in lines(fn(sc,'openChest')) if 'chiñe' in r[1].lower() or 'Kofke' in r[1] or 'Amutunge' in r[1]]),
  ('4 Lafken','La orilla: el pescador (trari-), la trutruka',lines(mp,"lafken:{","salmonera:{")+lines(fn(sc,'fisherTalk'))+[r for r in lines(fn(sc,'openChest')) if 'Trutruka' in r[1]]),
- ('5 Salmonera','El recinto, Don Ruperto (diálogo previo, weupin, segunda forma), el final del capítulo',lines(mp,"salmonera:{")+lines(bt,"const BOSSARG={")+lines(fn(bt,'bossStage'))+lines(fn(sc,'postBoss'))+[r for r in lines(fn(sc,'openChest')) if 'Lawen ka' in r[1]]+[(w,m,e) for w,m,e in lines(fn(bt,'enemyPhase')) if 'Ruperto' in m or 'Guardia' in m or 'ngülliw' in m or 'cigarro' in m or ('abogado' in m and 'Madera' not in m and 'ka papel' not in m)]),
+ ('5 Salmonera','El recinto, Don Ruperto (diálogo previo, weupin, segunda forma), el final del capítulo',lines(mp,"salmonera:{","/* ---------- Chapter 2")+lines(bt,"const BOSSARG={")+args(bt,"  ruperto:[","  taladra:[")+lines(fn(bt,'bossStage'))+lines(fn(sc,'postBoss'))+[r for r in lines(fn(sc,'openChest')) if 'Lawen ka' in r[1]]+[(w,m,e) for w,m,e in lines(fn(bt,'enemyPhase')) if 'Ruperto' in m or 'Guardia' in m or 'ngülliw' in m or 'cigarro' in m or ('abogado' in m and 'Madera' not in m and 'ka papel' not in m)]),
  ('6 Batalla','Encuentros: menús, palabras de poder, objetos, animales, enemigos',lines(bt,None,"const BOSSARG={")+lines(fn(st,'goneLine'))),
  ('7 Menús','Pausa, inventario, objetos, texto genérico del mapa',lines(pa)+lines(st)+lines(ml)),
  ('8 Nagche lof','Capítulo 2 · el bus, la comunidad Kurümawida: ñaña lonko, Llankapan, niños, abuelo, mujer',lines(fn(sc,'choferTalk'))+lines(mp,"nlof:{","pinal:{")+lines(fn(sc,'nlonkoTalk'))+lines(fn(sc,'llankaTalk'))+lines(fn(sc,'nkidTalk'))+lines(fn(sc,'nkid2Talk'))+lines(fn(sc,'nelderTalk'))+lines(fn(sc,'nwomanTalk'))),
  ('9 Pinal','Capítulo 2 · el pinar: letrero, cosechadora, cofres',lines(mp,"pinal:{","mawida:{")+[r for r in lines(fn(sc,'openChest2')) if 'ngülliw' in r[1]]),
  ('10 Mawida','Capítulo 2 · el bosque quemado: la kuku, el pangi, cofres',lines(mp,"mawida:{","forestal:{")+lines(fn(sc,'mawidaKukuTalk'))+lines(fn(sc,'pangiTalk'))+[r for r in lines(fn(sc,'openChest2')) if 'diweñ' in r[1]]),
- ('11 Forestal','Capítulo 2 · el campamento, Doña Taladra (diálogo previo, weupin, turnos), el final del capítulo',lines(mp,"forestal:{")+lines(bt,"  taladra:[","  ruperto2:[")+[(w,m,e) for w,m,e in lines(fn(bt,'enemyPhase')) if 'Operario' in m or 'Madera' in m or 'motosierra' in m or 'abogado ka' in m]+[r for r in lines(fn(sc,'openChest2')) if 'Trarilonko' in r[1]]+lines(fn(sc,'postBoss2'))),
+ ('11 Forestal','Capítulo 2 · el campamento, Doña Taladra (diálogo previo, weupin, turnos), el final del capítulo',lines(mp,"forestal:{")+args(bt,"  taladra:[","  ruperto2:[")+[(w,m,e) for w,m,e in lines(fn(bt,'enemyPhase')) if 'Operario' in m or 'Madera' in m or 'motosierra' in m or 'abogado ka' in m]+[r for r in lines(fn(sc,'openChest2')) if 'Trarilonko' in r[1]]+lines(fn(sc,'postBoss2'))),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()
