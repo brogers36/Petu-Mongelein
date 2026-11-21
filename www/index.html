@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='5ca5a2c-202611210940';
+window.KEWUN_BUILD='3657917-202611210948';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2144,7 +2144,7 @@ function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,h
 function startBattle(party0,o){
   mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
   B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
-    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:(typeof mapSnap==='function'?mapSnap():null)};
+    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:(typeof worldBG==='function'?worldBG():null)};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
   say([L('','Müley '+numW(n)+' '+nm0+'!','¡Hay '+n+' '+(same?nm0:'enemigos ('+party0.map(t=>ET[t].name).join(', ')+')')+'!')],newRound);
@@ -2460,6 +2460,39 @@ const BOSSARG={
 let TRAIL=[];let OV=[];let SNAP=false;
 /* the battle takes place on the overworld itself: a snapshot of the map around the party, without people or HUD */
 function mapSnap(){if(!M)return null;const ov=OV;OV=[];SNAP=true;try{renderMap()}catch(e){console.error(e)}SNAP=false;OV=ov;const [cv,c]=mk(LW,LH);c.drawImage(lx.canvas,0,0);return cv}
+/* the battle's own landscape, built from the overworld's materials: the map's palette, its grass or ash or sand, its trees, its sea */
+const WBG={};
+function worldBG(){
+  if(!M)return null;const key=CUR+'|'+(M.trees||'')+'|'+(S.flags.free2?'f':'')+(awake(M.region)?'a':'');if(WBG[key])return WBG[key];
+  const [cv,c]=mk(LW,LH),ash=M.floor==='a',sand=M.floor==='.',coast=M.bg==='coast',dark=M.bg==='forest'&&!awake(M.region),HZ=84;
+  const rgb=a=>'rgb('+Math.round(a[0])+','+Math.round(a[1])+','+Math.round(a[2])+')';
+  // sky
+  {const top=ash?[88,84,80]:dark?[70,96,120]:[96,160,228],bot=ash?[150,142,128]:dark?[150,170,190]:[190,222,248];
+    for(let y=0;y<HZ;y++){c.fillStyle=rgb(lerp3(top,bot,y/HZ));c.fillRect(0,y,LW,1)}
+    for(let k=0;k<5;k++){const x=(k*67+19)%LW,y=10+(k*23)%34,w=22+(k%3)*10;const cc=ash?'rgba(120,112,104,.8)':'rgba(255,255,255,.9)';ell(c,x,y,w,5,cc);ell(c,x-w*.3,y-3,w*.5,4,cc);ell(c,x+w*.25,y-2,w*.45,3.5,cc)}}
+  // distant hills in the map's own dark green, then a dense line of the map's trees on the horizon
+  {const h0=ash?[70,64,58]:lerp3(PL.G0,[40,60,90],.35),h1=ash?[96,90,80]:lerp3(PL.G1,[60,80,110],.35);
+    for(let x=0;x<LW;x++){const y1=HZ-18-Math.round(Math.sin(x/37)*6+Math.sin(x/13)*2),y2=HZ-9-Math.round(Math.sin(x/23+2)*4);c.fillStyle=rgb(h0);c.fillRect(x,y1,1,HZ-y1);c.fillStyle=rgb(h1);c.fillRect(x,y2,1,HZ-y2)}
+    const style=ash?'quemado':(M.trees||'koyam');
+    for(let k=0;k<20;k++){const tr=treeCanvas(k%3,style),sc=.5+(k%2)*.08,w=Math.round(tr.width*sc),h=Math.round(tr.height*sc),x=Math.round(-10+k*14+h2(k,1,3)*6),y=HZ-h+2+(k%2);c.drawImage(tr,x,y,w,h)}}
+  // the ground: the same pixels the overworld is made of
+  {const im=c.createImageData(LW,LH-HZ),d=im.data;
+    for(let y=0;y<LH-HZ;y++)for(let x=0;x<LW;x++){const gx=x+37,gy=y+HZ+91;let col;
+      if(ash){const n=h2(gx,gy,21);col=n<.12?[36,32,26]:n>.9?[110,102,90]:[74,68,56];if(h2(gx>>2,gy>>2,23)<.05)col=[58,52,44]}
+      else if(sand){const n=h2(gx,gy,1);col=n<.03?PL.S1:n>.992?PL.S3:(gy%4===0&&(gx+((gy>>2)%3)*5)%14<3&&h2(gx>>4,gy>>2,5)<.5)?PL.S1:PL.S2}
+      else col=ctGrass(gx,gy);
+      if(y<3)col=lerp3(col,ash?[30,28,24]:PL.G0,.6-y*.2);
+      const i=(y*LW+x)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=255}
+    c.putImageData(im,0,HZ)}
+  if(coast){ // a strip of the sea behind the beach
+    for(let y=HZ-6;y<HZ+4;y++){const t=(y-HZ+6)/10;c.fillStyle=rgb(lerp3(PL.W3||[40,90,160],PL.WF||[120,180,220],t*.6));c.fillRect(0,y,LW,1)}
+    for(let k=0;k<30;k++){const x=(k*41+7)%LW,y=HZ-5+(k%9);c.fillStyle='rgba(255,255,255,.55)';c.fillRect(x,y,3+(k%3),1)}
+    for(let y=HZ+4;y<HZ+10;y++){c.fillStyle=rgb(lerp3(PL.S1,PL.S2,(y-HZ-4)/6));c.fillRect(0,y,LW,1)}}
+  // nearer props from the map: a couple of its trees at the edges, stones, tufts
+  {const style=ash?'quemado':(M.trees||'koyam');for(const [x,y,v,sc] of [[-6,HZ-6,0,.9],[232,HZ-2,1,.85],[20,HZ+2,2,.7],[205,HZ+6,0,.6]]){const tr=treeCanvas(v,style),w=Math.round(tr.width*sc),h=Math.round(tr.height*sc);ell(c,x+w/2,y+h,w/2.6,2,'rgba(0,10,20,.25)');c.drawImage(tr,x,y,w,h)}
+    for(const [x,y,v] of [[36,HZ+22,0],[150,HZ+14,1],[88,HZ+6,2]]){const r=rockCanvas(v);ell(c,x+8,y+12,8,2,'rgba(0,10,20,.25)');c.drawImage(r,x,y)}}
+  if(dark){c.fillStyle='rgba(10,30,20,.28)';c.fillRect(0,0,LW,LH)}
+  return WBG[key]=cv}
 function bands(c,y0,y1,cols){const n=cols.length,h=(y1-y0)/n;
   for(let i=0;i<n;i++){const ya=Math.round(y0+i*h),yb=Math.round(y0+(i+1)*h);R(c,0,ya,LW,yb-ya,cols[i]);
     if(i<n-1){c.fillStyle=cols[i+1];for(let x=0;x<LW;x+=2)c.fillRect(x+((yb>>0)%2),yb-2,1,1);c.fillStyle=cols[i];for(let x=1;x<LW;x+=2)c.fillRect(x,yb,1,1)}}}
@@ -3011,6 +3044,9 @@ function renderBattle(){
         c.beginPath();c.ellipse(cx,cyS,sz*.60+k*6,sz*.33+k*4,0,0,6.283);c.stroke();c.restore()}
       for(let k=0;k<6;k++){const a2=frame/16+k*1.047;R(c,Math.round(cx+Math.cos(a2)*(sz*.60)),Math.round(cyS+Math.sin(a2)*(sz*.33)),2,2,k%2?'#fff6c0':'#ffe060')}}
     if(e.sl>0)OV.push(()=>txt('z'+(frame%40<20?'Z':''),cx+sz/2-3,y+6,'#e0f0ff',16));
+    {const bw=Math.max(28,Math.min(60,sz*.7)),bx=Math.round(cx-bw/2),by=Math.max(2,y-7);
+      R(c,bx-1,by-1,bw+2,4,'#181018');R(c,bx,by,bw,2,'#4a1a1f');R(c,bx,by,Math.max(0,Math.round(bw*e.hp/e.max)),2,'#f07028');R(c,bx,by,Math.max(0,Math.round(bw*e.hp/e.max)),1,'#ffb070');
+      OV.push(()=>txt(e.label,cx,by-4,'#ffffff',9,'center'))}
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e);
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });

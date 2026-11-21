@@ -18,7 +18,7 @@ function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,h
 function startBattle(party0,o){
   mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
   B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
-    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:(typeof mapSnap==='function'?mapSnap():null)};
+    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:(typeof worldBG==='function'?worldBG():null)};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
   say([L('','Müley '+numW(n)+' '+nm0+'!','¡Hay '+n+' '+(same?nm0:'enemigos ('+party0.map(t=>ET[t].name).join(', ')+')')+'!')],newRound);
