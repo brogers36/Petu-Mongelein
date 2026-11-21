@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='6b4f727-202611211041';
+window.KEWUN_BUILD='a5d74a2-202611211454';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -1213,7 +1213,7 @@ ruka:{name:'Kallfüray ñi ruka',g:{es:'La ruka de Kallfüray'},floor:'_',bg:'co
  ents:[{id:'chuchu',kind:'npc',look:'kuku',fem:1,x:4,y:3,dir:'up',act:'weave',fixed:1,talk:()=>chuchuTalk(),bub:['Ngürekan...']}]},
 lof:{name:'Lof Kallfülafken',g:{es:'La comunidad Kallfülafken, junto al mar'},floor:',',bg:'coast',song:'lof',pave:1,
  doors:{'3,6':{to:'ruka',x:6,y:7}},
- edges:{right:{to:'rupu',x:1,y:7,req:'trawun',reqMsg:[L('','Lonko mew dungunge.','Antes de salir, habla con el lonko: hay un trawün.')]}},
+ edges:{right:{to:'rupu',x:1,y:7,req:'trawun',reqMsg:[L('','Petu tami tripanoael, lonko mew dungunge. Müley trawün.','Antes de salir, habla con el lonko: hay un trawün.')]}},
  signs:{'6,9':[L('','Lof Kallfülafken · Petu mongeleiñ','Comunidad Kallfülafken · Todavía estamos vivos')]},
  scenes:[{type:'palin',x:12,y:11,w:10,h:3}],
  ents:[{id:'lonko',kind:'npc',look:'lonko',x:18,y:7,talk:()=>lonkoTalk(),bub:['Mari mari!']},
@@ -1861,21 +1861,21 @@ function chuchuTalk(){
 /* ---------- lof ---------- */
 function lonkoTalk(){
   if(S.flags.free1)return say([L('Lonko','Taiñ lafken wiñotuy. Petu mongeleiñ!','Nuestro mar volvió. ¡Todavía estamos vivos!')]);
-  if(S.flags.trawun)return say([L('Lonko',(S.party.length===2?'Amumu':'Amumün')+'! Rumel ñamlayay taiñ lafken.','¡Vayan! Nuestro mar nunca se perderá.')]);
-  if(!S.flags.chuchu1)return say([L('Lonko','Mari mari, '+K+'. Tami chuchu eymi kintueymew.','Hola, '+K+'. Tu chuchu te estaba buscando.')]);
+  if(S.flags.trawun)return say([L('Lonko',(S.party.length===2?'Amumu':'Amumün')+'! Turpu ñamfallayay taiñ lafken.','¡Vayan! Nuestro mar nunca deberá perderse.')]);
+  if(!S.flags.chuchu1)return say([L('Lonko','Mari mari, '+K+'. Tami chuchu eymi kintunieeymew.','Hola, '+K+'. Tu chuchu te busca.')]);
   say([L('Lonko','Küme mi küpan, '+K+'.','Qué bueno que viniste, '+K+'.'),
     L('Lonko','Tüfa Nawel. Wenteche ngey; Temuko mew küpay.','Este es Nawel. Es wenteche; vino de Temuco.'),
     L('Nawel','Mari mari, lamngen. Iñche weychafe ngen.','Hola, hermana. Soy weychafe.'),
     L('Nawel','Taiñ mapu mew ka kom püle konpay empresa.','En nuestras tierras también entraron empresas por todas partes.'),
-    L('Lonko','Don Ruperto Lodo ñi salmonera taiñ lafken weñefi.','La salmonera de Don Ruperto Lodo nos robó el mar.'),
-    L('Lonko','Amumu, epu weche! Petu mongeleiñ: rumel ñamlayay taiñ lafken.','¡Vayan, jóvenes! Todavía estamos vivos: nuestro mar nunca se perderá.'),
-    Object.assign(L('','Nawel kellualu ngey.','Nawel se une. Ahora pueden actuar juntos (trawün): si actúan dos, el verbo termina en -fiyu; si actúan tres o más, en -fiyiñ.'),{fx:()=>sfx('lvl')}),
+    L('Lonko','Don Ruperto Lodo ñi salmonera ti lafken müntunenturkefi.','La salmonera de Don Ruperto Lodo robó el mar.'),
+    L('Lonko','Amumu, wekeche! Petu mongeleiñ: turpu ñamfallayay ti lafken.','¡Vayan, jóvenes! Todavía estamos vivos: el mar nunca se deberá perder.'),
+    Object.assign(L('','Nawel ka eymi weichatuaymu.','Ahora Nawel peleará a tu lado.'),{fx:()=>sfx('lvl')}),
     L('Lonko','Kewalayaymu. Newen dungu mew liftuaymu kom weda dungu.','No van a pelear. Con palabras de poder van a limpiar todo lo malo.'),
-    L('Lonko','Kallfüray, eymi werken: tami dungu «Wiñotunge!». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotunge!». Las personas volverán con su gente.'),
-    L('Lonko','Nawel, eymi weychafe: tami dungu «Ñüküfkülenge!». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülenge!». Las máquinas se quedarán quietas.'),
-    L('Lonko','Kom eymu: «Liftunge!». Ka tüfa foye yemu.','Y para los dos: «Liftunge!». Lleven también esta rama de foye.'),
+    L('Lonko','Kallfüray, eymi werken: tami dungu «Wiñotun». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotun». Las personas volverán con su gente.'),
+    L('Lonko','Nawel, eymi weychafe: tami dungu «Ñüküfkülen». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülen». Las máquinas se quedarán quietas.'),
+    L('Lonko','Kom eymu: «Liftun». Ka tüfa foye yemu.','Y para los dos: «Liftun». Lleven también esta rama de foye.'),
     Object.assign(L('','Newen dungu · foye','Reciben las palabras de poder y una rama de foye (en Chemkün: limpia a todos los enemigos, una vez por encuentro). En un encuentro, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')}),
-    Object.assign(L('','Nawel kellualu ngey.','Nawel se une.'),{fx:()=>sfx('lvl')})],
+    Object.assign(L('','Nawel weichatuay eymu mew.','Ahora Nawel peleará a su lado.'),{fx:()=>sfx('lvl')})],
     ()=>{S.flags.trawun=1;joinParty('nawel');if(!S.obj.includes('foye'))S.obj.push('foye');ents=ents.filter(e=>e.id!=='nawel0');persist()});
 }
 function shop(){
@@ -1888,7 +1888,7 @@ function shop(){
     choose({m:numW(S.gold)+' ngülliw',es:'Tienen '+S.gold+' ngülliw.'},opts,v=>{
       if(v===null||v==='x')return say([L('Ngillakafe','Pewkayal!','¡Hasta luego!')]);
       const [t,k]=v.split(':'),it=t==='i'?ITEMS[k]:GEAR[k];
-      if(S.gold<it.p){sfx('bad');return say([L('Ngillakafe','Ngülliw ngelay.','No les alcanzan los ngülliw (faltan '+(it.p-S.gold)+').')],list)}
+      if(S.gold<it.p){sfx('bad');return say([L('Ngillakafe','Doy ngülliw duamniemi.','Necesitas más ngülliw (faltan '+(it.p-S.gold)+').')],list)}
       choose({m:it.m+' · '+numW(it.p)+' ngülliw',es:'¿Lo compras?'},[{m:'Ngillayafiñ',g:gl('Lo voy a comprar'),v:1},{m:'Ngillalayafiñ',g:gl('No lo voy a comprar'),v:0}],y=>{
         if(!y)return list();
         S.gold-=it.p;if(t==='i')S.items[k]++;else S.gear[k]=1;
@@ -1897,27 +1897,27 @@ function shop(){
   }
 }
 function fisherwTalk(){
-  if(S.flags.free1)return say([L('Lafkenche zomo','Challwa wiñotuy! Chaltu may, '+K+'.','¡Volvieron los peces! Gracias, '+K+'.')]);
+  if(S.flags.free1)return say([L('Lafkenche zomo','Challwa wiñoturkey! Chaltu may, '+K+'.','¡Volvieron los peces! Gracias, '+K+'.')]);
   if(S.flags.trawun&&!S.flags.trut){S.flags.trut=1;if(!S.obj.includes('trutruka'))S.obj.push('trutruka');persist();sfx('lvl');
-    return say([L('Lafkenche zomo','Tañi chaw ñi trutruka. Yemün: ñi dungun kom che allkükey.','La trutruka de mi padre. Llévenla: su sonido lo escucha todo el mundo.'),
-      L('','Trutruka!','Reciben una trutruka. En un encuentro (Chemkün), su sonido deja quietos a los enemigos (una vez por encuentro).')])}
-  say([L('Lafkenche zomo','Kiñe challwa rume pelan lafken mew.','No veo ni un solo pez en el mar.'),L('Lafkenche zomo','Ko kurüngey. Kuyfi kom challwa müleyngün.','El agua se volvió negra. Antes había toda clase de peces.')]);
+    return say([L('Lafkenche zomo','Tañi chaw ñi trutruka. Yemün: ñi awkin kom pu che allkükey.','La trutruka de mi padre. Llévenla: su sonido lo escucha todo el mundo.'),
+      L('','Llowfimün trutruka. Pengey "chemkün" menú mew. Ñi awkin mew ñüküfnagkefi pu kayñe (kiñe nag).','Reciben una trutruka. En el menú se encuentra en "Chemkün". Su sonido deja quietos a los enemigos (una vez por encuentro).')])}
+  say([L('Lafkenche zomo','Chem challwa rume pengeley lafken mew.','Ni un pez se ve en el mar.'),L('Lafkenche zomo','Ko kurüngetuy. Kuyfi itrofill challwa mülekefuy.','El agua se volvió negra. Antes había toda clase de peces.')]);
 }
 function palinTalk(){
-  say([L('Pichi weche','Palin ayükeiñ! Wiño mew küme aukantukeiñ.','¡Nos gusta el palin! Con el wiño jugamos bien.'),L('Pichi weche','Eymi ka aukantuaymi, lamngen?','¿Tú también vas a jugar, hermana?')]);
+  say([L('Pichi weche','Palin ayükefiyiñ! Wiño mew küme aukantukeiñ.','¡Nos gusta el palin! Con el wiño jugamos bien.'),L('Pichi weche','Eymi ka aukantuaymi, lamngen?','¿Tú también vas a jugar, hermana?')]);
 }
 function vecinoTalk(){
-  say([L('Wenüy','Radio mew allkün: kiñe forestal ka konpay Nagche mapu mew.','Escuché en la radio: una forestal también entró en tierra nagche.'),L('Wenüy','Petu mongeleiñ, welu newentuaiñ.','Todavía estamos vivos, pero tenemos que hacer fuerza.')]);
+  say([L('Wenüy','Radio mew allkütun: kiñe forestal ka konparkey Nagche mapu mew.','Escuché en la radio: una forestal también entró en tierra nagche.'),L('Wenüy','Petu mongeleiñ, welu müley taiñ doy newentuael.','Todavía estamos vivos, pero tenemos que hacer fuerza.')]);
 }
 function kidTalk(){
-  say([L('Pichi zomo',K+'! Eymi ka weychafe ngeymi?','¡'+K+'! ¿Tú también eres weychafe?'),L(K,'Iñche werken ngen. Dungukelu ngen.','Yo soy werken. Soy la que habla.')]);
+  say([L('Pichi zomo',K+'! Eymi am ka weychafengeymi?','¡'+K+'! ¿Tú también eres weychafe?'),L(K,'Iñche werken ngen. Dungukelu ngen.','Yo soy werken. Soy la que habla.')]);
 }
 /* ---------- rupu / lafken ---------- */
 function rayenJoins(){
   joinParty('rayen');persist();
   say([L('Rayen','Chaltu may, lamngen. Iñche Rayen; pewenche ngen, lawentuchefe ngen.','Gracias, hermana. Soy Rayen; soy pewenche, soy lawentuchefe.'),
     L('Rayen','Tüfa lafken mew lawen kintukefun... welu fewla fotra müten müley.','Antes buscaba lawen en esta costa... pero ahora solo hay fango.'),
-    L('Rayen','Tañi dungu «Mongenge!»: fotra mongetuay, mapu mew wiñotuay.','Mi palabra es «Mongenge!»: el fango volverá a vivir y volverá a la tierra.'),
+    L('Rayen','Tañi dungu «Mongen»: fotra mongetuay, mapu mew wiñotuay.','Mi palabra es «Mongen»: el fango volverá a vivir y volverá a la tierra.'),
     Object.assign(L('','Rayen kellualu ngey.','Rayen se une. Su newen, Lawentun, cura a todos; su palabra limpia el doble al fango.'),{fx:()=>sfx('lvl')})]);
 }
 function fisherTalk(){
@@ -1984,7 +1984,7 @@ function llankaTalk(){
     return say([L('Llankapan','Mari mari! Iñche Llankapan, nagche ngen. Pichikeche kimeltukefiñ: mapudungun, mapu, kuyfi dungu.','¡Hola! Soy Llankapan, soy nagche. Enseño a los niños: mapudungun, la tierra, la historia.'),
       L('Llankapan','Pu pichikeche ramtukeenew: "Chumngelu ko ngewelay?" Iñche feypikefiñ: pino mew, forestal mew.','Los niños me preguntan: "¿Por qué ya no hay agua?" Yo les digo: por el pino, por la forestal.'),
       L('Llankapan','Welu dungu müten pilayan. Eymün engün amuan.','Pero no me voy a quedar en palabras. Voy con ustedes.'),
-      L('Llankapan','Tañi dungu: «Kimnge!». Pu che kimtuay chem ta mapu.','Mi palabra es «Kimnge!». La gente volverá a entender qué es la tierra.'),
+      L('Llankapan','Tañi dungu: «Kimün». Pu che kimtuay chem ta mapu.','Mi palabra es «Kimün». La gente volverá a entender qué es la tierra.'),
       Object.assign(L('','Llankapan kellualu ngey.','Llankapan se une. Su newen, Kimeltun, muestra a los enemigos y los debilita.'),{fx:()=>sfx('lvl')})],
       ()=>{S.flags.llanka=1;joinParty('llankapan');ents=ents.filter(e=>e.id!=='llanka0');persist()})}
 }
@@ -2038,7 +2038,7 @@ function postBoss2(o){
    ============================================================ */
 const KONEW={
   lof1:{who:'Pichi wentru',q:[L('Pichi wentru','Kiñe konew! Antü mew inakeenew, pun mew ñamkey. Chem am?','¡Una adivinanza! De día me sigue, de noche desaparece. ¿Qué es?')],
-    o:[{m:'Llawfeñ',ok:1},{m:'Küyen'},{m:'Kürüf'}],win:[L('Pichi wentru','Feley! Llawfeñ!','¡Así es! ¡La sombra!')],gift:()=>{S.items.mudai+=2;return L('','Epu mudai!','Te regala dos mudai.')}},
+    o:[{m:'Llawfeñ',ok:1},{m:'Küyen'},{m:'Kürüf'}],win:[L('Pichi wentru','Feley! Llawfeñ!','¡Así es! ¡La sombra!')],gift:()=>{S.items.mudai+=2;return L('','Epu mudai elueymew.','Te regala dos mudai.')}},
   rupu1:{who:'Pichi zomo',q:[L('Pichi zomo','Konew! Wenu mew müley, lüfkelay, welu pun mew pelomtukey. Chem am?','¡Adivinanza! Está en el cielo, no arde, pero alumbra de noche. ¿Qué es?')],
     o:[{m:'Küyen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Pichi zomo','Küyen! Kimnieymi!','¡La luna! ¡Sí que sabes!')],gift:()=>{S.gold+=25;S.items.ngulliw+=2;return L('','Epu mari kechu ngülliw ka epu ngülliw!','Veinticinco ngülliw y dos piñones.')}},
   nlof1:{who:'Kimeltuchefe zomo',q:[L('Kimeltuchefe zomo','Konew! Mawida mew choyükey, ko ayükey, pataka tripantu mongelekey. Chem am?','¡Adivinanza! Brota en el bosque, ama el agua, vive cien años. ¿Qué es?')],

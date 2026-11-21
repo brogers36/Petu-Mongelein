@@ -7,7 +7,7 @@ ruka:{name:'Kallfüray ñi ruka',g:{es:'La ruka de Kallfüray'},floor:'_',bg:'co
  ents:[{id:'chuchu',kind:'npc',look:'kuku',fem:1,x:4,y:3,dir:'up',act:'weave',fixed:1,talk:()=>chuchuTalk(),bub:['Ngürekan...']}]},
 lof:{name:'Lof Kallfülafken',g:{es:'La comunidad Kallfülafken, junto al mar'},floor:',',bg:'coast',song:'lof',pave:1,
  doors:{'3,6':{to:'ruka',x:6,y:7}},
- edges:{right:{to:'rupu',x:1,y:7,req:'trawun',reqMsg:[L('','Lonko mew dungunge.','Antes de salir, habla con el lonko: hay un trawün.')]}},
+ edges:{right:{to:'rupu',x:1,y:7,req:'trawun',reqMsg:[L('','Petu tami tripanoael, lonko mew dungunge. Müley trawün.','Antes de salir, habla con el lonko: hay un trawün.')]}},
  signs:{'6,9':[L('','Lof Kallfülafken · Petu mongeleiñ','Comunidad Kallfülafken · Todavía estamos vivos')]},
  scenes:[{type:'palin',x:12,y:11,w:10,h:3}],
  ents:[{id:'lonko',kind:'npc',look:'lonko',x:18,y:7,talk:()=>lonkoTalk(),bub:['Mari mari!']},
