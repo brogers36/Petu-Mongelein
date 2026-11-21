@@ -250,7 +250,7 @@ def plastiko(fr):
     g.p(40,53+b,'F');g.p(47,54+b,'F')
     g.r(46,40+b,6,1,'w');g.p(45,39+b,'w');g.p(45,41+b,'w');g.r(48,39+b,1,3,'w');g.p(52,40+b,'w')
     g.outline('o')
-    return g.rows()
+    return [r[::-1] for r in g.rows()]   # head towards the party, on the right
 
 # ---------------------------------------------------------------- Trufken Fücha (56 x 68): a towering golem of charred crust, fire in the cracks and the mouth
 def trufkenfucha(fr):
