@@ -191,8 +191,25 @@ function drawNgen(c,x,y,s,t,v){
 
 /* ---------- enemies (designed on a 16-unit grid, cel-shaded at any size) ---------- */
 const ECACHE={};
+/* a little relief for the monsters: light from the upper left, shadow on the lower right, a darker underside */
+function shade3d(cv){
+  const w=cv.width,h=cv.height,c=cv.getContext('2d'),im=c.getImageData(0,0,w,h),d=im.data,op=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>=200;
+  const out=new Uint8ClampedArray(d);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]<200)continue;
+    let lit=0;
+    const ul=!op(x-1,y)||!op(x,y-1)||!op(x-1,y-1),ul2=!op(x-2,y)||!op(x,y-2),dr=!op(x+1,y)||!op(x,y+1)||!op(x+1,y+1),dr2=!op(x+2,y)||!op(x,y+2);
+    if(ul)lit+=34;else if(ul2)lit+=16;
+    if(dr)lit-=38;else if(dr2)lit-=18;
+    lit+=Math.round(10-24*(y/h))+Math.round(6-14*(x/w));
+    const lum=(d[i]*.3+d[i+1]*.59+d[i+2]*.11);if(lum<40)lit=Math.round(lit*.35);   // outlines stay dark
+    out[i]=Math.max(0,Math.min(255,d[i]+lit));out[i+1]=Math.max(0,Math.min(255,d[i+1]+lit));out[i+2]=Math.max(0,Math.min(255,d[i+2]+lit*.9))}
+  im.data.set(out);c.putImageData(im,0,0);return cv}
 function enemyCanvas(t,size,fr,noaura){
   const key=t+size+'_'+fr+(noaura?'n':'');if(ECACHE[key])return ECACHE[key];
+  const cv0=enemyCanvas0(t,size,fr,noaura);if(typeof ET!=='undefined'&&ET[t]&&ET[t].look)return ECACHE[key]=cv0;
+  return ECACHE[key]=shade3d(cv0)}
+function enemyCanvas0(t,size,fr,noaura){
+  const key=t+size+'_'+fr+(noaura?'n':'')+'0';if(ECACHE[key])return ECACHE[key];
   if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
   if(typeof SPR2!=='undefined'&&SPR2[t]){const d=SPR2[t],hb=size>=40&&SPR2[t+'@b'],k=hb?1:size>=40?(d.big||1):1,base=hb?tplCanvas(t+'@b',fr,1):tplCanvas(t,fr,k);
     if(!d.aura||noaura)return ECACHE[key]=base;

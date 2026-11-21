@@ -1,7 +1,9 @@
 /* ============================================================
    RENDER (everything drawn at 256x224 into LO, then blitted at 2x; text drawn crisp on top)
    ============================================================ */
-let TRAIL=[];let OV=[];
+let TRAIL=[];let OV=[];let SNAP=false;
+/* the battle takes place on the overworld itself: a snapshot of the map around the party, without people or HUD */
+function mapSnap(){if(!M)return null;const ov=OV;OV=[];SNAP=true;try{renderMap()}catch(e){console.error(e)}SNAP=false;OV=ov;const [cv,c]=mk(LW,LH);c.drawImage(lx.canvas,0,0);return cv}
 function bands(c,y0,y1,cols){const n=cols.length,h=(y1-y0)/n;
   for(let i=0;i<n;i++){const ya=Math.round(y0+i*h),yb=Math.round(y0+(i+1)*h);R(c,0,ya,LW,yb-ya,cols[i]);
     if(i<n-1){c.fillStyle=cols[i+1];for(let x=0;x<LW;x+=2)c.fillRect(x+((yb>>0)%2),yb-2,1,1);c.fillStyle=cols[i];for(let x=1;x<LW;x+=2)c.fillRect(x,yb,1,1)}}}
@@ -143,7 +145,7 @@ function renderMap(){
   const x0=Math.max(0,Math.floor(cx/T)-1),y0=Math.max(0,Math.floor(cy/T)-1),x1=Math.min(M.w-1,Math.ceil((cx+LW)/T)),y1=Math.min(M.h-1,Math.ceil((cy+VH)/T)+1);
   const glows=[];
   // pulsing markers on real map exits, so openings read through the scenery
-  {const pulse=.45+.3*Math.sin(frame/14);c.fillStyle='rgba(255,236,140,'+pulse+')';
+  if(!SNAP){const pulse=.45+.3*Math.sin(frame/14);c.fillStyle='rgba(255,236,140,'+pulse+')';
    const tri=(tx2,ty2,d)=>{const X=tx2*T-cx+8,Y=ty2*T-cy+VY+8;c.save();c.translate(X,Y);
      c.rotate(d==='left'?Math.PI:d==='up'?-Math.PI/2:d==='down'?Math.PI/2:0);
      const o2=5+Math.sin(frame/9)*1.5;c.beginPath();c.moveTo(o2+3,0);c.lineTo(o2-2,-4);c.lineTo(o2-2,4);c.closePath();c.fill();c.restore()};
@@ -178,7 +180,7 @@ function renderMap(){
     list.push({y:sc.by/T+.45,d:()=>{const bx=Math.round(sc.bx-cx),by=Math.round(sc.by-cy+VY);ell(c,bx,by+3,2,1,'rgba(0,0,0,.3)');ell(c,bx,by,2,2,'#3a2a1a');R(c,bx-1,by-1,1,1,'#8a6a4a')}});
     if((frame%300)<90){const p=sc.pl[Math.floor(frame/300)%4];bubble(p.x-cx,p.y-cy+VY-14,['Palin!','Kümey!','Pali!','Ya!'][Math.floor(frame/300)%4])}
   }
-  for(const e of ents)list.push({y:e.fy+.5,d:()=>{const sx=Math.round(e.fx*T-cx),sy=Math.round(e.fy*T-cy+VY);
+  if(!SNAP)for(const e of ents)list.push({y:e.fy+.5,d:()=>{const sx=Math.round(e.fx*T-cx),sy=Math.round(e.fy*T-cy+VY);
     if(e.kind==='npc'){
       if(e.look==='ngen')drawNgen(c,sx+8,sy+15,1,frame);
       else if(e.look==='ngen2')drawNgen(c,sx+8,sy+15,1,frame,'mawida');
@@ -199,14 +201,14 @@ function renderMap(){
       c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
       if(e.party.length>1)OV.push(()=>txt('×'+e.party.length,sx+13,sy+3,'#ffffff',12))}}});
   // Chrono Trigger-style followers: the party walks in a line behind the leader
-  {const last=TRAIL[TRAIL.length-1];if(!last||Math.abs(last.x-P.fx)+Math.abs(last.y-P.fy)>.01){TRAIL.push({x:P.fx,y:P.fy,dir:P.dir});if(TRAIL.length>80)TRAIL.shift()}
+  if(!SNAP){const last=TRAIL[TRAIL.length-1];if(!last||Math.abs(last.x-P.fx)+Math.abs(last.y-P.fy)>.01){TRAIL.push({x:P.fx,y:P.fy,dir:P.dir});if(TRAIL.length>80)TRAIL.shift()}
    for(let i=S.party.length-1;i>=1;i--){const k=TRAIL.length-1-i*9;const p=TRAIL[Math.max(0,k)]||{x:P.fx,y:P.fy,dir:P.dir};
      if(k<0&&TRAIL.length<2)continue;const id=S.party[i];
      list.push({y:p.y+.49,d:()=>drawChar(c,MEMBERS[id].look,Math.round(p.x*T-cx),Math.round(p.y*T-cy+VY),p.dir,P.moving?Math.floor(frame/6+i)%4:0)})}}
-  list.push({y:P.fy+.5,d:()=>drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0)});
+  if(!SNAP)list.push({y:P.fy+.5,d:()=>drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0)});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // enemies behind a tree canopy stay faintly visible
-  for(const e of ents){if(e.kind!=='enemy'||!e.party)continue;
+  if(!SNAP)for(const e of ents){if(e.kind!=='enemy'||!e.party)continue;
     const bx=e.x,by=e.y+1;
     if(by<M.h&&grid[by][bx]==='T'){
       const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
@@ -231,7 +233,7 @@ function renderMap(){
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}
   if(M.bg==='lagoon'){c.fillStyle=S.flags.ngen?'rgba(120,200,255,.08)':'rgba(60,30,90,.22)';c.fillRect(0,VY,LW,VH)}
   if(CT)ctLight(c,glows);
-  drawHUD(c);
+  if(!SNAP)drawHUD(c);
 }
 // palin wiño: a long wooden stick held at the hip, its curved head sweeping the ground
 function drawWino(c,hx,hy,tx,ty,d){
@@ -458,7 +460,7 @@ function renderBattle(){
   const c=lx;R(c,0,0,LW,LH,'#000');
   const sh=B.shake>0?(B.shake--%2?2:-2):0;
   c.save();c.translate(sh,0);
-  if(!BG[B.area])BG[B.area]=buildBG(B.area);c.drawImage(BG[B.area],0,0);animBG(B.area);
+  if(B.snap)c.drawImage(B.snap,0,0);else{if(!BG[B.area])BG[B.area]=buildBG(B.area);c.drawImage(BG[B.area],0,0);animBG(B.area)}
   if(B.intro>0)B.intro--;
   const al=B.en.filter(e=>!e.dead||e.fadeT>0),n=al.length,base=168;
   al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,Math.floor(frame/12)%2);
@@ -556,7 +558,7 @@ function renderBattle(){
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e);
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });
-  if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0);
+  if(!B.snap){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);
   if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>150)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
