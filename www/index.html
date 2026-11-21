@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='a13f7bf-202611202232';
+window.KEWUN_BUILD='8cdeb2b-202611202235';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -713,48 +713,48 @@ function txt(s,x,y,col,size,align){ctx.font='bold '+size+'px ui-monospace,Menlo,
   for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(s,x*2+dx,y*2+dy);ctx.fillStyle=col;ctx.fillText(s,x*2,y*2);ctx.textAlign='left'}
 
 /* ---------- characters from hand-drawn 16x24 templates ---------- */
-const BASEP={o:'#181018',s:'#e8a878',S:'#c07850',h:'#201820',H:'#584860',b:'#d83030',B:'#f8d050',p:'#3050b0',P:'#203878',w:'#f0e8d0',r:'#d83030',l:'#5a4430',L:'#3a2a1c',f:'#6a3a1a',e:'#201018',W:'#ffffff',m:'#a04838',q:'#f09878',x:'#e0e0f0',X:'#9898b0',k:'#282438',K:'#14121e',c:'#8a2458',C:'#5a1838'};
+const BASEP={o:'#181018',s:'#e8a878',S:'#c07850',h:'#201820',H:'#584860',b:'#d83030',B:'#f8d050',p:'#3050b0',P:'#203878',w:'#f0e8d0',r:'#d83030',l:'#5a4430',L:'#3a2a1c',f:'#6a3a1a',e:'#201018',i:'#201018',W:'#ffffff',m:'#a04838',q:'#f09878',x:'#e0e0f0',X:'#9898b0',k:'#282438',K:'#14121e',c:'#8a2458',C:'#5a1838'};
 const LOOKS={
-  llanka:{t:'M'},
-  millaray:{t:'F',r:'#2a64c8',c:'#8a2458'},
-  kuku:{t:'F',h:'#c8c8d0',H:'#f4f4fa',s:'#d09868',S:'#a87048',c:'#4a2a5a',C:'#2e1a3a',r:'#c03030'},
-  lonko:{t:'M',p:'#6a2818',P:'#481408',w:'#f0dca0',r:'#202020',b:'#c82828'},
-  seller:{t:'M',p:'#9a6a30',P:'#6e4a1c',b:'#2f8d4a',r:'#2f8d4a',s:'#d8986a'},
-  fisher:{t:'M',p:'#4a6a5a',P:'#30483c',b:'#2a64a8',r:'#2a64a8',s:'#c88858'},
-  fisherw:{t:'F',c:'#2a64a8',C:'#1a4078',r:'#e0b040'},
-  weaver:{t:'F',c:'#c06020',C:'#8a4010',r:'#d83030'},
-  cook:{t:'F',c:'#2f8d4a',C:'#1c6030',r:'#e0b040'},
-  teacher:{t:'F',c:'#d8a020',C:'#a07010',r:'#2a64c8'},
-  gatherer:{t:'F',c:'#8a2458',C:'#5a1838',r:'#2f8d4a'},
-  child:{t:'M',p:'#8e2c4c',P:'#661c34',b:'#e8641e',r:'#e8641e',small:1},
-  childf:{t:'F',c:'#e8641e',C:'#a8440e',r:'#2f8d4a',small:1},
-  palinA:{t:'M',p:'#c02828',P:'#801818',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8'},
-  palinB:{t:'M',p:'#2a64c8',P:'#1a4088',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8'},
-  walker:{t:'M',p:'#7a6a4a',P:'#5a4a30',b:'#c0a020',r:'#c0a020'},
-  kona:{t:'M',p:'#2a5a3a',P:'#1a3a26',b:'#f0f0f0',r:'#e0b040'},
-  lonko2:{t:'M',p:'#3a3a6a',P:'#24244a',w:'#e8d8a0',r:'#c82828',b:'#c82828',s:'#c47c4c',S:'#985830'},
-  lonko4:{t:'M',p:'#2a4a6a',P:'#1a3048',w:'#e8e0c8',r:'#c82828',b:'#c82828',s:'#c08458',S:'#8e5c36'},
-  lonko3:{t:'M',p:'#6a4a2a',P:'#4a3018',w:'#f0e0b0',r:'#2a64c8',b:'#2a64c8',s:'#c88050',S:'#9a5a30'},
-  lonko5:{t:'M',p:'#6a2a2a',P:'#481a1a',w:'#f0ead0',r:'#e0b040',b:'#e0b040',s:'#b87848',S:'#8a5630'},
+  llanka:{t:'M',s:'#e8a878',S:'#c07850',i:'#5a3418',h:'#201820',H:'#584860'},
+  millaray:{t:'F',r:'#2a64c8',c:'#8a2458',s:'#e8b088',S:'#c08058',i:'#3a7a4a',h:'#2a1a14',H:'#5a3a2a'},
+  kuku:{t:'F',h:'#c8c8d0',H:'#f4f4fa',c:'#4a2a5a',C:'#2e1a3a',r:'#c03030',s:'#c07c4c',S:'#8e5630',i:'#5a3418'},
+  lonko:{t:'M',p:'#6a2818',P:'#481408',w:'#f0dca0',r:'#202020',b:'#c82828',s:'#c07c4c',S:'#8e5630',i:'#201018',h:'#201820',H:'#584860'},
+  seller:{t:'M',p:'#9a6a30',P:'#6e4a1c',b:'#2f8d4a',r:'#2f8d4a',s:'#d49060',S:'#a86840',i:'#5a3418',h:'#2a1a14',H:'#5a3a2a'},
+  fisher:{t:'M',p:'#4a6a5a',P:'#30483c',b:'#2a64a8',r:'#2a64a8',s:'#a0663a',S:'#704424',i:'#201018',h:'#201820',H:'#584860'},
+  fisherw:{t:'F',c:'#2a64a8',C:'#1a4078',r:'#e0b040',s:'#e8b088',S:'#c08058',i:'#3a68b0',h:'#4a2e1c',H:'#7a5438'},
+  weaver:{t:'F',c:'#c06020',C:'#8a4010',r:'#d83030',s:'#e8a878',S:'#c07850',i:'#3a7a4a',h:'#201820',H:'#584860'},
+  cook:{t:'F',c:'#2f8d4a',C:'#1c6030',r:'#e0b040',s:'#c07c4c',S:'#8e5630',i:'#5a3418',h:'#2a1a14',H:'#5a3a2a'},
+  teacher:{t:'F',c:'#d8a020',C:'#a07010',r:'#2a64c8',s:'#f0c8a0',S:'#c89870',i:'#6080a0',h:'#6a3a1e',H:'#a06a40'},
+  gatherer:{t:'F',c:'#8a2458',C:'#5a1838',r:'#2f8d4a',s:'#d49060',S:'#a86840',i:'#201018',h:'#201820',H:'#584860'},
+  child:{t:'M',p:'#8e2c4c',P:'#661c34',b:'#e8641e',r:'#e8641e',small:1,s:'#e8b088',S:'#c08058',i:'#3a7a4a',h:'#4a2e1c',H:'#7a5438'},
+  childf:{t:'F',c:'#e8641e',C:'#a8440e',r:'#2f8d4a',small:1,s:'#a0663a',S:'#704424',i:'#201018',h:'#201820',H:'#584860'},
+  palinA:{t:'M',p:'#c02828',P:'#801818',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8',s:'#d49060',S:'#a86840',i:'#5a3418',h:'#201820',H:'#584860'},
+  palinB:{t:'M',p:'#2a64c8',P:'#1a4088',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8',s:'#e8a878',S:'#c07850',i:'#7a6a28',h:'#2a1a14',H:'#5a3a2a'},
+  walker:{t:'M',p:'#7a6a4a',P:'#5a4a30',b:'#c0a020',r:'#c0a020',s:'#c07c4c',S:'#8e5630',i:'#201018',h:'#201820',H:'#584860'},
+  kona:{t:'M',p:'#2a5a3a',P:'#1a3a26',b:'#f0f0f0',r:'#e0b040',s:'#f0c8a0',S:'#c89870',i:'#3a68b0',h:'#5a2a18',H:'#8a4a30'},
+  lonko2:{t:'M',p:'#3a3a6a',P:'#24244a',w:'#e8d8a0',r:'#c82828',b:'#c82828',s:'#d49060',S:'#a86840',i:'#5a3418'},
+  lonko4:{t:'M',p:'#2a4a6a',P:'#1a3048',w:'#e8e0c8',r:'#c82828',b:'#c82828',s:'#c07c4c',S:'#8e5630',i:'#201018'},
+  lonko3:{t:'M',p:'#6a4a2a',P:'#4a3018',w:'#f0e0b0',r:'#2a64c8',b:'#2a64c8',s:'#e8a878',S:'#c07850',i:'#3a7a4a'},
+  lonko5:{t:'M',p:'#6a2a2a',P:'#481a1a',w:'#f0ead0',r:'#e0b040',b:'#e0b040',s:'#a0663a',S:'#704424',i:'#201018'},
   chumpall:{t:'F',h:'#2aa8b8',H:'#7ae0e8',c:'#145a74',C:'#0a3a50',r:'#7ae0c0',b:'#7ae0c0',s:'#9accc8',S:'#5e9a96'},
   chumpallm:{t:'M',p:'#145a74',P:'#0a3a50',w:'#7ae0e8',r:'#7ae0c0',b:'#2aa8b8',s:'#9accc8',S:'#5e9a96'},
-  elder2:{t:'F',h:'#c8c8d0',H:'#f0f0f8',c:'#3a5a8a',C:'#24406a',r:'#e0b040',s:'#c08858',S:'#8a5a34'},
+  elder2:{t:'F',h:'#c8c8d0',H:'#f0f0f8',c:'#3a5a8a',C:'#24406a',r:'#e0b040',s:'#d49060',S:'#a86840',i:'#6080a0'},
   /* Petu Mongeleiñ: party (contemporary clothes; trarilonko / headband kept) */
-  kallfuray:{t:'F',h:'#1a1418',H:'#463a48',c:'#2a64c8',C:'#1a4078',r:'#e8e0c8',b:'#c82828',x:'#e0e0f0'},
-  nawel:{t:'M',h:'#1a1418',p:'#2e4a2a',P:'#1e321c',w:'#e8d8a0',r:'#c82828',b:'#c82828',l:'#2a3858',L:'#1c2640',f:'#3a2a1a',s:'#c88050',S:'#9a5a30'},
-  rayen:{t:'F',h:'#2a1a14',H:'#5a3a2a',c:'#6a3a1a',C:'#48240e',r:'#2f8d4a',b:'#2f8d4a',s:'#d09060',S:'#a06a40'},
-  llankapan:{t:'M',p:'#6a5a3a',P:'#4a3e26',r:'#2f8d4a',b:'#2f8d4a',l:'#3a3a4a',L:'#26263a'},
-  nanku:{t:'M',p:'#3a3a6a',P:'#24244a',r:'#e0b040',b:'#e0b040',l:'#2a3858',L:'#1c2640'},
-  wenuray:{t:'F',c:'#c87a20',C:'#8a5210',r:'#202020',b:'#202020'},
+  kallfuray:{t:'F',h:'#1a1418',H:'#463a48',c:'#2a64c8',C:'#1a4078',r:'#e8e0c8',b:'#c82828',x:'#e0e0f0',s:'#e8b088',S:'#c08058',i:'#3a7a4a'},
+  nawel:{t:'M',p:'#2e4a2a',P:'#1e321c',w:'#e8d8a0',r:'#c82828',b:'#c82828',l:'#2a3858',L:'#1c2640',f:'#3a2a1a',s:'#a0663a',S:'#704424',i:'#201018',h:'#201820',H:'#584860'},
+  rayen:{t:'F',c:'#6a3a1a',C:'#48240e',r:'#2f8d4a',b:'#2f8d4a',s:'#d49060',S:'#a86840',i:'#5a3418',h:'#6a3a1e',H:'#a06a40'},
+  llankapan:{t:'M',p:'#6a5a3a',P:'#4a3e26',r:'#2f8d4a',b:'#2f8d4a',l:'#3a3a4a',L:'#26263a',s:'#f0c8a0',S:'#c89870',i:'#3a68b0',h:'#2a1a14',H:'#5a3a2a'},
+  nanku:{t:'M',p:'#3a3a6a',P:'#24244a',r:'#e0b040',b:'#e0b040',l:'#2a3858',L:'#1c2640',s:'#c07c4c',S:'#8e5630',i:'#201018',h:'#201820',H:'#584860'},
+  wenuray:{t:'F',c:'#c87a20',C:'#8a5210',r:'#202020',b:'#202020',s:'#e8a878',S:'#c07850',i:'#7a6a28',h:'#5a2a18',H:'#8a4a30'},
   /* villains and their staff (fictional) */
   guardia:{t:'M',p:'#3a4250',P:'#262c36',w:'#9aa2b0',r:'#f0c020',b:'#1a1e26',B:'#1a1e26',l:'#22262e',L:'#16181e',f:'#101010',s:'#d8a078',S:'#b07850'},
   guardia2:{t:'M',p:'#20242c',P:'#14161c',w:'#5a606a',r:'#e83020',b:'#0a0c10',B:'#0a0c10',l:'#16181e',L:'#0e1014',f:'#080808',s:'#c89068',S:'#a06840'},
   ruperto:{t:'M',h:'#8a8a90',H:'#c0c0c8',p:'#2a2a30',P:'#18181e',w:'#f0f0f0',r:'#a01818',b:'#8a8a90',B:'#8a8a90',l:'#2a2a30',L:'#18181e',f:'#101010',s:'#f0b898',S:'#d08868'},
   operario:{t:'M',h:'#f0c020',H:'#c89a10',p:'#f08020',P:'#b85a10',w:'#f8f8f0',r:'#f0c020',b:'#2a2a2a',B:'#2a2a2a',l:'#3a4a6a',L:'#26324a',f:'#2a1a10',s:'#d8a078',S:'#b07850'},
-  nanaN:{t:'F',h:'#d0d0d8',H:'#f0f0f0',c:'#4a2a5a',C:'#30183c',r:'#2f8d4a',b:'#2f8d4a'},
-  vecino:{t:'M',p:'#7a5a3a',P:'#5a3e26',r:'#2a64a8',b:'#2a64a8',l:'#3a3a48',L:'#26263a'},
-  vecina:{t:'F',c:'#5a2a6a',C:'#3a1848',r:'#e0b040'},
-  elder:{t:'M',h:'#c8c8d0',H:'#f0f0f8',p:'#5a4a3a',P:'#3a2e24',b:'#8a2458',r:'#e8d8a0',s:'#b8784c',S:'#8a5634'}};
+  nanaN:{t:'F',h:'#d0d0d8',H:'#f0f0f0',c:'#4a2a5a',C:'#30183c',r:'#2f8d4a',b:'#2f8d4a',s:'#e8b088',S:'#c08058',i:'#3a68b0'},
+  vecino:{t:'M',p:'#7a5a3a',P:'#5a3e26',r:'#2a64a8',b:'#2a64a8',l:'#3a3a48',L:'#26263a',s:'#a0663a',S:'#704424',i:'#201018',h:'#201820',H:'#584860'},
+  vecina:{t:'F',c:'#5a2a6a',C:'#3a1848',r:'#e0b040',s:'#d49060',S:'#a86840',i:'#7a6a28',h:'#6a3a1e',H:'#a06a40'},
+  elder:{t:'M',h:'#c8c8d0',H:'#f0f0f8',p:'#5a4a3a',P:'#3a2e24',b:'#8a2458',r:'#e8d8a0',s:'#c07c4c',S:'#8e5630',i:'#5a3418'}};
 const CCACHE={};
 function charSprite(look,dir,fr){
   fr=[0,1,0,2][fr%4];const key=look+dir+fr;if(CCACHE[key])return CCACHE[key];
@@ -819,14 +819,14 @@ function ctCharSprite(look,dir,fr,seated){
     else if(!U)Rr(R?hx-4:3,4,R?9:12,1,'b')}
   // ---- face ----
   if(!U){
-    if(R){P(hx+4,8,'h');P(hx+5,8,'h');P(hx+4,9,'e');P(hx+5,9,'e');P(hx+4,10,'e');P(hx+5,10,'W');P(hx+4,11,'e');P(hx+5,11,'e');P(hx+6,13,'m');P(hx+3,12,'q')}
+    if(R){P(hx+4,8,'h');P(hx+5,8,'h');P(hx+4,9,'e');P(hx+5,9,'e');P(hx+4,10,'i');P(hx+5,10,'W');P(hx+4,11,'i');P(hx+5,11,'e');P(hx+6,13,'m');P(hx+3,12,'q')}
     else{P(6,8,'h');P(7,8,'h');P(11,8,'h');P(12,8,'h');
-      for(const ex of [6,11]){P(ex,9,'e');P(ex+1,9,'e');P(ex,10,'e');P(ex+1,10,'e');P(ex,11,'e');P(ex+1,11,'e')}
+      for(const ex of [6,11]){P(ex,9,'e');P(ex+1,9,'e');P(ex,10,'i');P(ex+1,10,'i');P(ex,11,'i');P(ex+1,11,'e')}
       P(7,9,'W');P(12,9,'W');P(9,12,'S');P(8,13,'m');P(9,13,'m');P(5,12,'q');P(13,12,'q')}
   }
   // ---- render with shading + selective outline ----
   const [cvs,c]=mk(W,H),lit=(x,y,m)=>{const n=(xx,yy)=>xx<0||yy<0||xx>=W||yy>=H?null:g[yy][xx];return [n(x-1,y)!==m||n(x,y-1)!==m,n(x+1,y)!==m||n(x,y+1)!==m]};
-  const base=m=>({h:pal.h,s:pal.s,S:pal.S,p:pal.p,P:pal.P,c:pal.c,C:pal.C,b:pal.b,B:pal.B,r:pal.r,w:pal.w,l:pal.l,L:pal.L,f:pal.f,e:pal.e,W:'#ffffff',m:pal.m,q:pal.q,x:pal.x,X:pal.X})[m]||'#ff00ff';
+  const base=m=>({h:pal.h,s:pal.s,S:pal.S,p:pal.p,P:pal.P,c:pal.c,C:pal.C,b:pal.b,B:pal.B,r:pal.r,w:pal.w,l:pal.l,L:pal.L,f:pal.f,e:pal.e,i:pal.i,W:'#ffffff',m:pal.m,q:pal.q,x:pal.x,X:pal.X})[m]||'#ff00ff';
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const m=g[y][x];if(!m)continue;let col=base(m);
     if('hspPcCl'.includes(m)){const [tl,br]=lit(x,y,m);if(tl&&!br)col=ctShade(col,.22);else if(br&&!tl)col=ctShade(col,-.3);else if(br&&tl)col=ctShade(col,-.1)}
     if(m==='h'&&!U&&((x+y)%5===0)&&y<6)col=ctShade(pal.H||pal.h,.15);
