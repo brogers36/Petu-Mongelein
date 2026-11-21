@@ -33,6 +33,10 @@ Turn menu: `Liftunge! · <role word> · Trawün · Weupin (bosses) · <ability> 
 - **Chemkün**: food and remedies, the trutruka (stops everyone), the foye branch (cleanses all), the lazu (binds one), and the pifillka, which calls an animal companion that appears on screen: püdü heals, chiñe weakens, pangi roars, ñamku brings down drones.
 - **?** explains all of this in Mapudungun.
 
+## Puzzles, items and secret bosses
+
+Each region has three puzzles (a konew riddle from a child or teacher, a stone-and-plate gate that opens a hidden nook, and a third: in Lafkenche a second riddle, in Nagche a word-order puzzle and the kuku's three stumps), extra consumables (charki, mudai for newen, merkeñ to double a member's next word) and two new objects (wada, kaskawilla). Each region also hides a secret boss, triggered by stepping on one tile inside a hint in the landscape (a ring of rocks on the beach; a ring of burnt trees in the forest): Plastiko Filu, a serpent of bottles and bags, gives the kaskawilla; Trufken Fücha, a giant of ash, is how the ñamku joins.
+
 ## Repository layout
 
 Same as Kewün ñi Newen: `src/*.js` are concatenated by `build.py` into `www/index.html`.

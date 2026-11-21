@@ -48,6 +48,7 @@ for x in range(3,31,4):
     if x not in (15,):c.p(x,4,'9')
 c.r(3,4,28,1,'9');c.p(11,4,','); c.p(23,4,',')   # gaps to the beach
 c.r(4,10,3,2,'"');c.r(18,10,4,2,'"');c.r(26,9,2,3,'#')
+for (x,y) in [(25,1),(29,1),(25,3),(29,3)]:c.p(x,y,'#')
 c.p(9,6,'I');c.p(2,11,'F');c.p(29,10,'C');c.p(13,11,'C')
 c.r(20,5,2,2,'7')
 for (x,y) in [(8,12),(15,12),(24,12),(31,11),(1,9)]:c.p(x,y,'T')
@@ -60,6 +61,9 @@ for (x,y) in [(5,2),(9,4),(14,2),(19,4),(24,2),(28,4)]:c.r(x,y,2,2,'6')
 c.r(0,9,34,1,'=');c.p(0,9,'=');c.p(33,9,'=')
 c.r(2,11,3,1,'#');c.r(22,11,4,1,'"');c.p(16,11,'F');c.p(30,11,'C');c.p(8,8,'I')
 c.r(12,7,1,2,'f');c.r(13,7,4,1,'f')
+# stone-and-plate nook: push the two stones onto the plates and the gate at (26,10) opens onto a hidden cove with a chest
+c.r(23,10,9,3,'#');c.r(24,11,7,1,'.');c.p(26,10,'G');c.r(27,11,4,1,'.');c.p(30,11,'C')
+c.p(18,11,'B');c.p(20,12,'B');c.p(19,10,'O');c.p(21,10,'O')
 for x in range(1,33):c.g[13][x]='T'
 M['lafken']=c.rows()
 
@@ -75,7 +79,7 @@ c.p(14,9,'C');c.p(2,10,'F')
 M['salmonera']=c.rows()
 
 # reachability check
-OPEN=set('.,"=_FCIY')
+OPEN=set('.,"=_FCIYQq')
 def bfs(rows,start):
     H=len(rows);W=len(rows[0]);seen={start};st=[start]
     while st:
@@ -119,6 +123,7 @@ for x in (9,18,27):
     for y in range(1,17):c.p(x,y,',')
 c.p(5,2,'I');c.p(31,2,'C');c.p(4,14,'C');c.p(23,14,'F')
 c.r(12,11,3,1,'j');c.r(21,5,2,1,'8');c.r(30,11,3,1,'j')
+c.r(19,13,8,4,',');c.p(21,14,'B');c.p(24,15,'B');c.p(20,16,'O');c.p(25,16,'O');c.r(19,13,8,1,'T');c.p(22,13,'G');c.p(22,12,'C')
 c.p(35,8,'=')
 M2['pinal']=c.rows()
 # --- mawida: what is left of the native forest, burned
@@ -129,6 +134,8 @@ for (x,y) in [(2,12),(10,13),(28,13),(32,8)]:c.p(x,y,'T')         # a few living
 c.r(1,7,33,1,'w');c.p(0,7,'w');c.p(33,7,'w')                       # the dry stream across the forest
 c.r(13,6,8,1,'a')
 c.r(16,2,2,1,'8');c.p(8,10,'j');c.p(26,6,'j');c.p(19,11,'j')
+for (x,y) in [(21,3),(25,3),(21,5),(25,5)]:c.p(x,y,'h')
+c.p(23,4,'a')
 c.p(4,5,'C');c.p(29,10,'C');c.p(16,13,'F');c.p(11,9,'I')
 M2['mawida']=c.rows()
 # --- forestal: the company camp, logs and machines behind a fence

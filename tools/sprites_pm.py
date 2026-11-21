@@ -162,7 +162,31 @@ def kosechadora(fr):
     g.outline('o')
     return g.rows()
 
+# ---------------------------------------------------------------- Plastiko Filu (64 x 30): a serpent of bottles and bags out of the bay
+def plastiko(fr):
+    g=G(64,30);b=1 if fr else 0
+    g.e(32,28,30,1.8,'o')
+    # the body: a chain of plastic bottles, rising and falling
+    segs=[(8,20),(16,16),(24,14),(32,15),(40,18),(48,20)]
+    for i,(x,y) in enumerate(segs):
+        yy=y+(1 if (i+fr)%2 else 0)
+        g.r(x-4,yy-6,9,12,'t');g.r(x-3,yy-6,2,12,'T');g.r(x+3,yy-6,1,12,'q');g.r(x-2,yy-8,5,2,'c');g.r(x-1,yy-9,3,1,'c')   # bottle, cap
+        g.r(x-4,yy-1,9,3,'l' if i%2 else 'L')                                                                           # label
+    # bags caught between the bottles
+    for i,(x,y) in enumerate(segs[:-1]):
+        nx=segs[i+1][0];g.e((x+nx)//2,y+2+b,4,3,'w' if i%2 else 'W');g.p((x+nx)//2-1,y-1+b,'w')
+    # tail: a tangle of fishing line and a net scrap
+    g.r(52,20+b,8,2,'n');g.r(55,18+b,2,6,'n');g.r(58,22+b,4,1,'n');g.p(61,21+b,'n');g.p(60,19+b,'n')
+    # head: a crumpled bag with bottle-cap eyes and a jagged mouth
+    g.e(8,12+b,7,6,'W');g.e(6,10+b,4,3.5,'w');g.r(1,13+b,8,3,'W')
+    g.e(5,10+b,1.6,1.6,'c');g.e(10,10+b,1.6,1.6,'c');g.p(5,10+b,'k');g.p(10,10+b,'k')
+    for i in range(5):g.p(2+i*2,15+b+(i%2),'k')
+    g.r(1,16+b,3,1,'r');g.p(0,17+b,'r')                   # a shred of red plastic tongue
+    g.outline('o')
+    return g.rows()
+
 PM_PAL={
+ 'plastiko':{'o':'#0a1418','t':'#8ad0f0','T':'#d0f0ff','q':'#3a7a9a','c':'#2060c0','l':'#f04040','L':'#f0c020','w':'#e8e8f0','W':'#b8c0c8','n':'#9ab0b8','k':'#101010','r':'#f04040'},
  'taladra':{'o':'#101014','d':'#2a1a10','D':'#4a3a30','p':'#2a4a7a','P':'#1a3058','v':'#f08020','V':'#f8f080','w':'#f6f6f6','n':'#6a2080','s':'#f0c0a0','S':'#d0906a',
             'c':'#e85020','C':'#ff8040','k':'#101010','z':'#c0c0c8','Z':'#8a8a94','u':'#c8c8d0','g':'#f0d030','G':'#fff0a0','y':'#f8f8f8','Y':'#ffffff','m':'#6a1818','R':'#ff2040'},
  'kosechadora':{'o':'#101014','d':'#2a2a2a','D':'#6a6a6a','r':'#e8a020','R':'#ffd060','c':'#9ac8e8','C':'#d0e8f8','q':'#8a8a30','Q':'#b0b050','k':'#2a2a2a','z':'#c0c0c8','Z':'#8a8a94','u':'#9a9a9a','e':'#ffffff'},
@@ -173,12 +197,12 @@ PM_PAL={
  'ruperto2':{'o':'#0a0806','f':'#2a2016','F':'#161008','m':'#4a3a26','M':'#6a5a40','w':'#e8e0d0','y':'#a0b0b0','k':'#101010','h':'#1a1a1e','H':'#34343a','n':'#8a1818',
              'E':'#ffe060','z':'#f0c020','c':'#6a4a2a','O':'#ff5020','u':'#9a9a9a'},
  'kamion':{'o':'#101014','w':'#d8d8d0','W':'#f0f0e8','d':'#2a2a2a','D':'#8a8a8a','n':'#c02020','r':'#c83a2a','R':'#e85a4a','c':'#9ac8e8','C':'#d0e8f8','y':'#f0d040','k':'#101010','e':'#ffffff','u':'#9a9a9a'}}
-PM_HI={'taladra':{'glow':'R','tex':{'v':'streak','s':'speck','S':'speck'}},'kosechadora':{'glow':'','tex':{'r':'streak','q':'speck'}},'ruperto':{'glow':'O','tex':{'p':'streak','P':'streak','s':'speck','S':'speck'}},
+PM_HI={'plastiko':{'glow':'','tex':{'t':'streak','W':'speck'}},'taladra':{'glow':'R','tex':{'v':'streak','s':'speck','S':'speck'}},'kosechadora':{'glow':'','tex':{'r':'streak','q':'speck'}},'ruperto':{'glow':'O','tex':{'p':'streak','P':'streak','s':'speck','S':'speck'}},
        'ruperto2':{'glow':'EO','tex':{'f':'pore','F':'pore','m':'speck'}},
        'kamion':{'glow':'y','tex':{'w':'streak','d':'speck'}}}
 PAL.update(PM_PAL);HI.update(PM_HI)
 D={}
-for name,fn in [('ruperto',ruperto),('ruperto2',ruperto2),('kamion',kamion),('taladra',taladra),('kosechadora',kosechadora)]:
+for name,fn in [('ruperto',ruperto),('ruperto2',ruperto2),('kamion',kamion),('taladra',taladra),('kosechadora',kosechadora),('plastiko',plastiko)]:
     D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':2,'aura':{'ruperto':'240,200,60','ruperto2':'120,90,40','taladra':'255,120,40'}.get(name,0)}
 CH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{|}~'
 for name in list(D):
@@ -198,7 +222,7 @@ print('wrote',OUT,{k:(len(v['f'][0][0]),len(v['f'][0])) for k,v in D.items()})
 try:
     from PIL import Image
     ims=[]
-    for name in ['taladra','kosechadora']:
+    for name in ['plastiko']:
         d=D[name+'@b']
         for f in d['f']:
             w,h=len(f[0]),len(f);im=Image.new('RGBA',(w,h),(60,80,120,255))

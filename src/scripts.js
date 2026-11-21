@@ -66,6 +66,9 @@ function shop(){
 }
 function fisherwTalk(){
   if(S.flags.free1)return say([L('Lafkenche zomo','Challwa wiñotuy! Chaltu may, '+K+'.','¡Volvieron los peces! Gracias, '+K+'.')]);
+  if(S.flags.trawun&&!S.flags.trut){S.flags.trut=1;if(!S.obj.includes('trutruka'))S.obj.push('trutruka');persist();sfx('lvl');
+    return say([L('Lafkenche zomo','Tañi chaw ñi trutruka. Yemün: ñi dungun kom che allkükey.','La trutruka de mi padre. Llévenla: su sonido lo escucha todo el mundo.'),
+      L('','Trutruka!','Reciben una trutruka. En un encuentro (Chemkün), su sonido deja quietos a los enemigos (una vez por encuentro).')])}
   say([L('Lafkenche zomo','Kiñe challwa rume pelan lafken mew.','No veo ni un solo pez en el mar.'),L('Lafkenche zomo','Ko kurüngey. Kuyfi kom challwa müleyngün.','El agua se volvió negra. Antes había toda clase de peces.')]);
 }
 function palinTalk(){
@@ -97,10 +100,10 @@ function openChest(x,y,what){
   setTileFlag(x,y);sfx('pick');
   if(openChest2(x,y,what)!==false){persist();return}
   if(what==='rukagift'){S.items.kulon+=2;S.gold+=10;persist();return say([L('','Ponwitu mew müley epu külon ka mari ngülliw engün','Adentro hay dos külon y diez ngülliw.')])}
-  if(what==='rupugift'){S.items.kofke++;S.items.diwen++;persist();return say([L('','Kofke ka diweñ!','Adentro hay un kofke y un diweñ.')])}
+  if(what==='rupugift'){S.items.kofke++;S.items.diwen++;S.items.charki++;persist();return say([L('','Kofke, diweñ ka charki!','Adentro hay un kofke, un diweñ y un charki.')])}
   if(what==='salgift'){S.items.lawen++;S.items.ngulliw+=2;persist();return say([L('','Lawen ka epu ngülliw!','Adentro hay un lawen y dos ngülliw.')])}
-  if(what==='trutruka'){if(!S.obj.includes('trutruka'))S.obj.push('trutruka');persist();sfx('lvl');
-    return say([L('','Trutruka!','Una trutruka escondida entre las redes. En batalla, su sonido deja quietos a los enemigos (una vez por pelea).')])}
+  if(what==='wada'){if(!S.obj.includes('wada'))S.obj.push('wada');persist();sfx('lvl');
+    return say([L('','Wada!','Una wada escondida en la caleta. En un encuentro (Chemkün): su sonido debilita a todos los enemigos por tres rondas.')])}
   if(what==='chine'){if(!S.pets.includes('chine'))S.pets.push('chine');persist();
     return say([L('','Kiñe chiñe trampa mew müley.','Un chiñe está atrapado en una trampa de la empresa.'),L(K,'Amutunge, pichi chiñe!','¡Vete, chiñecito!'),
       Object.assign(L('','Chiñe kellualu ngey.','El chiñe no se va: se queda con ustedes. Con la pifillka lo pueden llamar; su olor debilita a los enemigos.'),{fx:()=>sfx('lvl')})])}
@@ -123,8 +126,8 @@ function goTitle(){
   mode='title';$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');
 }
 /* engine hooks from the Kewün engine that this game does not use (yet) */
-function konew(){}function digFind(){}function kulonBush(){}function pickSpot(){}function portalMenu(){}function pzTouch(){}
-function sbossWake(){}function stoneTalk(){}function warpMenu(){}function animalTalk(){}function animalStep(){}
+function digFind(){}function kulonBush(){}function pickSpot(){}function portalMenu(){}function pzTouch(){}
+function stoneTalk(){}function warpMenu(){}function animalTalk(){}function animalStep(){}
 function secretsDone(){return false}let PZ={n:0,lit:new Set()};
 
 /* ============================================================
@@ -168,6 +171,7 @@ function mawidaKukuTalk(){
   if(S.flags.kuku2)return say([L('Kuku','Mongenge, mawida!','¡Vive, bosque!')]);
   S.flags.kuku2=1;S.items.lawen++;persist();sfx('pick');
   say([L('Kuku','Tüfa mew lawen kintukefun. Fewla trufken müten.','Aquí buscaba remedios. Ahora solo hay ceniza.'),
+    L('Kuku','Küla mamüll ñi mollfüñ müley: wünelu ngulu püle, ka puel püle, afkadi willi püle. Fey mew ngütrümfinge: kiñe, epu, küla.','Hay tres tocones: primero el del oeste, después el del este, al final el del sur. Tócalos en ese orden: uno, dos, tres.'),
     L('Kuku','Welu mapu petu mongeley. Minche trufken mew folil müley.','Pero la tierra todavía vive. Debajo de la ceniza hay raíces.'),
     L('Kuku','Tüfa lawen yemün. Tañi pu wenüy kelluaymün.','Lleven este lawen. Ayuden a mis amigos.'),
     L('','Lawen!','Reciben un lawen.')]);
@@ -183,6 +187,7 @@ function openChest2(x,y,what){
   if(what==='pinalgift'){S.items.ngulliw+=2;S.items.kofke++;return say([L('','Epu ngülliw ka kiñe kofke!','Adentro hay dos ngülliw y un kofke.')])}
   if(what==='pinalgift2'){S.gold+=30;return say([L('','Küla mari ngülliw!','Treinta ngülliw.')])}
   if(what==='mawidagift'){S.items.diwen+=2;S.items.lawen++;return say([L('','Epu diweñ ka kiñe lawen!','Dos diweñ y un lawen.')])}
+  if(what==='pinalsecret'){S.items.merken+=3;S.items.charki+=2;S.items.mudai+=2;sfx('lvl');return say([L('','Küla merkeñ, epu charki, epu mudai!','Tres merkeñ, dos charki y dos mudai.')])}
   if(what==='forgift'){S.gear.trarilonko=1;sfx('lvl');return say([L('','Trarilonko!','Un trarilonko. Las palabras de poder de todos limpian más.')])}
   return false;
 }
@@ -194,4 +199,68 @@ function postBoss2(o){
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
     Object.assign(L('','Mawida ka choyüy.','Los pinos caen solos y el bosque nativo brota entre las cenizas. La comunidad recupera el agua.'),{fx:()=>sfx('lvl')}),
     L('','Epu trokiñ · afi','Fin del capítulo 2. Próximo capítulo: Wenteche (en construcción).')],()=>{loadMap('nlof',20,10)});
+}
+
+/* ============================================================
+   PUZZLES · konew (riddles), word order, stones, stumps · SECRET BOSSES
+   ============================================================ */
+const KONEW={
+  lof1:{who:'Pichi wentru',q:[L('Pichi wentru','Kiñe konew! Antü mew inakeenew, pun mew ñamkey. Chem am?','¡Una adivinanza! De día me sigue, de noche desaparece. ¿Qué es?')],
+    o:[{m:'Llawfeñ',ok:1},{m:'Küyen'},{m:'Kürüf'}],win:[L('Pichi wentru','Feley! Llawfeñ!','¡Así es! ¡La sombra!')],gift:()=>{S.items.mudai+=2;return L('','Epu mudai!','Te regala dos mudai.')}},
+  rupu1:{who:'Pichi zomo',q:[L('Pichi zomo','Konew! Wenu mew müley, lüfkelay, welu pun mew pelomtukey. Chem am?','¡Adivinanza! Está en el cielo, no arde, pero alumbra de noche. ¿Qué es?')],
+    o:[{m:'Küyen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Pichi zomo','Küyen! Kimnieymi!','¡La luna! ¡Sí que sabes!')],gift:()=>{S.gold+=25;S.items.ngulliw+=2;return L('','Epu mari kechu ngülliw ka epu ngülliw!','Veinticinco ngülliw y dos piñones.')}},
+  nlof1:{who:'Kimeltuchefe zomo',q:[L('Kimeltuchefe zomo','Konew! Mawida mew choyükey, ko ayükey, pataka tripantu mongelekey. Chem am?','¡Adivinanza! Brota en el bosque, ama el agua, vive cien años. ¿Qué es?')],
+    o:[{m:'Koyam',ok:1},{m:'Pino'},{m:'Kachu'}],win:[L('Kimeltuchefe zomo','Koyam! Pino no. Küme kimeltuwün.','¡El roble! No el pino. Bien aprendido.')],gift:()=>{S.items.charki+=2;S.items.merken+=1;return L('','Epu charki ka kiñe merkeñ!','Dos charki y un merkeñ.')}}};
+function konew(id){
+  const k=KONEW[id];if(!k)return;
+  if(S.flags['konew:'+id])return say([L(k.who,'Ka konew kimlan. Wüle!','No sé más adivinanzas. ¡Mañana!')]);
+  const opts=k.o.map((o,i)=>({m:o.m,v:i}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
+  say(k.q,()=>choose({m:'Chem am?',es:'¿Qué es?'},opts,v=>{if(v===null)return;
+    if(k.o[v].ok){S.flags['konew:'+id]=1;sfx('lvl');const g=k.gift();persist();say(k.win.concat([g]))}
+    else{sfx('bad');say([L(k.who,'Femlay. Ka rakiduamnge.','No es eso. Piénsalo otra vez.')])}},true,true));
+}
+/* word order: pick the sentence that is put together right */
+function wordOrder(){
+  if(S.flags.wordorder)return say([L('Pichi zomo','Kimnieymi dungu!','¡Sabes ordenar las palabras!')]);
+  const good='Llankapan pichikeche kimeltukefi chillkatuwe mew.';
+  const opts=[{m:good,v:1},{m:'Kimeltukefi mew chillkatuwe Llankapan pichikeche.',v:0},{m:'Pichikeche mew Llankapan chillkatuwe kimeltukefi.',v:0}];
+  for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
+  say([L('Pichi zomo','Profesor kiñe dungu eluenew, welu kom pu nemül trafkintuy. Chem ta küme dungu?','El profesor me dio una oración, pero se me revolvieron las palabras. ¿Cuál es la oración bien dicha?')],
+    ()=>choose({m:'Chem ta küme dungu?',es:'¿Cuál está bien?'},opts,v=>{if(v===null)return;
+      if(v){S.flags.wordorder=1;S.items.mudai+=2;S.items.kofke+=2;persist();sfx('lvl');say([L('Pichi zomo','Feley! '+good,'¡Así es!'),L('','Epu mudai ka epu kofke!','Dos mudai y dos kofke.')])}
+      else{sfx('bad');say([L('Pichi zomo','Femlay... ka kintunge.','Así no... busca otra vez.')])}},true,true));
+}
+function stoneHint(){
+  say([L('Pichi wentru','Epu kura, epu losa. Kura losa mew anüle, malal nülayay.','Dos piedras, dos losas. Si cada piedra se sienta en una losa, la reja se abrirá.'),
+    L('Pichi wentru','Kura kintunge: rüpü mew trekanfinge, A mew witranfinge.','Para mover una piedra: camina contra ella para empujarla; con A tiras de ella si tienes espacio atrás.')]);
+}
+/* the kuku's stumps: touch the three stumps in the order she says */
+const STUMPS={'8,10':1,'26,6':2,'19,11':3};
+function stumpTouch(x,y){
+  const k=x+','+y;if(!STUMPS[k])return false;
+  if(S.flags.stumps)return say([L('','Folil petu mongeley.','Las raíces del tocón todavía viven.')])||true;
+  if(!S.flags.kuku2)return say([L('','Kiñe fücha mamüll ñi mollfüñ... kuku mew ramtunge.','Un tocón de árbol viejo. Pregúntale a la kuku.')])||true;
+  const seq=S.seq||[];seq.push(STUMPS[k]);S.seq=seq;
+  const ok=seq.every((v,i)=>v===i+1);
+  if(!ok){S.seq=[];sfx('bad');return say([L('','Femlay. Kuku feypi: wünelu, kiñe...','Así no. La kuku dijo: primero, uno...')])||true}
+  sfx('pick');
+  if(seq.length===3){S.flags.stumps=1;S.seq=[];S.items.lawen+=2;S.items.charki+=2;S.items.merken+=2;persist();sfx('lvl');
+    return say([L('','Küla mamüll dungüy: folil mongeley!','Los tres tocones suenan: ¡las raíces viven!'),L('','Epu lawen, epu charki, epu merkeñ!','Dos lawen, dos charki y dos merkeñ.')])||true}
+  return say([L('',['Kiñe...','Epu...'][seq.length-1],'')])||true;
+}
+/* secret bosses: triggered by walking onto a tile among the hints */
+function sbossWake(sb){
+  if(sb.flag==='sboss1'){
+    return say([L('','Lafken mew chem am ta nengümkey?','Algo se mueve en el mar entre las rocas...'),
+      Object.assign(L('','Plastiko Filu tripay!','¡De entre las bolsas y botellas sale una serpiente de plástico: Plastiko Filu!'),{fx:()=>{sfx('enc');B&&0}})],
+      ()=>startBattle(['plastiko'],{sboss:1,sflag:'sboss1',after:()=>{S.flags.sboss1=1;if(!S.obj.includes('kaskawilla'))S.obj.push('kaskawilla');S.gold+=60;persist();sfx('lvl');
+        say([L('','Plastiko Filu lifngey. Lafken mew ka kaskawilla müley!','La serpiente de plástico queda limpia y se deshace. Entre lo que deja, unas kaskawilla.'),
+          L('','Kaskawilla · kayu mari ngülliw','Reciben las kaskawilla (en Chemkün: levantan a todos los caídos) y sesenta ngülliw.')])}}));}
+  if(sb.flag==='sboss2'){
+    return say([L('','Trufken witrapüray...','La ceniza se levanta...'),
+      Object.assign(L('','Trufken Fücha tripay!','¡Un gigante de ceniza se alza entre los árboles quemados: Trufken Fücha!'),{fx:()=>sfx('enc')})],
+      ()=>startBattle(['trufkenfucha'],{sboss:1,sflag:'sboss2',after:()=>{S.flags.sboss2=1;if(!S.pets.includes('namku'))S.pets.push('namku');S.gold+=80;persist();sfx('lvl');
+        say([L('','Trufken Fücha lifngey. Wenu mew kiñe ñamku wirarüy!','El gigante de ceniza queda limpio. ¡En el cielo grita un ñamku!'),
+          L('Rayen','Ñamku! Iñchiñ engün amuaymi.','¡Ñamku! Vas a ir con nosotros.'),
+          L('','Ñamku kellualu ngey · pura mari ngülliw','El ñamku se une (con la pifillka: hace bajar a los que vuelan y los limpia). Ochenta ngülliw.')])}}));}
 }

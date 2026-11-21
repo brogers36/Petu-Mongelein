@@ -202,9 +202,10 @@ function enemyCanvas(t,size,fr){
   if(t==='dron'){const [cv,cc]=mk(size,size),s=size/16,Q=(x,y,w,h,col)=>R(cc,x*s,y*s,Math.max(1,w*s),Math.max(1,h*s),col);
     Q(5,7,6,3,'#2a2e36');Q(6,6,4,1,'#4a5260');Q(7,10,2,1,'#101216');R(cc,8*s-1,8*s,2,2,fr?'#ff3030':'#801010');
     Q(1,5,4,1,'#181a20');Q(11,5,4,1,'#181a20');Q(2,4,2,1,fr?'#c0c8d8':'#5a6270');Q(12,4,2,1,fr?'#5a6270':'#c0c8d8');Q(4,6,1,2,'#181a20');Q(11,6,1,2,'#181a20');return ECACHE[key]=cv}
-  if(t==='trufken'||t==='pichitrufken'){const [cv,cc]=mk(size,size),s=size/16,b=fr?.4:0,E2=(x,y,rx,ry,col)=>ell(cc,x*s,y*s,rx*s,ry*s,col);
+  if(t==='trufken'||t==='pichitrufken'||t==='trufkenfucha'){const big=t==='trufkenfucha',[cv,cc]=mk(size,size),s=size/16,b=fr?.4:0,E2=(x,y,rx,ry,col)=>ell(cc,x*s,y*s,rx*s,ry*s,col);
     E2(8,12.5,7,3.4,'#1c1c1a');E2(8,10+b,6,5.2,'#3a3a34');E2(6.5,8.5+b,3.2,2.6,'#56564e');E2(10,11+b,2.4,1.6,'#2a2a26');
-    E2(6,8.4+b,1.1,1.1,'#ffb040');E2(10,8.4+b,1.1,1.1,'#ffb040');E2(6.2,8.4+b,.5,.6,'#601000');E2(10.2,8.4+b,.5,.6,'#601000');
+    if(big){E2(8,4.5+b,4.2,3.4,'#3a3a34');E2(7,3.5+b,2,1.6,'#56564e');R(cc,1.5*s,7*s,2*s,5*s,'#2a2a26');R(cc,12.5*s,7*s,2*s,5*s,'#2a2a26');for(let k=0;k<5;k++)E2(2+k*3,2+b+(k%2),.5,.8,'#ff6020')}
+    E2(6,(big?4.5:8.4)+b,1.1,1.1,'#ffb040');E2(10,(big?4.5:8.4)+b,1.1,1.1,'#ffb040');E2(6.2,(big?4.5:8.4)+b,.5,.6,'#601000');E2(10.2,(big?4.5:8.4)+b,.5,.6,'#601000');
     for(let k=0;k<6;k++){const gx=3+k*2,gy=12+((k+fr)%2)*.5;E2(gx,gy,.5,.5,(k+fr)%3?'#ff6020':'#ffc040')}
     for(let k=0;k<4;k++)E2(4+k*3,5.5+b-(k%2),.6+(k%2)*.3,.6,'rgba(200,200,200,.5)');return ECACHE[key]=cv}
   if(t==='fotra'||t==='pichifotra'||t==='ruperto2'){const big=t==='ruperto2',[cv,cc]=mk(size,size),s=size/16,b=fr?.4:0;

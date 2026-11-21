@@ -33,7 +33,7 @@ function healAll(){for(const id of S.party){S.pm[id].hp=maxHP(id);S.pm[id].st={}
 function joinParty(id){if(S.party.includes(id))return;S.party.push(id);S.pm[id]={id,hp:maxHP(id),st:{}}}
 function newState(){return{gloss:LANG,map:'ruka',x:6,y:7,lvl:1,xp:0,gold:20,
   party:['kallfuray'],pm:{kallfuray:{id:'kallfuray',hp:30,st:{}}},
-  items:{kulon:2,diwen:1,ngulliw:0,kofke:0,lawen:0},gear:{},obj:[],pets:[],flags:{},sp:0,keys:0,
+  items:{kulon:2,diwen:1,ngulliw:0,kofke:0,lawen:0,charki:0,mudai:0,merken:0},gear:{},obj:[],pets:[],flags:{},sp:0,keys:0,
   pw:{speed:0,pewen:0,gold:0},save:{map:'ruka',x:6,y:7}}}
 function persist(){try{if(M){S.map=CUR;S.x=P.x;S.y=P.y}localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function loadSave(){try{const t=localStorage.getItem(SAVE_KEY);return t?JSON.parse(t):null}catch(e){return null}}
@@ -76,6 +76,8 @@ const ET={
   pichitrufken:{name:'pichi trufken',hp:11,atk:4,xp:4,gold:[2,4],bs:30,dirt:1},
   kosechadora:{name:'kosechadora',hp:60,atk:9,xp:22,gold:[14,20],bs:64,machine:1,armor:1,mini:1},
   taladra:{name:'Doña Taladra Serrucho',hp:230,atk:11,xp:120,gold:[120,120],boss:1,bs:64,human:1,shield:3},
+  plastiko:{name:'Plastiko Filu',hp:170,atk:10,xp:90,gold:[60,60],bs:96,dirt:1,mini:1,sboss:1},
+  trufkenfucha:{name:'Trufken Fücha',hp:210,atk:12,xp:130,gold:[90,90],bs:104,dirt:1,mini:1,sboss:1},
   ruperto2:{name:'Fotra Ruperto',hp:130,atk:10,xp:0,gold:[0,0],boss:1,bs:104,dirt:1}};
 
 /* ---------- items, objects, companions ---------- */
@@ -84,13 +86,18 @@ const ITEMS={
   diwen:{m:'diweñ',es:'digüeñes: +18 a un compañero',p:8,heal:18},
   ngulliw:{m:'ngülliw',es:'piñones: +10 y +1 de newen',p:10,heal:10,sp:1},
   kofke:{m:'kofke',es:'pan: +24 a un compañero',p:12,heal:24},
-  lawen:{m:'lawen',es:'remedio: levanta a un compañero caído (+12)',p:20,heal:12,rev:1}};
+  lawen:{m:'lawen',es:'remedio: levanta a un compañero caído (+12)',p:20,heal:12,rev:1},
+  charki:{m:'charki',es:'carne seca: +30 a un compañero',p:18,heal:30},
+  mudai:{m:'mudai',es:'bebida de trigo: +2 de newen (✦) para todos',p:16,heal:0,sp:2},
+  merken:{m:'merkeñ',es:'ají ahumado: la próxima palabra de ese compañero limpia el doble',p:14,heal:0,spice:1}};
 /* cultural objects: each can be used once per battle */
 const OBJS={
   trutruka:{m:'trutruka',es:'su sonido detiene a todos los enemigos (pierden su turno)'},
   foye:{m:'foye',es:'rama de foye (canelo): limpia a todos los enemigos a la vez'},
   pifillka:{m:'pifillka',es:'su silbido llama a un animal compañero'},
-  lazu:{m:'lazu',es:'amarra a un enemigo: pierde dos turnos'}};
+  lazu:{m:'lazu',es:'amarra a un enemigo: pierde dos turnos'},
+  wada:{m:'wada',es:'la sonaja: todos los enemigos quedan débiles tres rondas, y algunos se quedan quietos'},
+  kaskawilla:{m:'kaskawilla',es:'los cascabeles despiertan a todos los compañeros caídos'}};
 /* animal companions, called with the pifillka; cost shared newen */
 const PETS={
   pudu:{m:'püdü',cost:3,es:'el püdü trae hierbas: +14 a todos'},
@@ -102,7 +109,7 @@ const GEAR={
   trarilonko:{m:'trarilonko',es:'cintillo: las palabras de poder limpian más (+2)',p:60}};
 function itemOpts(){return Object.keys(ITEMS).map(k=>({m:ITEMS[k].m+' ×'+S.items[k],g:gl(ITEMS[k].es),v:k,dis:!S.items[k]}))}
 function useItem(k,id){const it=ITEMS[k],m=S.pm[id];if(!S.items[k])return null;
-  if(m.hp<=0&&!it.rev)return null;S.items[k]--;
-  if(it.rev&&m.hp<=0)m.hp=0;m.hp=Math.min(maxHP(id),m.hp+it.heal);if(it.sp)S.sp=Math.min(SPMAX,(S.sp||0)+1);sfx('heal');
-  const v=k==='lawen'?['pütokoy','toma']:['iy','come'];
+  if(m.hp<=0&&!it.rev)return null;if(it.spice&&!(typeof B!=='undefined'&&B))return null;S.items[k]--;
+  if(it.rev&&m.hp<=0)m.hp=0;m.hp=Math.min(maxHP(id),m.hp+it.heal);if(it.sp)S.sp=Math.min(SPMAX,(S.sp||0)+it.sp);if(it.spice&&typeof B!=='undefined'&&B)B.spice=Object.assign(B.spice||{},{[id]:1});sfx('heal');
+  const v=k==='lawen'||k==='mudai'?['pütokoy','toma']:['iy','come'];
   return L('',MEMBERS[id].name+' '+v[0]+' '+it.m+'.',MEMBERS[id].name+' '+v[1]+' '+it.m+' (+'+it.heal+').')}

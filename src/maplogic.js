@@ -43,7 +43,7 @@ function tryMove(d){
   if(c==='B')return pushBlock(nx,ny,dx,dy);
   if(c==='L')return unlock(nx,ny);
   if(c==='E'){if(!P.bump){P.bump=1;say([N('Una puerta de piedra tallada. No se mueve: algo cerca debe abrirla.','A carved stone door. It will not move: something nearby must open it.')])}return}
-  if(c==='G'){if(!P.bump){P.bump=1;sfx('bad');say([N('Una reja de hierro cierra el paso. Quizás alguna losa del suelo la abre.','An iron gate blocks the way. Perhaps a stone plate on the floor opens it.')])}return}
+  if(c==='G'){if(!P.bump){P.bump=1;sfx('bad');say([L('','Kiñe malal. Losa mew nülakey.','Una reja cierra el paso. Las losas del suelo la abren.')])}return}
   P.bump=0;
   if(!walk(nx,ny))return;
   P.ox=P.x;P.oy=P.y;P.x=nx;P.y=ny;P.t=0;P.moving=true;P.spd=S.pw.speed>0?.22:.125;
@@ -54,13 +54,13 @@ function pushBlock(bx,by,dx,dy){
   grid[by][bx]=M.floor;grid[ty][tx]=t==='O'?'Q':'B';sfx('drag');
   if(t==='O'){sfx('door');let left=0;for(const r of grid)for(const ch of r)if(ch==='O')left++;
     if(!left){S.flags['gate:'+CUR]=1;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='G')grid[y][x]=M.floor;sfx('lvl');persist();
-      say([N('¡Clac! Se oye cómo se levanta una reja de hierro.','Clack! You hear an iron gate rising.')])}
-    else say([N('La losa se hunde con un ruido sordo. Falta otra.','The plate sinks with a dull thud. Another one is still missing.')])}
+      say([L('','Klak! Malal nülay!','¡Clac! La reja se abre.')])}
+    else say([L('','Losa nagi. Ka kiñe.','La losa se hunde. Falta otra.')])}
 }
 function pullBlock(bx,by,dx,dy){
   const px2=P.x-dx,py2=P.y-dy;
   if(!inB(px2,py2)||!walk(px2,py2)||entAt(px2,py2)||grid[P.y][P.x]!==M.floor)
-    return say([N('Un bloque de piedra. Puedes empujarlo caminando contra él, o tirar de él con (A) si tienes espacio detrás de ti.','A stone block. Push it by walking into it, or pull it with (A) if there is room behind you.')]);
+    return say([L('','Kiñe kura. Trekanfinge, kam A mew witranfinge.','Una piedra. Empújala caminando contra ella, o tira de ella con A si tienes espacio detrás.')]);
   grid[by][bx]=M.floor;grid[P.y][P.x]='B';sfx('drag');
   P.ox=P.x;P.oy=P.y;P.x=px2;P.y=py2;P.t=0;P.moving=true;P.spd=.125;
 }
@@ -125,6 +125,10 @@ function interact(){
   if(c==='M')return kulonBush(tx,ty);
   if(c==='x')return pickSpot(tx,ty);
   if(c==='W')return say([L('','Kachilla','Un campo de kachilla (trigo) dorado, listo para cosechar.','A field of golden kachilla (wheat), ready for harvest.')]);
+  if(c==='j'){if(typeof stumpTouch==='function'&&stumpTouch(tx,ty))return;return say([L('','Kiñe fücha mamüll ñi mollfüñ.','Un tocón.')])}
+  if(c==='8')return say([L('','Forestal ñi mamüll.','Troncos de la forestal, listos para el camión.')]);
+  if(c==='h')return say([L('','Lüfi tüfachi mamüll.','Un árbol quemado.')]);
+  if(c==='B')return pullBlock(tx,ty,dx,dy);
   if(c==='f')return say([L('','Kiñe malal.','Una cerca de palos.')]);
   if(c==='9')return say([L('','Alambre: propiedad privada.','Un alambrado de la empresa. Antes por aquí se bajaba a la playa.')]);
   if(c==='7')return say([L('','Salmonera ñi bodega.','Una bodega de la salmonera. Huele a químicos.')]);
