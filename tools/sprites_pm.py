@@ -359,21 +359,41 @@ except Exception as e:print('preview skipped',e)
 
 # ---------------------------------------------------------------- animal companions (base 24 x 20, drawn 2x)
 def pudu(fr):
-    g=G(24,20);b=1 if fr else 0
-    g.e(13,11+b,7,4.5,'b');g.e(13,9+b,6,3,'B')                 # body, back
-    g.e(5,8+b,3.4,3,'b');g.r(2,6+b,4,3,'b');g.p(1,7+b,'n')      # head, muzzle
-    g.p(3,6+b,'k');g.p(4,5+b,'b');g.p(6,4+b,'b');g.p(7,3+b,'h');g.p(5,4+b,'h')  # eye, small antlers
-    g.r(4,2+b,1,3,'h');g.r(7,3+b,1,2,'h')
-    for x in (8,11,15,18):g.r(x,15+b-(1 if fr and x in(8,15) else 0),2,4,'b');g.p(x,19,'k')
-    g.p(20,9+b,'B');g.r(6,10+b,4,2,'w')                          # tail, belly
+    # a püdü: the little deer of the south, rounded and reddish, spike antlers, pale muzzle and belly
+    g=G(30,24);b=1 if fr else 0
+    g.e(17,14+b,9,5.6,'b');g.e(17,11.5+b,7.5,3,'B');g.e(22,13+b,5,5,'b')                # body, lit back, rump
+    g.e(17,18+b,6,1.6,'d');g.e(16,18.6+b,4.5,1,'w')                                      # shadow and pale belly
+    g.e(9,12+b,3.6,4,'b');g.e(7,8+b,3.8,3.4,'b');g.e(7,7+b,2.4,1.5,'B')                 # neck and head
+    g.r(3,8+b,4,3,'b');g.r(2,9+b,3,2,'w');g.p(2,8+b,'n');g.p(3,8+b,'n')                 # muzzle, dark nose
+    g.p(6,7+b,'k');g.p(7,7+b,'W');g.p(5,8+b,'w')                                          # eye with a glint, pale ring
+    g.r(5,4+b,2,3,'b');g.r(9,4+b,2,3,'b');g.p(5,4+b,'o');g.p(10,4+b,'o');g.p(6,5+b,'w');g.p(9,5+b,'w')   # ears, pale insides
+    g.r(8,2+b,1,3,'h');g.r(10,1+b,1,4,'h');g.p(9,2+b,'h')                                 # spike antlers
+    g.r(9,11+b,2,3,'d')                                                                   # shadow under the throat
+    g.r(11,19+b,2,5,'b');g.r(14,19,2,4,'d');g.r(21,19+b,2,5,'b');g.r(24,19,2,4,'d')     # short legs, far ones darker
+    for x in (11,21):g.p(x,23+b,'k');g.p(x+1,23+b,'k')
+    for x in (14,24):g.p(x,22,'k');g.p(x+1,22,'k')
+    g.r(26,11+b,2,2,'B');g.p(27,10+b,'w')                                                 # stub tail
+    if fr:g.p(4,11,'w');g.p(3,11,'w')                                                     # nibbling
     g.outline('o');return g.rows()
 def chine(fr):
-    g=G(24,20);b=1 if fr else 0
-    g.e(12,13+b,8,5,'k');g.r(6,10+b,12,3,'w');g.r(5,11+b,14,1,'w')   # body with the white stripe
-    g.e(5,12+b,3.2,2.8,'k');g.r(3,10+b,4,2,'w');g.p(1,13+b,'n');g.p(3,12+b,'e')
-    for i in range(6):g.r(16+i,10+b-i,2,2+i//2,'k')               # raised tail
-    g.r(17,5+b,5,2,'w');g.r(19,4+b,3,1,'w')
-    for x in (7,10,14,17):g.r(x,17+b,2,3,'k')
+    # a chiñe: a low black skunk with a broad white stripe from the crown to the tail, and the great plume raised
+    g=G(34,24);b=1 if fr else 0
+    g.e(14,16+b,9,5.4,'k');g.e(13,13.6+b,8,2.6,'K')                                      # body, lit back
+    g.e(14,19+b,7,1.4,'d')                                                                # underside
+    g.e(5,15+b,3.6,3.2,'k');g.e(5,14+b,2.4,1.4,'K');g.r(1,15+b,4,2,'k');g.p(1,15+b,'p');g.p(0,16+b,'p')   # head and pointed snout, pink nose
+    g.p(4,14+b,'e');g.p(5,14+b,'W')                                                        # eye
+    g.r(4,11+b,2,2,'k');g.p(4,11+b,'o');g.p(5,12+b,'w')                                   # ear
+    g.r(5,12+b,3,1,'w');g.r(6,12+b,12,2,'w');g.r(8,11+b,14,3,'w');g.r(18,12+b,4,2,'w')   # the stripe
+    g.r(7,12+b,9,1,'W')                                                                   # stripe highlight
+    # the plume: an arc of black fur with a white crest, raised over the back
+    for i,(x,y,r) in enumerate([(22,13,3),(25,10,3.4),(28,7,3.6),(30,4,3.2),(31,2,2.4)]):
+        g.e(x,y+b-(1 if fr and i>2 else 0),r,r*.9,'k')
+    for i,(x,y,r) in enumerate([(23,12,1.6),(26,9,2),(29,6,2.2),(31,3,2),(32,1,1.4)]):
+        g.e(x,y+b-(1 if fr and i>2 else 0),r,r*.8,'w')
+    g.p(27,11+b,'K');g.p(30,8+b,'K')
+    g.r(8,20+b,3,4,'k');g.r(11,21,2,3,'d');g.r(17,20+b,3,4,'k');g.r(20,21,2,3,'d')      # short legs
+    for x in (8,17):g.r(x,23+b,3,1,'d')
+    if fr:g.p(1,17,'w');g.p(2,17,'w')                                                     # sniffing
     g.outline('o');return g.rows()
 def pangi(fr):
     # a puma, painted pixel by pixel: tawny coat lit from above, cream belly and chin, dark tail tip and ear backs
@@ -403,20 +423,38 @@ def pangi(fr):
     g.p(36,11+b,'t');g.p(37,12+b,'d')
     g.outline('o');return g.rows()
 def namku(fr):
-    g=G(30,18);b=1 if fr else 0
-    g.e(15,10,5,3.5,'w');g.e(15,9,4,2,'g')                        # white chest, grey back
-    g.e(16,5,2.6,2.4,'w');g.p(19,5,'y');g.p(15,4,'e')              # head, yellow beak
-    for i in range(10):                                            # wings (up or down)
-        g.r(4+i,(10-i if fr else 6+i//2)-b,1,3,'g' if i%2 else 'G')
-        g.r(26-i,(10-i if fr else 6+i//2)-b,1,3,'g' if i%2 else 'G')
-    g.r(12,13,6,2,'g');g.r(11,15,8,1,'G')                          # tail feathers
+    # a ñamku seen from below as it circles: white underwings edged in grey, black fingered primaries, grey head, barred tail
+    g=G(48,26)
+    def wing(sgn):
+        cx=24
+        for i in range(19):                      # from the shoulder outward
+            x=cx+sgn*(5+i)
+            top=(8-i//2 if fr else 11+i//3)      # wings raised or lowered
+            h=8-i//4
+            for y in range(top,top+h):g.p(x,y,'w')
+            g.p(x,top+h-1,'g');g.p(x,top+h-2,'G')                        # grey trailing edge
+            if i%3==0:g.p(x,top+2,'G')                                   # faint barring
+            if i>=14:                                                    # the fingered primaries
+                for y in range(top-1,top+h):g.p(x,y,'k' if (i-14)%2==0 else 'g')
+                g.p(x,top-2+(i-14)%2,'k')
+        for k in range(5):                                               # tips splayed
+            x=cx+sgn*(24+k//2);y=(1-k if fr else 14+k)
+            g.p(x,y,'k')
+    wing(-1);wing(1)
+    g.e(24,15,5.5,5.2,'w');g.e(24,11.5,5,2.8,'g');g.e(24,17,4,2.4,'W')                 # breast, grey shoulders
+    for x in (21,24,27):g.p(x,15,'d')
+    g.e(24,7.5,3.4,3.2,'w');g.e(24,6,2.8,1.8,'g');g.p(22,8,'e');g.p(26,8,'e');g.p(21,7,'d');g.p(27,7,'d')   # head, dark eye lines
+    g.p(24,9,'y');g.p(24,10,'y');g.p(24,11,'k');g.p(25,10,'k');g.p(23,10,'k')                              # cere and hooked beak
+    g.r(20,20,9,2,'w');g.r(19,22,11,2,'w');g.r(19,24,11,1,'d');g.r(20,21,9,1,'G');g.r(19,23,11,1,'g')      # tail with bands
+    g.r(22,19,1,2,'y');g.r(26,19,1,2,'y');g.p(21,21,'y');g.p(27,21,'y')
     g.outline('o');return g.rows()
+
 PM_PAL.update({
- 'pudu':{'o':'#1a1208','b':'#8a5a30','B':'#6a4220','n':'#1a1008','k':'#101010','h':'#3a2a1a','w':'#e8d8b8'},
- 'chine':{'o':'#101010','k':'#1c1c1c','w':'#f0f0f0','n':'#2a2020','e':'#ffffff'},
+ 'pudu':{'o':'#1a1208','b':'#8e5a30','B':'#b8804a','d':'#5e3818','n':'#1a1008','k':'#101010','W':'#ffffff','h':'#3a2a1a','w':'#e8d8b8'},
+ 'chine':{'o':'#0a0a0c','k':'#1e1e22','K':'#3a3a42','d':'#101012','w':'#eeeef0','W':'#ffffff','p':'#d08090','e':'#101010'},
  'pangi':{'o':'#2a1a08','t':'#c89656','T':'#e2b878','d':'#8e6434','n':'#3a2418','k':'#1a1410','E':'#e8d060','w':'#f0e8d4','m':'#8a2020'},
- 'namku':{'o':'#1a1a20','w':'#f0f0f0','g':'#6a6a74','G':'#8a8a94','y':'#f0c020','e':'#101010'}})
-PM_HI.update({'pudu':{'glow':'','tex':{'b':'speck','B':'speck'}},'chine':{'glow':'','tex':{'k':'strand'}},'pangi':{'glow':'','tex':{}},'namku':{'glow':'','tex':{'g':'streak'}}})
+ 'namku':{'o':'#1a1a20','w':'#f0f0f0','W':'#ffffff','g':'#6a6a74','G':'#8a8a94','d':'#4a4a52','k':'#16161a','y':'#f0c020','e':'#101010'}})
+PM_HI.update({'pudu':{'glow':'','tex':{}},'chine':{'glow':'','tex':{}},'pangi':{'glow':'','tex':{}},'namku':{'glow':'','tex':{}}})
 PAL.update(PM_PAL);HI.update(PM_HI)
 for name,fn in [('pudu',pudu),('chine',chine),('pangi',pangi),('namku',namku)]:
     D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':1,'aura':0}
