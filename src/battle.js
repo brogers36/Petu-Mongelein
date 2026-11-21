@@ -103,7 +103,7 @@ function doWord(ids,w,tgt){
 function spark(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.6;B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:30+rnd(15),col})}}
 function epos(e){return{x:e.px||128,y:e.py||100}}
 function pop(x,y,txt,col){B.pops.push({x,y,txt,col,t:50})}
-function ppos(id){const i=S.party.indexOf(id),n=S.party.length,gap=n>4?20:24;return{x:196+i*5,y:58+i*gap}}
+function ppos(id){const i=S.party.indexOf(id),n=S.party.length,gap=n>4?13:n>3?17:20,y0=172-gap*(n-1);return{x:200+i*4,y:y0+i*gap}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},
@@ -181,7 +181,7 @@ function useObj(k){
   say(ls,nextActor);
 }
 function callPet(id,p){
-  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:110,tt:0};
+  const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:128,tt:0};
   const ls=[Object.assign(L(mName(id),'Küpape '+pt.m+'!','¡Que venga el '+pt.m+'! (suena la pifillka)'),{fx:()=>sfx('trut')})];
   if(p==='pudu'){for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+14)}
     ls.push(Object.assign(L('','Püdü küpay.','El püdü llega saltando con hierbas en la boca: todos +14.'),{fx:()=>{sfx('heal');spark(200,90,'#a0ffa0',16)}}))}
