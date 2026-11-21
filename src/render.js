@@ -551,19 +551,25 @@ function renderBattle(){
      const W=Math.round(54+30*f),H=Math.round(15*f)+2,hs=(x,y)=>h2(x*7+cx0,y*13+base,1);
      // soft dark ring of turned earth, fading out
      ell(c,cx0,base+3,W*1.08,7,sh(.6,.35*f));ell(c,cx0,base+2,W,5,sh(.75,.3*f));
-     // the mound: several overlapping humps in three shades, darkest low, lightest on the upper left
+     // the mound: several overlapping humps in close shades, so it reads as a swell of the same ground
      const humps=[[0,0,1,1],[-.42,.25,.55,.7],[.4,.3,.5,.6],[-.1,-.1,.7,.8],[.2,-.05,.45,.55]];
-     for(const [ox,oy,rw,rh] of humps)ell(c,cx0+ox*W,base-H*.5+oy*H*.5,W*rw,H*rh+3,gr(.78));
-     for(const [ox,oy,rw,rh] of humps)ell(c,cx0+ox*W,base-H*.62+oy*H*.5,W*rw*.9,H*rh*.8+2,gr(.92));
-     for(const [ox,oy,rw,rh] of humps.slice(0,4))ell(c,cx0+ox*W-W*.08,base-H*.78+oy*H*.5,W*rw*.6,H*rh*.45+1,gr(1.06));
-     // dithered edge: scatter mound pixels just outside and ground pixels just inside, so there is no hard outline
-     for(let k=0;k<Math.round(90*f);k++){const a=k*.618*6.283,rr=1+hs(k,1)*.9,px=Math.round(cx0+Math.cos(a)*W*rr*(.95+hs(k,2)*.12)),py=Math.round(base-H*.5+Math.sin(a)*(H*.5+3)*rr);
-       R(c,px,py,1+(k%3===0?1:0),1,k%2?gr(.78):sh(1))}
-     // grass blades along the ridge and the foot, flowers and a few small stones
-     for(let k=0;k<Math.round(26*f);k++){const t=hs(k,3),gx=Math.round(cx0-W*.95+t*W*1.9),ridge=base-H*.5-Math.sqrt(Math.max(0,1-Math.pow((gx-cx0)/W,2)))*(H*.5+3),gy=Math.round(hs(k,4)<.5?ridge:base-1-hs(k,5)*H*.4);
-       R(c,gx,gy-3-(k%2),1,3+(k%2),k%3?gr(1.15):gr(.7));if(k%4===0)R(c,gx+1,gy-2,1,2,gr(1.15))}
-     for(let k=0;k<Math.round(13*f);k++){const t=hs(k,6),fx2=Math.round(cx0-W*.8+t*W*1.6),fy=Math.round(base-H*.45-Math.sqrt(Math.max(0,1-Math.pow((fx2-cx0)/(W*.9),2)))*H*.45*hs(k,7)),col=['#ff7a9a','#ffd650','#f8f8f0','#c890ff','#ffa060','#ffe8a0'][k%6],big=k%5===0;
-       R(c,fx2,fy-1,1,3,gr(.7));if(big){R(c,fx2-1,fy-3,3,2,col);R(c,fx2,fy-4,1,1,col);R(c,fx2,fy-2,1,1,'#fff8c0')}else{R(c,fx2-1,fy-2,2,1,col);R(c,fx2,fy-3,1,1,col)}}
+     for(const [ox,oy,rw,rh] of humps)ell(c,cx0+ox*W,base-H*.5+oy*H*.5,W*rw,H*rh+3,gr(.86));
+     for(const [ox,oy,rw,rh] of humps)ell(c,cx0+ox*W,base-H*.62+oy*H*.5,W*rw*.9,H*rh*.8+2,gr(.95));
+     for(const [ox,oy,rw,rh] of humps.slice(0,4))ell(c,cx0+ox*W-W*.08,base-H*.78+oy*H*.5,W*rw*.6,H*rh*.45+1,gr(1.03));
+     // wide dithered band on both sides of the edge: mound speckles outside, ground speckles inside, finest at the rim
+     for(let k=0;k<Math.round(220*f);k++){const a=k*.618*6.283,rr=.82+hs(k,1)*.36,px=Math.round(cx0+Math.cos(a)*W*rr),py=Math.round(base-H*.5+Math.sin(a)*(H*.5+3)*rr);
+       const inside=rr<1;R(c,px,py,1,1,inside?(k%3?sh(1):gr(.86)):(k%3?gr(.9):sh(1)))}
+     for(let k=0;k<Math.round(60*f);k++)R(c,Math.round(cx0+(hs(k,10)-.5)*W*1.6),Math.round(base-H*.2-hs(k,11)*H*.7),1,1,k%2?gr(1.08):gr(.8));   // grain on the slope
+     // a few small trees on the mound, standing at the back and sides so they do not hide the party
+     if(f>.5){const tf=Math.min(1,(f-.5)*2);for(let k=0;k<3;k++){const tr=treeCanvas(k%3,M.trees||'koyam'),tx=Math.round(cx0+[-.62,.55,-.1][k]*W),ty=Math.round(base-H*[.55,.5,.8][k]),sc=[.8,.72,.66][k],th=Math.round(tr.height*tf),dw=Math.round(tr.width*sc),dh=Math.round(th*sc);
+       if(th>2){ell(c,tx+1,ty+1,dw/3,2,sh(.7,.35));c.drawImage(tr,0,tr.height-th,tr.width,th,tx-(dw>>1),ty-dh,dw,dh)}}}
+     // grass blades along the ridge and the foot
+     for(let k=0;k<Math.round(30*f);k++){const t=hs(k,3),gx=Math.round(cx0-W*.95+t*W*1.9),ridge=base-H*.5-Math.sqrt(Math.max(0,1-Math.pow((gx-cx0)/W,2)))*(H*.5+3),gy=Math.round(hs(k,4)<.5?ridge:base-1-hs(k,5)*H*.4);
+       R(c,gx,gy-3-(k%2),1,3+(k%2),k%3?gr(1.12):gr(.74));if(k%4===0)R(c,gx+1,gy-2,1,2,gr(1.12))}
+     // bigger flowers: a stem with two leaves, a five-petal head and a bright centre
+     for(let k=0;k<Math.round(11*f);k++){const t=hs(k,6),fx2=Math.round(cx0-W*.85+t*W*1.7),fy=Math.round(base-H*.35-Math.sqrt(Math.max(0,1-Math.pow((fx2-cx0)/(W*.95),2)))*H*.5*hs(k,7)),col=['#ff6a90','#ffd040','#f8f8f0','#c080ff','#ff9a50','#ffe890','#ff4a60'][k%7],ctr=k%3?'#fff2a0':'#8a4020';
+       R(c,fx2,fy-5,1,6,gr(.7));R(c,fx2-2,fy-2,2,1,gr(1.1));R(c,fx2+1,fy-3,2,1,gr(1.1));
+       R(c,fx2-1,fy-8,3,3,col);R(c,fx2,fy-9,1,1,col);R(c,fx2,fy-5,1,1,col);R(c,fx2-2,fy-7,1,1,col);R(c,fx2+2,fy-7,1,1,col);R(c,fx2,fy-7,1,1,ctr)}
      for(let k=0;k<3;k++){const sx=Math.round(cx0+(hs(k,8)-.5)*W*1.4),sy=Math.round(base-hs(k,9)*H*.3);R(c,sx,sy,3,2,sh(.8));R(c,sx,sy,2,1,sh(1.1))}}}
   B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,20,'center'))}
   if(B.flash>0){c.fillStyle='rgba(255,255,255,'+(B.flash/16)+')';c.fillRect(0,0,LW,LH);B.flash--}
