@@ -297,6 +297,54 @@ const SONGS={
   {w:'triangle',v:.55,t:'E2 E2 E2 E2 E2 E2 G2 G2 | A2 A2 A2 A2 A2 A2 C3 C3 | D3 D3 D3 D3 C3 C3 C3 C3 | B2 B2 B2 B2 B2 B2 B2 B2 | E2 - - - - - - - | . . . .'},
   {d:1,v:.6,t:'c k s k k k s k | k k s k k k s k | k k s k k s s s | k k k k s s s s | c . . . k . . . | . . . .'}]})
 };
+/* ---------- region ambience: quiet loops under the music ---------- */
+const AMB={cur:null,nodes:[],timers:[]};
+function stopAmb(){for(const t of AMB.timers)clearInterval(t);AMB.timers=[];
+  for(const n of AMB.nodes){try{n.stop&&n.stop()}catch(e){}try{n.disconnect&&n.disconnect()}catch(e){}}
+  AMB.nodes=[];AMB.cur=null}
+function ambFor(bg){if(typeof M!=='undefined'&&M&&M.pave)return 'industry';return({coast:'waves',field:'meadow',forest:'forest',rainforest:'forest',mawida:'forest',
+  mount:'wind',fjord:'wind',pampa:'pampa',waria:'city',deep:'under',cave:'cave',cave2:'cave',cave3:'cave',cave4:'cave',cave5:'cave'})[bg]||'night'}
+function playAmb(kind){
+  if(AMB.cur===kind)return;stopAmb();if(!kind)return;
+  if(!AU.c)return; // starts once audio is unlocked; next map change retries
+  AMB.cur=kind;const c=AU.c,g=c.createGain();g.connect(AU.m);AMB.nodes.push(g);
+  const noise=(fq,q,vol,lfoHz,lfoAmt)=>{const src=c.createBufferSource();src.buffer=AU.noise;src.loop=true;
+    const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;f.Q.value=q;
+    const ng=c.createGain();ng.gain.value=vol;src.connect(f);f.connect(ng);ng.connect(g);
+    if(lfoHz){const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=lfoHz;lg.gain.value=vol*lfoAmt;
+      lf.connect(lg);lg.connect(ng.gain);lf.start();AMB.nodes.push(lf,lg)}
+    src.start();AMB.nodes.push(src,f,ng);return ng};
+  const chirp=(f0,f1,dur,vol)=>{try{const o=c.createOscillator(),og=c.createGain();o.type='sine';
+    const t=c.currentTime;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(vol,t+dur*.3);og.gain.linearRampToValueAtTime(0,t+dur);
+    o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.02)}catch(e){}};
+  g.gain.value=.5;
+  if(kind==='waves'){noise(420,.6,.028,.11,.8);noise(1400,.8,.012,.07,.9)}
+  else if(kind==='wind'){noise(300,.9,.03,.05,.85);noise(900,1.4,.008,.13,.9)}
+  else if(kind==='meadow'){noise(1100,1.2,.006,.09,.7);
+    AMB.timers.push(setInterval(()=>{if(Math.random()<.5){const b=2200+Math.random()*1200;
+      chirp(b,b*1.3,.09,.05);setTimeout(()=>chirp(b*1.15,b*.9,.07,.04),120)}},1700))}
+  else if(kind==='forest'){noise(700,1.1,.012,.06,.8);
+    AMB.timers.push(setInterval(()=>{if(Math.random()<.4){const b=1800+Math.random()*1500;
+      chirp(b,b*1.25,.1,.045);setTimeout(()=>chirp(b*1.1,b*.85,.08,.035),140)}},2300))}
+  else if(kind==='pampa'){noise(380,.8,.022,.06,.85);
+    AMB.timers.push(setInterval(()=>{if(Math.random()<.3){const b=2400+Math.random()*900;chirp(b,b*1.2,.08,.035)}},2900))}
+  else if(kind==='under'){noise(260,1.6,.03,.05,.9);
+    AMB.timers.push(setInterval(()=>{if(Math.random()<.6){chirp(140+Math.random()*120,380+Math.random()*220,.25,.03)}},1400))}
+  else if(kind==='cave'){noise(140,1.2,.03,.04,.8);
+    AMB.timers.push(setInterval(()=>{if(Math.random()<.4){chirp(900+Math.random()*500,300,.12,.04)}},3100))}
+  else if(kind==='city'){noise(180,.7,.026,.04,.8);noise(2400,1.3,.004,.15,.9);
+    AMB.timers.push(setInterval(()=>{const r=Math.random();if(r<.18){const b=380+Math.random()*120;chirp(b,b*.98,.22,.05);setTimeout(()=>chirp(b*1.02,b,.18,.04),260)}
+      else if(r<.32){const b=1600+Math.random()*700;chirp(b,b*1.2,.07,.03)}},2100))}
+  else if(kind==='industry'){noise(120,.8,.03,.03,.6);noise(2600,1.2,.004,.2,.9);   // the hum of pumps and generators, a hiss of steam
+    AMB.timers.push(setInterval(()=>{const r=Math.random();
+      if(r<.25){try{const o=c.createOscillator(),og=c.createGain(),t=c.currentTime;o.type='square';o.frequency.setValueAtTime(90+Math.random()*40,t);
+        og.gain.setValueAtTime(.05,t);og.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(og);og.connect(g);o.start(t);o.stop(t+.14)}catch(e){}}   // a clank of metal
+      else if(r<.38){const b=420+Math.random()*60;chirp(b,b*.97,.5,.035)}   // a distant reversing alarm
+      else if(r<.46){const b=2200+Math.random()*600;chirp(b,b*1.2,.07,.02)}},1500))}   // a gull or a sparrow that stayed
+  else if(kind==='night'){AMB.timers.push(setInterval(()=>{if(Math.random()<.7){const b=3300+Math.random()*500;
+    chirp(b,b*1.04,.06,.03);setTimeout(()=>chirp(b,b*1.04,.06,.025),110);setTimeout(()=>chirp(b,b*1.04,.06,.02),220)}},900))}
+}
 function playSong(name){
   if(AU.name===name)return;AU.name=name;AU.song=SONGS[name]||null;AU.step=0;
   if(AU.c)AU.next=AU.c.currentTime+.06;

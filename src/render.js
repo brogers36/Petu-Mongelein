@@ -267,7 +267,7 @@ function renderMap(){
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}
   if(M.bg==='lagoon'){c.fillStyle=S.flags.ngen?'rgba(120,200,255,.08)':'rgba(60,30,90,.22)';c.fillRect(0,VY,LW,VH)}
   if(CT)ctLight(c,glows);
-  if(!SNAP){atmos(c);drawHUD(c)}
+  if(!SNAP){atmos(c);dayTint(c);nightLights(c);drawHUD(c)}
 }
 // palin wiño: a long wooden stick held at the hip, its curved head sweeping the ground
 function drawWino(c,hx,hy,tx,ty,d){
@@ -278,7 +278,8 @@ function drawWino(c,hx,hy,tx,ty,d){
   for(const [x,y] of pts)R(c,x,y,1,1,'#d09a58');
   R(c,hx-1,hy-1,big?4:3,big?4:3,'#f0c8a0');R(c,hx-1,hy+(big?2:1),big?4:3,1,'#b07850');
 }
-function ctLight(c,glows){
+let GLOWS=[];
+function ctLight(c,glows){GLOWS=glows;
   const dark=M.dungeon||M.bg==='forest'||M.trees==='mawida'||M.bg==='crater'||M.bg==='fjord';
   c.save();
   const g=c.createLinearGradient(0,VY,0,LH);g.addColorStop(0,dark?'rgba(10,20,50,.18)':'rgba(255,236,190,.10)');g.addColorStop(1,dark?'rgba(0,0,20,.28)':'rgba(40,30,80,.10)');c.fillStyle=g;c.fillRect(0,VY,LW,VH);
@@ -567,6 +568,11 @@ function buildFG(area){
   return cvs;
 }
 function animBG(area){const c=lx;
+  {const d=dayPhase();if(d.dark>.1&&M&&OUTBG[M.bg]){const k=d.dark/.34;for(let i=0;i<34;i++){const x=(i*73+11)%LW,y=(i*37)%64+2,tw=(Math.sin(frame/20+i*1.9)+1)/2;
+    c.fillStyle='rgba(255,255,240,'+((.35+.6*tw)*k).toFixed(3)+')';c.fillRect(x,y,1,1);if(i%7===0&&tw>.7){c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3)}}}}
+  if(typeof area==='string'&&area.startsWith('fog:')){   // the burnt forest: ash drifting up through the grey
+    for(let k=0;k<30;k++){const x=((k*53+Math.sin(frame/40+k)*10)%LW+LW)%LW,y=LH-((frame*.3*(1+(k%3)*.4)+k*29)%(LH+10));c.fillStyle=k%5?'rgba(200,204,214,.55)':'rgba(255,150,70,.7)';c.fillRect(Math.round(x),Math.round(y),1,1)}
+    return}
   if(area==='coast'){for(let k=0;k<3;k++){const x=((frame*.08*(k+1)+k*110)%(LW+80))-40,y=20+k*14;ell(c,x,y+2,14,4,'#c8dcf0');ell(c,x,y,12,4,'#ffffff');ell(c,x-5,y-2,6,4,'#ffffff');ell(c,x+5,y-1,5,3,'#ffffff')}
     for(let k=0;k<24;k++){const x=(k*47+Math.floor(frame*.35))%LW,y=92+(k*13)%22;if((frame+k*9)%40<28)R(c,x,y,4+(k%4)*2,1,'#d8ecff')}
     for(let x=0;x<LW;x+=2){const y=Math.round(115+Math.sin(x*.1+frame/18)*1.5);R(c,x,y,2,1,'#ffffff')}
@@ -620,7 +626,7 @@ function renderBattle(){
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
-    ell(c,cx,base,sz/2.6,3,'rgba(0,0,0,.32)');
+    if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
     if(e.tree){ // she takes root: bark climbs the figure, a trunk and branches grow out of her, flowers and animals gather
       const st=e.tree++,w=cvs.width,h=cvs.height,bark=Math.min(1,st/70),grow=st<50?0:Math.min(1,(st-50)/120),bloom=st<150?0:Math.min(1,(st-150)/120);
       const ramp=CTLEAF[(M&&M.trees&&CTLEAF[M.trees])?M.trees:'mawida'],hs=(a,b)=>h2(a*7+cx,b*13+base,1);
@@ -706,7 +712,7 @@ function renderBattle(){
         c.beginPath();c.ellipse(cx,cyS,sz*.60+k*6,sz*.33+k*4,0,0,6.283);c.stroke();c.restore()}
       for(let k=0;k<6;k++){const a2=frame/16+k*1.047;R(c,Math.round(cx+Math.cos(a2)*(sz*.60)),Math.round(cyS+Math.sin(a2)*(sz*.33)),2,2,k%2?'#fff6c0':'#ffe060')}}
     if(e.sl>0)OV.push(()=>txt('z'+(frame%40<20?'Z':''),cx+sz/2-3,y+6,'#e0f0ff',16));
-    {const bw=Math.max(28,Math.min(60,sz*.7)),bx=Math.round(cx-bw/2),by=Math.max(2,y-7);
+    {const bw=Math.max(28,Math.min(60,sz*.7)),bx=Math.round(cx-bw/2),by=Math.max(13,y-7);
       R(c,bx-1,by-1,bw+2,4,'#181018');R(c,bx,by,bw,2,'#4a1a1f');R(c,bx,by,Math.max(0,Math.round(bw*e.hp/e.max)),2,'#f07028');R(c,bx,by,Math.max(0,Math.round(bw*e.hp/e.max)),1,'#ffb070');
       OV.push(()=>txt(e.label,cx,by-4,'#ffffff',9,'center'))}
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e);
@@ -724,14 +730,15 @@ function renderBattle(){
     let x=p.x,y=p.y;if(cur){x-=10+Math.round(Math.abs(Math.sin(frame/9))*2)}
     if(B.intro>0)x+=Math.round(B.intro*1.5);
     const fr=cur?Math.floor(frame/8)%4:(m.hp>0&&frame%40<4?1:0);
-    const sp=ctCharSpriteBig(MEMBERS[id].look,'left',fr);
-    ell(c,x,y+1,15,4,'rgba(16,26,12,.38)');ell(c,x,y+1,10,2.6,'rgba(0,0,14,.3)');
+    const sp=ctCharSpriteMid(MEMBERS[id].look,'left',fr);
+    ell(c,x,y+1,12,3.2,'rgba(16,26,12,.38)');ell(c,x,y+1,8,2.2,'rgba(0,0,14,.3)');
     if(m.hp<=0){c.save();c.translate(x+2,y-4);c.rotate(Math.PI/2);c.globalAlpha=.8;c.drawImage(sp,-sp.width/2,-sp.height/2+6);c.restore();c.globalAlpha=1}
     else{if(m.hitT>0){m.hitT--;if(m.hitT%4<2)c.globalAlpha=.3;x+=m.hitT%2?2:-2}c.drawImage(sp,x-Math.floor(sp.width/2),y-sp.height+3);c.globalAlpha=1}
     if(cur&&frame%20<15){const ay=y-sp.height-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,x-5+k,ay+k,11-k*2,1,'#ffe040');R(c,x-6+k,ay+k,1,1,'#181018');R(c,x+5-k,ay+k,1,1,'#181018')}R(c,x-6,ay-1,13,1,'#181018')}
     if(B.guard===id)OV.push(()=>txt('⛨',x-16,y-10,'#a0e0ff',10));
     if(B.spice&&B.spice[id])OV.push(()=>txt('✶',x-14,y-18,'#ff8040',9));
     void inq});
+  dayTint(c,178);
   // status strip across the bottom: enemies on the left, the party on the right
   {const sy=178,sh=44,panel=(x,w)=>{R(c,x-1,sy-1,w+2,sh+2,'#000');R(c,x,sy,w,sh,'#e8e8f8');R(c,x+1,sy+1,w-2,sh-2,'#7880d0');R(c,x+2,sy+2,w-4,sh-4,'#18186a');
       const g=c.createLinearGradient(0,sy,0,sy+sh);g.addColorStop(0,'rgba(120,130,255,.25)');g.addColorStop(1,'rgba(0,0,40,.25)');c.fillStyle=g;c.fillRect(x+2,sy+2,w-4,sh-4)};
@@ -813,7 +820,7 @@ function atmos(c){
   const ox=CAM.x,oy=CAM.y,W=LW,H=VH;
   c.save();
   // 1. sun shafts through open sky (they drift slowly; none indoors or in the fog)
-  if(!indoor&&!gloom&&!urban&&M.bg!=='fjord'){
+  if(!indoor&&!gloom&&!urban&&M.bg!=='fjord'&&dayPhase().dark<.08){
     c.globalCompositeOperation='lighter';
     for(let k=0;k<4;k++){const bx=((k*97-ox*.3+frame*.05)%(W+140)+W+140)%(W+140)-70,w=18+(k%3)*10,al=.035+.02*Math.sin(frame/70+k*2);
       const g=c.createLinearGradient(0,VY,0,VY+H);g.addColorStop(0,'rgba(255,240,190,'+al*1.6+')');g.addColorStop(1,'rgba(255,240,190,0)');c.fillStyle=g;
@@ -847,3 +854,14 @@ function atmos(c){
   const g2=c.createLinearGradient(0,VY,0,VY+H);g2.addColorStop(0,tint);g2.addColorStop(1,'rgba(60,50,90,.35)');c.fillStyle=g2;c.fillRect(0,VY,W,H);
   c.restore();
 }
+/* at night the fires glow farther, and fireflies come out over the grass */
+function nightLights(c){
+  if(!M||!OUTBG[M.bg])return;const d=dayPhase();if(d.dark<.05)return;const k=d.dark/.34;
+  c.save();c.globalCompositeOperation='lighter';
+  for(const [gx,gy] of GLOWS){const fl=1+Math.sin(frame/5+gx)*.08,rg=c.createRadialGradient(gx,gy,2,gx,gy,70*fl);
+    rg.addColorStop(0,'rgba(255,180,90,'+(.5*k).toFixed(3)+')');rg.addColorStop(.45,'rgba(255,130,50,'+(.18*k).toFixed(3)+')');rg.addColorStop(1,'rgba(255,110,40,0)');c.fillStyle=rg;c.fillRect(gx-80,gy-80,160,160)}
+  if(M.floor!=='a'&&!M.pave)for(let i=0;i<14;i++){const r=((i*9301+49297)%233280)/233280,t=frame/90+i*1.7,
+      x=((r*LW*5+Math.sin(t)*24-CAM.x*.6)%LW+LW)%LW,y=((i*47+Math.cos(t*1.3)*14-CAM.y*.6)%LH+LH)%LH,on=(Math.sin(frame/18+i*2.3)+1)/2;
+    if(on<.35)continue;c.fillStyle='rgba(210,255,120,'+(on*.9*k).toFixed(3)+')';c.fillRect(Math.round(x),Math.round(y),1,1);
+    c.fillStyle='rgba(180,255,90,'+(on*.25*k).toFixed(3)+')';c.fillRect(Math.round(x)-1,Math.round(y),3,1);c.fillRect(Math.round(x),Math.round(y)-1,1,3)}
+  c.restore()}

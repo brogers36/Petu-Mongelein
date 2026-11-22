@@ -12,6 +12,24 @@ const rnd=n=>Math.floor(Math.random()*n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* gloss: 'none' (Mapudungun only, the default) or 'es' (Spanish gloss under every line) */
 const glossOn=()=>(S?S.gloss:LANG)==='es';
+const OUTBG={coast:1,field:1,forest:1};
+/* day and night: a 12-minute cycle of play time (S.wtime counts map frames) */
+function dayPhase(){
+  const CYC=43200,t=(((S&&S.wtime)||0)%CYC)/CYC;
+  const ramp=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+  let dark=0,warm=0,name='day';
+  if(t<.60){name='day'}
+  else if(t<.70){name='dusk';warm=.14*ramp(.60,.66);dark=.34*ramp(.63,.70)}
+  else if(t<.92){name='night';dark=.34;warm=0}
+  else{name='dawn';dark=.34*(1-ramp(.92,.97));warm=.12*(1-ramp(.95,1))}
+  return {name,dark,warm,t}}
+function dayTint(c,h){
+  if(!M||!OUTBG[M.bg])return;h=h||LH;
+  const d=dayPhase();if(!d.dark&&!d.warm)return;
+  if(d.warm){c.fillStyle='rgba(255,150,70,'+d.warm.toFixed(3)+')';c.fillRect(0,0,LW,h)}
+  if(d.dark){c.fillStyle='rgba(8,14,42,'+d.dark.toFixed(3)+')';c.fillRect(0,0,LW,h);
+    c.fillStyle='rgba(4,6,24,'+(d.dark*.5).toFixed(3)+')';c.fillRect(0,0,LW,34)}
+}
 function G(o){if(!o||!glossOn())return'';return o.es||''}
 const gl=s=>glossOn()?s:'';
 const h2=(x,y,s)=>{let n=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul((s|0)+7,982451653))|0;n=Math.imul(n^(n>>>13),1274126177);n^=n>>>16;return (n>>>0)/4294967296};

@@ -95,7 +95,18 @@ function gpix(gx,gy,f){
     if(g==='.'){const dw=edgeDist(tx,ty,lx,ly,isWater);if(dw<2.2)return PL.S1;
       const n=h2(gx,gy,1);if(n<.03)return PL.S1;if(n>.992)return PL.S3;
       if(gy%4===0&&(gx+((gy>>2)%3)*5)%14<3&&h2(gx>>4,gy>>2,5)<.5)return PL.S1;return PL.S2}
-    if(M.pave){const u=gx%8,v=gy%8;if(u===7||v===7)return PL.GM;if(u===0||v===0)return lerp3(PL.GL,[255,255,255],.25);return PL.GL}
+    if(M.pave){ // concrete slabs, each a little different, bevelled, cracked, stained, with the sheds' shadows on them
+      const u=gx&7,v=gy&7,tone=(h2(gx>>3,gy>>3,69)-.5)*14;let col;
+      if(u===7||v===7)col=PL.GM;else if(u===0||v===0)col=lerp3(PL.GL,[255,255,255],.25);else if(u===6||v===6)col=lerp3(PL.GL,PL.GM,.45);
+      else{const n=h2(gx,gy,70);col=n<.08?lerp3(PL.GL,PL.GM,.3):n>.95?lerp3(PL.GL,[255,255,255],.15):PL.GL}
+      col=[col[0]+tone,col[1]+tone,col[2]+tone];
+      if(h2(gx>>3,gy>>3,72)<.07&&Math.abs(u-v)<1&&u>0&&u<6)col=lerp3(col,PL.GM,.6);
+      if(h2(gx>>4,gy>>4,73)<.12){const dx=lx-8,dy=ly-9,r=dx*dx/30+dy*dy/12;if(r<1)col=lerp3(col,[60,64,60],.22*(1-r))}   // oil and rust stains
+      const sh=(a,b)=>GT[b]&&grid[b]&&grid[b][a]==='7';let ao=0;
+      if(sh(tx,ty-1)&&ly<9)ao=Math.max(ao,ly<6?.36:(9-ly)/3*.36*(((gx+gy)&1)?1:.6));
+      if(sh(tx-1,ty)&&lx<6)ao=Math.max(ao,(6-lx)/6*.3);
+      if(ao)col=[col[0]*(1-ao),col[1]*(1-ao),col[2]*(1-ao)*1.04];
+      return col}
     const ds=edgeDist(tx,ty,lx,ly,x=>x==='.');if(ds<1.5)return PL.S2;
     if(CT){if(h2(gx>>1,gy>>1,8)<.035)return (gy&1)?PL.D1:lerp3(PL.D3,[255,255,255],.25);return ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],vnoise(gx,gy,12,31)*.7+vnoise(gx,gy,4,32)*.3,gx,gy)}
     if(h2(gx>>1,gy>>1,8)<.07)return (gy&1)?PL.D1:PL.D3;return PL.D2}
@@ -188,9 +199,17 @@ function drawGroundStatics(c){
       R(c,X+7,Y+1,2,14,'#5a5e66');R(c,X+7,Y+1,1,14,'#9aa0aa');
       if(Lh||Rh){const x0=Lh?X:X+7,x1=Rh?X+16:X+9;for(let yy=Y+3;yy<Y+13;yy+=3)for(let xx=x0;xx<x1;xx+=2)R(c,xx+((yy>>1)%2),yy,1,1,'#8a9098');R(c,x0,Y+2,x1-x0,1,'#b0b6c0')}
       if(Uv||Dv){for(let yy=Y;yy<Y+16;yy+=2)R(c,X+5+((yy>>1)%2)*5,yy,1,1,'#8a9098')}}
-    else if(ch==='7'){const e=(a,b)=>at(a,b)==='7';R(c,X,Y,16,16,'#8a8e94');for(let k=0;k<16;k+=3)R(c,X+k,Y,1,16,'#6e7278');
-      if(!e(x,y-1))R(c,X,Y,16,2,'#b8bcc2');if(!e(x,y+1)){R(c,X,Y+12,16,4,'#4a4e54');R(c,X,Y+15,16,1,'#22252a')}
-      if(!e(x-1,y))R(c,X,Y,1,16,'#5a5e64');if(!e(x+1,y))R(c,X+15,Y,1,16,'#3a3e44')}}
+    else if(ch==='7'){const e=(a,b)=>at(a,b)==='7';   // a corrugated metal shed: ridged roof lit from the upper left, eaves, a front wall
+      let up=0;while(e(x,y-up-1))up++;let dn=0;while(e(x,y+dn+1))dn++;const hgt=up+dn+1,t0=up/hgt;
+      for(let yy=0;yy<16;yy++){const t=(up*16+yy)/(hgt*16),base=lerp3([176,182,190],[112,118,126],t);
+        for(let xx=0;xx<16;xx+=1){const ph=(X+xx)%4,col=ph===0?lerp3(base,[236,240,246],.45):ph===1?base:ph===2?lerp3(base,[60,64,72],.25):lerp3(base,[40,44,50],.45);
+          c.fillStyle='rgb('+col.map(Math.round).join(',')+')';c.fillRect(X+xx,Y+yy,1,1)}}
+      if(h2(x,y,31)<.3){R(c,X+3+((x*5)%8),Y+4+((y*3)%6),3,2,'rgba(150,80,40,.45)')}                           // rust patches
+      if(!e(x,y-1)){R(c,X,Y,16,1,'#e8ecf2');R(c,X,Y+1,16,1,'#c8ccd2')}
+      if(!e(x,y+1)){R(c,X,Y+10,16,1,'#2a2e34');R(c,X,Y+11,16,4,'#5a5e66');for(let k=1;k<16;k+=4)R(c,X+k,Y+11,1,4,'#4a4e56');R(c,X,Y+15,16,1,'#1a1c20');
+        if(h2(x,y,33)<.5)R(c,X+5,Y+11,6,4,'#2e3238')}                                                            // front wall, a dark door
+      if(!e(x-1,y)){R(c,X,Y,1,16,'#d8dce2')}if(!e(x+1,y)){R(c,X+15,Y,1,16,'#2a2e34');R(c,X+14,Y,1,16,'#4e525a')}
+      void t0}}
   for(const sc of (M.scenes||[]))if(sc.type==='palin'){const X=sc.x*T+2,Y=sc.y*T+2,w=sc.w*T-4,h=sc.h*T-4;
     R(c,X,Y,w,1,'#f8f8f0');R(c,X,Y+h-1,w,1,'#f8f8f0');R(c,X,Y,1,h,'#f8f8f0');R(c,X+w-1,Y,1,h,'#f8f8f0');R(c,X+w/2,Y,1,h,'#e8e8e0');
     ell(c,X+w/2,Y+h/2,5,4,'#e8e8e0');ell(c,X+w/2,Y+h/2,4,3,'#64b850')}
@@ -236,5 +255,6 @@ function loadMap(id,x,y,quiet){TALKER=null;
   S.map=id;fade=16;grace=40;
   if(!quiet)showBanner(M.name,G(M.g));
   playSong(mapSong());
+  if(typeof playAmb==='function')playAmb(ambFor(M.bg));
   persist();
 }

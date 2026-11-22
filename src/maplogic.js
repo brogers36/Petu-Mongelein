@@ -158,6 +158,8 @@ function npcStep(e){
   e.x=nx;e.y=ny;e.mv=true;
 }
 function updateMap(){
+  S.wtime=(S.wtime||0)+1;
+  if(S.wtime%150===0&&typeof playAmb==='function'){const d=dayPhase();playAmb(OUTBG[M.bg]&&!M.pave&&d.name==='night'?'night':ambFor(M.bg))}
   if(S.pw.speed>0)S.pw.speed--;if(S.pw.pewen>0)S.pw.pewen--;if(grace>0)grace--;
   if(P.moving){P.t+=P.spd;if(P.t>=1){P.moving=false;P.fx=P.x;P.fy=P.y;onStep()}else{P.fx=P.ox+(P.x-P.ox)*P.t;P.fy=P.oy+(P.y-P.oy)*P.t}}
   if(!P.moving&&!active&&mode==='map'){const d=heldDir();if(d)tryMove(d)}

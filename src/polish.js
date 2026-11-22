@@ -25,3 +25,12 @@
 /* front-view characters at double resolution, for cutscenes and portraits */
 function ctCharSprite2x(look,dir,fr){const key='X2'+look+dir+fr;if(CCACHE[key])return CCACHE[key];
   return CCACHE[key]=repaintSmall(scale2xCanvas(ctCharSpriteRaw(look,dir,fr,false)),{amp:.95,capG:9,capP:5,lift:.14,sh:.7})}
+/* battle-size party member at 1.5x: scale2x (smooth diagonals) with side-view feet, every fourth row and column
+   dropped, then the 3D repaint at that resolution, so the shading is drawn at the size it is shown */
+function ctCharSpriteMid(look,dir,fr){const key='MID'+look+dir+fr;if(CCACHE[key])return CCACHE[key];
+  const raw=ctCharSpriteRaw(look,dir==='left'?'right':dir,fr,false),big=withFeet(scale2xCanvas(raw),fr),w=big.width,h=big.height;
+  const keep=n=>[...Array(n).keys()].filter(i=>i%4!==3),xs=keep(w),ys=keep(h),a=big.getContext('2d').getImageData(0,0,w,h).data;
+  const [cv,c]=mk(xs.length,ys.length),img=c.createImageData(xs.length,ys.length),o=img.data;
+  ys.forEach((y,j)=>xs.forEach((x,i)=>{const q=(y*w+x)*4,t=(j*xs.length+i)*4;o[t]=a[q];o[t+1]=a[q+1];o[t+2]=a[q+2];o[t+3]=a[q+3]}));
+  c.putImageData(img,0,0);let out=cv;if(dir==='left')out=mirror(out);
+  return CCACHE[key]=repaintSmall(out,{amp:.95,capG:7,capP:4,lift:.14,sh:.7})}
