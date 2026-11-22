@@ -315,28 +315,34 @@ PAL.update(PM_PAL);HI.update(PM_HI)
 D={}
 for name,fn in [('ruperto',ruperto),('ruperto2',ruperto2),('kamion',kamion),('taladra',taladra),('kosechadora',kosechadora),('plastiko',plastiko),('trufkenfucha',trufkenfucha)]:
     D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':2,'aura':{'ruperto':'90,60,20','ruperto2':'120,90,40','taladra':'200,40,20','plastiko':'60,160,60','trufkenfucha':'255,90,20'}.get(name,0)}
-CH=BIGCH
+# ---- the 3D repaint (Kewün's Yewen method, tools/repaint.py): scale2x, per-part ramps lit from the upper left,
+#      dithered bands, shadow-side seams, selective outline and an aura-tinted rim down the back
+import sys as _sys,os as _os;_sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__)))
+import repaint as _rp
+import numpy as _np
+from PIL import Image as _Img
+def _encode(frames):
+    CH0='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{|}~'
+    allpx=_np.concatenate([f[f[...,3]>0][:,:3] for f in frames])
+    q=_Img.fromarray(allpx.reshape(1,-1,3).astype(_np.uint8)).quantize(colors=len(CH0),method=_Img.Quantize.MEDIANCUT)
+    pal=_np.array(q.getpalette()[:len(CH0)*3]).reshape(-1,3);out=[]
+    for f in frames:
+        rows=[]
+        for y in range(f.shape[0]):
+            r=''
+            for x in range(f.shape[1]):
+                if f[y,x,3]==0:r+='.';continue
+                r+=CH0[int(((pal-f[y,x,:3].astype(int))**2).sum(1).argmin())]
+            rows.append(r)
+        out.append(rows)
+    used=sorted({ch for rows in out for r in rows for ch in r if ch!='.'})
+    return {ch:'#%02x%02x%02x'%tuple(pal[CH0.index(ch)]) for ch in used},out
+def _paint3d(name,frames,pal,aura):
+    g=PM_HI.get(name,{}).get('glow','')
+    fr=[_rp.repaint(scale2x(f),pal,g,aura or None) for f in frames]
+    p,f=_encode(fr);return {'pal':p,'f':f,'big':1,'aura':aura or 0,'hand':1}
 for name in list(D):
-    fr=[hires(name,f,PM_PAL[name]) for f in D[name]['f']]
-    allc=[]
-    for p,rows in fr:
-        for v in p.values():
-            if v not in allc:allc.append(v)
-    # rank colours by frequency so the 90 slots go to the ones that matter, map the rest to the nearest
-    cnt={}
-    for p,rows in fr:
-        for r in rows:
-            for ch in r:
-                if ch!='.':cnt[p[ch]]=cnt.get(p[ch],0)+1
-    allc=sorted(cnt,key=lambda c:-cnt[c])
-    cmap={c:CH[i] for i,c in enumerate(allc[:len(CH)])}
-    def near(hx):
-        if hx in cmap:return cmap[hx]
-        best=min(cmap,key=lambda k:sum((int(k[i:i+2],16)-int(hx[i:i+2],16))**2 for i in (1,3,5)));return cmap[best]
-    frames=[]
-    for p,rows in fr:
-        frames.append([''.join('.' if ch=='.' else near(p[ch]) for ch in r) for r in rows])
-    D[name+'@b']={'pal':{v:k for k,v in cmap.items()},'f':frames,'big':1,'aura':D[name]['aura']}
+    D[name+'@b']=_paint3d(name,D[name]['f'],PM_PAL[name],D[name]['aura'])
 open(OUT,'w',encoding='utf-8').write('const SPR2='+json.dumps(D,ensure_ascii=False)+';\n')
 print('wrote',OUT,{k:(len(v['f'][0][0]),len(v['f'][0])) for k,v in D.items()})
 # preview
@@ -458,12 +464,7 @@ PM_HI.update({'pudu':{'glow':'','tex':{}},'chine':{'glow':'','tex':{}},'pangi':{
 PAL.update(PM_PAL);HI.update(PM_HI)
 for name,fn in [('pudu',pudu),('chine',chine),('pangi',pangi),('namku',namku)]:
     D[name]={'pal':PM_PAL[name],'f':[fn(0),fn(1)],'big':1,'aura':0}
-    fr=[hires(name,f,PM_PAL[name]) for f in D[name]['f']];allc=[]
-    for p_,rows in fr:
-        for v in p_.values():
-            if v not in allc:allc.append(v)
-    cmap={c:CH[i] for i,c in enumerate(allc[:len(CH)])}
-    D[name+'@b']={'pal':{v:k for k,v in cmap.items()},'f':[[''.join('.' if ch=='.' else cmap[p_[ch]] for ch in r) for r in rows] for p_,rows in fr],'big':1,'aura':0}
+    D[name+'@b']=_paint3d(name,D[name]['f'],PM_PAL[name],0)
 open(OUT,'w',encoding='utf-8').write('const SPR2='+json.dumps(D,ensure_ascii=False)+';\n')
 try:
     from PIL import Image

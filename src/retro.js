@@ -81,8 +81,11 @@ function charSprite(look,dir,fr){
 /* ---------- Chrono Trigger-style characters (CT preview only) ---------- */
 function ctShade(hex,t){const [r,g,b]=hexRGB(hex);const f=v=>Math.max(0,Math.min(255,Math.round(t<0?v*(1+t):v+(255-v)*t)));return 'rgb('+f(r)+','+f(g)+','+f(b)+')'}
 function ctCharSprite(look,dir,fr,seated){
+  const key='S3'+look+dir+fr+(seated?'z':'');if(CCACHE[key])return CCACHE[key];
+  return CCACHE[key]=repaintSmall(ctCharSpriteRaw(look,dir,fr,seated),{amp:.85})}
+function ctCharSpriteRaw(look,dir,fr,seated){
   const key='ct'+look+dir+fr+(seated?'z':'');if(CCACHE[key])return CCACHE[key];
-  if(dir==='left')return CCACHE[key]=mirror(ctCharSprite(look,'right',fr,seated));
+  if(dir==='left')return CCACHE[key]=mirror(ctCharSpriteRaw(look,'right',fr,seated));
   const L0=LOOKS[look],pal=Object.assign({},BASEP,L0),F=L0.t==='F',small=!!L0.small;
   const W=18,H=small?26:32,g=[...Array(H)].map(()=>Array(W).fill(null));
   const P=(x,y,m)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<W&&y>=0&&y<H)g[y][x]=m};
@@ -165,7 +168,7 @@ const DOG=["................","..oo............",".obbo........o..",".obbboooooo
 const DOG2=["................","..oo............",".obbo.........o.",".obbbooooooooob.",".obebbbbbbbbbbo.","..oobbbbbbbbbo..","....obbbbbbbbo..","...obo.....obo..","...obo....obo...","...oo.....oo...."];
 function dogSprite(fr,dir){const key='dog'+fr+dir;if(CCACHE[key])return CCACHE[key];const [cvs,c]=mk(16,10);
   (fr?DOG2:DOG).forEach((r,y)=>{for(let x=0;x<16;x++){const ch=r[x];if(ch!=='.'){c.fillStyle=ch==='o'?'#181018':ch==='e'?'#000':'#a06838';c.fillRect(x,y,1,1)}}});
-  return CCACHE[key]=dir==='right'?mirror(cvs):cvs}
+  return CCACHE[key]=repaintSmall(dir==='right'?mirror(cvs):cvs,{amp:.85,capG:3})}
 function drawPortal(c,x,y){
   const t=frame;
   // light pillar
@@ -192,25 +195,119 @@ function drawNgen(c,x,y,s,t,v){
 /* ---------- enemies (designed on a 16-unit grid, cel-shaded at any size) ---------- */
 const ECACHE={};
 /* a little relief for the monsters: light from the upper left, shadow on the lower right, a darker underside */
-function shade3d(cv){
-  const w=cv.width,h=cv.height,c=cv.getContext('2d'),im=c.getImageData(0,0,w,h),d=im.data,op=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>=200;
+function shade3d(src,o){
+  o=o||{};
+  const w=src.width,h=src.height;
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const c=cv.getContext('2d');c.drawImage(src,0,0);
+  const img=c.getImageData(0,0,w,h),d=img.data,n=w*h;
+  const A=new Float32Array(n);
+  for(let i=0;i<n;i++)A[i]=d[i*4+3]>40?1e9:0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!A[i])continue;let m=A[i];
+    if(x>0)m=Math.min(m,A[i-1]+1);if(y>0)m=Math.min(m,A[i-w]+1);
+    if(x>0&&y>0)m=Math.min(m,A[i-w-1]+1.4);if(x<w-1&&y>0)m=Math.min(m,A[i-w+1]+1.4);A[i]=m}
+  for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;if(!A[i])continue;let m=A[i];
+    if(x<w-1)m=Math.min(m,A[i+1]+1);if(y<h-1)m=Math.min(m,A[i+w]+1);
+    if(x<w-1&&y<h-1)m=Math.min(m,A[i+w+1]+1.4);if(x>0&&y<h-1)m=Math.min(m,A[i+w-1]+1.4);A[i]=m}
+  const cap=o.cap||Math.max(5,Math.round(Math.min(w,h)/9)),str=o.str||1.9,dz=o.dith==null?0.1:o.dith;
+  const H=i=>Math.min(A[i],cap);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,q=i*4;if(d[q+3]<=40)continue;
+    const r=d[q],g=d[q+1],bl=d[q+2];
+    if(r+g+bl<45)continue;
+    const hl=H(x>1?i-2:i),hr=H(x<w-2?i+2:i),hu=H(y>1?i-2*w:i),hd=H(y<h-2?i+2*w:i);
+    let lu=((hr-hl)*0.55+(hd-hu)*0.95)/4*str;
+    lu-=Math.max(0,(y/h-0.5))*1.1*str;
+    const v=lu+((x+y)&1?dz:-dz);
+    let f=0;
+    if(v>0.6)f=0.55;else if(v>0.3)f=0.3;else if(v>0.12)f=0.14;
+    else if(v<-0.6)f=-0.45;else if(v<-0.3)f=-0.26;else if(v<-0.12)f=-0.13;
+    if(o.rim!==0&&A[i]<=2&&lu>0.18)f=Math.max(f,0.7);
+    if(o.k)f*=o.k;
+    if(f>0&&o.mult){d[q]=Math.min(255,r*(1+f)+14*f);d[q+1]=Math.min(255,g*(1+f)+12*f);d[q+2]=Math.min(255,bl*(1+f*.9)+8*f)}
+    else if(f>0){d[q]=Math.min(255,r+(255-r)*f+12*f);d[q+1]=Math.min(255,g+(255-g)*f+10*f);d[q+2]=Math.min(255,bl+(255-bl)*f)}
+    else if(f<0){const k=1+f;d[q]=r*k;d[q+1]=g*k*0.96;d[q+2]=Math.min(255,bl*k*1.12)}
+  }
+  c.putImageData(img,0,0);return cv}
+/* Small-sprite repaint: the same 3D method as the bosses (tools/repaint.py), ported for the
+   runtime-built characters. Every colour is a part with its own 7-step ramp (cool shadows,
+   warm lights); the height field mixes the whole silhouette with each part, lit from the upper
+   left; bands are lightly dithered; seams between parts darken on their shadow side; a cool
+   sky rim runs down the back edge. Near-black pixels (outline, pupils, mouths) stay crisp. */
+function repaintSmall(src,o){
+  o=o||{};const w=src.width,h=src.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const c=cv.getContext('2d');c.drawImage(src,0,0);const img=c.getImageData(0,0,w,h),d=img.data,n=w*h;
+  const key=new Int32Array(n),sol=new Uint8Array(n),dark=new Uint8Array(n);
+  for(let i=0;i<n;i++){const q=i*4;if(d[q+3]>40){sol[i]=1;key[i]=(d[q]<<16)|(d[q+1]<<8)|d[q+2];if(d[q]+d[q+1]+d[q+2]<70)dark[i]=1}else key[i]=-1}
+  const body=i=>sol[i]&&!dark[i];
+  // global distance (whole figure, outline counts as figure) and per-part distance (same colour only)
+  const G=new Float32Array(n),Pd=new Float32Array(n),INF=1e9;
+  for(let i=0;i<n;i++){G[i]=sol[i]?INF:0;Pd[i]=body(i)?INF:0}
+  const same=(i,j)=>key[i]===key[j];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;
+    if(G[i]){let m=G[i];if(x>0)m=Math.min(m,G[i-1]+1);if(y>0)m=Math.min(m,G[i-w]+1);if(x>0&&y>0)m=Math.min(m,G[i-w-1]+1.4);if(x<w-1&&y>0)m=Math.min(m,G[i-w+1]+1.4);G[i]=m}
+    if(Pd[i]){let m=Pd[i];if(x===0||!same(i,i-1))m=Math.min(m,1);else m=Math.min(m,Pd[i-1]+1);if(y===0||!same(i,i-w))m=Math.min(m,1);else m=Math.min(m,Pd[i-w]+1);Pd[i]=m}}
+  for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;
+    if(G[i]){let m=G[i];if(x<w-1)m=Math.min(m,G[i+1]+1);if(y<h-1)m=Math.min(m,G[i+w]+1);if(x<w-1&&y<h-1)m=Math.min(m,G[i+w+1]+1.4);if(x>0&&y<h-1)m=Math.min(m,G[i+w-1]+1.4);G[i]=m}
+    if(Pd[i]){let m=Pd[i];if(x===w-1||!same(i,i+1))m=Math.min(m,1);else m=Math.min(m,Pd[i+1]+1);if(y===h-1||!same(i,i+w))m=Math.min(m,1);else m=Math.min(m,Pd[i+w]+1);Pd[i]=m}}
+  const cg=o.capG||Math.max(4,Math.min(w,h)/3.2),cp=o.capP||3,H=new Float32Array(n);
+  for(let i=0;i<n;i++){if(!sol[i])continue;const g=Math.min(G[i],cg),p=Math.min(Pd[i]||0,cp);H[i]=Math.sqrt(g/cg)*cg*.62+Math.sqrt(p/cp)*cp*.5}
+  const L=[-0.62,-0.62,0.48],ln=Math.hypot(...L);L[0]/=ln;L[1]/=ln;L[2]/=ln;
+  const BY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],ST=[-.78,-.56,-.34,-.14,.06,.27,.48],amp=o.amp||1;
   const out=new Uint8ClampedArray(d);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]<200)continue;
-    let lit=0;
-    const ul=!op(x-1,y)||!op(x,y-1)||!op(x-1,y-1),ul2=!op(x-2,y)||!op(x,y-2),dr=!op(x+1,y)||!op(x,y+1)||!op(x+1,y+1),dr2=!op(x+2,y)||!op(x,y+2);
-    if(ul)lit+=34;else if(ul2)lit+=16;
-    if(dr)lit-=38;else if(dr2)lit-=18;
-    lit+=Math.round(10-24*(y/h))+Math.round(6-14*(x/w));
-    const lum=(d[i]*.3+d[i+1]*.59+d[i+2]*.11);if(lum<40)lit=Math.round(lit*.35);   // outlines stay dark
-    out[i]=Math.max(0,Math.min(255,d[i]+lit));out[i+1]=Math.max(0,Math.min(255,d[i+1]+lit));out[i+2]=Math.max(0,Math.min(255,d[i+2]+lit*.9))}
-  im.data.set(out);c.putImageData(im,0,0);return cv}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,q=i*4;if(!body(i))continue;
+    const hl=H[x>0?i-1:i],hr=H[x<w-1?i+1:i],hu=H[y>0?i-w:i],hd=H[y<h-1?i+w:i];
+    let nx=-(hr-hl)/2,ny=-(hd-hu)/2,nz=1;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+    let lum=((nx*L[0]+ny*L[1]+nz*L[2])-.15)/.85-(y/h)*.10+(o.lift==null?.16:o.lift);
+    const t=Math.max(0,Math.min(.999,lum))*6,k=Math.max(0,Math.min(6,Math.floor(t+(BY[y&3][x&3]/16-.5)*.4))),s=ST[k]*amp*(ST[k]<0?(o.sh||.6):1);
+    const r=d[q],g=d[q+1],b=d[q+2];
+    if(s<0){const sr=r*.30+6,sg=g*.32+6,sb=b*.42+22;out[q]=r+(sr-r)*-s;out[q+1]=g+(sg-g)*-s;out[q+2]=b+(sb-b)*-s}
+    else{out[q]=r+(255-r)*s;out[q+1]=g+(244-g)*s;out[q+2]=b+(222-b)*s}}
+  // seams on the shadow side between differently coloured parts
+  const o2=new Uint8ClampedArray(out);
+  for(let y=1;y<h;y++)for(let x=1;x<w;x++){const i=y*w+x,q=i*4;if(!body(i))continue;
+    if((body(i-1)&&!same(i,i-1))||(body(i-w)&&!same(i,i-w))){o2[q]=out[q]*.8;o2[q+1]=out[q+1]*.8;o2[q+2]=out[q+2]*.84}}
+  // rim light on the back edge (just inside the outline), cool sky light
+  for(let y=0;y<h;y++)for(let x=1;x<w-1;x++){const i=y*w+x,q=i*4;if(!body(i))continue;
+    if(x+1<w&&(!sol[i+1]||dark[i+1])&&(x+2>=w||!body(i+2))&&body(i-1)){o2[q]=o2[q]*.62+190*.38;o2[q+1]=o2[q+1]*.62+210*.38;o2[q+2]=o2[q+2]*.62+255*.38}}
+  // outline: the lit (upper/left) contour warms slightly so the silhouette is not a flat black cut-out
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,q=i*4;if(!dark[i])continue;
+    const outL=x===0||!sol[i-1],outU=y===0||!sol[i-w];if((outL||outU)&&(x<w-1&&body(i+1)||y<h-1&&body(i+w))){o2[q]=Math.min(255,d[q]+26);o2[q+1]=Math.min(255,d[q+1]+20);o2[q+2]=Math.min(255,d[q+2]+24)}}
+  img.data.set(o2);c.putImageData(img,0,0);return cv}
+/* EPX / scale2x on a canvas: doubles the resolution while keeping diagonals smooth */
+function scale2xCanvas(src){const w=src.width,h=src.height,a=src.getContext('2d').getImageData(0,0,w,h).data,[cv,c]=mk(w*2,h*2),img=c.createImageData(w*2,h*2),o=img.data;
+  const P=(x,y)=>{x=Math.max(0,Math.min(w-1,x));y=Math.max(0,Math.min(h-1,y));const q=(y*w+x)*4;return (a[q+3]>40?1:0)*0x1000000+(a[q]<<16)+(a[q+1]<<8)+a[q+2]};
+  const put=(x,y,v)=>{const q=(y*w*2+x)*4;if(!(v>=0x1000000)){o[q+3]=0;return}o[q]=(v>>16)&255;o[q+1]=(v>>8)&255;o[q+2]=v&255;o[q+3]=255};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const P0=P(x,y),A=P(x,y-1),B=P(x+1,y),C=P(x-1,y),D=P(x,y+1);
+    put(x*2,y*2,(C===A&&C!==D&&A!==B)?A:P0);put(x*2+1,y*2,(A===B&&A!==C&&B!==D)?B:P0);
+    put(x*2,y*2+1,(D===C&&D!==B&&C!==A)?C:P0);put(x*2+1,y*2+1,(B===D&&B!==A&&D!==C)?D:P0)}
+  c.putImageData(img,0,0);return cv}
+/* battle-size party member: scale2x then the full 3D repaint at the doubled resolution (finer volume, like the bosses) */
+function ctCharSpriteBig(look,dir,fr){const key='BIG'+look+dir+fr;if(CCACHE[key])return CCACHE[key];
+  const raw=ctCharSpriteRaw(look,dir==='left'?'right':dir,fr,false);let big=withFeet(scale2xCanvas(raw),fr);if(dir==='left')big=mirror(big);
+  return CCACHE[key]=repaintSmall(big,{amp:.95,capG:9,capP:5,lift:.14,sh:.7})}
+/* side-view feet for the battle sprite: shoes planted under each leg (or peeking from under a long dress) */
+function withFeet(src,fr){
+  const w=src.width,h=src.height,a=src.getContext('2d').getImageData(0,0,w,h).data,al=(x,y)=>a[(y*w+x)*4+3]>40;
+  let yb=h-1;while(yb>0&&![...Array(w).keys()].some(x=>al(x,yb)))yb--;
+  const segs=[];for(let x=0;x<w;){if(al(x,yb)){let x1=x;while(x1+1<w&&al(x1+1,yb))x1++;segs.push([x,x1]);x=x1+1}else x++}
+  const [cv,c]=mk(w+6,yb+1+6);c.drawImage(src,0,0);
+  const shoe=(x0,x1,lift)=>{const y=yb+1-lift,len=x1-x0+1+4;
+    R(c,x0-1,y-1,len+1,6,'#100a08');                 // outline
+    R(c,x0,y,len-1,4,'#3c2618');R(c,x0,y,len-2,1,'#6a4630');R(c,x0+len-3,y+1,2,2,'#2a1a10');   // upper, lit top, toe
+    R(c,x0,y+3,len,1,'#16100c');R(c,x0+1,y,1,1,'#8a6244')};       // sole, highlight
+  const narrow=segs.filter(([x0,x1])=>x1-x0<=9);
+  if(narrow.length&&segs.length>=2){segs.forEach(([x0,x1],k)=>shoe(x0,x1,fr===1&&k===0?1:fr===2&&k===1?1:0))}
+  else{const [x0,x1]=segs.reduce((m,s2)=>s2[1]-s2[0]>m[1]-m[0]?s2:m,segs[0]||[0,0]),mid=(x0+x1)>>1;   // long dress: two feet peek out
+    shoe(mid-6,mid-2,0);shoe(mid+1,mid+5,fr?1:0)}
+  return cv}
 function enemyCanvas(t,size,fr,noaura){
   const key=t+size+'_'+fr+(noaura?'n':'');if(ECACHE[key])return ECACHE[key];
   const cv0=enemyCanvas0(t,size,fr,noaura);if(typeof ET!=='undefined'&&ET[t]&&ET[t].look)return ECACHE[key]=cv0;
-  return ECACHE[key]=shade3d(cv0)}
+  const sp=typeof SPR2!=='undefined'&&SPR2[t]?((size>=40&&SPR2[t+'@b'])||SPR2[t]):null;
+  return ECACHE[key]=(sp&&sp.hand)?cv0:repaintSmall(cv0,{amp:.9,capG:Math.max(4,Math.min(cv0.width,cv0.height)/3.4),capP:4})}
 function enemyCanvas0(t,size,fr,noaura){
   const key=t+size+'_'+fr+(noaura?'n':'')+'0';if(ECACHE[key])return ECACHE[key];
-  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
+  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){if(size>=36)return ECACHE[key]=ctCharSpriteBig(ET[t].look,'right',fr?1:0);const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
   if(typeof SPR2!=='undefined'&&SPR2[t]){const d=SPR2[t],hb=size>=40&&SPR2[t+'@b'],k=hb?1:size>=40?(d.big||1):1,base=hb?tplCanvas(t+'@b',fr,1):tplCanvas(t,fr,k);
     if(!d.aura||noaura)return ECACHE[key]=base;
     const pd=6*k,[cv,cc]=mk(base.width+pd*2,base.height+pd);
@@ -431,7 +528,8 @@ function tplCanvas(name,fr,k,pad){
   return PCACHE[key]=cvs}
 function animalCanvas(t,fr,dir){
   const key='an'+t+fr+dir;if(PCACHE[key])return PCACHE[key];
-  const base=tplCanvas(t,fr,1);return PCACHE[key]=dir==='right'?mirror(base):base}
+  const base=tplCanvas(t,fr,1),sp=typeof SPR2!=='undefined'&&SPR2[t];if(sp&&sp.hand)return PCACHE[key]=dir==='right'?mirror(base):base;
+  return PCACHE[key]=repaintSmall(dir==='right'?mirror(base):base,{amp:.85,capG:4})}
 function loomCanvas(prog){
   const [cvs,c]=mk(16,22);R(c,1,2,2,20,'#6a4020');R(c,13,2,2,20,'#6a4020');R(c,0,2,16,2,'#8a5a30');R(c,0,18,16,2,'#8a5a30');
   for(let x=3;x<13;x++)R(c,x,4,1,14,'#e8dcc0');

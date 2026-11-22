@@ -17,8 +17,8 @@ function relabel(){const cnt={},seen={};B.en.forEach(e=>cnt[e.t]=(cnt[e.t]||0)+1
 function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,hit:0,dead:false,fadeT:0,gr:0,armor:T.armor?1:0,shield:T.shield||0,seals:T.shield?Array(T.shield).fill('p'):null}}
 function startBattle(party0,o){
   mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
-  B={en:party0.map(mkEnemy),o,shake:0,area:M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
-    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:(typeof worldBG==='function'?worldBG():null)};
+  B={en:party0.map(mkEnemy),o,shake:0,area:(M.floor==='a'&&!S.flags.free2)?'fog:forest':M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
+    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:null};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
   say([L('','Müley '+numW(n)+' '+nm0+'!','¡Hay '+n+' '+(same?nm0:'enemigos ('+party0.map(t=>ET[t].name).join(', ')+')')+'!')],newRound);
@@ -104,7 +104,9 @@ function doWord(ids,w,tgt){
 function spark(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.6;B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:30+rnd(15),col})}}
 function epos(e){return{x:e.px||128,y:e.py||100}}
 function pop(x,y,txt,col){B.pops.push({x,y,txt,col,t:50})}
-function ppos(id){const i=S.party.indexOf(id),n=S.party.length,gap=n>4?13:n>3?17:20,y0=172-gap*(n-1);return{x:200+i*4,y:y0+i*gap}}
+function ppos(id){const i=S.party.indexOf(id),n=S.party.length;
+  if(n<=3)return{x:196+i*16,y:108+i*24};
+  const col=i%2,row=i>>1;return{x:col?234:190,y:(n>4?100:106)+row*(n>4?22:32)+(col?14:0)}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},
