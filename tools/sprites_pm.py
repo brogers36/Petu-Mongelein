@@ -343,6 +343,10 @@ def _paint3d(name,frames,pal,aura):
     p,f=_encode(fr);return {'pal':p,'f':f,'big':1,'aura':aura or 0,'hand':1}
 for name in list(D):
     D[name+'@b']=_paint3d(name,D[name]['f'],PM_PAL[name],D[name]['aura'])
+# hand-painted battle sprites of the party (tools/party_paint.py)
+_pp=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'party.json')
+if _os.path.exists(_pp):
+    for _n,_h in json.load(open(_pp)).items():D['hero_'+_n]={'pal':_h['pal'],'f':_h['f'],'big':1,'aura':0,'hand':1}
 open(OUT,'w',encoding='utf-8').write('const SPR2='+json.dumps(D,ensure_ascii=False)+';\n')
 print('wrote',OUT,{k:(len(v['f'][0][0]),len(v['f'][0])) for k,v in D.items()})
 # preview

@@ -278,7 +278,7 @@ function drawWino(c,hx,hy,tx,ty,d){
   for(const [x,y] of pts)R(c,x,y,1,1,'#d09a58');
   R(c,hx-1,hy-1,big?4:3,big?4:3,'#f0c8a0');R(c,hx-1,hy+(big?2:1),big?4:3,1,'#b07850');
 }
-let GLOWS=[];
+let GLOWS=[],CLOUDSH=null;
 function ctLight(c,glows){GLOWS=glows;
   const dark=M.dungeon||M.bg==='forest'||M.trees==='mawida'||M.bg==='crater'||M.bg==='fjord';
   c.save();
@@ -737,7 +737,7 @@ function renderBattle(){
   S.party.slice().sort((a,b2)=>ppos(a).y-ppos(b2).y).forEach((id,i)=>{const m=S.pm[id],p=ppos(id),cur=B.pcur===id,inq=B.queue&&B.queue.includes(id);
     let x=p.x,y=p.y;if(cur){x-=10+Math.round(Math.abs(Math.sin(frame/9))*2)}
     if(B.intro>0)x+=Math.round(B.intro*1.5);
-    const fr=cur?Math.floor(frame/8)%4:(m.hp>0&&frame%40<4?1:0);
+    let fr=cur?[0,1,0,3][Math.floor(frame/10)%4]:0;if(m.lunge>0){m.lunge--;fr=2;x-=Math.min(6,m.lunge)}
     const sp=ctCharSpriteMid(MEMBERS[id].look,'left',fr);
     ell(c,x,y+1,12,3.2,'rgba(16,26,12,.38)');ell(c,x,y+1,8,2.2,'rgba(0,0,14,.3)');
     if(m.hp<=0){c.save();c.translate(x+2,y-4);c.rotate(Math.PI/2);c.globalAlpha=.8;c.drawImage(sp,-sp.width/2,-sp.height/2+6);c.restore();c.globalAlpha=1}
@@ -827,6 +827,20 @@ function atmos(c){
   const gloom=M.floor==='a'&&!S.flags.free2;
   const ox=CAM.x,oy=CAM.y,W=LW,H=VH;
   c.save();
+  // 0a. cloud shadows drifting over the land (dithered, so they stay pixel art), and glints on open water
+  if(!indoor&&!gloom&&OUTBG[M.bg]){
+    if(!CLOUDSH){const [cv,g]=mk(320,240),id=g.createImageData(320,240),d=id.data,BL=[[60,50,46,22],[90,70,30,16],[210,150,56,26],[250,170,34,18],[170,40,28,12],[30,190,40,18],[290,90,24,11]];
+      for(let y=0;y<240;y++)for(let x=0;x<320;x++){let n=0;for(const [bx,by,rx,ry] of BL){for(const ox2 of [-320,0,320])for(const oy2 of [-240,0,240]){const u=(x-bx-ox2)/rx,v=(y-by-oy2)/ry,q=1-(u*u+v*v);if(q>n)n=q}}
+        n+=(Math.sin(x/7+y/5)+Math.sin(x/11-y/9))*.06;const th=BAYER16[(y&3)*4+(x&3)];
+        if(n>.08+th*.3){const o=(y*320+x)*4;d[o]=8;d[o+1]=18;d[o+2]=36;d[o+3]=n>.45?54:38}}
+      g.putImageData(id,0,0);CLOUDSH=cv}
+    const sx=-(((ox*.9+frame*.12)%320)+320)%320,sy=-(((oy*.9+frame*.05)%240)+240)%240;
+    for(const dx of [0,320])for(const dy of [0,240])c.drawImage(CLOUDSH,Math.round(sx+dx),Math.round(sy+dy));
+    if(GT){const t0=Math.floor(ox/T),t1=Math.ceil((ox+W)/T),u0=Math.floor(oy/T),u1=Math.ceil((oy+H)/T);
+      for(let ty=u0;ty<=u1;ty++)for(let tx=t0;tx<=t1;tx++){if(!GT[ty]||GT[ty][tx]!=='~')continue;
+        for(let k=0;k<2;k++){const h=((tx*73+ty*151+k*37)%97)/97,ph=(frame*.6+h*200)%160;if(ph>16)continue;
+          const gx=tx*T+((h*13+k*5)|0)%14+1-ox,gy=ty*T+((h*7+k*9)|0)%14+1-oy+VY,a=ph<8?ph/8:(16-ph)/8;
+          c.fillStyle='rgba(255,255,255,'+(a*.85).toFixed(2)+')';c.fillRect(gx|0,gy|0,ph%4<2?2:3,1);if(a>.6)c.fillRect((gx|0)+1,(gy|0)-1,1,1)}}}}
   // 1. sun shafts through open sky (they drift slowly; none indoors or in the fog)
   if(!indoor&&!gloom&&!urban&&M.bg!=='fjord'&&dayPhase().dark<.08){
     c.globalCompositeOperation='lighter';

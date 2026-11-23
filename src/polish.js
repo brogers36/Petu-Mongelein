@@ -28,6 +28,7 @@ function ctCharSprite2x(look,dir,fr){const key='X2'+look+dir+fr;if(CCACHE[key])r
 /* battle-size party member at 1.5x: scale2x (smooth diagonals) with side-view feet, every fourth row and column
    dropped, then the 3D repaint at that resolution, so the shading is drawn at the size it is shown */
 function ctCharSpriteMid(look,dir,fr){const key='MID'+look+dir+fr;if(CCACHE[key])return CCACHE[key];
+  if(dir==='left'&&typeof SPR2!=='undefined'&&SPR2['hero_'+look])return CCACHE[key]=tplCanvas('hero_'+look,fr%4,1);   // hand-painted party member
   const raw=ctCharSpriteRaw(look,dir==='left'?'right':dir,fr,false),big=withFeet(scale2xCanvas(raw),fr),w=big.width,h=big.height;
   const keep=n=>[...Array(n).keys()].filter(i=>i%4!==3),xs=keep(w),ys=keep(h),a=big.getContext('2d').getImageData(0,0,w,h).data;
   const [cv,c]=mk(xs.length,ys.length),img=c.createImageData(xs.length,ys.length),o=img.data;
