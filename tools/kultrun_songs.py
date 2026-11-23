@@ -19,11 +19,11 @@ def J(cells): return ' '.join(cells)
 
 def song(name, bpm, root, seed, boss=False, final=False):
     r = random.Random(seed)
-    intro, A, B, C = 2, 4, 4, (4 if boss else 0)
+    intro, A, B, C = 0, 4, 4, (4 if boss else 0)
     nb = intro + A + B + C
     # chord roots per bar (scale degrees in semitones): the music circles the root, as the ül does
-    prog = [0, 0] + [0, 0, 10, 7] + [5, 3, 10, 0] + ([0, 1, 0, 7] if boss else [])
-    if final: prog = [0, 0] + [0, 1, 0, 6] + [0, 3, 1, 0] + [0, 1, 6, 0]
+    prog = [0, 0, 10, 7] + [5, 3, 10, 0] + ([0, 1, 0, 7] if boss else [])
+    if final: prog = [0, 1, 0, 6] + [0, 3, 1, 0] + [0, 1, 6, 0]
     kul, kask, tru, pif, lead, bass, gtr, gtr5, kick = ([] for _ in range(9))
     for b in range(nb):
         d = prog[b]; sec = 'I' if b < intro else 'A' if b < intro + A else 'B' if b < intro + A + B else 'C'
@@ -102,7 +102,7 @@ def song(name, bpm, root, seed, boss=False, final=False):
     ch.append("  {d:1,v:.58,t:'%s'}" % J(kul))
     ch.append("  {d:1,v:.95,t:'%s'}" % J(kask))
     if boss: ch.append("  {d:1,v:.5,t:'%s'}" % J(kick))
-    return " %s:mkSong({bpm:%d,loop:1,loopFrom:%d,ch:[\n%s]})," % (name, bpm, intro * BAR,',\n'.join(ch))
+    return " %s:mkSong({bpm:%d,loop:1,ch:[\n%s]})," % (name, bpm,',\n'.join(ch))
 
 SPECS = [('battle', 200, 4, 11), ('nagBattle', 204, 9, 12), ('pewBattle', 202, 2, 13), ('wilBattle', 198, 7, 14),
          ('puelBattle', 206, 11, 15), ('deepBattle', 196, 0, 16), ('ngoyBattle', 212, 6, 17)]
