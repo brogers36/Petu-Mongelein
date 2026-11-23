@@ -97,7 +97,7 @@ def song(name, bpm, root, seed, boss=False, final=False):
         ch.append("  {w:'sawtooth',v:.065,dist:1,chug:1,t:'%s'}" % J(gtr5))
     ch.append("  {w:'square',v:%s,t:'%s'}" % ('.07' if boss else '.13', J(lead)))
     ch.append("  {w:'triangle',v:%s,t:'%s'}" % ('.5' if boss else '.42', J(bass)))
-    ch.append("  {inst:'trutruka',w:'sawtooth',v:.11,t:'%s'}" % J(tru))
+    ch.append("  {inst:'trutruka',w:'sawtooth',v:.07,t:'%s'}" % J(tru))
     ch.append("  {inst:'pifilka',w:'square',v:.045,t:'%s'}" % J(pif))
     ch.append("  {d:1,v:.58,t:'%s'}" % J(kul))
     ch.append("  {d:1,v:.95,t:'%s'}" % J(kask))
