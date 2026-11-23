@@ -18,7 +18,7 @@ function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,h
 function startBattle(party0,o){
   if(typeof stopAmb==='function')stopAmb();
   mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
-  B={en:party0.map(mkEnemy),o,shake:0,area:(M.floor==='a'&&!S.flags.free2)?'fog:forest':M.bg,turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
+  B={en:party0.map(mkEnemy),o,shake:0,area:battleArea(),turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
     queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:null};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
@@ -105,9 +105,14 @@ function doWord(ids,w,tgt){
 function spark(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.6;B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:30+rnd(15),col})}}
 function epos(e){return{x:e.px||128,y:e.py||100}}
 function pop(x,y,txt,col){B.pops.push({x,y,txt,col,t:50})}
+/* which hand-built backdrop a fight on this map uses */
+function battleArea(){const id=CUR;
+  if(id==='salmonera')return 'salmon';if(id==='forestal')return 'yard';if(id==='pinal')return 'pinal';
+  if(id==='mawida')return S.flags.free2?'forest':'burnt';
+  return M.bg==='coast'?'coast':M.bg==='forest'?'forest':'field'}
 function ppos(id){const i=S.party.indexOf(id),n=S.party.length;
-  if(n<=3)return{x:194+i*17,y:104+i*26};
-  const col=i%2,row=i>>1;return{x:col?232:200,y:(n>4?96:104)+row*(n>4?24:30)+(col?13:0)}}
+  if(n<=3)return{x:196+i*17,y:122+i*20};
+  const col=i%2,row=i>>1;return{x:col?232:200,y:(n>4?116:122)+row*(n>4?20:26)+(col?11:0)}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},

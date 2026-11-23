@@ -1,0 +1,329 @@
+"""Petu Mongeleiñ battle backdrops, hand-built with Kewün's method (tools/bg_paint.py, tools/bg_more.py):
+heightfield shading under a low sun from the right, ordered dithering, a perspective ground with a pool of
+light where the fighters stand. Reuses Kewün's coast, valley (field) and forest, and adds the places of this
+game: the pine plantation, the burnt forest, the salmon farm and the forestry yard.
+Painted at 400x224; the game crops the middle 256 px. Output: src/paintbg.js"""
+import os, sys, json, math
+import numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bg_paint import (W, H, Pic, P, hx, bay, YY, XX, BAYF, fbm, ridged, vnoise, shade, paint, coast, encode,
+                      SKY, CLOUD, MNT, SNOW, ROCK, WOOD, SAND, FOAM, CREST, SEA, WET)
+import bg_more as bm
+from bg_more import (sky, clouds, range_layer, ground, rows, darken, boulder, grass_tuft, broadleaf, conifer, vignette,
+                     GRASS, LEAF, DLEAF, BARK, MOSS, PEBBLE, FJROCK, DARKSEA)
+
+PINE = P('#0a1610', '#102018', '#172c20', '#1f3a28', '#294a30', '#355c3a', '#456e44')
+NEEDLE = P('#2a1a0e', '#3a2412', '#4c3018', '#5e3e20', '#72502a', '#886236', '#a07a46')
+CLEAR = P('#3a2a18', '#4c3820', '#5e482a', '#725a36', '#866c44', '#9c8054')
+HAZE = P('#5c6a7c', '#6e7c8c', '#84909e', '#9aa4b0', '#b0b8c0', '#c6ccd0', '#dadcd8')
+SMOKE = P('#2a2626', '#3a3432', '#4c4440', '#5e5450', '#72665e', '#887a70', '#a0928a', '#b8aca2')
+ASH = P('#18161a', '#242226', '#323034', '#423e40', '#54504e', '#68625e', '#7e7670', '#968e86')
+CHAR = P('#060505', '#0e0c0b', '#181412', '#221c18', '#2e2620', '#3c3228')
+EMBER = P('#5a1206', '#902008', '#c83a10', '#f2661c', '#ffa040', '#ffd880')
+OVERC = P('#4a5662', '#56626e', '#64707a', '#727e88', '#828c94', '#949ca2', '#a8aeb2', '#bcc0c2')
+MURK = P('#0c1a1a', '#122422', '#182e2a', '#1e3a34', '#26463e', '#30544a', '#3c6256')
+STEEL = P('#1a1c20', '#2a2e34', '#3c4148', '#50565e', '#666d76', '#80868e', '#9ca2a8', '#bcc0c4')
+FLOAT = P('#202020', '#343434', '#4a4a48', '#626260', '#7e7e7a', '#9a9a96')
+YELLOW = P('#5a4410', '#806218', '#a88020', '#d0a42c', '#ecc644', '#f8de78')
+CONCR = P('#3a3a38', '#4a4a46', '#5c5c56', '#6e6e68', '#82827a', '#96968e', '#aaa8a0')
+MUD = P('#1e160e', '#2c2014', '#3a2c1a', '#4a3a22', '#5c4a2c', '#705c38', '#866e46')
+LOGEND = P('#5a3a1c', '#7a5226', '#9a6c34', '#b88a48', '#d0a868', '#e6c88e', '#f4e0b4')
+LOGBARK = P('#140e0a', '#22180e', '#322416', '#44321e', '#584228', '#6c5434')
+
+
+def tilted_sky(s, hz, ramp, sun):
+    sky(s, hz, ramp, sun=sun)
+
+
+def pine_row(s, base_y, h, xs, seed, lit=0):
+    """plantation pines: straight trunks, narrow crowns, all the same height, set out in a line"""
+    for i, x in enumerate(xs):
+        conifer(s, x, base_y, h + (i * 7 + seed) % 3, seed + i, PINE[max(0, lit):], BARK)
+
+
+def log_end(s, cx, cy, r, seed):
+    """the cut end of a log: bark ring, growth rings, a dark heart, shaded as a disc lit from the right"""
+    for y in range(int(cy - r - 1), int(cy + r + 2)):
+        for x in range(int(cx - r - 1), int(cx + r + 2)):
+            d = math.hypot(x - cx, (y - cy) * 1.05)
+            if d > r + .5: continue
+            if d > r - 1.2: s.px(x, y, LOGBARK[2 if x > cx else 1]); continue
+            ring = int(d * 1.4 + vnoise(np.array([x / 3.0]), np.array([y / 3.0]), seed)[0] * 1.5) % 3
+            L = .55 + (x - cx) / r * .25 - (y - cy) / r * .2 - (ring == 0) * .18 - (d < r * .25) * .2
+            s.px(x, y, s.ramp_at(x, y, LOGEND, L))
+
+
+def log_pile(s, x0, base_y, cols, rows_, r, seed):
+    rr = np.random.RandomState(seed)
+    for j in range(rows_):
+        for i in range(cols - j):
+            cx = x0 + i * r * 2 + j * r + rr.randint(-1, 2); cy = base_y - r - j * (r * 1.75)
+            log_end(s, cx, cy, r + rr.rand() * .8, seed + i * 7 + j)
+    # contact shadow on the ground
+    sh = (((XX - (x0 + cols * r)) / (cols * r * 1.1)) ** 2 + ((YY - base_y - 1) / 3) ** 2 <= 1) & (YY >= base_y - 1)
+    darken(s, sh, .6)
+
+
+def stump(s, cx, cy, w, seed, ramp=LOGEND):
+    for y in range(cy - 5, cy + 1):
+        for x in range(cx - w, cx + w + 1):
+            s.px(x, y, LOGBARK[min(5, 1 + (x - cx + w) * 4 // (2 * w + 1))])
+    for x in range(cx - w + 1, cx + w):
+        s.px(x, cy - 6, ramp[4 if x < cx else 3]); s.px(x, cy - 5, ramp[3 if x < cx else 2])
+    darken(s, (((XX - cx - w) / (w * 1.6)) ** 2 + ((YY - cy) / 2.2) ** 2 <= 1) & (YY >= cy - 1), .62)
+
+
+def charred_trunk(s, cx, base_y, h, seed, lean=0.0, broken=True):
+    """a burnt tree: a black trunk with a cracked, faintly glowing bark, snapped top, a few bare limbs"""
+    r = np.random.RandomState(seed)
+    tw = 2 + h // 26
+    for y in range(base_y - h, base_y):
+        t = (base_y - y) / h; x0 = cx + lean * (h - (base_y - y)) * .0 + lean * t * 6
+        w = tw + (1 if t < .15 else 0)
+        for x in range(int(x0 - w), int(x0 + w + 1)):
+            L = .35 + (x - x0) / (w + .1) * .35 + (vnoise(np.array([x / 2.0]), np.array([y / 6.0]), seed)[0] - .5) * .4
+            s.px(x, y, s.ramp_at(x, y, CHAR, L))
+            if r.rand() < .012: s.px(x, y, EMBER[3 + r.randint(0, 2)])
+    if broken:   # jagged snapped top
+        for k in range(4):
+            s.px(cx + k - 1 + lean * 6, base_y - h - r.randint(0, 4), CHAR[3])
+    for k in range(r.randint(2, 4)):   # bare limbs
+        yy = base_y - int(h * (.45 + r.rand() * .4)); side = 1 if r.rand() < .5 else -1; ln = r.randint(5, 12)
+        for i in range(ln):
+            s.px(cx + side * (tw + i) + lean * 4, yy - int(i * .6) - (i * i) // 30, CHAR[2 + (side > 0)])
+    darken(s, (((XX - cx - h * .25) / (h * .35)) ** 2 + ((YY - base_y) / 3) ** 2 <= 1) & (YY >= base_y - 2), .6)
+
+
+def smoke_column(s, cx, base_y, top_y, w, seed, ramp=SMOKE):
+    r = np.random.RandomState(seed)
+    for k in range(18):
+        t = k / 17; y = base_y - (base_y - top_y) * t; x = cx + math.sin(t * 3 + seed) * 6 + t * 18; rad = w * (.4 + t * 1.2)
+        m = (((XX - x) / (rad * 1.3)) ** 2 + ((YY - y) / rad) ** 2 <= 1)
+        L = .35 + ((XX - x) / (rad * 1.3)) * .25 - ((YY - y) / rad) * .2 + (fbm(XX / 5, YY / 5, seed + k) - .5) * .4
+        sel = m & (BAYF < .75 - t * .35)
+        paint(s, sel, L, ramp)
+
+
+def pen(s, cx, cy, rx, ry, seed):
+    """a salmon cage: a ring of black floats, a walkway on top, the net sagging under the water"""
+    ang = np.arctan2((YY - cy) / ry, (XX - cx) / rx); d = np.hypot((XX - cx) / rx, (YY - cy) / ry)
+    inside = d < .92
+    s.p[inside] = (s.p[inside] * .82).astype(np.uint8)   # darker water inside, crowded with fish
+    net = inside & ((((XX - cx) // 3 + (YY - cy) // 2) % 4 == 0) & (BAYF < .4))
+    s.p[net] = (s.p[net] * .6 + hx(MURK[5]) * .4).astype(np.uint8)
+    ring = (d >= .9) & (d <= 1.12)
+    L = .45 + np.sin(ang) * .25 - np.cos(ang) * .1
+    paint(s, ring, L, FLOAT)
+    rail = (d >= .97) & (d <= 1.03) & (YY < cy)
+    paint(s, rail, .8 + np.sin(ang) * .1, STEEL)
+    for k in range(12):   # stanchions
+        a = k / 12 * math.tau; x = cx + math.cos(a) * rx; y = cy + math.sin(a) * ry
+        for i in range(3): s.px(x, y - i, STEEL[5 if math.cos(a) > 0 else 3])
+    # the net hood above water: a cone of netting on a pole
+    for i in range(int(ry * 1.6)):
+        y = cy - i; half = rx * (1 - i / (ry * 1.6)) * .8
+        for x in range(int(cx - half), int(cx + half + 1), 3):
+            if (x + y) % 2 == 0: s.px(x, y - 2, '#30383a')
+
+
+# ---------------------------------------------------------------- the backdrops
+def pinal():   # Nagche: a pine plantation, rows of radiata under a hazy sun, a clear-cut on the far hill
+    s = Pic(); HZ = 82
+    sky(s, HZ, SKY, sun=(300, 70, 44))
+    clouds(s, [(80, 28, 26, 5, 31), (240, 18, 20, 4, 32), (350, 34, 22, 5, 33)], CLOUD, HZ)
+    range_layer(s, 41, 72, 12, 100, MNT, ridge_w=4, lo=.28, gain=.85, fade=SKY[7])
+    # far hills striped with plantations, a raw clear-cut patch
+    xs = np.arange(W, dtype=float); top = 82 - 6 * np.sin(xs / 51 + 2) - 3 * np.sin(xs / 17); T = top[None, :]
+    m = (YY >= T) & (YY < 106); z = (106 - YY) * .4 + fbm(XX / 16, YY / 6, 42) * 6
+    L = shade(z, 1.0)
+    stripes = ((XX + YY * 2.2) // 4) % 2 == 0
+    paint(s, m & stripes, .15 + L * .55, PINE)
+    paint(s, m & ~stripes, .3 + L * .55, PINE)
+    cut = m & (XX > 150) & (XX < 236) & (YY > T + 2)
+    paint(s, cut, .25 + L * .6 + (fbm(XX / 3, YY / 2, 43) - .5) * .5, CLEAR)
+    for x in range(156, 232, 5):
+        for y in range(int(top[x]) + 5, 104, 4): s.px(x + (y % 3), y, CLEAR[0])   # stumps on the clear-cut
+    for x in range(W): s.px(x, int(top[x]), PINE[5])
+    # needle carpet and a dirt track
+    ground(s, 104, NEEDLE, base=.36, pool=.5, cy=150)
+    track = (YY > 126) & (abs(XX - 200 - (YY - 126) * .1) < 6 + (YY - 126) * .45)
+    paint(s, track, .45 + fbm(XX / 4, YY / 2, 44) * .3, MUD)
+    for k, x in enumerate(range(120, 290, 9)):   # tyre ruts
+        pass
+    # receding rows of pines, regimented
+    for base, h, step, sd, lit in [(110, 34, 14, 50, 0), (118, 46, 18, 60, 0), (126, 62, 24, 70, 1)]:
+        xs_ = [x for x in range(-6 + (base % 7), W + 8, step) if not (176 < x < 224 and base > 112)]
+        pine_row(s, base, h, xs_, sd, lit)
+    rows(s, 122, lambda y, k: [s.px(x, y, NEEDLE[6]) for x in range(k % 3, W, 4 + k // 2) if math.sin(x * .9 + k) > .3])
+    # foreground framing: big pine trunks at the corners, stumps, a sapling
+    for cx, sd in [(70, 81), (334, 82)]:
+        for y in range(0, 214):
+            for x in range(cx - 8, cx + 9):
+                L = .3 + (x - cx) / 9 * .4 + (fbm(x / 2.0, y / 7.0, sd) - .5) * .35
+                s.px(x, y, s.ramp_at(x, y, BARK, L))
+        darken(s, (((XX - cx - 14) / 22) ** 2 + ((YY - 214) / 4) ** 2 <= 1), .6)
+    for cx, cy, w in [(110, 196, 5), (300, 190, 4), (262, 210, 6)]: stump(s, cx, cy, w, cx)
+    vignette(s, .35)
+    return s, {'hz': HZ}
+
+
+def burnt():   # Nagche: Kurümawida after the fire: charred trunks, ash, smoke, embers still alive
+    s = Pic(); HZ = 92
+    sky(s, HZ, SMOKE[::-1][1:] if False else P('#3a2e2a', '#4a3a32', '#5c463a', '#704f40', '#865c46', '#9c6c50', '#b48060', '#c89676'), sun=(290, 62, 46), warm='#ffb070')
+    # smoke banks across the sky
+    for k, (cx, cy, w) in enumerate([(60, 40, 60), (180, 26, 70), (320, 48, 66), (250, 70, 50)]):
+        m = (((XX - cx) / w) ** 2 + ((YY - cy) / (w * .28)) ** 2 <= 1) & (YY < HZ)
+        paint(s, m & (BAYF < .55 + fbm(XX / 7, YY / 5, 95 + k) * .5), .3 + fbm(XX / 6, YY / 4, 90 + k) * .6 + (YY - cy) / w * -.4, SMOKE)
+    range_layer(s, 51, 82, 12, 108, P('#2a2422', '#36302c', '#433a34', '#52463e', '#62544a'), ridge_w=4, lo=.25, gain=.8, fade='#8a6e5e')
+    # far burnt hillside with bare poles and glowing patches
+    r = np.random.RandomState(9)
+    for _ in range(70):
+        x = r.randint(0, W); y = r.randint(92, 110); h = r.randint(6, 14)
+        for i in range(h): s.px(x, y - i, CHAR[1 + (i % 2)])
+    for _ in range(30):
+        x = r.randint(0, W); y = r.randint(96, 112); s.px(x, y, EMBER[r.randint(2, 5)])
+    smoke_column(s, 120, 104, 20, 7, 3); smoke_column(s, 300, 108, 30, 6, 4)
+    # ash floor with cinders, embers and a fallen log
+    ground(s, 106, ASH, base=.34, pool=.5, cy=150, tex=.32)
+    # mid trunks
+    for cx, h, sd, ln in [(40, 70, 11, .2), (96, 84, 12, -.3), (150, 58, 13, 0), (244, 64, 14, .4), (296, 90, 15, -.2), (356, 76, 16, .1)]:
+        charred_trunk(s, cx, 124, h, sd, ln)
+    for _ in range(160):
+        x, y = r.randint(0, W), r.randint(124, H)
+        s.px(x, y, EMBER[r.randint(1, 4)] if r.rand() < .25 else ASH[7])
+    for x in range(110, 210):   # fallen log, charred, with a glowing split
+        y0 = 176 + int((x - 110) * .12)
+        for d in range(7):
+            L = .2 + (3 - abs(d - 3)) * .12 + (x % 5 == 0) * .05
+            s.px(x, y0 + d, s.ramp_at(x, y0 + d, CHAR, L))
+        if x % 9 < 3: s.px(x, y0 + 3, EMBER[4 if x % 9 == 1 else 3])
+    darken(s, (((XX - 168) / 60) ** 2 + ((YY - 185) / 4) ** 2 <= 1) & (YY > 182), .55)
+    # foreground framing trunks
+    for cx, sd in [(66, 21), (336, 22)]:
+        charred_trunk(s, cx, 226, 230, sd, 0, broken=False)
+        for y in range(0, 226):
+            for x in range(cx - 6, cx + 7):
+                L = .25 + (x - cx) / 7 * .35 + (fbm(x / 2.0, y / 6.0, sd) - .5) * .4
+                s.px(x, y, s.ramp_at(x, y, CHAR, L))
+                if (y * 7 + x * 13) % 97 == 0: s.px(x, y, EMBER[3])
+    vignette(s, .45)
+    return s, {'hz': HZ}
+
+
+def salmon():   # Lafkenche: the salmon farm: overcast sky, murky bay, cages and a feed barge, a concrete pier
+    s = Pic(); HZ = 88
+    sky(s, HZ, OVERC[::-1], sun=None)
+    clouds(s, [(60, 30, 40, 8, 51), (200, 22, 50, 9, 52), (340, 36, 40, 8, 53), (130, 56, 30, 5, 54)], P('#6a747c', '#7e888e', '#949ca0', '#aab0b2', '#c0c4c4'), HZ)
+    range_layer(s, 61, 80, 16, 96, P('#3a4650', '#44525c', '#506068', '#5e6e76', '#6e7e84'), ridge_w=5, lo=.25, gain=.8, fade=OVERC[5])
+    # murky water with wave shading
+    wm = (YY >= 90) & (YY < 116)
+    z = np.sin(XX / 7 + YY * .9) * .6 + fbm(XX / 9, YY / 2.5, 55) * 2.5
+    paint(s, wm, .25 + shade(z, 1.2) * .5 + (YY - 90) / 26 * .2, MURK)
+    oil = wm & (fbm(XX / 12, YY / 3, 56) > .66)
+    s.p[oil] = (s.p[oil] * .7 + np.array([90, 60, 120]) * .3 * (BAYF[oil] < .5)[:, None] + s.p[oil] * .0).astype(np.uint8)
+    for cx, cy, rx, ry, sd in [(60, 98, 20, 3.4, 1), (140, 104, 24, 3.8, 2), (226, 99, 22, 3.4, 3), (330, 106, 26, 4, 4)]:
+        pen(s, cx, cy, rx, ry, sd)
+    # the feed barge: a grey hull, a cabin, a yellow silo
+    bx, by = 268, 98
+    hull = (XX > bx) & (XX < bx + 70) & (YY > by) & (YY < by + 8)
+    paint(s, hull, .35 + (XX - bx) / 70 * .3 - (YY - by) / 8 * .2, STEEL)
+    cab = (XX > bx + 8) & (XX < bx + 34) & (YY > by - 12) & (YY <= by)
+    paint(s, cab, .55 + (XX - bx - 8) / 26 * .25, CONCR)
+    for wx in range(bx + 11, bx + 32, 6):
+        for dy in range(3): s.px(wx, by - 9 + dy, '#20282c'); s.px(wx + 1, by - 9 + dy, '#3a4a52')
+    silo = (XX > bx + 40) & (XX < bx + 56) & (YY > by - 20) & (YY <= by)
+    paint(s, silo, .3 + np.cos((XX - bx - 48) / 8 * 1.4) * .5, YELLOW)
+    for x in range(bx + 40, bx + 57): s.px(x, by - 21 + abs(x - bx - 48) // 4, YELLOW[5 if x > bx + 48 else 3])
+    # the pier: concrete slabs, bollards, a coil of rope, an oil drum
+    ground(s, 116, CONCR, base=.36, pool=.5, cy=160, tex=.18)
+    for y in range(116, H):   # slab joints in perspective
+        k = (y - 116)
+        if k % (6 + k // 6) == 0:
+            for x in range(W): s.px(x, y, CONCR[1])
+    for x0 in range(-40, W, 46):
+        for y in range(116, H):
+            x = int(200 + (x0 - 200) * (1 + (y - 116) / 40)); s.px(x, y, CONCR[1])
+    for y in range(114, 118):
+        for x in range(W): s.px(x, y, CONCR[5] if y == 114 else CONCR[2])   # the pier's edge
+    for bxx in (110, 300):   # bollards
+        for y in range(108, 118):
+            for x in range(bxx - 3, bxx + 4):
+                s.px(x, y, STEEL[min(7, 2 + (x - bxx + 3))])
+        for x in range(bxx - 4, bxx + 5): s.px(x, 108, STEEL[6])
+    for k in range(5):   # rope coil
+        for a in range(40):
+            t = a / 40 * math.tau; x = 316 + math.cos(t) * (10 - k * 2); y = 198 + math.sin(t) * (4 - k * .7)
+            s.px(x, y, '#d8c68a' if math.cos(t) > 0 else '#9a8a58')
+    drum = (abs(XX - 80) < 8) & (YY > 186) & (YY < 206)
+    paint(s, drum, .35 + np.cos((XX - 80) / 8 * 1.3) * .45, P('#3a1810', '#5a2418', '#7c3222', '#9c4430', '#b85a40'))
+    for y in (190, 200): [s.px(x, y, '#2a1008') for x in range(72, 89)]
+    darken(s, (((XX - 92) / 16) ** 2 + ((YY - 206) / 3) ** 2 <= 1), .55)
+    vignette(s, .35)
+    return s, {'hz': HZ, 'sea': [90, 114]}
+
+
+def yard():   # Nagche: the forestry camp: clear-cut hills, stacked logs, a corrugated shed, mud and tyre ruts
+    s = Pic(); HZ = 84
+    sky(s, HZ, SKY, sun=(310, 70, 44))
+    clouds(s, [(70, 24, 28, 6, 61), (210, 18, 24, 5, 62), (340, 32, 26, 6, 63)], CLOUD, HZ)
+    range_layer(s, 71, 74, 12, 102, MNT, ridge_w=4, lo=.28, gain=.85, fade=SKY[7])
+    xs = np.arange(W, dtype=float); top = 84 - 6 * np.sin(xs / 43 + 4) - 3 * np.sin(xs / 15); T = top[None, :]
+    m = (YY >= T) & (YY < 110); z = (110 - YY) * .4 + fbm(XX / 16, YY / 6, 64) * 6; L = shade(z, 1.0)
+    paint(s, m, .25 + L * .6 + (fbm(XX / 3, YY / 2, 65) - .5) * .5, CLEAR)
+    keep = m & (fbm(XX / 26, YY / 10, 67, 3) > .52)
+    stripes = ((XX + YY * 2.2) // 4) % 2 == 0
+    paint(s, keep & stripes, .15 + L * .55, PINE); paint(s, keep & ~stripes, .3 + L * .55, PINE)
+    r = np.random.RandomState(66)
+    for _ in range(140):
+        x = r.randint(0, W); y = r.randint(int(top[min(W - 1, x)]) + 2, 110)
+        if not keep[y, x]: s.px(x, y, CLEAR[0]); s.px(x + 1, y, CLEAR[4])   # stumps
+    for x in range(W): s.px(x, int(top[x]), CLEAR[5])
+    # mud yard with tyre ruts and sawdust
+    ground(s, 108, MUD, base=.36, pool=.55, cy=152)
+    # the shed: corrugated roof lit from the right, dark doorway, a yellow skidder parked
+    x0, x1, yb = 238, 340, 124
+    for y in range(yb - 30, yb):
+        for x in range(x0, x1):
+            if y < yb - 22:   # roof
+                ph = (x - x0) % 4; L = .7 - (y - yb + 30) / 8 * .25 + (ph == 0) * .2 - (ph == 3) * .2
+            else:
+                ph = (x - x0) % 5; L = .4 + (ph == 0) * .12 - (x - x0) / (x1 - x0) * .1
+            s.px(x, y, s.ramp_at(x, y, STEEL, L))
+    for y in range(yb - 18, yb):
+        for x in range(x0 + 34, x0 + 64): s.px(x, y, STEEL[0] if (y + x) % 7 else STEEL[1])
+    for x in range(x0, x1): s.px(x, yb - 30, STEEL[7]); s.px(x, yb - 22, STEEL[1])
+    darken(s, (YY >= yb) & (YY < yb + 5) & (XX > x0 - 4) & (XX < x1 + 12), .62)
+    sk = (XX > 196) & (XX < 228) & (YY > yb - 14) & (YY < yb - 2)
+    paint(s, sk, .4 + (XX - 196) / 32 * .4 - (YY - yb + 14) / 12 * .2, YELLOW)
+    for wx in (202, 222):
+        for y in range(yb - 6, yb + 1):
+            for x in range(wx - 4, wx + 5):
+                if math.hypot(x - wx, y - yb + 3) < 4.2: s.px(x, y, STEEL[1] if math.hypot(x - wx, y - yb + 3) > 2 else STEEL[3])
+    for off in (-22, -12, 12, 22):
+        for y in range(128, H):
+            x = int(200 + off * (1 + (y - 128) / 34) + math.sin(y / 9) * 2)
+            for d in range(1 + (y - 128) // 30): s.px(x + d, y, MUD[1])
+            if y % 3 == 0: s.px(x - 1, y, MUD[5])
+    for _ in range(220):
+        x, y = r.randint(0, W), r.randint(128, H)
+        if r.rand() < .4: s.px(x, y, LOGEND[5])
+    # log piles in the foreground corners, end-on
+    log_pile(s, 18, 212, 5, 3, 6, 71)
+    log_pile(s, 300, 216, 6, 3, 6, 72)
+    log_pile(s, 40, 132, 4, 2, 3, 73)
+    vignette(s, .35)
+    return s, {'hz': HZ}
+
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard)]
+
+if __name__ == '__main__':
+    here = os.path.dirname(os.path.abspath(__file__))
+    only = sys.argv[1:]
+    out = {}
+    for name, fn in ALL:
+        s, geo = fn(); out[name] = {'src': encode(s), 'geo': geo}
+        Image.fromarray(s.p).save('/home/claude/tests/bg_%s.png' % name)
+    open(os.path.join(here, '..', 'src', 'paintbg.js'), 'w').write('/* generated by tools/bg_pm.py: hand-built battle backdrops */\nconst PAINTBG=' + json.dumps(out) + ';\n')
+    print({k: len(v['src']) for k, v in out.items()})

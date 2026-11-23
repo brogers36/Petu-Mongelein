@@ -4,7 +4,7 @@
 function fit(){
   const pad=matchMedia('(hover:hover) and (pointer:fine)').matches?60:14;
   const s=Math.max(1,Math.min((innerWidth-12)/256,(innerHeight-pad)/224));
-  const si=s>=2?Math.floor(s*2)/2:s;$('screen').style.setProperty('--s',si);
+  const si=s>=2?Math.floor(s*2)/2:s;$('screen').style.setProperty('--s',si);setBacking(si);
 }
 addEventListener('resize',fit);fit();
 const sv=loadSave();if(sv)$('bCont').style.display='';

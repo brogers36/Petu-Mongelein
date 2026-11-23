@@ -12,6 +12,35 @@ const rnd=n=>Math.floor(Math.random()*n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* gloss: 'none' (Mapudungun only, the default) or 'es' (Spanish gloss under every line) */
 const glossOn=()=>(S?S.gloss:LANG)==='es';
+/* crisp scaling: the back buffer matches the real screen pixels; the low-res frame is blown up by a whole number
+   with no smoothing, then fitted once ("sharp bilinear"), so every game pixel comes out the same size */
+let UPK=2;const UP=document.createElement('canvas'),upx=UP.getContext('2d');
+function setBacking(si){const dpr=Math.min(3,window.devicePixelRatio||1),bw=Math.max(W,Math.round(LW*si*dpr)),bh=Math.max(H,Math.round(LH*si*dpr));
+  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
+  UPK=Math.max(1,Math.ceil(bw/LW-1e-6));if(UP.width!==LW*UPK||UP.height!==LH*UPK){UP.width=LW*UPK;UP.height=LH*UPK}upx.imageSmoothingEnabled=false}
+function present(){
+  if(cv.width===LW*UPK&&cv.height===LH*UPK){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(LO,0,0,cv.width,cv.height)}
+  else{upx.imageSmoothingEnabled=false;upx.drawImage(LO,0,0,UP.width,UP.height);ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';ctx.drawImage(UP,0,0,cv.width,cv.height)}
+  ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.imageSmoothingEnabled=false}
+/* dithered gradients: same API shape as canvas gradients, but painted as stepped bands with a 4x4 ordered
+   dither, so lighting reads as pixel art instead of a smooth digital blur. Cached by shape and stops. */
+const BAYER16=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16),DGC=new Map();
+function _rgba(s){const m=s.match(/[\d.]+/g).map(Number);if(s[0]==='#'){const h=s.slice(1);return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),1]}return[m[0],m[1],m[2],m[3]===undefined?1:m[3]]}
+function _dg(kind,geo){const st=[];return{addColorStop(p,col){st.push([p,_rgba(col)])},fill(c,x,y,w,h){
+  x=Math.round(x);y=Math.round(y);w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));
+  const key=kind+geo.map(v=>Math.round(v-(kind==='l'?0:0))).join(',')+'|'+x+','+y+','+w+','+h+'|'+st.map(s=>s[0].toFixed(2)+s[1].slice(0,3).join('.')+'.'+Math.round(s[1][3]*40)).join(';');
+  let cv=DGC.get(key);
+  if(!cv){if(DGC.size>260)DGC.clear();st.sort((a,b)=>a[0]-b[0]);cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d'),id=g.createImageData(w,h),d=id.data,L=10;
+    for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const X=x+xx,Y=y+yy;let t;
+      if(kind==='l'){const [x0,y0,x1,y1]=geo,dx=x1-x0,dy=y1-y0,l2=dx*dx+dy*dy||1;t=((X-x0)*dx+(Y-y0)*dy)/l2}
+      else{const [cx,cy,r0,,,r1]=geo;t=(Math.hypot(X-cx,Y-cy)-r0)/((r1-r0)||1)}
+      t=Math.max(0,Math.min(1,t));let i=0;while(i<st.length-1&&st[i+1][0]<t)i++;
+      const A=st[i],Bs=st[Math.min(st.length-1,i+1)],f=Bs[0]>A[0]?Math.max(0,Math.min(1,(t-A[0])/(Bs[0]-A[0]))):0,ca=A[1],cb=Bs[1];
+      const a=ca[3]+(cb[3]-ca[3])*f,th=BAYER16[(Y&3)*4+(X&3)],aq=Math.min(1,Math.floor(a*L+th)/L),o=(yy*w+xx)*4;
+      d[o]=ca[0]+(cb[0]-ca[0])*f;d[o+1]=ca[1]+(cb[1]-ca[1])*f;d[o+2]=ca[2]+(cb[2]-ca[2])*f;d[o+3]=aq*255}
+    g.putImageData(id,0,0);DGC.set(key,cv)}
+  c.drawImage(cv,x,y)}}}
+const dLin=(x0,y0,x1,y1)=>_dg('l',[x0,y0,x1,y1]),dRad=(cx,cy,r0,cx1,cy1,r1)=>_dg('r',[cx,cy,r0,cx1,cy1,r1]);
 const OUTBG={coast:1,field:1,forest:1};
 /* day and night: a 12-minute cycle of play time (S.wtime counts map frames) */
 function dayPhase(){
