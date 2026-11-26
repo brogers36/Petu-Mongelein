@@ -1,5 +1,6 @@
-"""Human foes repainted in the style of the hand-made sprite sheets: the two guards, the forestry worker,
-Don Ruperto Lodo and Doña Taladra Serrucho.  Each one starts from a side-view walking figure in art/sheets/
+"""Human foes in the style of the hand-made sprite sheets: the two guards and the forestry worker are repainted
+from the cast's sheets; Don Ruperto Lodo and Doña Taladra Serrucho come from their own sheets (art/sheets/ruperto.png,
+taladra.png) when present, else from the same repaint.  Each one starts from a side-view walking figure in art/sheets/
 (so the drawing, proportions and shading match the new cast), gets new clothes by recolouring, and new
 headgear and props painted at game resolution.  Appends to src/sheets.js.  Run after tools/sheets_pm.py."""
 import os,sys,json,colorsys
@@ -219,6 +220,22 @@ def make_taladra(H):
             P(a,x-L-1,y-1,hx('#9aa0a8'));P(a,x-L-1,y,hx('#6a7078'))
     return fr
 
+
+def boss_sheet(name,H):
+    """a boss from its own 4x4 sheet: the battle row's ready stance, facing the party, plus a breathing frame
+    (upper body one pixel lower), H px tall standing"""
+    rows=cut(os.path.join(SH,name+'.png'),4,4)
+    front=rows[0][0]
+    if front.info.get('y0',9)<=1:front=uncrop(front,rows[1][0])
+    _,y0,_,y1=bbox(front);h=y1-y0
+    f0=outline(shrink(rows[3][0],H/h));x0,y0,x1,y1=bbox(f0);f0=f0.crop((x0,y0,x1,y1)).transpose(Image.FLIP_LEFT_RIGHT)
+    a=np.asarray(f0).copy();b=a.copy();split=int(a.shape[0]*.62)
+    b[1:split+1]=a[0:split];b[0]=0
+    W,Hh=f0.size;out=[]
+    for arr in (a,b):
+        c=Image.new('RGBA',(W,Hh),(0,0,0,0));c.alpha_composite(Image.fromarray(arr,'RGBA'));out.append(c)
+    return out
+
 def finish(fr,mirror=False):
     out=[]
     for a in fr:
@@ -236,8 +253,10 @@ def main():
     G={'foe_guardia':{'bat':finish(make_guard('guardia','fisher',46,False))},
        'foe_guardia2':{'bat':finish(make_guard('guardia2','fisher',52,True))},
        'foe_operario':{'bat':finish(make_worker('fisher',46))},
-       'foe_ruperto':{'big':finish(make_ruperto(100),True),'small':finish(make_ruperto(52),True)},
-       'foe_taladra':{'big':finish(make_taladra(100),True),'small':finish(make_taladra(52),True)}}
+       }
+    for t in ('ruperto','taladra'):        # their own sheets when there are any, otherwise the repaint
+        if os.path.exists(os.path.join(SH,t+'.png')):G['foe_'+t]={'big':boss_sheet(t,100),'small':boss_sheet(t,52)}
+        else:mk=make_ruperto if t=='ruperto' else make_taladra;G['foe_'+t]={'big':finish(mk(100),True),'small':finish(mk(52),True)}
     for k,g in G.items():
         if 'bat' in g:g['bat']=g['bat']+g['bat']          # idle, step, idle, step (the foes only use the first two)
         pal,fr=encode(g);D[k]={'pal':pal,**fr}
