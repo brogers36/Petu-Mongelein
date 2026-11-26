@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='6f0ef8a-202611252121';
+window.KEWUN_BUILD='9de6a19-202611252324';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -1556,7 +1556,10 @@ for(const lk of ['guardia','guardia2','operario']){const d=SHEETS['foe_'+lk];if(
 for(const t of ['ruperto','taladra']){const d=SHEETS['foe_'+t];if(!d)continue;const aura=(SPR2[t]&&SPR2[t].aura)||0;
   SPR2[t]={pal:d.pal,f:d.small,big:2,aura,hand:1};SPR2[t+'@b']={pal:d.pal,f:d.big,big:1,aura,hand:1}}
 
-const MAPROWS={"ruka": ["%%%%%%%%%%%%%%", "%____________%", "%__Z_______C_%", "%______F_____%", "%____________%", "%___U________%", "%____________%", "%____________%", "%%%%%%__%%%%%%"], "lof": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###T", "T................................T", "T,,,,,,,,,,,,,,,=,,,,,,,,,,,,,,,,T", "T,RRR,,,RRR,,,,,=,,,,U,,RRR,,,,,,T", "T,RRR,,,RRR,,,V,=,F,,,,,RRR,,,,T,T", "T,,,,,,,,,,,,,,,=,,,,,,,,,,,,,,,,T", "T=================================", "T,,,,,I,,,,,,,,,,,,,,,,,,,,,,,,,,T", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR,,T", "T,,RRR,,,,,,YYYYYYYYYY,,,,,,RRR,,T", "T,,RRR,,,,,,YYYYYYYYYY,,,,,,,,,,,T", "TT,,,,,,,T,,YYYYYYYYYY,,,T,,,,,,,T", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "rupu": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~#~~~#~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T........................#...#...T", "T,,99999999,99999999999,9999999,,T", "T,,,,,,,,,,,,,,,,,,,77,,,,,,,,,,,T", "T,,,,,,,,I,,,,,,,,,,77,,,,,,,,,,,T", "==================================", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T", "TT,,,,,,,,,,,,,,,,,,,,,,,,##,,,,,T", "T,,,\"\"\",,,,,,,,,,,\"\"\"\",,,,##,C,,,T", "T,F,\"\"\",,,,,,C,,,,\"\"\"\",,,,##,,,T,T", "T,,,,,,,T,,,,,,T,,,,,,,,T,,,,,,,,T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "lafken": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~66~~~~~~~66~~~~~~~~66~~~~~~~T", "T~~~~66~~~~~~~66~~~~~~~~66~~~~~~~T", "T~~~~~~~~66~~~~~~~~66~~~~~~~66~~~T", "T~~~~~~~~66~~~~~~~~66~~~~~~~66~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T...........fffff................T", "T.......I...f....................T", "==================================", "T..................O.O.###G#####.T", "T.###...........F.B...\"#......C#.T", "T...................B..#########.T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "salmonera": ["999999999999999999999999999999", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,77777,,7777,,__________7779", "9,,77777,,7777,,__________7779", "9,,77777,,7777,,__________7779", "9,,,,,,,,,,,,,,,,,,,,,,,,,7779", "=============================9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,,77777,,,,,,,,,,,777777,,,9", "9,,,77777,,,,,C,,,,,777777,,,9", "9,F,77777,,,,,,,,,,,777777,,,9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "999999999999999999999999999999"], "nlof": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T,,,,,,,,,,,,,RRRRR,,,,,,,,,,,,,,T", "T,,RRR,,,RRR,,RRRRR,,,,,,,RRR,,T,T", "T,,RRR,,,RRR,,RRRRR,F,,V,,RRR,,,,T", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T", "==================================", "T,,,,,,I,,,,,,,,,,,,,,,,,,,,,,,,,T", "T,,,,,,,,,,,,,,,,,,,,w,,,,,,,,,,,T", "T,,,RRR,,,,,U,,,wwwwww,,,,,,RRR,,T", "T,,,RRR,,,,,,,,,w,,,,,,,,,,,RRR,,T", "TT,,,,,,,\"\"\",,,,w,,,,,,,\"\",,,,,,TT", "T,,,,,,,,,,,,T,,,,,,,,T,,,,,,,,,,T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "pinal": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "T,,,,I,,,,,,,,,,,,,,,,,,,,,,,,,C,,,T", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "T,,,,,,,,,,,,,,,,,,,,88,,,,,,,,,,,,T", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "=========,========,========,========", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "T,,,,,,,,,,,jjj,,,,,,,,,,,,,,,jjj,,T", "TTTTTTTTT,TTTTTTTT,TTTCTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTGTTTT,TTTTTTTT", "T,,,C,,,,,,,,,,,,,,,,B,,,,,,,,,,,,,T", "TTTTTTTTT,TTTTTTTT,,,,,,B,,,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,,O,,,,O,,TTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "mawida": ["hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh", "haaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaah", "haaaaahaaaaaaaaa88aaaaaaaaahaaaaah", "haahaaaaaaaaaaaaaaaahhaaahaaaaaaah", "haaaaaaaaaaahaaaaaaaaaaaaaaaaaaaah", "haaaCaaaaaaaaaaaaaaaahaaahaaaahaah", "haaaaaaaahaaaaaaaaaaaaaaaajaaaaaah", "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", "haaaaaaaaaaaaaaaahaaaaaaaaaaaaaaTh", "haaaahaaaaaIaaaaaaaaaaaaaaaaaaaaah", "haaaaaaajaaaaaaaaaaaaaaahaaaaCaaah", "haaaaaaaaaaaaaaaaaajaaaaaaaaaaaaah", "haTaaaaaaaaaaahaaaaaaaaaaaaaaaahah", "haaaaaaaaaTaaaaaFaaaaahaaaaaTaaaah", "haaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaah", "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"], "forestal": ["99999999999999999999999999999999", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,888888,,88888,,,________77779", "9,,888888,,88888,,,________77779", "9,,,,,,,,,,,,,,,,,,________77779", "9,F,,,,,,,,,,,,,,,,,,,,,,,,77779", "===============================9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,8888888,,,8888,,,,,77777,,,,9", "9,,8888888,,,8888,C,,,77777,,,,9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "99999999999999999999999999999999"]};
+const MAPROWS={"ruka": ["%%%%%%%%%%%%%%", "%____________%", "%__Z_______C_%", "%______F_____%", "%____________%", "%___U________%", "%____________%", "%____________%", "%%%%%%__%%%%%%"], "lof": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###T", "T................................T", "T,,,,,,,,,,,,,,,=,,,,,,,,,,,,,,,,T", "T,RRR,,,RRR,,,,,=,,,,U,,RRR,,,,,,T", "T,RRR,,,RRR,,,V,=,F,,,,,RRR,,,,T,T", "T,,,,,,,,,,,,,,,=,,,,,,,,,,,,,,,,T", "==================================", "T,,,,,I,,,,,,,,,,,,,,,,,,,,,,,,,,T", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR,,T", "T,,RRR,,,,,,YYYYYYYYYY,,,,,,RRR,,T", "T,,RRR,,,,,,YYYYYYYYYY,,,,,,,,,,,T", "TT,,,,,,,T,,YYYYYYYYYY,,,T,,,,,,,T", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "rupu": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~#~~~#~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T........................#...#...T", "T,,99999999,99999999999,9999999,,T", "T,,,,,,,,,,,,,,,,,,,77,,,,,,,,,,,T", "T,,,,,,,,I,,,,,,,,,,77,,,,,,,,,,,T", "==================================", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T", "TT,,,,,,,,,,,,,,,,,,,,,,,,##,,,,,T", "T,,,\"\"\",,,,,,,,,,,\"\"\"\",,,,##,C,,,T", "T,F,\"\"\",,,,,,C,,,,\"\"\"\",,,,##,,,T,T", "T,,,,,,,T,,,,,,T,,,,,,,,T,,,,,,,,T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "lafken": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~66~~~~~~~66~~~~~~~~66~~~~~~~T", "T~~~~66~~~~~~~66~~~~~~~~66~~~~~~~T", "T~~~~~~~~66~~~~~~~~66~~~~~~~66~~~T", "T~~~~~~~~66~~~~~~~~66~~~~~~~66~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T...........fffff................T", "T.......I...f....................T", "==================================", "T..................O.O.###G#####.T", "T.###...........F.B...\"#......C#.T", "T...................B..#########.T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "salmonera": ["999999999999999999999999999999", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,77777,,7777,,__________7779", "9,,77777,,7777,,__________7779", "9,,77777,,7777,,__________7779", "9,,,,,,,,,,,,,,,,,,,,,,,,,7779", "=============================9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,,77777,,,,,,,,,,,777777,,,9", "9,,,77777,,,,,C,,,,,777777,,,9", "9,F,77777,,,,,,,,,,,777777,,,9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "999999999999999999999999999999"], "nlof": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T,,,,,,,,,,,,,RRRRR,,,,,,,,,,,,,,T", "T,,RRR,,,RRR,,RRRRR,,,,,,,RRR,,T,T", "T,,RRR,,,RRR,,RRRRR,F,,V,,RRR,,,,T", "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T", "==================================", "T,,,,,,I,,,,,,,,,,,,,,,,,,,,,,,,,T", "T,,,,,,,,,,,,,,,,,,,,w,,,,,,,,,,,T", "T,,,RRR,,,,,U,,,wwwwww,,,,,,RRR,,T", "T,,,RRR,,,,,,,,,w,,,,,,,,,,,RRR,,T", "TT,,,,,,,\"\"\",,,,w,,,,,,,\"\",,,,,,TT", "T,,,,,,,,,,,,T,,,,,,,,T,,,,,,,,,,T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "pinal": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "T,,,,I,,,,,,,,,,,,,,,,,,,,,,,,,C,,,T", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "T,,,,,,,,,,,,,,,,,,,,88,,,,,,,,,,,,T", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "=========,========,========,========", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTTTTTT,TTTTTTTT", "T,,,,,,,,,,,jjj,,,,,,,,,,,,,,,jjj,,T", "TTTTTTTTT,TTTTTTTT,TTTCTTTT,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,TTTGTTTT,TTTTTTTT", "T,,,C,,,,,,,,,,,,,,,,B,,,,,,,,,,,,,T", "TTTTTTTTT,TTTTTTTT,,,,,,B,,,TTTTTTTT", "TTTTTTTTT,TTTTTTTT,,O,,,,O,,TTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "mawida": ["hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh", "haaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaah", "haaaaahaaaaaaaaa88aaaaaaaaahaaaaah", "haahaaaaaaaaaaaaaaaahhaaahaaaaaaah", "haaaaaaaaaaahaaaaaaaaaaaaaaaaaaaah", "haaaCaaaaaaaaaaaaaaaahaaahaaaahaah", "haaaaaaaahaaaaaaaaaaaaaaaajaaaaaah", "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", "haaaaaaaaaaaaaaaahaaaaaaaaaaaaaaTh", "haaaahaaaaaIaaaaaaaaaaaaaaaaaaaaah", "haaaaaaajaaaaaaaaaaaaaaahaaaaCaaah", "haaaaaaaaaaaaaaaaaajaaaaaaaaaaaaah", "haTaaaaaaaaaaahaaaaaaaaaaaaaaaahah", "haaaaaaaaaTaaaaaFaaaaahaaaaaTaaaah", "haaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaah", "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"], "forestal": ["99999999999999999999999999999999", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,888888,,88888,,,________77779", "9,,888888,,88888,,,________77779", "9,,,,,,,,,,,,,,,,,,________77779", "9,F,,,,,,,,,,,,,,,,,,,,,,,,77779", "===============================9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "9,,8888888,,,8888,,,,,77777,,,,9", "9,,8888888,,,8888,C,,,77777,,,,9", "9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9", "99999999999999999999999999999999"]};
+
+/* Wallmapu, the world map: tools/wallmapu.py */
+MAPROWS.wallmapu=["~~~~~~~iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuu########", "~~~~~~~~iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuu########", "~~~~~~~~..,,,,,iiiiiiiiii9999999999,=i,,,i,,,,,,,uuuuuuu.....\"..", "~~~~~~~~~..,,,,iiiiiiiiii9777788809i=i,,,iy,,yy,yuuuuuuu.#......", "~~~~~~~~~..,,,,iiiiiiiiii9777,,,C,9i=i,,,iyyyyyyyuuuuuuu.\"\".....", "~~~~~~~~~..,,,,iiiiiiiiii9,,,,,,,,9i=ii,,iy~~~yyyuuuuuuu........", "~~~~~~~~~..,,,iiiiiiiiiii9999d99999i=ii,,i~~~~~,,uuuuuuu...#....", "~~~~~~~~~..,,,i,,,,,,,,,,,,,,=,,I,,i=ii,,iy~~~,,yuuuuuuu\".......", "~~~~~~~~..,,,,i,RRR,,RRR,i,,i========ii,,i,,,,,yyuuzuuuu......\".", "~~~~~~~~..,,,,i,RRR,,RRR,i,,iiaaaaaa=ii,,iy,,,y,,uuuuuuu......\".", "~~~~~~~~dddTT,i,,,,RRR,,,i,,iiaahaaa=ii,,i,yyyyy,uuuuuuu.#\".#...", "~~~~~~~..,TT,,i,,,,RRR,,,i,,iiahhhha=i,,,iy,,iyy,uuuuuuu\".......", "~~~~~~~..,TT,,iiiiiieiiiii,,iihhhaaa=i,,,i,yyiy,uuuuuuuu........", "~~~~~~~..,TT,iiiii===iiiii,,iihhhaha=,,,,iyyyiy,uuuuuuuu..\".....", "~~~~~~~..CTTiii,,,=,,,,,,,,,iiiiiii,=,,,,iyyyyy,uuuuuuuu...\"....", "~~~~~~~..,TTiii,,,=,,,,,,,,,iiiiii,,=,,,,iy,C,yuuuuuuuuu..#.\"\"..", "~~~~~~~..,TTT,,,,~=~~~~~~~~,,,,,,,,,=,,,,iy,,,yuuuuuuuuu.\"\".#.\".", "~~~~~~~..,TT~~~~~~=~~~~~~~~~~~~~~,,,=,,,,iyy,yyuuuuuuuuu.....#..", "~~~~~~~..,~~~~~~~,=TTTTT,,,~~~~~~~~~=~~~~~yydyyuuuuuuuuu..\"#....", "~~~~~~~..,~TTTTTTT=TTTTT,,,,,,,,,~~~=~~~~~~,=yyuuuuuuuuu\"....\"..", "~~~~~~..,TTT,,,,,T=TTTTT,,,,,,,,,,,,=,,,,9,,=yyuuuuuuuuu........", "~~~~~~dddTTT,C,,,d=TTTT,WWW,,,,,TTT,=====d==============........", "~~~~~..,,,,T,,,,,T=TTTT,WWW,,,,TTTT,=,77,97=,y,uuuuuuuuu...\"\"...", "~~~~~..,,,,TTTTTTT=TT,,,,,,,,,TTTTT,=,77,97=,yyuuuuuuuuu........", "~~~~~..,,,,RRR,RRR=,,,,,,,,,,,TTTTT,==,,,T,=yyyyuuuuuuuu........", "~~~~~..,,,,,,,,,,,=,,,,,,,,,,,TTTTT,=I,77T,=dT,yuuuuuuuu\".......", "~~~~~..,,,,,Ie,,,,=,,,,,,,,d,,TTTT,,=,,77T,,Tyyyuuuuuuuu........", "~~~~~..,,,,,,========================,,,,TTyyyyyyuuuuuuu#.......", "~~~~~~..,,,,,,,,,,,,,,,TTTdTTT,,,,,,=,,,,TTyTyyyyuuuuuuu...\"....", "~~~66~..,999999999,,,,,T,,,,,TWWW,,,=,,,,TyTTT,,,uuuuuuu........", "~~~66~~..9,,,,,,,9,,,,TT,~~,,TWWW,,,=,,,WTWTy,y,,uuuzuuu........", "~~~~~~~..9,7777,,9,I,,TT,~~,,T,,,,,,=,,,WTWy,yyyyuuuuuuu.....\"..", "~~~66~~~.9,7777,,9,,,TTT,C,,,TT,,,,,=,,,,T,,y,yyyuuuuuuu\".......", "~~~66~~~.9,,,,,,,9,,,,TTTTTTTTT,,,,,=,,,,Tyyy,yy,uuuuuuu..#.....", "~~~~~~~~.999999999,,,,oo,ooo,,,,,,,,=,,,,T,yyyyyyuuuuuuu........", "~~~~66~~..~~~~~~~~~~~,oo,oTTo,oo,,,,=,,,,T~~~~~~yuuuuuuu........", "~~~~66~~~~~~~~~~~~~~~~~~~~TTT,,,,,,,=~~~~~~~~~~~yuuuuuuu....#.\".", "~~~~~~~~~TTTTTTT,,,,,~~~~~~~~~~~~~~~=~~~~~y,,yyyuuuuuuuu\".......", "~~~~~~~~.T,,,,,T,o,,,,,oTT~~~~~~~~~~=,oo,Tyy,,,yuuuuuuuu........", "~~~~~~~~.TC,,,,d,o,,,,,oTTTTT,=======TTToTy,,yyyuuuuuuuu.......\"", "~~~~~~~~.T,,,,,T,,,,,,,oTTTTo,=TTdTT=TTToTy,,,,uuuuuuuuu..\"...\".", "~~~~~~~~.TTTTTTT,o,,,,,oTTTo,,=T,,,T=T~~~~~yyy,uuuzuuuuu..#.\"..#", "~~~~~~~~..ooo,o,,,,,,,~~~~~,,,=T,C,T=~~~~~~~~,,uuuuuuuuu........", "~~~~~~~~..o,o,oo,o,,,~~~~~~~,,,TTTTT=~~~~~~~~~,uuuuuuuuu\"\"..\"...", "~~~~~~~~..,,,,,,,,,,,,~~~~~,,,ooo,,T=~~~~~~~~,,uuuuuuuuu\".\".....", "~~~~~~~~..o,,,,,,,,,,,,,,,,,,ooo,ooo=T~~~~~,,,ouuuuuuuuu.#..#.\".", "~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTuuuuuuuuuTTTTTTTT", "~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTuuuuuuuuuTTTTTTTT"];
 
 /* ============================================================
    MAPS · Chapter 1: Lafkenche (the salmonera)
@@ -1567,7 +1570,8 @@ ruka:{name:'Kallfüray ñi ruka',g:{es:'La ruka de Kallfüray'},floor:'_',bg:'co
  ents:[{id:'chuchu',kind:'npc',look:'kuku',fem:1,x:4,y:3,dir:'up',act:'weave',fixed:1,talk:()=>chuchuTalk(),bub:['Ngürekan...']}]},
 lof:{name:'Lof Kallfülafken',g:{es:'La comunidad Kallfülafken, junto al mar'},floor:',',bg:'coast',song:'lof',pave:1,
  doors:{'3,6':{to:'ruka',x:6,y:7}},
- edges:{right:{to:'rupu',x:1,y:7,req:'trawun',reqMsg:[L('','Petu tami tripanoael, lonko mew dungunge. Müley trawün.','Antes de salir, habla con el lonko: hay un trawün.')]}},
+ edges:{right:{to:'rupu',x:1,y:7,req:'trawun',reqMsg:[L('','Petu tami tripanoael, lonko mew dungunge. Müley trawün.','Antes de salir, habla con el lonko: hay un trawün.')]},
+   left:{to:'wallmapu',x:13,y:27,req:'trawun',reqMsg:[L('','Petu tami tripanoael, lonko mew dungunge. Müley trawün.','Antes de salir, habla con el lonko: hay un trawün.')]}},
  signs:{'6,9':[L('','Lof Kallfülafken · Petu mongeleiñ','Comunidad Kallfülafken · Todavía estamos vivos')]},
  scenes:[{type:'palin',x:12,y:11,w:10,h:3}],
  ents:[{id:'lonko',kind:'npc',look:'lonko',x:18,y:7,talk:()=>lonkoTalk(),bub:['Mari mari!']},
@@ -1581,7 +1585,7 @@ lof:{name:'Lof Kallfülafken',g:{es:'La comunidad Kallfülafken, junto al mar'},
    {id:'konewkid',kind:'npc',look:'child',x:26,y:12,dir:'up',talk:()=>konew('lof1'),bub:['Konew!']},
    {id:'chofer',kind:'npc',look:'vecino',x:31,y:9,dir:'up',fixed:1,talk:()=>choferTalk('nlof',1,8),bub:['Mikro!']},
    {id:'dog',kind:'npc',look:'dog',x:5,y:13,path:[[5,13],[8,13]],pause:40,talk:()=>say([L('','Wau! Wau!','El trewa mueve la cola.')])}]},
-rupu:{name:'Lafken rüpü',g:{es:'El camino de la costa'},floor:',',bg:'coast',song:'coast',
+rupu:{lv:[2,2],name:'Lafken rüpü',g:{es:'El camino de la costa'},floor:',',bg:'coast',song:'coast',
  edges:{left:{to:'lof',x:32,y:8},right:{to:'lafken',x:1,y:9,req:'kamion1',reqMsg:[L('','Kamion rüpü mew müley.','Un camión de la salmonera bloquea el camino.')]}},
  signs:{'9,6':[L('','SALMONERA LODOMAR · PROPIEDAD PRIVADA · PROHIBIDO EL PASO','(El cartel está en castellano.)'),L('Kallfüray','Propiedad privada? Tüfa taiñ mapu.','¿Propiedad privada? Esta es nuestra tierra.')]},
  chests:{'29,10':'rupugift','13,11':'chine'},
@@ -1592,10 +1596,10 @@ rupu:{name:'Lafken rüpü',g:{es:'El camino de la costa'},floor:',',bg:'coast',s
    {kind:'enemy',x:22,y:11,party:['guardia','dron']},
    {id:'konewkid2',kind:'npc',look:'childf',fem:1,x:5,y:11,dir:'right',fixed:1,talk:()=>konew('rupu1'),bub:['Konew!']},
    {id:'rayen0',kind:'npc',look:'rayen',fem:1,x:27,y:5,dir:'down',fixed:1,flag:'rayen',talk:()=>say([L('Rayen','Kelluechi, lamngen!','¡Ayúdame, hermana!')])},
-   {kind:'enemy',x:26,y:6,fixed:1,party:['guardia','guardia2'],mini:1,flag:'rayen',
+   {kind:'enemy',x:26,y:6,fixed:1,party:['guardia','guardia2'],mini:1,flag:'rayen',lv:[3,2],
      pre:[L('Guardia','Ey! Tüfa propiedad privada!','¡Oye! ¡Esto es propiedad privada!'),L('Rayen','Lawen müten kintun!','¡Solo busqué lawen!'),L('Fütra guardia','Kom eymün amutumün!','¡Váyanse todos!')],after:()=>rayenJoins()},
-   {kind:'enemy',x:31,y:7,fixed:1,party:['kamion','guardia'],mini:1,flag:'kamion1',pre:[L('Guardia','Kamion küpaley!','¡Viene el camión!')]}]},
-lafken:{name:'Inaltu lafken',g:{es:'La orilla del mar y las jaulas de salmón'},floor:'.',bg:'coast',song:'coast',
+   {kind:'enemy',x:31,y:7,fixed:1,party:['kamion','guardia'],mini:1,flag:'kamion1',lv:[3,3],pre:[L('Guardia','Kamion küpaley!','¡Viene el camión!')]}]},
+lafken:{lv:[4,3],name:'Inaltu lafken',g:{es:'La orilla del mar y las jaulas de salmón'},floor:'.',bg:'coast',song:'coast',
  edges:{left:{to:'rupu',x:32,y:7},right:{to:'salmonera',x:1,y:6}},
  signs:{'8,8':[L('','SALMONERA LODOMAR · CENTRO DE CULTIVO','(Otro cartel en castellano.)'),L('Kallfüray','Salmon tüfa lafken mew ngelafuy kuyfi.','Antes no había salmón en este mar.')]},
  chests:{'30,11':'wada'},
@@ -1603,7 +1607,7 @@ lafken:{name:'Inaltu lafken',g:{es:'La orilla del mar y las jaulas de salmón'},
    {kind:'enemy',x:10,y:10,party:['fotra','fotra']},
    {kind:'enemy',x:20,y:8,party:['pichifotra','pichifotra','fotra']},
    {kind:'enemy',x:26,y:10,party:['guardia','fotra']}]},
-salmonera:{name:'Salmonera Lodomar',g:{es:'El recinto de la salmonera'},floor:',',bg:'field',song:'ngoy',pal:'stgo',pave:1,
+salmonera:{lv:[5,3],name:'Salmonera Lodomar',g:{es:'El recinto de la salmonera'},floor:',',bg:'field',song:'ngoy',pal:'stgo',pave:1,
  edges:{left:{to:'lafken',x:32,y:9}},
  chests:{'14,9':'salgift'},
  ents:[{kind:'enemy',x:9,y:6,party:['guardia2','dron']},
@@ -1617,8 +1621,8 @@ salmonera:{name:'Salmonera Lodomar',g:{es:'El recinto de la salmonera'},floor:',
        L('Nawel','Papel mew ellkawküley! Weupin mew nentuafiyiñ ñi papel.','¡Se esconde detrás de sus papeles! Con weupin (un discurso) le vamos a quitar los papeles; mientras los tenga, los golpes casi no le entran.')]}]}};
 /* ---------- Chapter 2: Nagche (Forestal Pinorama) ---------- */
 Object.assign(MAPS,{
-nlof:{name:'Lof Kurümawida',g:{es:'La comunidad Kurümawida, entre los pinos'},floor:',',bg:'field',song:'nagLof',pal:'nagche',trees:'pino',region:'nagche',pave:1,
- edges:{right:{to:'pinal',x:1,y:8,req:'llanka',reqMsg:[L('','Chillkatuwe mew dungunge.','Antes de entrar al pinar, habla con el profesor en la escuela.')]}},
+nlof:{name:'Lof Kurümawida',g:{es:'La comunidad Kurümawida, entre los pinos'},floor:',',bg:'field',song:'nagLof',pal:'nagche',trees:'pino',region:'nagche',pave:1,lv:[6,3],
+ edges:{left:{to:'wallmapu',x:20,y:13},right:{to:'pinal',x:1,y:8,req:'llanka',reqMsg:[L('','Chillkatuwe mew dungunge.','Antes de entrar al pinar, habla con el profesor en la escuela.')]}},
  signs:{'7,9':[L('','Lof Kurümawida · Petu mongeleiñ','Comunidad Kurümawida · Todavía estamos vivos')]},
  ents:[{id:'chofer2',kind:'npc',look:'vecino',x:2,y:9,dir:'up',fixed:1,talk:()=>choferTalk('lof',30,9),bub:['Mikro!']},
    {id:'nlonko',kind:'npc',look:'nanaN',fem:1,x:21,y:7,talk:()=>nlonkoTalk(),bub:['Ko ngewelay...']},
@@ -1630,7 +1634,7 @@ nlof:{name:'Lof Kurümawida',g:{es:'La comunidad Kurümawida, entre los pinos'},
    {id:'nkonew',kind:'npc',look:'teacher',fem:1,x:10,y:12,dir:'down',talk:()=>konew('nlof1'),bub:['Konew!']},
    {id:'nwords',kind:'npc',look:'childf',fem:1,x:24,y:9,dir:'down',fixed:1,talk:()=>wordOrder(),bub:['Dungu...']},
    {id:'nwoman',kind:'npc',look:'fisherw',fem:1,x:29,y:13,path:[[29,13],[25,13]],pause:80,talk:()=>nwomanTalk()}]},
-pinal:{name:'Pinal',g:{es:'El pinar de la forestal'},floor:',',bg:'forest',song:'nag',pal:'nagforest',trees:'pino',region:'nagche',
+pinal:{lv:[7,4],name:'Pinal',g:{es:'El pinar de la forestal'},floor:',',bg:'forest',song:'nag',pal:'nagforest',trees:'pino',region:'nagche',
  edges:{left:{to:'nlof',x:32,y:8},right:{to:'mawida',x:1,y:7,req:'kosech',reqMsg:[L('','Kosechadora rüpü mew müley.','Una cosechadora de la forestal bloquea el camino.')]}},
  signs:{'5,2':[L('','FORESTAL PINORAMA · PROPIEDAD PRIVADA · PROHIBIDO EL INGRESO','(El cartel está en castellano.)'),L('Llankapan','Tüfa mawida ngefuy. Fewla pino müten.','Esto era bosque nativo. Ahora, solo pino.')]},
  chests:{'31,2':'pinalgift','4,14':'pinalgift2','22,12':'pinalsecret'},
@@ -1641,7 +1645,7 @@ pinal:{name:'Pinal',g:{es:'El pinar de la forestal'},floor:',',bg:'forest',song:
    {kind:'enemy',x:30,y:5,party:['dron','trufken']},
    {kind:'enemy',x:33,y:8,fixed:1,party:['kosechadora','operario'],mini:1,flag:'kosech',
      pre:[L('Operario','Kosechadora! Kom pino katrüafiyiñ!','¡La cosechadora! ¡Vamos a cortar todos los pinos!'),L('Nawel','Makina: Ñüküfkülenge!','Una máquina: ¡Ñüküfkülenge!')]}]},
-mawida:{name:'Kurümawida',g:{es:'Lo que queda del bosque nativo, quemado'},floor:'a',bg:'forest',song:'nagG',pal:'ash',trees:'koyam',region:'nagche',
+mawida:{lv:[8,4],name:'Kurümawida',g:{es:'Lo que queda del bosque nativo, quemado'},floor:'a',bg:'forest',song:'nagG',pal:'ash',trees:'koyam',region:'nagche',
  edges:{left:{to:'pinal',x:34,y:8},right:{to:'forestal',x:1,y:6}},
  signs:{'11,9':[L('','Tüfa mew müley foye, lawen, kom pu lawen... kuyfi.','Aquí había foye, remedios, toda clase de plantas... antes.')]},
  chests:{'4,5':'mawidagift'},
@@ -1652,7 +1656,7 @@ mawida:{name:'Kurümawida',g:{es:'Lo que queda del bosque nativo, quemado'},floo
    {kind:'enemy',x:30,y:3,party:['dron','trufken','pichitrufken']},
    {id:'pangi0',kind:'npc',look:'pet:pangi',x:28,y:11,dir:'down',fixed:1,flag:'pangi',talk:()=>pangiTalk()},
    {id:'lawentuchefe2',kind:'npc',look:'kuku',fem:1,x:16,y:12,dir:'up',fixed:1,talk:()=>mawidaKukuTalk(),bub:['Lawen...']}]},
-forestal:{name:'Forestal Pinorama',g:{es:'El campamento de la forestal'},floor:',',bg:'field',song:'ngoy',pal:'stgo',pave:1,region:'nagche',
+forestal:{lv:[9,4],name:'Forestal Pinorama',g:{es:'El campamento de la forestal'},floor:',',bg:'field',song:'ngoy',pal:'stgo',pave:1,region:'nagche',
  edges:{left:{to:'mawida',x:32,y:7}},
  chests:{'18,10':'forgift'},
  ents:[{kind:'enemy',x:9,y:5,party:['operario','dron']},
@@ -1672,7 +1676,7 @@ for(const k in MAPS){const m=MAPS[k];if(!m.region)m.region='lafkenche';m.rows=MA
 const PENSPOT=[[10,2],[12,3],[14,2],[11,3],[15,3]];
 let CUR='rupu',M=null,grid=null,ents=[],LAYERS=[],GT=null,PROPS=[],RUKAS=[],SCN=[];
 const P={x:1,y:6,fx:1,fy:6,ox:1,oy:6,t:0,moving:false,dir:'down',spd:.125};
-const WALK=new Set(['.',',','"','=','_','P','m','g','p','S','q','k','A','b','@','a','w']);
+const WALK=new Set(['.',',','"','=','_','P','m','g','p','S','q','k','A','b','@','a','w','e']);
 function inB(x,y){return x>=0&&y>=0&&x<M.w&&y<M.h}
 function walk(x,y){return inB(x,y)&&WALK.has(grid[y][x])}
 function entAt(x,y,skip){return ents.find(e=>e!==skip&&e.x===x&&e.y===y)}
@@ -1811,7 +1815,8 @@ function buildLayers(){
   }
   PROPS=[];RUKAS=[];
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const ch=grid[y][x];
-    if(ch==='T'){const tc=treeCanvas(Math.floor(h2(x,y,2)*3),M.trees);PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height+(y===0?6:0),sh:[x*T+8,y*T+14,7,2]})}
+    if('iyouzed'.includes(ch)){const wp=worldProp(ch,x,y);if(wp)PROPS.push(wp)}
+    else if(ch==='T'){const tc=treeCanvas(Math.floor(h2(x,y,2)*3),M.trees);PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height+(y===0?6:0),sh:[x*T+8,y*T+14,7,2]})}
     else if(ch==='h'){const tc=burntTree(Math.floor(h2(x,y,26)*3));PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height,sh:[x*T+8,y*T+14,6,2]})}
     else if(ch==='#')PROPS.push({y:y+.8,cvs:rockCanvas(Math.floor(h2(x,y,2)*2)),dx:x*T,dy:y*T+2,sh:[x*T+8,y*T+14,7,2]});
     else if(ch==='V')PROPS.push({y:y+.9,cvs:boardCanvas(),dx:x*T-4,dy:y*T-6,sh:[x*T+8,y*T+15,10,2],board:1});
@@ -1909,6 +1914,7 @@ function loadMap(id,x,y,quiet){TALKER=null;
   if(S.flags.snow)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='^')grid[yy][xx]=M.floor;
   if(S.flags.bramble)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='Ñ')grid[yy][xx]=M.floor;
   if(S.flags.lelfun)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='D')grid[yy][xx]=M.floor;
+  if(M.gates)gateTiles();S.flags['v:'+id]=1;
   buildLayers();
   ents=[];P.x=x;P.y=y;if(typeof TRAIL!=='undefined')TRAIL.length=0;
   const [px0,py0]=placeNear(x,y);P.x=px0;P.y=py0;P.fx=P.x;P.fy=P.y;P.moving=false;
@@ -1972,6 +1978,7 @@ function tryMove(d){
   if(c==='B')return pushBlock(nx,ny,dx,dy);
   if(c==='L')return unlock(nx,ny);
   if(c==='E'){if(!P.bump){P.bump=1;say([N('Una puerta de piedra tallada. No se mueve: algo cerca debe abrirla.','A carved stone door. It will not move: something nearby must open it.')])}return}
+  if(c==='d'){if(!P.bump){P.bump=1;gateTalk(nx,ny)}return}
   if(c==='G'){if(!P.bump){P.bump=1;sfx('bad');say([L('','Kiñe malal. Losa mew nülakey.','Una reja cierra el paso. Las losas del suelo la abren.')])}return}
   P.bump=0;
   if(!walk(nx,ny))return;
@@ -2013,6 +2020,7 @@ function onStep(){
   const sb=M.sbt;
   if(sb&&!S.flags[sb.flag]&&!(sb.req&&!S.flags[sb.req])&&sb.t.indexOf(P.x+','+P.y)>=0)return sbossWake(sb);
   const c=grid[P.y][P.x];P.bump=0;
+  if(c==='e'&&enterPlace(P.x+','+P.y))return;
   if(c==='A'){warpMenu();return}
   if(c==='@'){portalMenu();return}
   if(c==='S'){const st=M.stairs;if(!st)return;if(st.req&&!S.flags[st.req]){say(st.reqMsg);return}sfx('door');loadMap(st.to,st.x,st.y);return}
@@ -2038,6 +2046,7 @@ function interact(){
   if(!inB(tx,ty))return;
   const c=grid[ty][tx],k=tx+','+ty;
   if(c==='F')return fireSave();
+  if(c==='d')return gateTalk(tx,ty);
   if(c==='I'&&M.signs&&M.signs[k])return say(M.signs[k]);
   if(c==='C')return openChest(tx,ty,M.chests&&M.chests[k]);
   if(c==='K'&&M.konew&&M.konew[k])return konew(tx,ty,M.konew[k]);
@@ -2250,6 +2259,8 @@ function lonkoTalk(){
     L('Lonko','Kallfüray, eymi werken: tami dungu «Wiñotun». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotun». Las personas volverán con su gente.'),
     L('Lonko','Nawel, eymi weychafe: tami dungu «Ñüküfkülen». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülen». Las máquinas se quedarán quietas.'),
     L('Lonko','Kom eymu: «Liftun». Ka tüfa foye yemu.','Y para los dos: «Liftun». Lleven también esta rama de foye.'),
+    L('Lonko','Wallmapu mew kom püle müley weda dungu. Chew wünelu amuaymu, eymu dulliaymu.','En todo Wallmapu hay daño. Ustedes dos van a elegir adónde ir primero.'),
+    L('','Lof ñi ngulu püle Wallmapu rüpü müley; puel püle, lafken rüpü.','Por el oeste del lof salen a los caminos de Wallmapu; por el este, al camino de la costa y la salmonera.'),
     Object.assign(L('','Newen dungu · foye','Reciben las palabras de poder y una rama de foye (en Chemkün: limpia a todos los enemigos, una vez por encuentro). En un encuentro, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')}),
     Object.assign(L('','Nawel weichatuay eymu mew.','Ahora Nawel peleará a su lado.'),{fx:()=>sfx('lvl')})],
     ()=>{S.flags.trawun=1;joinParty('nawel');if(!S.obj.includes('foye'))S.obj.push('foye');ents=ents.filter(e=>e.id!=='nawel0');persist()});
@@ -2327,8 +2338,15 @@ function postBoss(o){
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
     L('Rayen','Fewla liftuafiyiñ kom lafken.','Ahora vamos a limpiar todo el mar.'),
     Object.assign(L('','Lafken ka kümeleay.','Las jaulas se desarman y la comunidad recupera la orilla. El mar estará bien otra vez.'),{fx:()=>sfx('lvl')}),
-    L('','Kiñe trokiñ · afi','Fin del capítulo 1. Próximo capítulo: Nagche, la forestal (en construcción).')],()=>{loadMap('lafken',16,10)});
+    landsLeft()],()=>{loadMap('lafken',16,10)});
 }
+function landsLeft(){
+  if(S.flags.free1&&S.flags.free2)return L('','Epu mapu liftungey. Wenteche, Pewenche, Williche ka Puelche mapu petu trawülay.','Dos tierras quedaron limpias. Las tierras wenteche, pewenche, williche y puelche todavía no se reúnen (en construcción).');
+  if(S.flags.free1)return L('','Lafken mapu liftungey. Nagche mapu petu kutranküley.','La tierra del mar quedó limpia. La tierra nagche todavía está enferma: búsquenla en Wallmapu, al norte.');
+  return L('','Nagche mapu liftungey. Lafken mapu petu kutranküley.','La tierra nagche quedó limpia. La costa todavía está enferma: vuelvan al lof Kallfülafken por Wallmapu.');
+}
+/* the speaker who is there: the first of these in the party */
+const who=(...ids)=>MEMBERS[ids.find(i=>S.party.includes(i))||S.party[0]].name;
 function goTitle(){
   persist();active=null;menu.style.display='none';dlg.style.display='none';banner.style.display='none';B=null;
   mode='title';document.body.classList.remove('inb');$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');
@@ -2342,8 +2360,9 @@ function secretsDone(){return false}let PZ={n:0,lit:new Set()};
    CHAPTER 2 · NAGCHE (Forestal Pinorama)
    ============================================================ */
 function choferTalk(to,x,y){
-  if(!S.flags.free1)return say([L('Chofer','Mikro petu amulay. Wüle!','El bus todavía no sale. ¡Mañana!')]);
+  if(!S.flags.trawun)return say([L('Chofer','Mikro petu amulay. Wüle!','El bus todavía no sale. ¡Mañana!')]);
   const there=to==='nlof'?'Nagche mapu':'Lafken';
+  if(!S.flags['v:'+to])return say([L('Chofer','Tüfa mikro '+there+' püle amuy. Welu wünelu trekayaymün: rüpü mew kimaymün mapu.','Este bus va hacia '+(to==='nlof'?'tierra nagche':'la costa')+'. Pero la primera vez vayan caminando: en el camino van a conocer la tierra.')]);
   choose({m:'Mikro: '+there+' püle amuaymi?',es:'¿Vas en bus hacia '+(to==='nlof'?'tierra nagche':'la costa')+'?'},[{m:'May, amuan.',g:gl('Sí, voy'),v:1},{m:'Fewla no.',g:gl('Ahora no'),v:0}],v=>{
     if(!v)return;say([L('Chofer','Pürange! Amuiñ!','¡Súbete! ¡Vamos!')],()=>{AU.name=null;loadMap(to,x,y);showBanner(M.name,G(M.g))})},true,true);
 }
@@ -2388,7 +2407,7 @@ function pangiTalk(){
   if(S.flags.pangi)return say([L('','Pangi wirarüy!','El pangi ruge.')]);
   S.flags.pangi=1;if(!S.pets.includes('pangi'))S.pets.push('pangi');persist();
   say([L('','Kiñe pangi trufken mew ellkawküley. Ñi mawida ngewelay.','Un pangi se esconde en la ceniza. Ya no tiene bosque.'),
-    L('Rayen','Küpange, pangi. Iñchiñ engün amuaymi. Mawida wiñoay.','Ven, pangi. Vas a ir con nosotros. El bosque volverá.'),
+    L(who('rayen','llankapan'),'Küpange, pangi. Iñchiñ engün amuaymi. Mawida wiñoay.','Ven, pangi. Vas a ir con nosotros. El bosque volverá.'),
     Object.assign(L('','Pangi kellualu ngey.','El pangi se une. Con la pifillka lo pueden llamar: su rugido limpia mucho al enemigo más fuerte.'),{fx:()=>sfx('lvl')})]);
 }
 function openChest2(x,y,what){
@@ -2406,7 +2425,7 @@ function postBoss2(o){
     L('Llankapan','Mawida choyüay. Koyam, foye, lemu: kom wiñotuay.','El bosque va a brotar. Roble, canelo, lingue: todo volverá.'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
     Object.assign(L('','Mawida ka choyüy.','Los pinos caen solos y el bosque nativo brota entre las cenizas. La comunidad recupera el agua.'),{fx:()=>sfx('lvl')}),
-    L('','Epu trokiñ · afi','Fin del capítulo 2. Próximo capítulo: Wenteche (en construcción).')],()=>{loadMap('nlof',20,10)});
+    landsLeft()],()=>{loadMap('nlof',20,10)});
 }
 
 /* ============================================================
@@ -2461,17 +2480,185 @@ function sbossWake(sb){
   if(sb.flag==='sboss1'){
     return say([L('','Lafken mew chem am ta nengümkey?','Algo se mueve en el mar entre las rocas...'),
       Object.assign(L('','Plastiko Filu tripay!','¡De entre las bolsas y botellas sale una serpiente de plástico: Plastiko Filu!'),{fx:()=>{sfx('enc');B&&0}})],
-      ()=>startBattle(['plastiko'],{sboss:1,sflag:'sboss1',after:()=>{S.flags.sboss1=1;if(!S.obj.includes('kaskawilla'))S.obj.push('kaskawilla');S.gold+=60;persist();sfx('lvl');
+      ()=>startBattle(['plastiko'],{sboss:1,sflag:'sboss1',lv:[6,3],after:()=>{S.flags.sboss1=1;if(!S.obj.includes('kaskawilla'))S.obj.push('kaskawilla');S.gold+=60;persist();sfx('lvl');
         say([L('','Plastiko Filu lifngey. Lafken mew ka kaskawilla müley!','La serpiente de plástico queda limpia y se deshace. Entre lo que deja, unas kaskawilla.'),
           L('','Kaskawilla · kayu mari ngülliw','Reciben las kaskawilla (en Chemkün: levantan a todos los caídos) y sesenta ngülliw.')])}}));}
   if(sb.flag==='sboss2'){
     return say([L('','Trufken witrapüray...','La ceniza se levanta...'),
       Object.assign(L('','Trufken Fücha tripay!','¡Un gigante de ceniza se alza entre los árboles quemados: Trufken Fücha!'),{fx:()=>sfx('enc')})],
-      ()=>startBattle(['trufkenfucha'],{sboss:1,sflag:'sboss2',after:()=>{S.flags.sboss2=1;if(!S.pets.includes('namku'))S.pets.push('namku');S.gold+=80;persist();sfx('lvl');
+      ()=>startBattle(['trufkenfucha'],{sboss:1,sflag:'sboss2',lv:[9,4],after:()=>{S.flags.sboss2=1;if(!S.pets.includes('namku'))S.pets.push('namku');S.gold+=80;persist();sfx('lvl');
         say([L('','Trufken Fücha lifngey. Wenu mew kiñe ñamku wirarüy!','El gigante de ceniza queda limpio. ¡En el cielo grita un ñamku!'),
-          L('Rayen','Ñamku! Iñchiñ engün amuaymi.','¡Ñamku! Vas a ir con nosotros.'),
+          L(who('rayen','llankapan'),'Ñamku! Iñchiñ engün amuaymi.','¡Ñamku! Vas a ir con nosotros.'),
           L('','Ñamku kellualu ngey · pura mari ngülliw','El ñamku se une (con la pifillka: hace bajar a los que vuelan y los limpia). Ochenta ngülliw.')])}}));}
 }
+
+/* ============================================================
+   WALLMAPU · the open world
+   The world map (tiles in src/worldrows.js, made by tools/wallmapu.py) links the lofs. Players choose the order:
+   each territory has its own story, and these open the rest of the map:
+   - community permission (the Nagche werken asks who you are),
+   - a party member's skill (Nawel's strength, Llankapan's reading, Rayen's lawen),
+   - words of power and the animals (Ñüküfkülen, the pangi, the chiñe, the ñamku),
+   - freeing a territory (the coast's sludge goes, the forestry's gate opens).
+   Every new line of Mapudungun here is a draft for review (docs/review_all.xlsx).
+   ============================================================ */
+MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'field',song:'epew',region:'wallmapu',world:1,trees:'mawida',
+ enter:{'13,26':{to:'lof',x:1,y:8,dir:'right'},'20,12':{to:'nlof',x:1,y:8,dir:'right'}},
+ signs:{'12,26':[L('','Lof Kallfülafken','Comunidad Kallfülafken, en la costa (lafkenche)')],
+   '19,31':[L('','SALMONERA LODOMAR · PROPIEDAD PRIVADA','(El cartel está en castellano.)')],
+   '32,7':[L('','FORESTAL PINORAMA · PROHIBIDO EL PASO','(El cartel está en castellano.)'),L('','Trewa mew kuñiwküley.','Lo cuidan perros.')],
+   '37,25':[L('','Temuko · Wenteche mapu','Temuco, en tierra wenteche')]},
+ chests:{'13,21':'w_log','25,32':'w_menoko','44,15':'w_pewen','10,39':'w_cove','32,4':'w_camp','9,14':'w_beach','33,42':'w_pit'},
+ gates:{
+  '17,21':{kind:'log',need:{member:'nawel'},flag:'g_log',
+    no:[L('','Kiñe koyam trantuy rüpü mew. Fütra newen duamküley.','Un roble caído cierra el sendero. Se necesita mucha fuerza.')],
+    ok:[L('Nawel','Iñche nentuafiñ. Ya!','Yo lo saco. ¡Ya!'),L('','Nawel ñi newen mew koyam nengümi.','Con la fuerza de Nawel, el roble se mueve.')]},
+  '27,26':{kind:'stone',need:{member:'llankapan'},flag:'g_stone',stay:1,
+    no:[L('','Kiñe kura wirikey. Kiñeke wirin kimlan.','Una piedra con marcas talladas. No entiendes las marcas.')],
+    ok:[L('Llankapan','Kuyfi dungu tüfa. "Menoko inaltu rüpü mew müley" pi.','Es un mensaje antiguo. Dice: "El menoko está junto al sendero".'),
+      L('Llankapan','Fey mew müley ta rüpü: ngürüf trufken mew ellkawküley.','Ahí está el sendero: lo tapa el matorral.'),
+      L('','Rüpü wiñotuy.','El sendero se abre otra vez.')],
+    done:[L('Llankapan','"Menoko inaltu rüpü mew müley."','"El menoko está junto al sendero."')]},
+  '26,28':{kind:'brush',need:{flag:'g_stone'},flag:'g_stone',
+    no:[L('','Doy mawida.','Matorral espeso. Quizás algo cerca dice cómo pasar.')]},
+  '44,18':{kind:'pudu',need:{member:'rayen'},flag:'g_pudu',
+    no:[L('','Kiñe püdü kutranküley rüpü mew. Nengümlay.','Un püdü enfermo está tendido en el sendero. No se mueve.')],
+    ok:[L('Rayen','Pichi püdü, lawen eluayu.','Pequeño püdü, te voy a dar lawen.'),
+      L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
+  '33,40':{kind:'machine',need:{member:'nawel'},flag:'g_machine',
+    no:[L('','Kiñe makina lewfü ñi kura entukey.','Una máquina saca piedras del río.')],
+    ok:[L('Nawel','«Ñüküfkülen»!','«¡Quédate quieta!»'),L('','Makina ñüküfküley. Rüpü ka nülay.','La máquina se queda quieta. El camino se abre.')]},
+  '15,39':{kind:'thicket',need:{pet:'pangi'},flag:'g_thicket',
+    no:[L('','Retamo ka chepiw. Rüpüngelay.','Retamo y espinas. No hay paso.')],
+    ok:[L('','Pangi wirarüy ka retamo katrüy.','El pangi ruge y abre el retamo a zarpazos.')]},
+  '44,25':{kind:'nest',need:{pet:'namku'},flag:'g_nest',stay:1,
+    no:[L('','Wenu kura mew kiñe ñamku ñi dañe müley.','Arriba, en la roca, hay un nido de ñamku. No se puede subir.')],
+    ok:[L('','Ñamku dañe mew amuy, ka küpaltuy ngülliw!','El ñamku vuela al nido y vuelve con sesenta ngülliw y tres ngülliw (piñones).')],
+    give:()=>{S.gold+=60;S.items.ngulliw+=3},
+    done:[L('','Ñamku ñi dañe.','El nido del ñamku.')]},
+  '29,6':{kind:'dogs',need:{pet:'chine'},flag:'g_dogs',under:'=',
+    no:[L('','Epu trewa wirarüy: wau! wau!','Dos perros de la forestal ladran y no dejan pasar.')],
+    ok:[L('','Chiñe küpay... ka trewa lefmawüy!','Llega el chiñe... ¡y los perros salen corriendo!')]},
+  '41,21':{kind:'fgate',need:{flag:'free2'},flag:'free2',under:'=',
+    no:[L('','FORESTAL PINORAMA · PROHIBIDO EL PASO','(El cartel está en castellano.) Un portón cerrado con candado. Mientras la forestal siga, no se puede pasar.')]}},
+ lv:[4,3],
+ ents:[{id:'nwerken',kind:'npc',look:'fisherw',fem:1,x:20,y:13,dir:'down',fixed:1,flag:'nagpermit',talk:()=>nagWerken(),bub:['Iney am?']},
+   {id:'wenteche',kind:'npc',look:'vecino',x:37,y:24,dir:'left',fixed:1,talk:()=>closedLand('wenteche'),bub:['Temuko!']},
+   {id:'pewenche',kind:'npc',look:'elder',x:44,y:21,dir:'left',fixed:1,talk:()=>closedLand('pewenche'),bub:['Pewen...']},
+   {id:'williche',kind:'npc',look:'fisher',x:30,y:42,dir:'up',fixed:1,talk:()=>closedLand('williche'),bub:['Mari mari!']},
+   {kind:'enemy',x:25,y:27,party:['pichifotra','pichifotra'],lv:[2,2],area:'coast'},
+   {kind:'enemy',x:21,y:29,party:['guardia','dron'],lv:[3,2],area:'coast'},
+   {kind:'enemy',x:18,y:16,party:['operario'],lv:[6,3],area:'pinal'},
+   {kind:'enemy',x:36,y:11,party:['dron','dron'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:32,y:12,party:['pichitrufken','trufken'],lv:[7,4],area:'burnt'},
+   {kind:'enemy',x:34,y:28,party:['guardia2'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:34,y:38,party:['operario','dron'],lv:[6,3],area:'forest'},
+   {kind:'enemy',x:42,y:23,party:['operario','trufken'],lv:[8,4],area:'pinal'}]};
+{const m=MAPS.wallmapu;m.rows=MAPROWS.wallmapu;m.w=m.rows[0].length;m.h=m.rows.length;
+  /* the salmonera's sludge on the beach path: every 'd' without its own entry; it goes when the coast is freed */
+  const mud=[L('','Fotra. Salmonera ñi weda dungu.','Fango negro de la salmonera. Mientras la salmonera siga, no se puede pasar.')];
+  m.rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const k=x+','+y;if(ch==='d'&&!m.gates[k])m.gates[k]={kind:'sludge',need:{flag:'free1'},flag:'free1',under:'.',no:mud}}))}
+
+/* ---------- gates ---------- */
+function gateMet(n){return n.member?S.party.includes(n.member):n.pet?S.pets.includes(n.pet):n.flag?!!S.flags[n.flag]:false}
+function gateTiles(){if(!M.gates)return;
+  for(const k in M.gates){const g=M.gates[k];if(g.stay||!S.flags[g.flag])continue;const [x,y]=k.split(',').map(Number);if(grid[y]&&grid[y][x]==='d')grid[y][x]=g.under||M.floor}}
+function gateTalk(x,y){
+  const k=x+','+y,g=M.gates&&M.gates[k];if(!g)return;
+  if(S.flags[g.flag])return say(g.done||g.no);
+  if(!gateMet(g.need)||!g.ok){sfx('bad');return say(g.no)}
+  say(g.ok,()=>{S.flags[g.flag]=1;if(g.give)g.give();sfx('lvl');gateTiles();buildLayers();persist()});
+}
+/* the Nagche werken: say who you are, in Mapudungun, to be let in */
+function nagWerken(){
+  if(S.flags.nagpermit)return;
+  const good='Iñche '+K+' pingen. Lafkenche ngen, werken ngen.';
+  const opts=[{m:good,v:1},{m:'Eymi '+K+' pingeymi. Lafkenche ngeymi.',v:0},{m:K+' pingey iñche, werken ngeymi.',v:0}];
+  for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
+  say([L('Nagche werken','Mari mari. Iney am eymi? Chew küpaymi?','Hola. ¿Quién eres? ¿De dónde vienes?'),
+    L('Nagche werken','Taiñ lof mew konpaymi, chumngechi ta mi feypial.','Para entrar a nuestro lof, preséntate como corresponde.')],
+    ()=>choose({m:'Chem pian?',es:'¿Qué digo?'},opts,v=>{if(v===null)return;
+      if(!v){sfx('bad');return say([L('Nagche werken','Kimlan chem pimi. Ka feypinge.','No entiendo lo que dices. Dilo otra vez.')])}
+      S.flags.nagpermit=1;persist();sfx('lvl');
+      say([L(K,good,'Me llamo '+K+'. Soy lafkenche, soy werken.'),
+        L('Nagche werken','Küme dungu. Konpange taiñ lof mew; ñaña lonko eymün mew dunguay.','Bien dicho. Entren a nuestro lof; la ñaña lonko va a hablar con ustedes.')],
+        ()=>{ents=ents.filter(e=>e.id!=='nwerken')})},true,true));
+}
+/* the four territories still to come: their messengers say the trawün has not happened yet */
+const LANDS={
+  wenteche:{who:'Wenteche werken',m:'Tüfa Temuko, Wenteche mapu.',es:'Esto es Temuco, tierra wenteche.',mem:'nawel',
+    own:[L('Nawel','Tañi mapu! Kiñe antü tüfa mew wiñotuaiñ.','¡Mi tierra! Un día volveremos aquí.')]},
+  pewenche:{who:'Pewenche werken',m:'Tüfa mew konpay Pewenche mapu. Pewen mew mongeleiñ.',es:'Aquí empieza la tierra pewenche. Vivimos del pewen.',mem:'rayen',
+    own:[L('Rayen','Tañi lof feyti pewen mew müley.','Mi lof está allá, entre los pewenes.')],
+    more:[L('Pewenche werken','Puel mapu ka petu trawülay.','Puelmapu, al otro lado de la cordillera, tampoco está lista.')]},
+  williche:{who:'Williche werken',m:'Tüfa mew konpay Williche mapu.',es:'Aquí empieza la tierra williche.'}};
+function closedLand(id){const d=LANDS[id];
+  say([L(d.who,'Mari mari, pu weche. '+d.m,'Hola, jóvenes. '+d.es),
+    L(d.who,'Petu trawülayiñ. Kiñe antü kom trawüaiñ.','Todavía no hacemos nuestro trawün. Un día nos vamos a reunir todos.')]
+    .concat(d.more||[]).concat(d.mem&&S.party.includes(d.mem)?d.own:[])
+    .concat([L('','('+d.who.split(' ')[0]+' mapu · deumangeay)','(Tierra '+d.who.split(' ')[0].toLowerCase()+': en construcción.)')]));
+}
+/* entering a lof from the world map */
+function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
+/* the chests out in the world */
+{const old=openChest2;openChest2=function(x,y,what){
+  const W={w_log:()=>{S.items.charki+=2;S.items.diwen+=2;return L('','Epu charki ka epu diweñ!','Dos charki y dos diweñ.')},
+    w_menoko:()=>{S.items.lawen+=3;S.items.mudai+=2;return L('','Menoko mew: küla lawen ka epu mudai!','Junto al menoko: tres lawen y dos mudai.')},
+    w_pewen:()=>{S.items.ngulliw+=6;return L('','Kayu ngülliw!','Seis ngülliw (piñones).')},
+    w_cove:()=>{S.gold+=50;S.items.kofke+=2;return L('','Kechu mari ngülliw ka epu kofke!','Cincuenta ngülliw y dos kofke.')},
+    w_camp:()=>{S.gear.makun=1;return L('','Makuñ!','Un makuñ (poncho) que la forestal le quitó a alguien: más newen y defensa para todos.')},
+    w_beach:()=>{S.items.merken+=2;S.gold+=30;return L('','Epu merkeñ ka küla mari ngülliw!','Dos merkeñ y treinta ngülliw.')},
+    w_pit:()=>{S.items.charki+=2;S.items.kulon+=3;S.gold+=20;return L('','Epu charki, küla külon ka epu mari ngülliw!','Dos charki, tres külon y veinte ngülliw.')}};
+  if(W[what]){sfx('lvl');return say([W[what]()])}
+  return old(x,y,what)}}
+
+/* ---------- pictures for the world map's tiles ---------- */
+function mountainCanvas(v,snow){const k='mtn'+v+snow;if(PCACHE[k])return PCACHE[k];const [cvs,c]=mk(28,30);
+  const peak=6+v*3,base=29;
+  for(let y=4;y<=base;y++){const t=(y-4)/(base-4),half=Math.round(2+t*12),cx=14+((v%2)?1:-1)*Math.round((1-t)*2);
+    for(let x=cx-half;x<=cx+half;x++){const lit=x<cx-1,f=(x-(cx-half))/(2*half+1);
+      let col=lit?(f<.15?'#9a9488':'#857f74'):(f>.85?'#3e3a36':'#5e5952');
+      if(snow&&y<10+v*2+(x%3))col=lit?'#f4f6fa':'#c8d0dc';
+      if(!snow&&y<9&&lit)col='#a8a296';
+      R(c,x,y,1,1,col)}}
+  for(let i=0;i<6;i++){const x=7+Math.floor(h2(i,v,71)*14),y=14+Math.floor(h2(i,v,72)*12);R(c,x,y,2,1,'#4a4640')}
+  outline(cvs,'#1e1c1a');return PCACHE[k]=cvs}
+function volcanoCanvas(){const k='volc';if(PCACHE[k])return PCACHE[k];const [cvs,c]=mk(40,40);
+  for(let y=8;y<=39;y++){const t=(y-8)/31,half=Math.round(4+t*15);
+    for(let x=20-half;x<=20+half;x++){const lit=x<19,col=y<14?(lit?'#f4f6fa':'#c8d0dc'):lit?'#7a7268':'#4e4842';R(c,x,y,1,1,col)}}
+  R(c,16,7,9,2,'#2a2420');R(c,18,7,5,1,'#d84a18');outline(cvs,'#1a1614');return PCACHE[k]=cvs}
+function archCanvas(){const k='arch';if(PCACHE[k])return PCACHE[k];const [cvs,c]=mk(20,22);
+  R(c,2,4,3,18,'#6a4626');R(c,3,4,1,18,'#8a6236');R(c,15,4,3,18,'#6a4626');R(c,16,4,1,18,'#8a6236');
+  R(c,0,3,20,3,'#5a3a1e');R(c,0,3,20,1,'#9a7444');for(let x=2;x<18;x+=4)R(c,x,6,2,2,'#c83a2a');
+  outline(cvs,'#1a120a');return PCACHE[k]=cvs}
+function gateCanvas(kind){const k='gate'+kind;if(PCACHE[k])return PCACHE[k];let cvs,c;
+  if(kind==='log'){[cvs,c]=mk(20,14);R(c,1,5,18,7,'#6a4a2a');R(c,1,5,18,2,'#8a6a3a');R(c,1,10,18,2,'#4a3018');ell(c,18,8,2.5,3.5,'#c8a060');ell(c,18,8,1.5,2,'#a07840');
+    for(let i=0;i<4;i++)R(c,4+i*4,4+(i%2),2,2,'#3e6a28')}
+  else if(kind==='stone'){[cvs,c]=mk(16,18);ell(c,8,10,7,8,'#6e6a64');ell(c,7,9,6,7,'#8e8a82');for(const [x,y] of [[5,6],[8,6],[6,9],[9,10],[6,12],[9,13]])R(c,x,y,2,1,'#3a3630');R(c,4,5,1,9,'#a8a49c')}
+  else if(kind==='brush'||kind==='thicket'){[cvs,c]=mk(18,18);for(let i=0;i<9;i++){const x=3+Math.floor(h2(i,kind.length,81)*12),y=4+Math.floor(h2(i,7,82)*10);ell(c,x,y,4,3,kind==='thicket'?'#5a6a1c':'#3e5a22')}
+    for(let i=0;i<14;i++){const x=2+Math.floor(h2(i,3,83)*14),y=3+Math.floor(h2(i,4,84)*12);R(c,x,y,1,1,kind==='thicket'?'#f0d020':'#6a8a3a')}}
+  else if(kind==='pudu'){const s=typeof shFrame==='function'&&SHEETS.pet_pudu?shFrame('pet_pudu','pet',0):null;[cvs,c]=mk(24,16);
+    if(s){c.save();c.translate(12,15);c.rotate(-.12);c.drawImage(s,-12,-Math.round(s.height*24/s.width),24,Math.round(s.height*24/s.width));c.restore();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(90,90,110,.35)';c.fillRect(0,0,24,16);c.globalCompositeOperation='source-over'}
+    else{ell(c,12,10,9,4,'#8a5a3a')}}
+  else if(kind==='machine'){[cvs,c]=mk(28,22);R(c,2,14,22,6,'#2a2a2e');for(let x=3;x<24;x+=3)R(c,x,15,2,4,'#4a4a50');R(c,6,6,12,8,'#e0a810');R(c,6,6,12,2,'#f8d040');R(c,8,8,5,4,'#7ab0d0');
+    R(c,17,4,9,2,'#c89010');R(c,24,5,2,8,'#c89010');R(c,22,12,5,3,'#5a5a60')}
+  else if(kind==='nest'){[cvs,c]=mk(18,30);R(c,3,6,12,24,'#6a645c');R(c,3,6,4,24,'#8a8478');R(c,12,6,3,24,'#4a4640');ell(c,9,6,6,2.5,'#7a5a30');ell(c,9,5,4,1.5,'#5a4020');R(c,8,3,3,2,'#e8e0d0')}
+  else if(kind==='dogs'){[cvs,c]=mk(24,16);const d=typeof shDir==='function'&&SHEETS.dog?shDir('dog','m_','down',0):null;
+    if(d){c.drawImage(d,0,16-d.height);c.drawImage(d,24-d.width,16-d.height)}else{ell(c,6,10,5,4,'#6a4a2a');ell(c,18,10,5,4,'#6a4a2a')}}
+  else if(kind==='sludge'){[cvs,c]=mk(16,16);ell(c,8,9,8,6,'#14100c');ell(c,7,8,6,4,'#221a14');R(c,4,7,3,1,'#5a5a6a');R(c,10,10,2,1,'#3a6a5a');R(c,6,11,1,1,'#6a3a7a')}
+  else if(kind==='fgate'){[cvs,c]=mk(18,22);R(c,1,2,2,20,'#5a5e66');R(c,15,2,2,20,'#5a5e66');for(let y=4;y<20;y+=3)R(c,3,y,12,1,'#8a9098');for(let x=4;x<15;x+=3)R(c,x,4,1,16,'#8a9098');
+    R(c,3,9,12,5,'#e8e0c8');R(c,4,10,10,1,'#c02020');R(c,4,12,8,1,'#202020');R(c,8,15,2,3,'#c8a020')}
+  else{[cvs,c]=mk(16,16);R(c,2,2,12,12,'#ff00ff')}
+  outline(cvs,'#120c08');return PCACHE[k]=cvs}
+/* props for the world map's tiles (called by buildLayers) */
+function worldProp(ch,x,y){
+  if(ch==='i'||ch==='y'||ch==='o'){const tc=treeCanvas(Math.floor(h2(x,y,2)*3),ch==='i'?'pino':ch==='y'?'pewen':'koyam');
+    return {y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height+(y===0?6:0),sh:[x*T+8,y*T+14,7,2]}}
+  if(ch==='u'){const v=Math.floor(h2(x,y,5)*3),cv=mountainCanvas(v,h2(x,y,6)<.55);return {y:y+.95,cvs:cv,dx:x*T+8-14,dy:y*T+16-30,sh:[x*T+8,y*T+15,9,2]}}
+  if(ch==='z'){const cv=volcanoCanvas();return {y:y+.97,cvs:cv,dx:x*T+8-20,dy:y*T+16-40,sh:[x*T+8,y*T+15,13,3],smoke:1}}
+  if(ch==='e'){const cv=archCanvas();return {y:y+.5,cvs:cv,dx:x*T-2,dy:y*T-8,sh:[x*T+8,y*T+15,9,2]}}
+  if(ch==='d'&&M.gates){const g=M.gates[x+','+y];if(!g)return null;const cv=gateCanvas(g.kind);return {y:y+.9,cvs:cv,dx:x*T+8-(cv.width>>1),dy:y*T+16-cv.height,sh:[x*T+8,y*T+14,7,2]}}
+  return null}
 
 /* ============================================================
    PAUSE MENU
@@ -2516,11 +2703,20 @@ function engage(e){
 }
 function relabel(){const cnt={},seen={};B.en.forEach(e=>cnt[e.t]=(cnt[e.t]||0)+1);
   B.en.forEach(e=>{seen[e.t]=(seen[e.t]||0)+1;if(e.label)return;e.label=ET[e.t].name+(cnt[e.t]>1?' '+'ABCDE'[seen[e.t]-1]:'')})}
-function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,hit:0,dead:false,fadeT:0,gr:0,armor:T.armor?1:0,shield:T.shield||0,seals:T.shield?Array(T.shield).fill('p'):null}}
+function mkEnemy(t){const T=ET[t];return scaleEnemy({t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,hit:0,dead:false,fadeT:0,gr:0,armor:T.armor?1:0,shield:T.shield||0,seals:T.shield?Array(T.shield).fill('p'):null})}
+/* enemies follow the party: each fight has the level and party size it was tuned for (the map's lv, or the encounter's);
+   hit points follow the party's combined strength, attack follows the level, rewards follow the hit points */
+let CURLV=null;
+function scaleEnemy(e){const lv=CURLV;if(!lv)return e;const [l0,n0]=lv,l=S.lvl,n=Math.max(1,S.party.length),off=(l,n)=>n*(5.25+l-1),T=ET[e.t];
+  const s=Math.max(.45,Math.min(2.6,off(l,n)/off(l0,n0)));if(Math.abs(s-1)<.03&&l===l0)return e;
+  e.T=Object.assign({},T,{atk:Math.max(2,Math.min(T.atk*2,Math.round(T.atk+.55*(l-l0)))),xp:Math.round(T.xp*Math.max(.6,Math.min(1.6,s))),
+    gold:T.gold.map(g=>Math.round(g*Math.max(.6,Math.min(1.6,s))))});
+  e.hp=e.max=Math.max(4,Math.round(T.hp*s));return e}
 function startBattle(party0,o){
   if(typeof stopAmb==='function')stopAmb();
   mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
-  B={en:party0.map(mkEnemy),o,shake:0,area:battleArea(),turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
+  CURLV=o.lv||(o.ent&&o.ent.lv)||M.lv||null;
+  B={en:party0.map(mkEnemy),o,shake:0,area:(o.ent&&o.ent.area)||battleArea(),turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
     queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:null};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
@@ -2709,12 +2905,12 @@ function callPet(id,p){
 function pickVictim(){const al=S.party.filter(x=>S.pm[x].hp>0);if(B.guard&&S.pm[B.guard].hp>0)return B.guard;return al[rnd(al.length)]}
 function enemyPhase(){
   const ls=[];
-  const hit=(e,mult,verb)=>{const v=pickVictim();if(!v)return;const T=ET[e.t],m=S.pm[v];
+  const hit=(e,mult,verb)=>{const v=pickVictim();if(!v)return;const T=e.T||ET[e.t],m=S.pm[v];
     let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));if(B.weave>0)d=Math.max(1,Math.round(d/2));
     m.hp=Math.max(0,m.hp-d);
     const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantükufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
     l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y-20,'-'+d,'#ff6050');S.pm[v].hitT=16;B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
-  for(const e of aliveE()){const T=ET[e.t];
+  for(const e of aliveE()){const T=e.T||ET[e.t];
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
     if(e.t==='ruperto'){
@@ -2780,7 +2976,7 @@ function bossStage(cb){
   cb();
 }
 function victory(){
-  const xp=B.en.reduce((a,e)=>a+ET[e.t].xp,0);let gold=B.en.reduce((a,e)=>{const g=ET[e.t].gold;return a+g[0]+rnd(g[1]-g[0]+1)},0);
+  const xp=B.en.reduce((a,e)=>a+(e.T||ET[e.t]).xp,0);let gold=B.en.reduce((a,e)=>{const g=(e.T||ET[e.t]).gold;return a+g[0]+rnd(g[1]-g[0]+1)},0);
   if(S.pw.gold){gold*=2;S.pw.gold=0}
   S.xp+=xp;S.gold+=gold;
   const after=SONGS.win;after.after=()=>mapSong();playSong('win');
@@ -3047,6 +3243,7 @@ function renderMap(){
       else if(p.door){c.drawImage(doorwayCanvas(frame%44<6?1:0),sx,sy);ell(c,sx+5,sy+13,7,3,'rgba(255,200,110,'+(.10+.05*Math.sin(frame/9))+')')}
       else if(p.pot){c.drawImage(potCanvas(f4),sx,sy);for(let k=0;k<4;k++){const a=((frame+k*18)%72)/72;R(c,sx+6+Math.round(Math.sin(a*6+k)*2),sy+2-a*12,2,2,'rgba(240,240,240,'+(.7-a*.7)+')')}}
       else c.drawImage(p.cvs,sx,sy);
+      if(p.smoke)for(let k=0;k<4;k++){const a=((frame+k*40)%160)/160;ell(c,sx+20+Math.sin(a*5+k)*3+a*8,sy+6-a*22,2+a*4,1.5+a*3,'rgba(220,220,224,'+(.55-a*.5)+')')}
       if(p.board)OV.push(()=>{ctx.font='bold 11px ui-monospace,monospace';ctx.fillStyle='#f0f0e0';ctx.textAlign='center';ctx.fillText('Mari mari',(sx+12)*2,(sy+7)*2);ctx.fillText('kiñe epu küla',(sx+12)*2,(sy+12)*2+1);ctx.textAlign='left'})}})}
   for(const sc of SCN)if(sc.type==='palin'){
     sc.pl.forEach((p,i)=>list.push({y:p.y/T+.4,d:()=>{const sx=Math.round(p.x-8-cx),sy=Math.round(p.y-8-cy+VY);drawChar(c,i<2?'palinA':'palinB',sx,sy,p.dir,p.mv?Math.floor(frame/7+i)%4:0);

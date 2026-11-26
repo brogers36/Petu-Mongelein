@@ -59,6 +59,7 @@ STAGES=[
  ('9 Pinal','Capítulo 2 · el pinar: letrero, cosechadora, cofres',lines(mp,"pinal:{","mawida:{")+[r for r in lines(fn(sc,'openChest2')) if 'ngülliw' in r[1]]),
  ('10 Mawida','Capítulo 2 · el bosque quemado: la kuku, el pangi, cofres',lines(mp,"mawida:{","forestal:{")+lines(fn(sc,'mawidaKukuTalk'))+lines(fn(sc,'pangiTalk'))+lines(fn(sc,'stumpTouch'))+lines(sc,"  if(sb.flag==='sboss2'){","      ()=>startBattle(['trufkenfucha']")+lines(sc,"      ()=>startBattle(['trufkenfucha']","\n}\n")+[r for r in lines(fn(sc,'openChest2')) if 'diweñ' in r[1]]),
  ('11 Forestal','Capítulo 2 · el campamento, Doña Taladra (diálogo previo, weupin, turnos), el final del capítulo',lines(mp,"forestal:{")+args(bt,"  taladra:[","  ruperto2:[")+[(w,m,e) for w,m,e in lines(fn(bt,'enemyPhase')) if 'Operario' in m or 'Madera' in m or 'motosierra' in m or 'abogado ka' in m]+[r for r in lines(fn(sc,'openChest2')) if 'Trarilonko' in r[1]]+lines(fn(sc,'postBoss2'))),
+ ('12 Wallmapu','Mundo abierto (nuevo, sin revisar): el mapa de Wallmapu, la werken nagche, los pasos que se abren, los mensajeros de las otras tierras, los cofres, el cierre de cada tierra',lines(SRC('world.js'))+lines(fn(sc,'landsLeft'))),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()

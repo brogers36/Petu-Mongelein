@@ -4,7 +4,7 @@
 const PENSPOT=[[10,2],[12,3],[14,2],[11,3],[15,3]];
 let CUR='rupu',M=null,grid=null,ents=[],LAYERS=[],GT=null,PROPS=[],RUKAS=[],SCN=[];
 const P={x:1,y:6,fx:1,fy:6,ox:1,oy:6,t:0,moving:false,dir:'down',spd:.125};
-const WALK=new Set(['.',',','"','=','_','P','m','g','p','S','q','k','A','b','@','a','w']);
+const WALK=new Set(['.',',','"','=','_','P','m','g','p','S','q','k','A','b','@','a','w','e']);
 function inB(x,y){return x>=0&&y>=0&&x<M.w&&y<M.h}
 function walk(x,y){return inB(x,y)&&WALK.has(grid[y][x])}
 function entAt(x,y,skip){return ents.find(e=>e!==skip&&e.x===x&&e.y===y)}
@@ -143,7 +143,8 @@ function buildLayers(){
   }
   PROPS=[];RUKAS=[];
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const ch=grid[y][x];
-    if(ch==='T'){const tc=treeCanvas(Math.floor(h2(x,y,2)*3),M.trees);PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height+(y===0?6:0),sh:[x*T+8,y*T+14,7,2]})}
+    if('iyouzed'.includes(ch)){const wp=worldProp(ch,x,y);if(wp)PROPS.push(wp)}
+    else if(ch==='T'){const tc=treeCanvas(Math.floor(h2(x,y,2)*3),M.trees);PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height+(y===0?6:0),sh:[x*T+8,y*T+14,7,2]})}
     else if(ch==='h'){const tc=burntTree(Math.floor(h2(x,y,26)*3));PROPS.push({y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height,sh:[x*T+8,y*T+14,6,2]})}
     else if(ch==='#')PROPS.push({y:y+.8,cvs:rockCanvas(Math.floor(h2(x,y,2)*2)),dx:x*T,dy:y*T+2,sh:[x*T+8,y*T+14,7,2]});
     else if(ch==='V')PROPS.push({y:y+.9,cvs:boardCanvas(),dx:x*T-4,dy:y*T-6,sh:[x*T+8,y*T+15,10,2],board:1});
@@ -241,6 +242,7 @@ function loadMap(id,x,y,quiet){TALKER=null;
   if(S.flags.snow)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='^')grid[yy][xx]=M.floor;
   if(S.flags.bramble)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='Ñ')grid[yy][xx]=M.floor;
   if(S.flags.lelfun)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='D')grid[yy][xx]=M.floor;
+  if(M.gates)gateTiles();S.flags['v:'+id]=1;
   buildLayers();
   ents=[];P.x=x;P.y=y;if(typeof TRAIL!=='undefined')TRAIL.length=0;
   const [px0,py0]=placeNear(x,y);P.x=px0;P.y=py0;P.fx=P.x;P.fy=P.y;P.moving=false;

@@ -42,6 +42,8 @@ function lonkoTalk(){
     L('Lonko','Kallfüray, eymi werken: tami dungu «Wiñotun». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotun». Las personas volverán con su gente.'),
     L('Lonko','Nawel, eymi weychafe: tami dungu «Ñüküfkülen». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülen». Las máquinas se quedarán quietas.'),
     L('Lonko','Kom eymu: «Liftun». Ka tüfa foye yemu.','Y para los dos: «Liftun». Lleven también esta rama de foye.'),
+    L('Lonko','Wallmapu mew kom püle müley weda dungu. Chew wünelu amuaymu, eymu dulliaymu.','En todo Wallmapu hay daño. Ustedes dos van a elegir adónde ir primero.'),
+    L('','Lof ñi ngulu püle Wallmapu rüpü müley; puel püle, lafken rüpü.','Por el oeste del lof salen a los caminos de Wallmapu; por el este, al camino de la costa y la salmonera.'),
     Object.assign(L('','Newen dungu · foye','Reciben las palabras de poder y una rama de foye (en Chemkün: limpia a todos los enemigos, una vez por encuentro). En un encuentro, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')}),
     Object.assign(L('','Nawel weichatuay eymu mew.','Ahora Nawel peleará a su lado.'),{fx:()=>sfx('lvl')})],
     ()=>{S.flags.trawun=1;joinParty('nawel');if(!S.obj.includes('foye'))S.obj.push('foye');ents=ents.filter(e=>e.id!=='nawel0');persist()});
@@ -119,8 +121,15 @@ function postBoss(o){
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
     L('Rayen','Fewla liftuafiyiñ kom lafken.','Ahora vamos a limpiar todo el mar.'),
     Object.assign(L('','Lafken ka kümeleay.','Las jaulas se desarman y la comunidad recupera la orilla. El mar estará bien otra vez.'),{fx:()=>sfx('lvl')}),
-    L('','Kiñe trokiñ · afi','Fin del capítulo 1. Próximo capítulo: Nagche, la forestal (en construcción).')],()=>{loadMap('lafken',16,10)});
+    landsLeft()],()=>{loadMap('lafken',16,10)});
 }
+function landsLeft(){
+  if(S.flags.free1&&S.flags.free2)return L('','Epu mapu liftungey. Wenteche, Pewenche, Williche ka Puelche mapu petu trawülay.','Dos tierras quedaron limpias. Las tierras wenteche, pewenche, williche y puelche todavía no se reúnen (en construcción).');
+  if(S.flags.free1)return L('','Lafken mapu liftungey. Nagche mapu petu kutranküley.','La tierra del mar quedó limpia. La tierra nagche todavía está enferma: búsquenla en Wallmapu, al norte.');
+  return L('','Nagche mapu liftungey. Lafken mapu petu kutranküley.','La tierra nagche quedó limpia. La costa todavía está enferma: vuelvan al lof Kallfülafken por Wallmapu.');
+}
+/* the speaker who is there: the first of these in the party */
+const who=(...ids)=>MEMBERS[ids.find(i=>S.party.includes(i))||S.party[0]].name;
 function goTitle(){
   persist();active=null;menu.style.display='none';dlg.style.display='none';banner.style.display='none';B=null;
   mode='title';document.body.classList.remove('inb');$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');
@@ -134,8 +143,9 @@ function secretsDone(){return false}let PZ={n:0,lit:new Set()};
    CHAPTER 2 · NAGCHE (Forestal Pinorama)
    ============================================================ */
 function choferTalk(to,x,y){
-  if(!S.flags.free1)return say([L('Chofer','Mikro petu amulay. Wüle!','El bus todavía no sale. ¡Mañana!')]);
+  if(!S.flags.trawun)return say([L('Chofer','Mikro petu amulay. Wüle!','El bus todavía no sale. ¡Mañana!')]);
   const there=to==='nlof'?'Nagche mapu':'Lafken';
+  if(!S.flags['v:'+to])return say([L('Chofer','Tüfa mikro '+there+' püle amuy. Welu wünelu trekayaymün: rüpü mew kimaymün mapu.','Este bus va hacia '+(to==='nlof'?'tierra nagche':'la costa')+'. Pero la primera vez vayan caminando: en el camino van a conocer la tierra.')]);
   choose({m:'Mikro: '+there+' püle amuaymi?',es:'¿Vas en bus hacia '+(to==='nlof'?'tierra nagche':'la costa')+'?'},[{m:'May, amuan.',g:gl('Sí, voy'),v:1},{m:'Fewla no.',g:gl('Ahora no'),v:0}],v=>{
     if(!v)return;say([L('Chofer','Pürange! Amuiñ!','¡Súbete! ¡Vamos!')],()=>{AU.name=null;loadMap(to,x,y);showBanner(M.name,G(M.g))})},true,true);
 }
@@ -180,7 +190,7 @@ function pangiTalk(){
   if(S.flags.pangi)return say([L('','Pangi wirarüy!','El pangi ruge.')]);
   S.flags.pangi=1;if(!S.pets.includes('pangi'))S.pets.push('pangi');persist();
   say([L('','Kiñe pangi trufken mew ellkawküley. Ñi mawida ngewelay.','Un pangi se esconde en la ceniza. Ya no tiene bosque.'),
-    L('Rayen','Küpange, pangi. Iñchiñ engün amuaymi. Mawida wiñoay.','Ven, pangi. Vas a ir con nosotros. El bosque volverá.'),
+    L(who('rayen','llankapan'),'Küpange, pangi. Iñchiñ engün amuaymi. Mawida wiñoay.','Ven, pangi. Vas a ir con nosotros. El bosque volverá.'),
     Object.assign(L('','Pangi kellualu ngey.','El pangi se une. Con la pifillka lo pueden llamar: su rugido limpia mucho al enemigo más fuerte.'),{fx:()=>sfx('lvl')})]);
 }
 function openChest2(x,y,what){
@@ -198,7 +208,7 @@ function postBoss2(o){
     L('Llankapan','Mawida choyüay. Koyam, foye, lemu: kom wiñotuay.','El bosque va a brotar. Roble, canelo, lingue: todo volverá.'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
     Object.assign(L('','Mawida ka choyüy.','Los pinos caen solos y el bosque nativo brota entre las cenizas. La comunidad recupera el agua.'),{fx:()=>sfx('lvl')}),
-    L('','Epu trokiñ · afi','Fin del capítulo 2. Próximo capítulo: Wenteche (en construcción).')],()=>{loadMap('nlof',20,10)});
+    landsLeft()],()=>{loadMap('nlof',20,10)});
 }
 
 /* ============================================================
@@ -253,14 +263,14 @@ function sbossWake(sb){
   if(sb.flag==='sboss1'){
     return say([L('','Lafken mew chem am ta nengümkey?','Algo se mueve en el mar entre las rocas...'),
       Object.assign(L('','Plastiko Filu tripay!','¡De entre las bolsas y botellas sale una serpiente de plástico: Plastiko Filu!'),{fx:()=>{sfx('enc');B&&0}})],
-      ()=>startBattle(['plastiko'],{sboss:1,sflag:'sboss1',after:()=>{S.flags.sboss1=1;if(!S.obj.includes('kaskawilla'))S.obj.push('kaskawilla');S.gold+=60;persist();sfx('lvl');
+      ()=>startBattle(['plastiko'],{sboss:1,sflag:'sboss1',lv:[6,3],after:()=>{S.flags.sboss1=1;if(!S.obj.includes('kaskawilla'))S.obj.push('kaskawilla');S.gold+=60;persist();sfx('lvl');
         say([L('','Plastiko Filu lifngey. Lafken mew ka kaskawilla müley!','La serpiente de plástico queda limpia y se deshace. Entre lo que deja, unas kaskawilla.'),
           L('','Kaskawilla · kayu mari ngülliw','Reciben las kaskawilla (en Chemkün: levantan a todos los caídos) y sesenta ngülliw.')])}}));}
   if(sb.flag==='sboss2'){
     return say([L('','Trufken witrapüray...','La ceniza se levanta...'),
       Object.assign(L('','Trufken Fücha tripay!','¡Un gigante de ceniza se alza entre los árboles quemados: Trufken Fücha!'),{fx:()=>sfx('enc')})],
-      ()=>startBattle(['trufkenfucha'],{sboss:1,sflag:'sboss2',after:()=>{S.flags.sboss2=1;if(!S.pets.includes('namku'))S.pets.push('namku');S.gold+=80;persist();sfx('lvl');
+      ()=>startBattle(['trufkenfucha'],{sboss:1,sflag:'sboss2',lv:[9,4],after:()=>{S.flags.sboss2=1;if(!S.pets.includes('namku'))S.pets.push('namku');S.gold+=80;persist();sfx('lvl');
         say([L('','Trufken Fücha lifngey. Wenu mew kiñe ñamku wirarüy!','El gigante de ceniza queda limpio. ¡En el cielo grita un ñamku!'),
-          L('Rayen','Ñamku! Iñchiñ engün amuaymi.','¡Ñamku! Vas a ir con nosotros.'),
+          L(who('rayen','llankapan'),'Ñamku! Iñchiñ engün amuaymi.','¡Ñamku! Vas a ir con nosotros.'),
           L('','Ñamku kellualu ngey · pura mari ngülliw','El ñamku se une (con la pifillka: hace bajar a los que vuelan y los limpia). Ochenta ngülliw.')])}}));}
 }

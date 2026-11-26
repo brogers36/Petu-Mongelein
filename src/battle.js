@@ -14,11 +14,20 @@ function engage(e){
 }
 function relabel(){const cnt={},seen={};B.en.forEach(e=>cnt[e.t]=(cnt[e.t]||0)+1);
   B.en.forEach(e=>{seen[e.t]=(seen[e.t]||0)+1;if(e.label)return;e.label=ET[e.t].name+(cnt[e.t]>1?' '+'ABCDE'[seen[e.t]-1]:'')})}
-function mkEnemy(t){const T=ET[t];return{t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,hit:0,dead:false,fadeT:0,gr:0,armor:T.armor?1:0,shield:T.shield||0,seals:T.shield?Array(T.shield).fill('p'):null}}
+function mkEnemy(t){const T=ET[t];return scaleEnemy({t,hp:T.hp,max:T.hp,sl:0,stun:0,weak:0,hit:0,dead:false,fadeT:0,gr:0,armor:T.armor?1:0,shield:T.shield||0,seals:T.shield?Array(T.shield).fill('p'):null})}
+/* enemies follow the party: each fight has the level and party size it was tuned for (the map's lv, or the encounter's);
+   hit points follow the party's combined strength, attack follows the level, rewards follow the hit points */
+let CURLV=null;
+function scaleEnemy(e){const lv=CURLV;if(!lv)return e;const [l0,n0]=lv,l=S.lvl,n=Math.max(1,S.party.length),off=(l,n)=>n*(5.25+l-1),T=ET[e.t];
+  const s=Math.max(.45,Math.min(2.6,off(l,n)/off(l0,n0)));if(Math.abs(s-1)<.03&&l===l0)return e;
+  e.T=Object.assign({},T,{atk:Math.max(2,Math.min(T.atk*2,Math.round(T.atk+.55*(l-l0)))),xp:Math.round(T.xp*Math.max(.6,Math.min(1.6,s))),
+    gold:T.gold.map(g=>Math.round(g*Math.max(.6,Math.min(1.6,s))))});
+  e.hp=e.max=Math.max(4,Math.round(T.hp*s));return e}
 function startBattle(party0,o){
   if(typeof stopAmb==='function')stopAmb();
   mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
-  B={en:party0.map(mkEnemy),o,shake:0,area:battleArea(),turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
+  CURLV=o.lv||(o.ent&&o.ent.lv)||M.lv||null;
+  B={en:party0.map(mkEnemy),o,shake:0,area:(o.ent&&o.ent.area)||battleArea(),turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
     queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:null};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
@@ -207,12 +216,12 @@ function callPet(id,p){
 function pickVictim(){const al=S.party.filter(x=>S.pm[x].hp>0);if(B.guard&&S.pm[B.guard].hp>0)return B.guard;return al[rnd(al.length)]}
 function enemyPhase(){
   const ls=[];
-  const hit=(e,mult,verb)=>{const v=pickVictim();if(!v)return;const T=ET[e.t],m=S.pm[v];
+  const hit=(e,mult,verb)=>{const v=pickVictim();if(!v)return;const T=e.T||ET[e.t],m=S.pm[v];
     let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));if(B.weave>0)d=Math.max(1,Math.round(d/2));
     m.hp=Math.max(0,m.hp-d);
     const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantükufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
     l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y-20,'-'+d,'#ff6050');S.pm[v].hitT=16;B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
-  for(const e of aliveE()){const T=ET[e.t];
+  for(const e of aliveE()){const T=e.T||ET[e.t];
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
     if(e.t==='ruperto'){
@@ -278,7 +287,7 @@ function bossStage(cb){
   cb();
 }
 function victory(){
-  const xp=B.en.reduce((a,e)=>a+ET[e.t].xp,0);let gold=B.en.reduce((a,e)=>{const g=ET[e.t].gold;return a+g[0]+rnd(g[1]-g[0]+1)},0);
+  const xp=B.en.reduce((a,e)=>a+(e.T||ET[e.t]).xp,0);let gold=B.en.reduce((a,e)=>{const g=(e.T||ET[e.t]).gold;return a+g[0]+rnd(g[1]-g[0]+1)},0);
   if(S.pw.gold){gold*=2;S.pw.gold=0}
   S.xp+=xp;S.gold+=gold;
   const after=SONGS.win;after.after=()=>mapSong();playSong('win');

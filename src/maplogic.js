@@ -43,6 +43,7 @@ function tryMove(d){
   if(c==='B')return pushBlock(nx,ny,dx,dy);
   if(c==='L')return unlock(nx,ny);
   if(c==='E'){if(!P.bump){P.bump=1;say([N('Una puerta de piedra tallada. No se mueve: algo cerca debe abrirla.','A carved stone door. It will not move: something nearby must open it.')])}return}
+  if(c==='d'){if(!P.bump){P.bump=1;gateTalk(nx,ny)}return}
   if(c==='G'){if(!P.bump){P.bump=1;sfx('bad');say([L('','Kiñe malal. Losa mew nülakey.','Una reja cierra el paso. Las losas del suelo la abren.')])}return}
   P.bump=0;
   if(!walk(nx,ny))return;
@@ -84,6 +85,7 @@ function onStep(){
   const sb=M.sbt;
   if(sb&&!S.flags[sb.flag]&&!(sb.req&&!S.flags[sb.req])&&sb.t.indexOf(P.x+','+P.y)>=0)return sbossWake(sb);
   const c=grid[P.y][P.x];P.bump=0;
+  if(c==='e'&&enterPlace(P.x+','+P.y))return;
   if(c==='A'){warpMenu();return}
   if(c==='@'){portalMenu();return}
   if(c==='S'){const st=M.stairs;if(!st)return;if(st.req&&!S.flags[st.req]){say(st.reqMsg);return}sfx('door');loadMap(st.to,st.x,st.y);return}
@@ -109,6 +111,7 @@ function interact(){
   if(!inB(tx,ty))return;
   const c=grid[ty][tx],k=tx+','+ty;
   if(c==='F')return fireSave();
+  if(c==='d')return gateTalk(tx,ty);
   if(c==='I'&&M.signs&&M.signs[k])return say(M.signs[k]);
   if(c==='C')return openChest(tx,ty,M.chests&&M.chests[k]);
   if(c==='K'&&M.konew&&M.konew[k])return konew(tx,ty,M.konew[k]);
