@@ -221,7 +221,7 @@ function renderMap(){
       else if(e.look==='ngen3')drawNgen(c,sx+8,sy+15,1,frame,'pewen');
       else if(e.look==='ngen4')drawNgen(c,sx+8,sy+15,1,frame,'kuruf');
       else if(e.look==='ngen5')drawNgen(c,sx+8,sy+15,1,frame,'lelfun');
-      else if(e.look==='dog'){ell(c,sx+8,sy+14,6,2,'rgba(0,0,0,.3)');c.drawImage(dogSprite(e.mv?Math.floor(frame/6)%2:0,e.dir),sx,sy+4)}
+      else if(e.look==='dog'){ell(c,sx+8,sy+14,6,2,'rgba(0,0,0,.3)');{const dg=dogSprite(e.mv?Math.floor(frame/6)%2:0,e.dir);c.drawImage(dg,sx+8-(dg.width>>1),sy+15-dg.height)}}
       else if(e.look==='pet:pangi'||e.look==='pet:pudu'||e.look==='pet:chine'){const sp=enemyCanvas(e.look.slice(4),48,Math.floor(frame/10)%2);ell(c,sx+8,sy+15,8,2.5,'rgba(0,0,0,.3)');c.drawImage(sp,sx+8-(sp.width>>1),sy+16-sp.height)}
       else{let fr=e.mv?Math.floor(frame/7)%4:0;if(e.act==='weave'||e.act==='teach')fr=Math.floor(frame/24)%2?1:0;
         drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated);

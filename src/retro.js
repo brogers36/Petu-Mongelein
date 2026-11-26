@@ -158,7 +158,7 @@ function drawChar(c,look,x,y,dir,fr,seated){
   if(CT){const L0=LOOKS[look],s=ctCharSprite(look,dir,[0,1,0,2][fr%4]===0?0:fr%4),Hh=s.height;
     ell(c,x+9,y+15,8,2.8,'rgba(16,26,12,.22)');ell(c,x+9,y+15,5.5,1.9,'rgba(0,6,20,.32)');
     if(seated){const ss=ctCharSprite(look,dir==='left'?'left':dir,0,true);c.drawImage(ss,x-1,y+16-ss.height+1);return}
-    c.drawImage(s,x-1,y+16-Hh);return}
+    c.drawImage(s,SHEETS[look]?x+9-(s.width>>1):x-1,y+16-Hh);return}
   ell(c,x+8,y+14,6,2,'rgba(0,0,0,.3)');
   const s=charSprite(look,dir,fr);
   if(seated){c.drawImage(s,0,0,16,19,x,y-5,16,19);return}

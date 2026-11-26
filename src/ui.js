@@ -27,10 +27,11 @@ function portraitFor(l){
   if(!look&&WHOLOOK[l.who])look=WHOLOOK[l.who];
   if(!look||!LOOKS[look])return null;
   if(PORT[look])return PORT[look];
-  const raw=ctCharSpriteRaw(look,'down',0,false),big=repaintSmall(scale2xCanvas(raw),{amp:.95,capG:9,capP:5,lift:.16,sh:.7});
+  const sh=typeof SHEETS!=='undefined'&&SHEETS[look]&&SHEETS[look].por?shFrame(look,'por',0):null;
+  const big=sh||repaintSmall(scale2xCanvas(ctCharSpriteRaw(look,'down',0,false)),{amp:.95,capG:9,capP:5,lift:.16,sh:.7});
   const [cv,c]=mk(44,40);const g=c.createLinearGradient(0,0,0,40);g.addColorStop(0,'#5a6a9e');g.addColorStop(1,'#1a2250');c.fillStyle=g;c.fillRect(0,0,44,40);
   c.fillStyle='rgba(255,230,160,.10)';c.beginPath();c.ellipse(16,12,18,14,0,0,6.283);c.fill();
-  c.drawImage(big,0,0,big.width,40,(44-big.width)/2,2,big.width,40);
+  if(sh)c.drawImage(sh,2,2);else c.drawImage(big,0,0,big.width,40,(44-big.width)/2,2,big.width,40);
   return PORT[look]=cv}
 function say(lines,cb){
   lines=lines.filter(Boolean);
