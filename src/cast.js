@@ -20,3 +20,8 @@ for(const id in MEMBERS){const lk=MEMBERS[id].look,d=SHEETS[lk];if(d&&d.bat)SPR2
 for(const t of ['pudu','chine','pangi','namku']){const d=SHEETS['pet_'+t];if(d){const e={pal:d.pal,f:d.pet,big:1,aura:0,hand:1};SPR2[t]=e;SPR2[t+'@b']=e}}
 /* the dog: front, back and side views */
 {const old=dogSprite;dogSprite=function(fr,dir){if(SHEETS.dog)return shDir('dog','m_',dir||'left',fr);return old(fr,dir)}}
+/* the human foes, repainted from the sheets by tools/foes_pm.py: the guards and the worker stand in the party's
+   battle slot format (mirrored to face the party); the two bosses keep their glow and their small map-size version */
+for(const lk of ['guardia','guardia2','operario']){const d=SHEETS['foe_'+lk];if(d)SPR2['hero_'+lk]={pal:d.pal,f:d.bat,big:1,aura:0,hand:1}}
+for(const t of ['ruperto','taladra']){const d=SHEETS['foe_'+t];if(!d)continue;const aura=(SPR2[t]&&SPR2[t].aura)||0;
+  SPR2[t]={pal:d.pal,f:d.small,big:2,aura,hand:1};SPR2[t+'@b']={pal:d.pal,f:d.big,big:1,aura,hand:1}}

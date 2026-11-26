@@ -151,12 +151,15 @@ def dog():
         fr=trim_rows([shrink(row[i],s) for i in (0,1)]);G['m_'+key]=[outline(f) for f in fr]
     return G
 
-D={}
-for n in PARTY:pal,fr=encode(person(n,True));D[n]={'pal':pal,**fr}
-for n in PEOPLE:pal,fr=encode(person(n,False));D[n]={'pal':pal,**fr}
-pal,fr=encode(dog());D['dog']={'pal':pal,**fr}
-for n in PETS:pal,fr=encode(pet(n));D['pet_'+n]={'pal':pal,**fr}
-js='/* Chrono Trigger-style character sprites cut from art/sheets/ by tools/sheets_pm.py (do not edit by hand) */\nconst SHEETS='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';\n'
-open(OUT,'w',encoding='utf-8').write(js)
-print('wrote',OUT,len(js)//1024,'KB')
-for k,v in D.items():print(' ',k,{g:(len(fs[0][0]),len(fs[0]),len(fs)) for g,fs in v.items() if g!='pal'},len(v['pal']),'colours')
+def main():
+    D={}
+    for n in PARTY:pal,fr=encode(person(n,True));D[n]={'pal':pal,**fr}
+    for n in PEOPLE:pal,fr=encode(person(n,False));D[n]={'pal':pal,**fr}
+    pal,fr=encode(dog());D['dog']={'pal':pal,**fr}
+    for n in PETS:pal,fr=encode(pet(n));D['pet_'+n]={'pal':pal,**fr}
+    js='/* Chrono Trigger-style character sprites cut from art/sheets/ by tools/sheets_pm.py (do not edit by hand) */\nconst SHEETS='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';\n'
+    open(OUT,'w',encoding='utf-8').write(js)
+    print('wrote',OUT,len(js)//1024,'KB')
+    for k,v in D.items():print(' ',k,{g:(len(fs[0][0]),len(fs[0]),len(fs)) for g,fs in v.items() if g!='pal'},len(v['pal']),'colours')
+
+if __name__=='__main__':main()
