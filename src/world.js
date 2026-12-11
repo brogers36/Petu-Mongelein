@@ -1,74 +1,132 @@
 /* ============================================================
-   WALLMAPU · the open world
-   The world map (tiles in src/worldrows.js, made by tools/wallmapu.py) links the lofs. Players choose the order:
-   each territory has its own story, and these open the rest of the map:
+   WALLMAPU · the semi-open world
+   The world map (src/worldrows.js, made by tools/wallmapu.py, with WORLDPTS naming its places) links the lofs.
+   Travel is free: north to the Biobío, south to Chilwe, east over the passes into Puelmapu. The story is linear
+   (the coast first, then the Nagche land); the side quests are not, and they open with
    - community permission (the Nagche werken asks who you are),
-   - a party member's skill (Nawel's strength, Llankapan's reading, Rayen's lawen),
+   - a party member (Nawel's strength, Llankapan's reading, Rayen's lawen),
    - words of power and the animals (Ñüküfkülen, the pangi, the chiñe, the ñamku),
-   - freeing a territory (the coast's sludge goes, the forestry's gate opens).
-   Every new line of Mapudungun here is a draft for review (docs/review_all.xlsx).
+   - freeing a land (the salmonera's sludge on the beach, the forestry's gate on the road east).
+   Pictures: the tileset cut by tools/world_art.py (src/worldart.js).
+   Every new line of Mapudungun here is a draft for review (docs/review_all.xlsx, tab 12).
    ============================================================ */
-MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'field',song:'epew',region:'wallmapu',world:1,trees:'mawida',
- enter:{'13,26':{to:'lof',x:1,y:8,dir:'right'},'20,12':{to:'nlof',x:1,y:8,dir:'right'}},
- signs:{'12,26':[L('','Lof Kallfülafken','Comunidad Kallfülafken, en la costa (lafkenche)')],
-   '19,31':[L('','SALMONERA LODOMAR · PROPIEDAD PRIVADA','(El cartel está en castellano.)')],
-   '32,7':[L('','FORESTAL PINORAMA · PROHIBIDO EL PASO','(El cartel está en castellano.)'),L('','Trewa mew kuñiwküley.','Lo cuidan perros.')],
-   '37,25':[L('','Temuko · Wenteche mapu','Temuco, en tierra wenteche')]},
- chests:{'13,21':'w_log','25,32':'w_menoko','44,15':'w_pewen','10,39':'w_cove','32,4':'w_camp','9,14':'w_beach','33,42':'w_pit'},
+const WP=(k)=>WORLDPTS[k].join(',');
+const WAT=(k,dx,dy)=>{const p=WORLDPTS[k];return {x:p[0]+(dx||0),y:p[1]+(dy||0)}};
+const MUD=[L('','Fotra. Salmonera ñi weda dungu.','Fango negro de la salmonera. Mientras la salmonera siga, no se puede pasar.')];
+MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'field',song:'epew',region:'wallmapu',world:1,trees:'mawida',lv:[4,3],
+ enter:{[WP('lofK')]:{to:'lof',x:1,y:8,dir:'right'},[WP('lofN')]:{to:'nlof',x:1,y:8,dir:'right'}},
+ signs:{
+   [WP('lofK_sign')]:[L('','Lof Kallfülafken','Comunidad Kallfülafken, en la costa (lafkenche)')],
+   [WP('salmon_sign')]:[L('','SALMONERA LODOMAR · PROPIEDAD PRIVADA','(El cartel está en castellano.)')],
+   [WP('camp_sign')]:[L('','FORESTAL PINORAMA · PROHIBIDO EL PASO','(El cartel está en castellano.)'),L('','Trewa mew kuñiwküley.','Lo cuidan perros.')],
+   [WP('temuko_sign')]:[L('','Temuko · Wenteche mapu','Temuco, en tierra wenteche')],
+   [WP('lleulleu_sign')]:[L('','Lof Lleulleu · Lafkenche mapu','Comunidad del lago Lleulleu, tierra lafkenche')],
+   [WP('temukuykuy_sign')]:[L('','Lof Temukuykuy · Nagche mapu','Comunidad Temucuicui, tierra nagche')],
+   [WP('ralko_sign')]:[L('','Lof Ralko · Pewenche mapu','Ralko, en el Alto Biobío (tierra pewenche)')],
+   [WP('biobio_sign')]:[L('','Biobío lewfü. Fey püle wingka ñi pino müten.','Río Biobío. Más allá solo hay pinos de los wingka.')],
+   [WP('ainil_sign')]:[L('','Ainil','Valdivia')],
+   [WP('williche_sign')]:[L('','Wente Williche mapu','Tierra williche de la costa (San Juan de la Costa)')],
+   [WP('ptomontt_sign')]:[L('','Puerto Montt','(El nombre está en castellano.)')],
+   [WP('chilwe_sign')]:[L('','Chilwe · Williche mapu','Chiloé, tierra williche')],
+   [WP('rukachoroy_sign')]:[L('','Lof Ruka Choroy · Puel mapu','Ruka Choroy, en Puelmapu')],
+   [WP('oil_sign')]:[L('','VACA MUERTA · PROHIBIDO EL PASO','(El cartel está en castellano.)')],
+   [WP('bariloche_sign')]:[L('','Bariloche','(El nombre está en castellano.)')]},
+ chests:{[WP('log_chest')]:'w_log',[WP('menoko_chest')]:'w_menoko',[WP('pewen_chest')]:'w_pewen',[WP('cove_chest')]:'w_cove',[WP('camp_chest')]:'w_camp',
+   [WP('beach_chest')]:'w_beach',[WP('pit_chest')]:'w_pit',[WP('nahuel_chest')]:'w_nahuel',[WP('chilwe_chest')]:'w_chilwe',[WP('nahuel_chest2')]:'w_nahuel2'},
  gates:{
-  '17,21':{kind:'log',need:{member:'nawel'},flag:'g_log',
+  [WP('g_log')]:{kind:'log',need:{member:'nawel'},flag:'g_log',
     no:[L('','Kiñe koyam trantuy rüpü mew. Fütra newen duamküley.','Un roble caído cierra el sendero. Se necesita mucha fuerza.')],
     ok:[L('Nawel','Iñche nentuafiñ. Ya!','Yo lo saco. ¡Ya!'),L('','Nawel ñi newen mew koyam nengümi.','Con la fuerza de Nawel, el roble se mueve.')]},
-  '27,26':{kind:'stone',need:{member:'llankapan'},flag:'g_stone',stay:1,
+  [WP('g_stone')]:{kind:'stone',need:{member:'llankapan'},flag:'g_stone',stay:1,
     no:[L('','Kiñe kura wirikey. Kiñeke wirin kimlan.','Una piedra con marcas talladas. No entiendes las marcas.')],
     ok:[L('Llankapan','Kuyfi dungu tüfa. "Menoko inaltu rüpü mew müley" pi.','Es un mensaje antiguo. Dice: "El menoko está junto al sendero".'),
       L('Llankapan','Fey mew müley ta rüpü: ngürüf trufken mew ellkawküley.','Ahí está el sendero: lo tapa el matorral.'),
       L('','Rüpü wiñotuy.','El sendero se abre otra vez.')],
     done:[L('Llankapan','"Menoko inaltu rüpü mew müley."','"El menoko está junto al sendero."')]},
-  '26,28':{kind:'brush',need:{flag:'g_stone'},flag:'g_stone',
+  [WP('g_brush')]:{kind:'brush',need:{flag:'g_stone'},flag:'g_stone',
     no:[L('','Doy mawida.','Matorral espeso. Quizás algo cerca dice cómo pasar.')]},
-  '44,18':{kind:'pudu',need:{member:'rayen'},flag:'g_pudu',
+  [WP('g_pudu')]:{kind:'pudu',need:{member:'rayen'},flag:'g_pudu',
     no:[L('','Kiñe püdü kutranküley rüpü mew. Nengümlay.','Un püdü enfermo está tendido en el sendero. No se mueve.')],
-    ok:[L('Rayen','Pichi püdü, lawen eluayu.','Pequeño püdü, te voy a dar lawen.'),
-      L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
-  '33,40':{kind:'machine',need:{member:'nawel'},flag:'g_machine',
+    ok:[L('Rayen','Pichi püdü, lawen eluayu.','Pequeño püdü, te voy a dar lawen.'),L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
+  [WP('g_pudu2')]:{kind:'pudu',need:{member:'rayen'},flag:'g_pudu2',
+    no:[L('','Kiñe püdü kutranküley rüpü mew. Nengümlay.','Un püdü enfermo está tendido en el sendero. No se mueve.')],
+    ok:[L('Rayen','Pichi püdü, lawen eluayu.','Pequeño püdü, te voy a dar lawen.'),L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
+  [WP('g_machine')]:{kind:'machine',need:{member:'nawel'},flag:'g_machine',
     no:[L('','Kiñe makina lewfü ñi kura entukey.','Una máquina saca piedras del río.')],
     ok:[L('Nawel','«Ñüküfkülen»!','«¡Quédate quieta!»'),L('','Makina ñüküfküley. Rüpü ka nülay.','La máquina se queda quieta. El camino se abre.')]},
-  '15,39':{kind:'thicket',need:{pet:'pangi'},flag:'g_thicket',
+  [WP('g_thicket')]:{kind:'thicket',need:{pet:'pangi'},flag:'g_thicket',
     no:[L('','Retamo ka chepiw. Rüpüngelay.','Retamo y espinas. No hay paso.')],
     ok:[L('','Pangi wirarüy ka retamo katrüy.','El pangi ruge y abre el retamo a zarpazos.')]},
-  '44,25':{kind:'nest',need:{pet:'namku'},flag:'g_nest',stay:1,
+  [WP('g_thicket2')]:{kind:'thicket',need:{pet:'pangi'},flag:'g_thicket2',
+    no:[L('','Retamo ka chepiw. Rüpüngelay.','Retamo y espinas. No hay paso.')],
+    ok:[L('','Pangi wirarüy ka retamo katrüy.','El pangi ruge y abre el retamo a zarpazos.')]},
+  [WP('g_nest')]:{kind:'nest',need:{pet:'namku'},flag:'g_nest',stay:1,
     no:[L('','Wenu kura mew kiñe ñamku ñi dañe müley.','Arriba, en la roca, hay un nido de ñamku. No se puede subir.')],
     ok:[L('','Ñamku dañe mew amuy, ka küpaltuy ngülliw!','El ñamku vuela al nido y vuelve con sesenta ngülliw y tres ngülliw (piñones).')],
     give:()=>{S.gold+=60;S.items.ngulliw+=3},
     done:[L('','Ñamku ñi dañe.','El nido del ñamku.')]},
-  '29,6':{kind:'dogs',need:{pet:'chine'},flag:'g_dogs',under:'=',
+  [WP('g_dogs')]:{kind:'dogs',need:{pet:'chine'},flag:'g_dogs',under:'=',
     no:[L('','Epu trewa wirarüy: wau! wau!','Dos perros de la forestal ladran y no dejan pasar.')],
     ok:[L('','Chiñe küpay... ka trewa lefmawüy!','Llega el chiñe... ¡y los perros salen corriendo!')]},
-  '41,21':{kind:'fgate',need:{flag:'free2'},flag:'free2',under:'=',
-    no:[L('','FORESTAL PINORAMA · PROHIBIDO EL PASO','(El cartel está en castellano.) Un portón cerrado con candado. Mientras la forestal siga, no se puede pasar.')]}},
- lv:[4,3],
- ents:[{id:'nwerken',kind:'npc',look:'fisherw',fem:1,x:20,y:13,dir:'down',fixed:1,flag:'nagpermit',talk:()=>nagWerken(),bub:['Iney am?']},
-   {id:'wenteche',kind:'npc',look:'vecino',x:37,y:24,dir:'left',fixed:1,talk:()=>closedLand('wenteche'),bub:['Temuko!']},
-   {id:'pewenche',kind:'npc',look:'elder',x:44,y:21,dir:'left',fixed:1,talk:()=>closedLand('pewenche'),bub:['Pewen...']},
-   {id:'williche',kind:'npc',look:'fisher',x:30,y:42,dir:'up',fixed:1,talk:()=>closedLand('williche'),bub:['Mari mari!']},
-   {kind:'enemy',x:25,y:27,party:['pichifotra','pichifotra'],lv:[2,2],area:'coast'},
-   {kind:'enemy',x:21,y:29,party:['guardia','dron'],lv:[3,2],area:'coast'},
-   {kind:'enemy',x:18,y:16,party:['operario'],lv:[6,3],area:'pinal'},
-   {kind:'enemy',x:36,y:11,party:['dron','dron'],lv:[5,3],area:'field'},
-   {kind:'enemy',x:32,y:12,party:['pichitrufken','trufken'],lv:[7,4],area:'burnt'},
-   {kind:'enemy',x:34,y:28,party:['guardia2'],lv:[5,3],area:'field'},
-   {kind:'enemy',x:34,y:38,party:['operario','dron'],lv:[6,3],area:'forest'},
-   {kind:'enemy',x:42,y:23,party:['operario','trufken'],lv:[8,4],area:'pinal'}]};
+  [WP('g_fgate')]:{kind:'fgate',need:{flag:'free2'},flag:'free2',under:'=',
+    no:[L('','FORESTAL PINORAMA · PROHIBIDO EL PASO','(El cartel está en castellano.) Un portón cerrado con candado. Mientras la forestal siga, no se puede pasar.')]},
+  [WP('g_boulder')]:{kind:'boulder',need:{member:'nawel'},flag:'g_boulder',
+    no:[L('','Fütra kura trantuy rüpü mew.','Una gran roca cierra el sendero.')],
+    ok:[L('Nawel','Kom taiñ newen mew! Ya!','¡Con toda nuestra fuerza! ¡Ya!'),L('','Kura nengümi; rüpü nülay.','La roca se mueve; el sendero se abre.')]},
+  [WP('g_lanin')]:{kind:'stone',need:{member:'llankapan'},flag:'g_lanin',stay:1,
+    no:[L('','Kiñe kura wirikey, Lanin pünon mew.','Una piedra tallada al pie del Lanín. No entiendes las marcas.')],
+    ok:[L('Llankapan','"Lanin mew mülekey pu ngen. Yamüwün mew rupamün" pi.','Dice: "En el Lanín viven los ngen. Pasen con respeto".'),L('','Kura ñi furi mew müley kiñe pichi ponwitu: mari ngülliw.','Detrás de la piedra hay una bolsita: diez ngülliw.')],
+    give:()=>{S.gold+=40;S.items.ngulliw+=1},
+    done:[L('Llankapan','"Yamüwün mew rupamün."','"Pasen con respeto."')]},
+  [WP('g_oil')]:{kind:'fgate',need:{flag:'free_puel'},flag:'free_puel',
+    no:[L('','VACA MUERTA · PROHIBIDO EL PASO','(El cartel está en castellano.) Una petrolera cerrada con candado.'),L('','(Puel mapu ñi nütram · deumangeay)','(La historia de Puelmapu: en construcción.)')]}},
+ ents:[{id:'nwerken',kind:'npc',look:'fisherw',fem:1,...WAT('nwerken'),dir:'down',fixed:1,flag:'nagpermit',talk:()=>nagWerken(),bub:['Iney am?']},
+   {id:'wenteche',kind:'npc',look:'vecino',...WAT('wenteche'),dir:'left',fixed:1,talk:()=>closedLand('wenteche'),bub:['Temuko!']},
+   {id:'pewenche',kind:'npc',look:'elder',...WAT('pewenche'),dir:'down',fixed:1,talk:()=>closedLand('pewenche'),bub:['Pewen...']},
+   {id:'williche',kind:'npc',look:'fisher',...WAT('williche'),dir:'down',fixed:1,talk:()=>closedLand('williche'),bub:['Mari mari!']},
+   {id:'puelche',kind:'npc',look:'teacher',fem:1,...WAT('puelche'),dir:'down',fixed:1,talk:()=>closedLand('puelche'),bub:['Puel mapu!']},
+   {id:'ralko',kind:'npc',look:'nanaN',fem:1,...WAT('ralko_elder'),dir:'down',fixed:1,talk:()=>ralkoTalk(),bub:['Biobío...']},
+   {id:'lleukid',kind:'npc',look:'childf',fem:1,...WAT('lleu_kid'),dir:'down',fixed:1,talk:()=>konew('lleu1'),bub:['Konew!']},
+   {id:'lleufisher',kind:'npc',look:'fisherw',fem:1,...WAT('lleu_fisher'),dir:'left',fixed:1,talk:()=>say([L('Lafkenche challwafe','Lleulleu lafken petu liftuley. Salmonera tüfa mew konlay.','El lago Lleulleu todavía está limpio. La salmonera no ha entrado aquí.'),L('Lafkenche challwafe','Iñchiñ adkintukeiñ taiñ lafken.','Nosotros cuidamos nuestro lago.')])},
+   {id:'temelder',kind:'npc',look:'elder',...WAT('temukuykuy_elder'),dir:'down',fixed:1,talk:()=>{say([L('Nagche fücha','Tüfa Temukuykuy, Nagche mapu ñi piuke.','Esto es Temucuicui, el corazón de la tierra nagche.')],()=>konew('tem1'))},bub:['Konew!']},
+   {id:'chilelder',kind:'npc',look:'kuku',fem:1,...WAT('chilwe_elder'),dir:'down',fixed:1,talk:()=>konew('chil1'),bub:['Konew!']},
+   {id:'boatn',kind:'npc',look:'fisher',...WAT('boat_n',0,0),dir:'down',fixed:1,talk:()=>ferry('s'),bub:['Wampu!']},
+   {id:'boats',kind:'npc',look:'fisher',...WAT('boat_s',1,0),dir:'up',fixed:1,talk:()=>ferry('n'),bub:['Wampu!']},
+   {kind:'enemy',x:25,y:57,party:['pichifotra','pichifotra'],lv:[2,2],area:'coast'},
+   {kind:'enemy',x:21,y:59,party:['guardia','dron'],lv:[3,2],area:'coast'},
+   {kind:'enemy',x:18,y:46,party:['operario'],lv:[6,3],area:'pinal'},
+   {kind:'enemy',x:36,y:41,party:['dron','dron'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:32,y:42,party:['pichitrufken','trufken'],lv:[7,4],area:'burnt'},
+   {kind:'enemy',x:34,y:58,party:['guardia2'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:34,y:68,party:['operario','dron'],lv:[6,3],area:'forest'},
+   {kind:'enemy',x:42,y:53,party:['operario','trufken'],lv:[8,4],area:'pinal'},
+   {kind:'enemy',x:36,y:12,party:['operario','operario'],lv:[6,3],area:'pinal'},
+   {kind:'enemy',x:20,y:24,party:['dron','guardia'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:36,y:86,party:['fotra','pichifotra'],lv:[6,3],area:'forest'},
+   {kind:'enemy',x:24,y:90,party:['guardia','guardia'],lv:[6,3],area:'coast'},
+   {kind:'enemy',x:72,y:22,party:['dron','guardia2'],lv:[7,4],area:'field'},
+   {kind:'enemy',x:62,y:56,party:['trufken','pichitrufken'],lv:[7,4],area:'forest'},
+   {kind:'enemy',x:76,y:76,party:['operario','dron'],lv:[7,4],area:'field'}]};
 {const m=MAPS.wallmapu;m.rows=MAPROWS.wallmapu;m.w=m.rows[0].length;m.h=m.rows.length;
-  /* the salmonera's sludge on the beach path: every 'd' without its own entry; it goes when the coast is freed */
-  const mud=[L('','Fotra. Salmonera ñi weda dungu.','Fango negro de la salmonera. Mientras la salmonera siga, no se puede pasar.')];
-  m.rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const k=x+','+y;if(ch==='d'&&!m.gates[k])m.gates[k]={kind:'sludge',need:{flag:'free1'},flag:'free1',under:'.',no:mud}}))}
+  /* the salmonera's sludge: every 'd' without its own entry; it goes when the coast is freed */
+  m.rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const k=x+','+y;if(ch==='d'&&!m.gates[k])m.gates[k]={kind:'sludge',need:{flag:'free1'},flag:'free1',under:'.',no:MUD}}));
+  /* anyone placed on a tree, a roof or the water steps to the nearest open ground */
+  const OK=new Set([',','.','"','=','b','a']),taken=new Set();
+  for(const e of m.ents){let best=null;
+    for(let r=0;r<6&&!best;r++)for(let dy=-r;dy<=r&&!best;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const X=e.x+dx,Y=e.y+dy,c=m.rows[Y]&&m.rows[Y][X];
+      if(c&&OK.has(c)&&!taken.has(X+','+Y)){best=[X,Y];break}}
+    if(best){e.x=best[0];e.y=best[1]}taken.add(e.x+','+e.y)}}
+/* the lofs open onto the map where the generator put them */
+MAPS.lof.edges.left.x=WORLDPTS.start[0];MAPS.lof.edges.left.y=WORLDPTS.start[1];
+MAPS.nlof.edges.left.x=WORLDPTS.nwerken[0];MAPS.nlof.edges.left.y=WORLDPTS.nwerken[1];
 
 /* ---------- gates ---------- */
 function gateMet(n){return n.member?S.party.includes(n.member):n.pet?S.pets.includes(n.pet):n.flag?!!S.flags[n.flag]:false}
 function gateTiles(){if(!M.gates)return;
-  for(const k in M.gates){const g=M.gates[k];if(g.stay||!S.flags[g.flag])continue;const [x,y]=k.split(',').map(Number);if(grid[y]&&grid[y][x]==='d')grid[y][x]=g.under||M.floor}}
+  for(const k in M.gates){const g=M.gates[k];if(g.stay||!S.flags[g.flag])continue;const [x,y]=k.split(',').map(Number);if(grid[y]&&grid[y][x]==='d')grid[y][x]=g.under||M.floor}
+  if(M.world){for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const c=grid[y][x];
+    if(S.flags.free2&&(c==='a'||c==='h'))grid[y][x]=c==='a'?',':'T';      /* the burnt hillside grows back */
+    if(S.flags.free1&&c==='6')grid[y][x]='~'}}}                              /* the salmon cages are gone */
 function gateTalk(x,y){
   const k=x+','+y,g=M.gates&&M.gates[k];if(!g)return;
   if(S.flags[g.flag])return say(g.done||g.no);
@@ -90,20 +148,43 @@ function nagWerken(){
         L('Nagche werken','Küme dungu. Konpange taiñ lof mew; ñaña lonko eymün mew dunguay.','Bien dicho. Entren a nuestro lof; la ñaña lonko va a hablar con ustedes.')],
         ()=>{ents=ents.filter(e=>e.id!=='nwerken')})},true,true));
 }
-/* the four territories still to come: their messengers say the trawün has not happened yet */
+/* the four territories whose stories are still to come */
 const LANDS={
   wenteche:{who:'Wenteche werken',m:'Tüfa Temuko, Wenteche mapu.',es:'Esto es Temuco, tierra wenteche.',mem:'nawel',
     own:[L('Nawel','Tañi mapu! Kiñe antü tüfa mew wiñotuaiñ.','¡Mi tierra! Un día volveremos aquí.')]},
   pewenche:{who:'Pewenche werken',m:'Tüfa mew konpay Pewenche mapu. Pewen mew mongeleiñ.',es:'Aquí empieza la tierra pewenche. Vivimos del pewen.',mem:'rayen',
-    own:[L('Rayen','Tañi lof feyti pewen mew müley.','Mi lof está allá, entre los pewenes.')],
-    more:[L('Pewenche werken','Puel mapu ka petu trawülay.','Puelmapu, al otro lado de la cordillera, tampoco está lista.')]},
-  williche:{who:'Williche werken',m:'Tüfa mew konpay Williche mapu.',es:'Aquí empieza la tierra williche.'}};
-function closedLand(id){const d=LANDS[id];
+    own:[L('Rayen','Tañi lof feyti pewen mew müley.','Mi lof está allá, entre los pewenes.')]},
+  williche:{who:'Williche werken',m:'Tüfa Wente Williche mapu.',es:'Esta es la tierra williche de la costa.'},
+  puelche:{who:'Puelche werken',m:'Tüfa Ruka Choroy, Puel mapu.',es:'Esto es Ruka Choroy, en Puelmapu.',
+    more:[L('Puelche werken','Puel mapu mew ka müley weda dungu: Vaca Muerta pingey.','En Puelmapu también hay daño: le dicen Vaca Muerta.')]}};
+function closedLand(id){const d=LANDS[id],land=d.who.split(' ')[0];
   say([L(d.who,'Mari mari, pu weche. '+d.m,'Hola, jóvenes. '+d.es),
     L(d.who,'Petu trawülayiñ. Kiñe antü kom trawüaiñ.','Todavía no hacemos nuestro trawün. Un día nos vamos a reunir todos.')]
     .concat(d.more||[]).concat(d.mem&&S.party.includes(d.mem)?d.own:[])
-    .concat([L('','('+d.who.split(' ')[0]+' mapu · deumangeay)','(Tierra '+d.who.split(' ')[0].toLowerCase()+': en construcción.)')]));
+    .concat([L('','('+land+' mapu ñi nütram · deumangeay)','(La historia de la tierra '+land.toLowerCase()+': en construcción.)')]));
 }
+function ralkoTalk(){
+  say([L('Pewenche fücha','Tüfa Ralko. Kuyfi tüfa mew Biobío lewfü kom amukefuy.','Esto es Ralko. Antes el río Biobío corría libre aquí.'),
+    L('Pewenche fücha','Fewla fütra kura trapelkey lewfü: represa pingey.','Ahora un gran muro amarra el río: le dicen represa.'),
+    L('Pewenche fücha','Petu trawülayiñ. Kiñe antü eymün mew dunguaiñ.','Todavía no hacemos nuestro trawün. Un día vamos a hablar con ustedes.'),
+    L('','(Pewenche mapu ñi nütram · deumangeay)','(La historia de la tierra pewenche: en construcción.)')]);
+}
+/* the ferry over the Chacao channel to Chilwe */
+function ferry(to){
+  const ask=to==='s'?L('Wampuchefe','Mari mari. Chilwe püle amuaymün? Wampu mew yeaeymün.','Hola. ¿Van hacia Chiloé? Los llevo en mi wampu (canoa).')
+                    :L('Wampuchefe','Mari mari. Puerto Montt püle amuaymün? Wampu mew yeaeymün.','Hola. ¿Van hacia Puerto Montt? Los llevo en mi wampu (canoa).');
+  const went=to==='s'?L('','Wampu mew Chilwe püle rupaymün.','Cruzan en wampu hacia Chiloé.'):L('','Wampu mew Puerto Montt püle rupaymün.','Cruzan en wampu hacia Puerto Montt.');
+  say([ask],()=>choose({m:'Amuaymün?',es:'¿Van?'},[{m:'May, amuaiñ.',v:1},{m:'Mu, petu.',v:0}],v=>{if(!v)return;
+      sfx('door');const p=to==='s'?WORLDPTS.boat_s:WORLDPTS.boat_n;loadMap('wallmapu',p[0],p[1]+(to==='s'?1:-1),true);P.dir=to==='s'?'down':'up';say([went])},true,true));
+}
+/* riddles out in the world */
+Object.assign(KONEW,{
+  lleu1:{who:'Pichi zomo',q:[L('Pichi zomo','Konew! Kom antü amukey, welu wiñokelay. Chem am?','¡Adivinanza! Va todos los días, pero nunca vuelve. ¿Qué es?')],
+    o:[{m:'Lewfü',ok:1},{m:'Mawida'},{m:'Kura'}],win:[L('Pichi zomo','Lewfü! Feley!','¡El río! ¡Así es!')],gift:()=>{S.items.kofke+=2;return L('','Epu kofke elueymew.','Te regala dos kofke.')}},
+  tem1:{who:'Nagche fücha',q:[L('Nagche fücha','Konew! Lonko niey, namun nielay; ko mew mongekey. Chem am?','¡Adivinanza! Tiene cabeza, no tiene pies; vive en el agua. ¿Qué es?')],
+    o:[{m:'Challwa',ok:1},{m:'Achawall'},{m:'Pangi'}],win:[L('Nagche fücha','Challwa! Küme rakiduamimi.','¡El pez! Pensaste bien.')],gift:()=>{S.items.merken+=2;S.gold+=20;return L('','Epu merkeñ ka epu mari ngülliw!','Dos merkeñ y veinte ngülliw.')}},
+  chil1:{who:'Williche kuku',q:[L('Williche kuku','Konew! Pun mew pelomtukey, antü mew ellkawkey; wenu mew fentren müley. Chem am?','¡Adivinanza! De noche alumbra, de día se esconde; en el cielo hay muchas. ¿Qué es?')],
+    o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimeymi.','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});
 /* entering a lof from the world map */
 function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
 /* the chests out in the world */
@@ -114,54 +195,91 @@ function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;sfx('door'
     w_cove:()=>{S.gold+=50;S.items.kofke+=2;return L('','Kechu mari ngülliw ka epu kofke!','Cincuenta ngülliw y dos kofke.')},
     w_camp:()=>{S.gear.makun=1;return L('','Makuñ!','Un makuñ (poncho) que la forestal le quitó a alguien: más newen y defensa para todos.')},
     w_beach:()=>{S.items.merken+=2;S.gold+=30;return L('','Epu merkeñ ka küla mari ngülliw!','Dos merkeñ y treinta ngülliw.')},
-    w_pit:()=>{S.items.charki+=2;S.items.kulon+=3;S.gold+=20;return L('','Epu charki, küla külon ka epu mari ngülliw!','Dos charki, tres külon y veinte ngülliw.')}};
+    w_pit:()=>{S.items.charki+=2;S.items.kulon+=3;S.gold+=20;return L('','Epu charki, küla külon ka epu mari ngülliw!','Dos charki, tres külon y veinte ngülliw.')},
+    w_nahuel:()=>{S.items.ngulliw+=8;return L('','Pura ngülliw, Nawelfüta mawida mew!','Ocho ngülliw (piñones) de los pewenes de Nahuelbuta.')},
+    w_chilwe:()=>{S.items.kofke+=2;S.gold+=60;return L('','Epu kofke ka kayu mari ngülliw!','Dos kofke y sesenta ngülliw.')},
+    w_nahuel2:()=>{S.items.lawen+=2;S.items.mudai+=2;return L('','Epu lawen ka epu mudai!','Dos lawen y dos mudai.')}};
   if(W[what]){sfx('lvl');return say([W[what]()])}
   return old(x,y,what)}}
 
-/* ---------- pictures for the world map's tiles ---------- */
-function mountainCanvas(v,snow){const k='mtn'+v+snow;if(PCACHE[k])return PCACHE[k];const [cvs,c]=mk(28,30);
-  const peak=6+v*3,base=29;
-  for(let y=4;y<=base;y++){const t=(y-4)/(base-4),half=Math.round(2+t*12),cx=14+((v%2)?1:-1)*Math.round((1-t)*2);
-    for(let x=cx-half;x<=cx+half;x++){const lit=x<cx-1,f=(x-(cx-half))/(2*half+1);
-      let col=lit?(f<.15?'#9a9488':'#857f74'):(f>.85?'#3e3a36':'#5e5952');
-      if(snow&&y<10+v*2+(x%3))col=lit?'#f4f6fa':'#c8d0dc';
-      if(!snow&&y<9&&lit)col='#a8a296';
-      R(c,x,y,1,1,col)}}
-  for(let i=0;i<6;i++){const x=7+Math.floor(h2(i,v,71)*14),y=14+Math.floor(h2(i,v,72)*12);R(c,x,y,2,1,'#4a4640')}
-  outline(cvs,'#1e1c1a');return PCACHE[k]=cvs}
-function volcanoCanvas(){const k='volc';if(PCACHE[k])return PCACHE[k];const [cvs,c]=mk(40,40);
-  for(let y=8;y<=39;y++){const t=(y-8)/31,half=Math.round(4+t*15);
-    for(let x=20-half;x<=20+half;x++){const lit=x<19,col=y<14?(lit?'#f4f6fa':'#c8d0dc'):lit?'#7a7268':'#4e4842';R(c,x,y,1,1,col)}}
-  R(c,16,7,9,2,'#2a2420');R(c,18,7,5,1,'#d84a18');outline(cvs,'#1a1614');return PCACHE[k]=cvs}
-function archCanvas(){const k='arch';if(PCACHE[k])return PCACHE[k];const [cvs,c]=mk(20,22);
-  R(c,2,4,3,18,'#6a4626');R(c,3,4,1,18,'#8a6236');R(c,15,4,3,18,'#6a4626');R(c,16,4,1,18,'#8a6236');
-  R(c,0,3,20,3,'#5a3a1e');R(c,0,3,20,1,'#9a7444');for(let x=2;x<18;x+=4)R(c,x,6,2,2,'#c83a2a');
-  outline(cvs,'#1a120a');return PCACHE[k]=cvs}
-function gateCanvas(kind){const k='gate'+kind;if(PCACHE[k])return PCACHE[k];let cvs,c;
-  if(kind==='log'){[cvs,c]=mk(20,14);R(c,1,5,18,7,'#6a4a2a');R(c,1,5,18,2,'#8a6a3a');R(c,1,10,18,2,'#4a3018');ell(c,18,8,2.5,3.5,'#c8a060');ell(c,18,8,1.5,2,'#a07840');
-    for(let i=0;i<4;i++)R(c,4+i*4,4+(i%2),2,2,'#3e6a28')}
-  else if(kind==='stone'){[cvs,c]=mk(16,18);ell(c,8,10,7,8,'#6e6a64');ell(c,7,9,6,7,'#8e8a82');for(const [x,y] of [[5,6],[8,6],[6,9],[9,10],[6,12],[9,13]])R(c,x,y,2,1,'#3a3630');R(c,4,5,1,9,'#a8a49c')}
-  else if(kind==='brush'||kind==='thicket'){[cvs,c]=mk(18,18);for(let i=0;i<9;i++){const x=3+Math.floor(h2(i,kind.length,81)*12),y=4+Math.floor(h2(i,7,82)*10);ell(c,x,y,4,3,kind==='thicket'?'#5a6a1c':'#3e5a22')}
-    for(let i=0;i<14;i++){const x=2+Math.floor(h2(i,3,83)*14),y=3+Math.floor(h2(i,4,84)*12);R(c,x,y,1,1,kind==='thicket'?'#f0d020':'#6a8a3a')}}
-  else if(kind==='pudu'){const s=typeof shFrame==='function'&&SHEETS.pet_pudu?shFrame('pet_pudu','pet',0):null;[cvs,c]=mk(24,16);
-    if(s){c.save();c.translate(12,15);c.rotate(-.12);c.drawImage(s,-12,-Math.round(s.height*24/s.width),24,Math.round(s.height*24/s.width));c.restore();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(90,90,110,.35)';c.fillRect(0,0,24,16);c.globalCompositeOperation='source-over'}
-    else{ell(c,12,10,9,4,'#8a5a3a')}}
-  else if(kind==='machine'){[cvs,c]=mk(28,22);R(c,2,14,22,6,'#2a2a2e');for(let x=3;x<24;x+=3)R(c,x,15,2,4,'#4a4a50');R(c,6,6,12,8,'#e0a810');R(c,6,6,12,2,'#f8d040');R(c,8,8,5,4,'#7ab0d0');
-    R(c,17,4,9,2,'#c89010');R(c,24,5,2,8,'#c89010');R(c,22,12,5,3,'#5a5a60')}
-  else if(kind==='nest'){[cvs,c]=mk(18,30);R(c,3,6,12,24,'#6a645c');R(c,3,6,4,24,'#8a8478');R(c,12,6,3,24,'#4a4640');ell(c,9,6,6,2.5,'#7a5a30');ell(c,9,5,4,1.5,'#5a4020');R(c,8,3,3,2,'#e8e0d0')}
-  else if(kind==='dogs'){[cvs,c]=mk(24,16);const d=typeof shDir==='function'&&SHEETS.dog?shDir('dog','m_','down',0):null;
-    if(d){c.drawImage(d,0,16-d.height);c.drawImage(d,24-d.width,16-d.height)}else{ell(c,6,10,5,4,'#6a4a2a');ell(c,18,10,5,4,'#6a4a2a')}}
-  else if(kind==='sludge'){[cvs,c]=mk(16,16);ell(c,8,9,8,6,'#14100c');ell(c,7,8,6,4,'#221a14');R(c,4,7,3,1,'#5a5a6a');R(c,10,10,2,1,'#3a6a5a');R(c,6,11,1,1,'#6a3a7a')}
-  else if(kind==='fgate'){[cvs,c]=mk(18,22);R(c,1,2,2,20,'#5a5e66');R(c,15,2,2,20,'#5a5e66');for(let y=4;y<20;y+=3)R(c,3,y,12,1,'#8a9098');for(let x=4;x<15;x+=3)R(c,x,4,1,16,'#8a9098');
-    R(c,3,9,12,5,'#e8e0c8');R(c,4,10,10,1,'#c02020');R(c,4,12,8,1,'#202020');R(c,8,15,2,3,'#c8a020')}
-  else{[cvs,c]=mk(16,16);R(c,2,2,12,12,'#ff00ff')}
-  outline(cvs,'#120c08');return PCACHE[k]=cvs}
-/* props for the world map's tiles (called by buildLayers) */
+/* ---------- the world map's pictures ---------- */
+const WCACHE={};
+function wDecode(e){const rows=e.f[0],h=rows.length,w=rows[0].length,[cv,c]=mk(w,h),img=c.createImageData(w,h),o=img.data,rgb={};
+  for(const ch in e.pal){const hx=e.pal[ch];rgb[ch]=[parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)]}
+  for(let y=0;y<h;y++){const r=rows[y];for(let x=0;x<w;x++){const ch=r[x];if(ch==='.')continue;const q=(y*w+x)*4,v=rgb[ch];o[q]=v[0];o[q+1]=v[1];o[q+2]=v[2];o[q+3]=255}}
+  c.putImageData(img,0,0);return cv}
+function wSpr(k){return WCACHE['s'+k]||(WCACHE['s'+k]=wDecode(WORLDART.spr[k]))}
+function wTex(k){if(WCACHE['t'+k])return WCACHE['t'+k];const cv=wDecode(WORLDART.tex[k]),d=cv.getContext('2d').getImageData(0,0,32,32).data;return WCACHE['t'+k]=d}
+/* ground: each tile has a terrain; textures cover 2x2 tiles; edges are pushed about by a smooth noise so
+   coasts, roads and forest floors meet raggedly, with foam on the water's edge and wet sand along it */
+function worldGround(){
+  const mw=M.w*T,mh=M.h*T,[cv,c]=mk(mw,mh),img=c.createImageData(mw,mh),o=img.data;
+  const sea=Array.from({length:M.h},()=>new Uint8Array(M.w));{const q=[];for(let y=0;y<M.h;y++)if(grid[y][0]==='~'){sea[y][0]=1;q.push([0,y])}
+    while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<M.w&&Y<M.h&&!sea[Y][X]&&(grid[Y][X]==='~'||grid[Y][X]==='6')){sea[Y][X]=1;q.push([X,Y])}}}}
+  const isW=(x,y)=>x<0||y<0||x>=M.w||y>=M.h?true:grid[y][x]==='~'||grid[y][x]==='6';
+  const dist=Array.from({length:M.h},()=>new Uint8Array(M.w).fill(9));
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(isW(x,y)){let d=9;for(let r=1;r<=3&&d===9;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(!isW(x+a,y+b)&&Math.max(Math.abs(a),Math.abs(b))===r)d=Math.min(d,r);dist[y][x]=d}
+  const near=(x,y)=>{const m={};for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=M.w||Y>=M.h)continue;const k=cls(X,Y,1);if(k)m[k]=(m[k]||0)+1}let best=null,bn=0;for(const k in m)if(m[k]>bn){bn=m[k];best=k}return best||'grass'};
+  function cls(x,y,noRec){const ch=grid[y][x],east=x>=56;
+    if(ch==='~'||ch==='6')return sea[y][x]?(dist[y][x]>=3?'sea':'shallow'):'river';
+    if(ch==='.')return 'sand';if(ch==='b'||ch==='#'&&east)return 'steppe';if(ch==='=')return 'road';if(ch==='W')return 'wheat';
+    if(ch==='a'||ch==='h')return 'ash';if(ch==='"')return east?'steppe':'tall';if(ch==='7')return 'road';if(ch==='u'||ch==='z')return 'rock';
+    if(ch==='i')return 'grass2';if(ch==='d'||ch==='C'||ch==='I'||ch==='e')return noRec?null:near(x,y);
+    if(east&&ch===',')return 'grass';
+    const v=h2(x>>2,y>>2,31);return v<.08?'flowers':'grass'}
+  const C=[];for(let y=0;y<M.h;y++){C.push([]);for(let x=0;x<M.w;x++)C[y].push(cls(x,y))}
+  const TX={};for(const k of ['grass','grass2','flowers','tall','sand','road','sea','shallow','river','wheat','ash','steppe'])TX[k]=wTex(k);TX.rock=TX.steppe;
+  // smooth noise for the edges: a coarse random grid, interpolated
+  const NW=Math.ceil(mw/12)+2,NH=Math.ceil(mh/12)+2,nx=new Float32Array(NW*NH),ny=new Float32Array(NW*NH);
+  for(let i=0;i<NW*NH;i++){nx[i]=h2(i,7,3)*12-6;ny[i]=h2(i,9,5)*12-6}
+  const samp=(a,gx,gy)=>{const fx=gx/12,fy=gy/12,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,i=iy*NW+ix;return (a[i]*(1-tx)+a[i+1]*tx)*(1-ty)+(a[i+NW]*(1-tx)+a[i+NW+1]*tx)*ty};
+  const WATS=new Set(['sea','shallow','river']);
+  for(let gy=0;gy<mh;gy++)for(let gx=0;gx<mw;gx++){
+    const wx=Math.max(0,Math.min(mw-1,gx+samp(nx,gx,gy))),wy=Math.max(0,Math.min(mh-1,gy+samp(ny,gx,gy)));
+    let k=C[(wy/T)|0][(wx/T)|0];const t=TX[k],ti=((gy&31)*32+(gx&31))*4,q=(gy*mw+gx)*4;
+    let r=t[ti],g=t[ti+1],b=t[ti+2];
+    if(k==='rock'){const l=(r+g+b)/3;r=g=b=l*.78;r+=6;b+=10}
+    // foam and wet sand where land and water meet
+    const k2=C[(Math.min(mh-1,wy+2)/T)|0][(wx/T)|0],k3=C[(Math.max(0,wy-2)/T)|0][(wx/T)|0],k4=C[(wy/T)|0][(Math.min(mw-1,wx+2)/T)|0],k5=C[(wy/T)|0][(Math.max(0,wx-2)/T)|0];
+    const wet=WATS.has(k),edge=[k2,k3,k4,k5].some(z=>WATS.has(z)!==wet);
+    if(edge&&wet&&((gx+gy)&1||h2(gx,gy,4)<.5)){r=r*.3+200;g=g*.3+225;b=b*.3+228}
+    else if(edge&&!wet&&(k==='sand'||k==='steppe')){r*=.82;g*=.82;b*=.86}
+    else if(edge&&!wet){r*=.9;g*=.9;b*=.9}
+    o[q]=r;o[q+1]=g;o[q+2]=b;o[q+3]=255}
+  c.putImageData(img,0,0);return cv}
+/* a fence tile, posts and two rails, in the tileset's wood */
+function wFence(h,v){const k='fence'+h+v;if(WCACHE[k])return WCACHE[k];const [cv,c]=mk(16,18);
+  const D='#4a2c14',M2='#7a4a24',Lt='#a8703a';
+  if(h){R(c,0,6,16,2,M2);R(c,0,6,16,1,Lt);R(c,0,11,16,2,M2);R(c,0,11,16,1,Lt)}
+  if(v){R(c,7,0,2,18,M2);R(c,7,0,1,18,Lt)}
+  R(c,6,3,4,14,D);R(c,7,3,2,13,M2);R(c,7,3,1,13,Lt);if(!h&&!v){R(c,0,6,16,2,M2)}
+  return WCACHE[k]=cv}
+const WGATE={log:'log',stone:'stone',brush:'bush',machine:'machine',thicket:'thicket',nest:'nest',sludge:'sludge',fgate:'fgate',boulder:'boulder'};
 function worldProp(ch,x,y){
-  if(ch==='i'||ch==='y'||ch==='o'){const tc=treeCanvas(Math.floor(h2(x,y,2)*3),ch==='i'?'pino':ch==='y'?'pewen':'koyam');
-    return {y:y+.9,cvs:tc,dx:x*T+8-(tc.width>>1),dy:y*T+16-tc.height+(y===0?6:0),sh:[x*T+8,y*T+14,7,2]}}
-  if(ch==='u'){const v=Math.floor(h2(x,y,5)*3),cv=mountainCanvas(v,h2(x,y,6)<.55);return {y:y+.95,cvs:cv,dx:x*T+8-14,dy:y*T+16-30,sh:[x*T+8,y*T+15,9,2]}}
-  if(ch==='z'){const cv=volcanoCanvas();return {y:y+.97,cvs:cv,dx:x*T+8-20,dy:y*T+16-40,sh:[x*T+8,y*T+15,13,3],smoke:1}}
-  if(ch==='e'){const cv=archCanvas();return {y:y+.5,cvs:cv,dx:x*T-2,dy:y*T-8,sh:[x*T+8,y*T+15,9,2]}}
-  if(ch==='d'&&M.gates){const g=M.gates[x+','+y];if(!g)return null;const cv=gateCanvas(g.kind);return {y:y+.9,cvs:cv,dx:x*T+8-(cv.width>>1),dy:y*T+16-cv.height,sh:[x*T+8,y*T+14,7,2]}}
+  const S1=(k,yy,ox,oy,sh)=>{const cv=wSpr(k);return {y:yy,cvs:cv,dx:x*T+8-(cv.width>>1)+(ox||0),dy:y*T+16-cv.height+(oy||0),sh:sh||[x*T+8,y*T+14,7,2]}};
+  if(ch==='T')return S1(h2(x,y,2)<.5?'roble':'roble2',y+.9);
+  if(ch==='o')return S1('koyam',y+.9);
+  if(ch==='i')return S1(h2(x,y,3)<.5?'pino':'pino2',y+.9);
+  if(ch==='y')return S1('pewen',y+.9);
+  if(ch==='h')return S1('burnt',y+.9);
+  if(ch==='#')return S1('boulder',y+.8,0,0,[x*T+8,y*T+14,8,2]);
+  if(ch==='u'){if(y%2||x%2!==((y>>1)%2))return null;   /* one peak per 2x2 tiles, staggered, so the range reads as mountains */
+    const k=x<30?'peak0':['peak1','peak2','peak3','peak0'][Math.floor(h2(x,y,5)*3.4)];return S1(k,y+1.4,8,14,[x*T+16,y*T+30,14,3])}
+  if(ch==='z')return S1('volcano',y+.97,0,6,[x*T+8,y*T+15,16,3]);
+  if(ch==='e')return S1('arch',y+.5,0,0,[x*T+8,y*T+15,9,2]);
+  if(ch==='9'){const hz=(x>0&&grid[y][x-1]==='9')||(x<M.w-1&&grid[y][x+1]==='9'),vt=(y>0&&grid[y-1][x]==='9')||(y<M.h-1&&grid[y+1][x]==='9');const cv=wFence(hz?1:0,vt?1:0);return {y:y+.7,cvs:cv,dx:x*T,dy:y*T-2,sh:[x*T+8,y*T+14,6,1]}}
+  if(ch==='R'&&(x===0||grid[y][x-1]!=='R')&&(y===0||grid[y-1][x]!=='R')){let bw=0,bh=0;while(x+bw<M.w&&grid[y][x+bw]==='R')bw++;while(y+bh<M.h&&grid[y+bh][x]==='R')bh++;
+    const cv=wSpr('ruka');RUKAS.push([x*T+bw*8+8,y*T+bh*16-cv.height+4]);return {y:y+bh-.1,cvs:cv,dx:x*T+bw*8-(cv.width>>1),dy:y*T+bh*16-cv.height+2,sh:[x*T+bw*8,y*T+bh*16-1,bw*8+2,3]}}
+  if(ch==='7'){const lx2=(x===0||grid[y][x-1]!=='7')?0:((()=>{let k=0;while(x-k-1>=0&&grid[y][x-k-1]==='7')k++;return k})()),ty=(y===0||grid[y-1][x]!=='7')?0:1;
+    if(ty||lx2%2)return null;const cv=wSpr('shed');return {y:y+1.9,cvs:cv,dx:x*T,dy:y*T+32-cv.height,sh:[x*T+16,y*T+31,14,2]}}
+  if(ch==='6'&&(x===0||grid[y][x-1]!=='6')&&(y===0||grid[y-1][x]!=='6')){const cv=wSpr('cage');return {y:y+.2,cvs:cv,dx:x*T,dy:y*T+4,sh:[x*T+16,y*T+30,.1,.1]}}
+  if(ch==='d'&&M.gates){const g=M.gates[x+','+y];if(!g)return null;
+    if(g.kind==='pudu'||g.kind==='dogs'){const cv=gateCanvas(g.kind);return {y:y+.9,cvs:cv,dx:x*T+8-(cv.width>>1),dy:y*T+16-cv.height,sh:[x*T+8,y*T+14,7,2]}}
+    return S1(WGATE[g.kind]||'stone',y+.9)}
   return null}
+/* the two gates drawn from the cast's own sprites: the sick püdü and the forestry's dogs */
+function gateCanvas(kind){const k='gate'+kind;if(WCACHE[k])return WCACHE[k];let cvs,c;
+  if(kind==='pudu'){const s=SHEETS.pet_pudu?shFrame('pet_pudu','pet',0):null;[cvs,c]=mk(24,16);
+    if(s){c.save();c.translate(12,15);c.rotate(-.12);c.drawImage(s,-12,-Math.round(s.height*24/s.width),24,Math.round(s.height*24/s.width));c.restore();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(90,90,110,.35)';c.fillRect(0,0,24,16);c.globalCompositeOperation='source-over'}}
+  else{[cvs,c]=mk(26,16);const d=SHEETS.dog?shDir('dog','m_','down',0):null;if(d){c.drawImage(d,0,16-d.height);c.drawImage(d,26-d.width,16-d.height)}}
+  return WCACHE[k]=cvs}

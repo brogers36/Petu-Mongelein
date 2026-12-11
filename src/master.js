@@ -16,8 +16,10 @@ const MCHK=[
   {m:'Nagche · bosque quemado',es:'En el bosque quemado (pangi)',lvl:8,at:['mawida',1,7],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech']},
   {m:'Nagche · jefa',es:'Frente a Doña Taladra (weupin, Ñuke Mapu)',lvl:9,at:['forestal',21,5],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi']},
   {m:'Nagche · completa',es:'El estero recuperado',lvl:10,at:['nlof',20,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2']},
-  {m:'Wallmapu',es:'En el mapa de Wallmapu, recién salidos del lof',lvl:2,at:['wallmapu',13,27],set:['chuchu','trawun']},
-  {m:'Nagche primero',es:'En Kurümawida sin haber liberado la costa (Kallfüray y Nawel)',lvl:3,at:['nlof',2,8],set:['chuchu','trawun','nagpermit']}];
+  {m:'Wallmapu',es:'En el mapa de Wallmapu, recién salidos del lof',lvl:2,at:['wallmapu',WORLDPTS.start[0],WORLDPTS.start[1]],set:['chuchu','trawun']},
+  {m:'Pikun · Lleulleu',es:'Al norte, en el lago Lleulleu (con Nawel y Rayen)',lvl:5,at:['wallmapu',13,20],set:['chuchu','trawun','rayen','kamion1']},
+  {m:'Willi · Chilwe',es:'Al sur, en Chiloé (con la costa liberada)',lvl:6,at:['wallmapu',14,104],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
+  {m:'Puelmapu',es:'En Ruka Choroy, al otro lado de la cordillera, con la costa liberada',lvl:6,at:['wallmapu',63,42],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']}];
 const MSET={
   chuchu:s=>{s.flags.chuchu1=1;s.obj.push('pifillka');s.pets.push('pudu')},
   trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};s.obj.push('foye')},

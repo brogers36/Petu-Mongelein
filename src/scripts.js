@@ -42,7 +42,7 @@ function lonkoTalk(){
     L('Lonko','Kallfüray, eymi werken: tami dungu «Wiñotun». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotun». Las personas volverán con su gente.'),
     L('Lonko','Nawel, eymi weychafe: tami dungu «Ñüküfkülen». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülen». Las máquinas se quedarán quietas.'),
     L('Lonko','Kom eymu: «Liftun». Ka tüfa foye yemu.','Y para los dos: «Liftun». Lleven también esta rama de foye.'),
-    L('Lonko','Wallmapu mew kom püle müley weda dungu. Chew wünelu amuaymu, eymu dulliaymu.','En todo Wallmapu hay daño. Ustedes dos van a elegir adónde ir primero.'),
+    L('Lonko','Wallmapu mew kom püle müley weda dungu. Wüne taiñ lafken liftumu; feymew kake mapu.','En todo Wallmapu hay daño. Primero limpien nuestro mar; después, las otras tierras.'),
     L('','Lof ñi ngulu püle Wallmapu rüpü müley; puel püle, lafken rüpü.','Por el oeste del lof salen a los caminos de Wallmapu; por el este, al camino de la costa y la salmonera.'),
     Object.assign(L('','Newen dungu · foye','Reciben las palabras de poder y una rama de foye (en Chemkün: limpia a todos los enemigos, una vez por encuentro). En un encuentro, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')}),
     Object.assign(L('','Nawel weichatuay eymu mew.','Ahora Nawel peleará a su lado.'),{fx:()=>sfx('lvl')})],
@@ -152,12 +152,16 @@ function choferTalk(to,x,y){
 function nlonkoTalk(){
   if(S.flags.free2)return say([L('Ñaña lonko','Witrunko wiñotuy. Mawida ka choyüay. Chaltu may, pu weche.','El estero volvió. El bosque también va a brotar. Gracias, jóvenes.')]);
   if(S.flags.llanka)return say([L('Ñaña lonko','Pinal rume rupamün, mawida püle. Forestal ñi campamento fey mew müley.','Crucen el pinar hasta el bosque. El campamento de la forestal está ahí.')]);
+  if(!S.flags.free1)return say([L('Ñaña lonko','Mari mari, pu weche. Lafken püle küpaymün, pingey.','Hola, jóvenes. Dicen que vienen de la costa.'),
+    L('Ñaña lonko','Wüne taiñ lafkenche lamngen kellumün; feymew tüfa mew wiñomün.','Primero ayuden a nuestros hermanos lafkenche; después vuelvan aquí.')]);
   say([L('Ñaña lonko','Mari mari, pu weche. Lafken püle küpaymün, pingey.','Hola, jóvenes. Dicen que vienen de la costa.'),
     L('Ñaña lonko','Fachi lof mew ko ngewelay. Witrunko angküy.','En esta comunidad ya no hay agua. El estero se secó.'),
     L('Ñaña lonko','Pino kom ko pütokoy. Forestal Pinorama mawida katrüy, ka kütraltuy.','El pino se bebe toda el agua. La Forestal Pinorama cortó el bosque y lo quemó.'),
     L('Ñaña lonko','Chillkatuwe mew müley Llankapan, kimeltuchefe. Fey eymün kelluaymün.','En la escuela está Llankapan, el profesor. Él los va a ayudar.')]);
 }
 function llankaTalk(){
+  if(!S.flags.llanka&&!S.flags.free1)return say([L('Llankapan','Mari mari! Iñche Llankapan, kimeltuchefe ngen.','¡Hola! Soy Llankapan, profesor.'),
+    L('Llankapan','Wüne lafken mapu liftumün. Feymew eymün engün amuan.','Primero limpien la tierra del mar. Después voy con ustedes.')]);
   if(!S.flags.llanka){
     return say([L('Llankapan','Mari mari! Iñche Llankapan, nagche ngen. Pichikeche kimeltukefiñ: mapudungun, mapu, kuyfi dungu.','¡Hola! Soy Llankapan, soy nagche. Enseño a los niños: mapudungun, la tierra, la historia.'),
       L('Llankapan','Pu pichikeche ramtukeenew: "Chumngelu ko ngewelay?" Iñche feypikefiñ: pino mew, forestal mew.','Los niños me preguntan: "¿Por qué ya no hay agua?" Yo les digo: por el pino, por la forestal.'),

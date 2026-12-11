@@ -132,6 +132,8 @@ function buildLayers(){
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;const n=(xx<0||yy<0||xx>=M.w||yy>=M.h)?6:WD[yy][xx];if(n+1<m)m=n+1}
     if(m!==WD[y][x]){WD[y][x]=m;ch=1}}if(!ch)break}
   const mw=M.w*T,mh=M.h*T;LAYERS=[];
+  if(M.world){const gcv=worldGround();LAYERS=[gcv,gcv,gcv];PROPS=[];RUKAS=[];
+    for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const wp=worldProp(grid[y][x],x,y);if(wp)PROPS.push(wp)}return}
   const [sc,sx]=mk(mw,mh);drawGroundStatics(sx);
   let base=null;
   for(let f=0;f<3;f++){

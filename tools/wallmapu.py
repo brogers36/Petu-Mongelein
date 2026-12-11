@@ -1,60 +1,93 @@
-"""Wallmapu, the walkable world map (64 x 48 tiles), written to src/worldrows.js.
-West: the sea and the Lafkenche coast.  North: Nagche hills and the pine plantations of Forestal Pinorama.
-Centre: the Wenteche valley and Temuko.  East: the Andes with pewen forests, and Puelmapu beyond the pass.
-South: Williche lakes and native forest.  Gate tiles ('d'), entrances ('e'), chests ('C') and signs ('I') are
-described in src/world.js; the coordinates printed at the end must match it.  A walk check at the end proves that
-every chest behind a gate can only be reached through that gate.  Run: python3 tools/wallmapu.py"""
+"""Wallmapu, the walkable world map (100 x 114 tiles), written to src/worldrows.js together with WORLDPTS,
+the named places that src/world.js uses (entrances, gates, chests, people), so the two never drift apart.
+
+North to south on the Chilean side (Gulumapu): the Biobío and the pine border; Lago Lleulleu and the Nahuelbuta
+range with its pewen; the Nagche heartland (Temukuykuy) and Alto Biobío (Ralko); then the core of the game
+(Lof Kallfülafken, the salmonera, Lof Kurümawida, Forestal Pinorama, Temuko); then the Williche south: Ainil
+(Valdivia), Lago Ranco, San Juan de la Costa, the Osorno volcano, the Chacao channel and Chilwe (Chiloé).
+East of the Andes, Puelmapu: Pino Hachado pass, Vaca Muerta, Ruka Choroy and Lago Aluminé, the Lanin, and
+Nahuel Huapi with the Cardenal Samoré pass.
+Tiles: ~ water  . sand  b steppe  , grass  " tall grass  = road  W wheat  a ash  T roble  o koyam  i pine  y pewen
+h burnt trunk  u mountain  z volcano  # boulder  R ruka  7 shed  9 fence  6 salmon cage  e entrance  d gate  C chest  I sign
+A walk check at the end proves every chest behind a gate needs that gate.  Run: python3 tools/wallmapu.py"""
 import os,math,json,random
 from collections import deque
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W,H=64,48
+W,H=100,114
+OY=30                                   # the original map sits at rows 30..77
 random.seed(7)
 g=[[',' for _ in range(W)] for _ in range(H)]
+OFF=[0,0]
+PTS={}
 def put(x,y,c):
+    x+=OFF[0];y+=OFF[1]
     if 0<=x<W and 0<=y<H:g[y][x]=c
-def get(x,y):return g[y][x] if 0<=x<W and 0<=y<H else None
+def get(x,y):
+    x+=OFF[0];y+=OFF[1]
+    return g[y][x] if 0<=x<W and 0<=y<H else None
+def pt(name,x,y):PTS[name]=[x+OFF[0],y+OFF[1]]
 def rect(x0,y0,x1,y1,c):
     for y in range(y0,y1+1):
         for x in range(x0,x1+1):put(x,y,c)
 def ell(cx,cy,rx,ry,c):
-    for y in range(H):
-        for x in range(W):
+    for y in range(int(cy-ry)-1,int(cy+ry)+2):
+        for x in range(int(cx-rx)-1,int(cx+rx)+2):
             if ((x-cx)/rx)**2+((y-cy)/ry)**2<=1:put(x,y,c)
 def n(x,y,s=1.0):return math.sin(x*.37*s+y*.21)+math.sin(x*.13-y*.29*s)*.8
-def coast(y):return 7+int(round(1.6*math.sin(y/5.0)+0.8*math.sin(y/2.3)))
+def coastA(Y):return 7+int(round(1.6*math.sin((Y-OY)/5.0)+0.8*math.sin((Y-OY)/2.3)))
+def andesA(Y):return 48+int(round(1.4*math.sin((Y-OY)/4.0)))
+def coast(y):return coastA(y+OFF[1])
 def road(pts,c='='):
     for (ax,ay),(bx,by) in zip(pts,pts[1:]):
         x,y=ax,ay
         while (x,y)!=(bx,by):
-            put(x,y,c)
+            if get(x,y)!='d':put(x,y,c)
             if x!=bx:x+=1 if bx>x else -1
             elif y!=by:y+=1 if by>y else -1
         put(bx,by,c)
 def stamp(x0,y0,art):
-    """a hand-drawn block: ' ' keeps what is there"""
     for dy,row in enumerate(art.strip('\n').split('\n')):
         for dx,ch in enumerate(row):
             if ch!=' ':put(x0+dx,y0+dy,ch)
+def scatter(x0,y0,x1,y1,c,p,on=(',',)):
+    for y in range(y0,y1+1):
+        for x in range(x0,x1+1):
+            if get(x,y) in on and random.random()<p:put(x,y,c)
+def river_we(y0,x0,x1,amp,seed,width=2):
+    """a river from the Andes (x1) to the sea (x0), wobbling around row y0"""
+    for x in range(x0,x1+1):
+        yy=y0+int(round(amp*math.sin(x/5.0+seed)))
+        for k in range(width):
+            if get(x,yy+k)!='u':put(x,yy+k,'~')
+def river_ew(y0,x0,x1,amp,seed):
+    for x in range(x0,x1+1):
+        yy=y0+int(round(amp*math.sin(x/6.0+seed)))
+        for k in (0,1):
+            if get(x,yy+k) not in ('u','z'):put(x,yy+k,'~')
 
-# ---------------- base terrain
-for y in range(H):
-    xc=coast(y)
-    for x in range(0,xc):put(x,y,'~')
-    put(xc,y,'.');put(xc+1,y,'.')
-for y in range(H):                                  # the Andes, Puelmapu steppe beyond
-    a=48+int(round(1.4*math.sin(y/4.0)))
-    for x in range(a,56):put(x,y,'u')
+# ================= whole map: sea, coast, Andes, Puelmapu
+for Y in range(H):
+    xc=coastA(Y)
+    for x in range(0,xc):g[Y][x]='~'
+    g[Y][xc]='.';g[Y][xc+1]='.'
+    a=andesA(Y)
+    for x in range(a,56):g[Y][x]='u'
     for x in range(56,W):
-        r=random.random();put(x,y,'"' if r<.10 else '#' if r<.13 else '.')
-for (vx,vy) in ((51,8),(52,30),(50,41)):put(vx,vy,'z')
+        r=random.random();g[Y][x]='"' if r<.07 else '#' if r<.09 else 'b'
+for Y in range(H):                                   # the eastern foothills of Puelmapu: grass and pewen near the range
+    for x in range(56,62):
+        if g[Y][x]=='b' and random.random()<.55-(x-56)*.08:g[Y][x]=','
+
+# ================= the original map (rows 30..77), as before
+OFF[:]=[0,OY]
 for y in range(2,16):                               # Nagche: pine plantations
     for x in range(12,47):
         if get(x,y)==',' and n(x,y)>.25:put(x,y,'i')
-rect(30,9,35,13,'a')                                # the burnt hillside by the forestry camp (grows back when Nagche is freed)
+rect(30,9,35,13,'a')
 for y in range(9,14):
     for x in range(30,36):
         if random.random()<.35:put(x,y,'h')
-for y in range(16,46):                              # native forest, koyam groves in the south
+for y in range(16,48):                              # native forest, koyam groves in the south
     for x in range(10,47):
         if get(x,y)!=',':continue
         v=n(x,y,1.3)
@@ -73,29 +106,18 @@ def river(y0,amp,seed):
 river(17,1.0,0.4);river(36,1.0,1.7)
 ell(44,6,2.4,1.6,'~');ell(40,43,5,2.2,'~');ell(24,43,3,1.5,'~')
 for (fx,fy) in ((24,21),(30,29),(40,30),(23,31)):rect(fx,fy,fx+2,fy+1,'W')
-for x in range(W):                                  # closed edges
-    for y in (0,1):
-        if get(x,y) not in ('~','u'):put(x,y,'i' if x<56 else '#')
-    for y in (H-2,H-1):
-        if get(x,y) not in ('~','u'):put(x,y,'T')
-
-# ---------------- roads (bridges where they cross a river)
 road([(13,27),(36,27)])                 # coastal road: Lof Kallfülafken to Ruta 5
-road([(36,2),(36,45)])                  # Ruta 5
 road([(18,27),(18,13),(21,13)])         # north to Lof Kurümawida
-road([(36,21),(55,21)])                 # east: Temuko, the forestry gate, the pewen foothills, the pass
-road([(36,39),(30,39),(30,42)])         # south-west to the Williche lakes
+road([(36,21),(55,21)])                 # east: Temuko, the forestry gate, the pewen foothills, the Mamuil Malal pass
+road([(36,39),(30,39),(30,47)])         # south-west to the Williche lakes and on south
 for x in range(48,56):put(x,20,'u');put(x,22,'u')
-
-# ---------------- places
 stamp(9,22,"""
 ,,,,,,,,,
 ,,RRR,RRR
 ,,RRR,RRR
 ,,,,,,,,,
 ,,,Ie,,,,
-""")                                    # Lof Kallfülafken: entrance e at (13,26)
-put(13,27,'=')
+""");put(13,27,'=');pt('lofK',13,26);pt('lofK_sign',12,26);pt('start',13,27)
 stamp(8,29,"""
  999999999
  9,,,,,,,9
@@ -103,9 +125,9 @@ stamp(8,29,"""
  9,7777,,9
  9,,,,,,,9
  999999999
-""")                                    # the salmonera, fenced, south of the lof
+""")
 for (cx,cy) in ((3,29),(3,32),(4,35)):rect(cx,cy,cx+1,cy+1,'6')
-put(19,31,'I')
+put(19,31,'I');pt('salmon_sign',19,31)
 stamp(14,6,"""
 iiiiiiiiiiii
 i,,,,,,,,,,i
@@ -115,7 +137,7 @@ i,,,,RRR,,,i
 i,,,,RRR,,,i
 iiiiiieiiiii
 iiiiii=iiiii
-""")                                    # Lof Kurümawida: entrance e at (20,12), the werken stands at (20,13)
+""");pt('lofN',20,12);pt('nwerken',20,13)
 road([(18,13),(20,13)])
 stamp(25,2,"""
 9999999999
@@ -124,7 +146,7 @@ stamp(25,2,"""
 9,,,,,,,,9
 9999d99999
 ,,,,=,,I,,
-""")                                    # Forestal Pinorama's camp, fenced; the dogs (G8) guard the gap d at (29,6)
+""");pt('camp_chest',32,4);pt('g_dogs',29,6);pt('camp_sign',32,7)
 road([(29,7),(29,8)]);road([(29,8),(36,8)])
 stamp(37,22,"""
 ,77,777
@@ -132,19 +154,16 @@ stamp(37,22,"""
 =,,,,,,
 I,777,,
 ,,777,,
-""")                                    # Temuko, east of Ruta 5; the Wenteche messenger stands at (37,24)
-
-# ---------------- gates (d) and what lies behind them
-# G1 community permission: the Nagche werken (an npc at 20,13, in world.js)
-# G2 Nawel moves a fallen koyam: trail west off the Nagche road to a clearing
+""");pt('temuko_sign',37,25);pt('wenteche',38,26)
+# G2 Nawel's log
 stamp(11,19,"""
 TTTTTTT
 T,,,,,T
 T,C,,,d
 T,,,,,T
 TTTTTTT
-""")                                    # log d at (17,21), chest at (13,21)
-# G3 Llankapan reads the carved stone; the brush over the old trail to a menoko pulls back
+""");pt('g_log',17,21);pt('log_chest',13,21)
+# G3 Llankapan's stone and the brush over the trail to a menoko
 stamp(23,28,"""
 TTTdTTT
 T,,,,,T
@@ -152,18 +171,16 @@ T,~~,,T
 T,~~,,T
 T,C,,,T
 TTTTTTT
-""")                                    # brush d at (26,28) under the coastal road, chest at (25,32); the carved stone d at (27,26) by the road
-put(27,26,'d')
-# G6 the puma clears the retamo thicket over the path to a hidden cove south of the salmonera
+""");put(27,26,'d');pt('g_brush',26,28);pt('g_stone',27,26);pt('menoko_chest',25,32)
+# G6 the puma's thicket and the cove
 stamp(9,37,"""
 TTTTTTT
 T,,,,,T
 TC,,,,d
 T,,,,,T
 TTTTTTT
-""")                                    # thicket d at (15,39), chest at (10,39)
-# G8 the chiñe drives off the forestry's guard dogs at the camp gate (29,6): see the camp above
-# G9 the salmonera's sludge on the beach path north of the lof (cleared when the coast is freed)
+""");pt('g_thicket',15,39);pt('cove_chest',10,39)
+# G9 the salmonera's sludge on the beach path north of the lof
 for y in range(10,22):
     xc=coast(y);put(xc+1,y,'.');put(xc+2,y,',')
     for x in range(xc+3,xc+5):
@@ -174,34 +191,33 @@ for yy in (10,21):
 for y in (16,17,18,19):
     for x in range(coast(y),coast(y)+3):
         if get(x,y)=='~':put(x,y,'=')
-put(coast(14)+2,14,'C')
-for y in range(2,10):                               # the north end of the beach meets the Nagche coast
+put(coast(14)+2,14,'C');pt('beach_chest',coast(14)+2,14)
+for y in range(2,10):
     xc=coast(y)
     for x in range(xc+1,xc+3):
         if get(x,y)=='T':put(x,y,',')
-# G10 the forestry's gate on the road east, fenced; behind it the pewen foothills
-put(41,21,'d')
+# G10 the forestry's gate on the road east; behind it the pewen foothills
+put(41,21,'d');pt('g_fgate',41,21)
 for y in range(2,46):
     if y!=21 and get(41,y) not in ('~',):put(41,y,'9' if 19<=y<=23 else ('i' if y<21 else 'T'))
-# G4 Rayen heals the sick püdü lying on a trail into a pewen grove
+# G4 Rayen and the sick püdü
 stamp(42,14,"""
 yyyyy
 y,C,y
 y,,,y
 yy,yy
 yydyy
-""")
-road([(44,19),(44,20)])
-# G7 the ñamku and the cliff nest in the Andes, at the end of a short track
-road([(43,22),(43,25)]);put(44,25,'d')
-# G5 Ñüküfkülen stops the excavator on the track into the gravel pit by the Toltén
+""");road([(44,19),(44,20)]);pt('g_pudu',44,18);pt('pewen_chest',44,15)
+# G7 the ñamku's nest
+road([(43,22),(43,25)]);put(44,25,'d');pt('g_nest',44,25)
+pt('pewenche',45,20)                            # the Pewenche werken stands beside the road now, not on it
+# G5 the excavator and the gravel pit
 stamp(31,40,"""
 TTdTT
 T,,,T
 T,C,T
 TTTTT
-""")
-# ---------------- soften the hand-drawn pockets: a ragged fringe of trees around them (never next to a gate or a road)
+""");pt('g_machine',33,40);pt('pit_chest',33,42)
 POCKETS=[(11,19,17,23),(23,28,29,33),(9,37,15,41),(31,40,35,43)]
 PROTECT=[(8,21,18,28),(8,28,19,35)]
 prot=lambda x,y:any(a<=x<=c and b<=y<=d for a,b,c,d in PROTECT)
@@ -212,39 +228,230 @@ for (x0,y0,x1,y1) in POCKETS:
             if (x0<=x<=x1 and y0<=y<=y1) or prot(x,y):continue
             if get(x,y)==',' and not near_gate(x,y) and not any(get(x+a,y+b)=='=' for a,b in((1,0),(-1,0),(0,1),(0,-1))) and random.random()<.45:
                 put(x,y,'o' if y>33 else 'T')
+
+# ================= the north (rows 0..29)
+OFF[:]=[0,0]
+for y in range(0,30):                                # Biobío at the top; beyond it the pine border of the wingka plantations
+    for x in range(coastA(y)+2,andesA(y)):
+        v=n(x,y)
+        if y<=2:put(x,y,'i')
+        elif get(x,y)==',' and v>.9:put(x,y,'T')
+        elif get(x,y)==',' and v>.5 and 26<=x<=40:put(x,y,'i')
+for x in range(coastA(4),andesA(4)):
+    yy=4+int(round(math.sin(x/6.0)))
+    for k in (0,1):
+        if get(x,yy+k)!='u':put(x,yy+k,'~')
+for y in range(6,22):                                # the Nahuelbuta range: low peaks and pewen
+    for x in range(19,27):
+        d=abs(x-23)+abs(y-14)*.5
+        if d<3.2 and random.random()<.8:put(x,y,'u')
+        elif d<6 and get(x,y) in (',','T','i'):put(x,y,'y' if random.random()<.65 else ',')
+ell(13,13,3.2,3.0,'~')                               # Lago Lleulleu
+stamp(8,17,"""
+,,,,,,,,
+,RRR,RRR
+,RRR,RRR
+,,,,,,,,
+,,I,,,,,
+""");pt('lleulleu_sign',10,21);pt('lleu_kid',13,21);pt('lleu_fisher',15,18)
+rect(29,10,39,17,',');stamp(30,11,"""
+RRR,,RRR
+RRR,,RRR
+,,,,,,,,
+,RRR,,I,
+,RRR,,,,
+""");pt('temukuykuy_sign',36,14);pt('temukuykuy_elder',34,16)   # Temukuykuy, the Nagche heartland
+rect(41,8,47,14,',');stamp(42,9,"""
+RRR,
+RRR,
+,,,I
+""");pt('ralko_sign',45,11);pt('ralko_elder',43,12)          # Ralko, Alto Biobío (Pewenche)
+for x in range(41,48):
+    if get(x,6)=='~' or get(x,5)=='~':put(x,6,'#')        # the Ralko dam on the Biobío
+pt('ralko_dam',44,6)
+for y in range(9,16):
+    for x in range(41,48):
+        if get(x,y)==',' and random.random()<.25:put(x,y,'y')
+# roads: Ruta 5 to the Biobío bridge, the coast road to Lleulleu, Nahuelbuta, Ralko and the Pino Hachado pass
+road([(36,OY+27),(36,4)])
+for y in (4,5):put(36,y,'=')
+road([(36,3),(36,3)])
+put(36,2,'I');pt('biobio_sign',36,2)
+road([(coastA(OY+9)+2,OY+9),(coastA(OY+9)+2,24),(14,24),(14,21)])
+road([(36,24),(14,24)])
+road([(36,18),(32,18),(32,17)])
+road([(36,9),(44,9),(44,13)])
+road([(44,9),(55,9)]);[put(x,8,'u') or put(x,10,'u') for x in range(andesA(9),56)]
+# G11 the boulder over the path to a pewen grove in Nahuelbuta (Nawel)
+stamp(17,24," ")
+stamp(24,24,"""
+yyyyy
+y,,,y
+y,C,y
+yyyyy
+""");put(24,25,'d');pt('g_boulder',24,25);pt('nahuel_chest',26,26)
+road([(23,24),(23,25)])
+
+# ================= the south (rows 78..113)
+for y in range(78,H):
+    for x in range(coastA(y)+2,andesA(y)):
+        v=n(x,y,1.2)
+        if get(x,y)!=',':continue
+        if v>1.0:put(x,y,'T')
+        elif v>.6:put(x,y,'o')
+river_we(81,coastA(81),40,1.0,.8)                     # the Kalle Kalle at Ainil (Valdivia)
+ell(33,88,5.5,2.2,'~')                               # Lago Ranco
+ell(43,93,2.6,1.4,'~')                               # Lago Puyehue
+ell(41,101,4.0,2.6,'~')                              # Llanquihue
+put(47,100,'z');pt('osorno',47,100)
+for y in range(95,98):                               # the Chacao channel, and Chilwe (Chiloé) beyond it
+    for x in range(0,31):put(x,y,'~')
+for y in range(98,H):
+    for x in range(0,34):put(x,y,'~')
+for y in range(99,112):
+    for x in range(3,22):
+        if ((x-12.5)/9.5)**2+((y-105.5)/6.8)**2<=1:put(x,y,'T' if n(x,y)>.7 else ',')
+for y in range(98,H):                                # the mainland south of the channel
+    for x in range(30,andesA(y)):
+        if get(x,y)=='~' and x>=33 and not (37<=x<=45 and 98<=y<=104):put(x,y,'T' if n(x,y)>.8 else ',')
+ell(41,101,4.0,2.6,'~')
+stamp(9,83,"""
+,7777,
+,7777,
+,,,,I,
+""");pt('ainil_sign',13,85)                           # Ainil (Valdivia)
+stamp(9,88,"""
+,,,,,,,,
+,RRR,RRR
+,RRR,RRR
+,,,,,,,,
+,,I,,,,,
+""");pt('williche_sign',11,92);pt('williche',14,92)   # San Juan de la Costa
+stamp(31,92,"""
+7777,
+7777,
+,,,,I
+""");pt('ptomontt_sign',35,94)                        # Puerto Montt, by the channel
+stamp(9,102,"""
+,,,,,,
+,RRR,,
+,RRR,,
+,,,I,,
+""");pt('chilwe_sign',12,105);pt('chilwe_elder',14,105)   # a Williche lof on Chilwe
+pt('boat_n',24,94);pt('boat_s',16,99)
+for y in (99,):
+    for x in range(14,19):put(x,y,'.')
+road([(30,OY+47),(30,80),(30,86)])
+road([(36,OY+45),(36,94)])
+road([(36,82),(14,82),(14,86)])
+for x in range(14,20):
+    if get(x,81)=='~' or get(x,82)=='~':put(x,82,'=')
+road([(36,90),(16,90),(16,93)])
+road([(36,92),(55,92)]);[put(x,91,'u') or put(x,93,'u') for x in range(andesA(92),56)]
+road([(36,94),(24,94)]);road([(16,100),(16,103),(13,103)])
+# G12 the thicket over the path to a hidden cove on Chilwe (pangi)
+stamp(16,106,"""
+TTTTT
+T,C,T
+T,,,T
+TTdTT
+""");pt('g_thicket2',18,109);pt('chilwe_chest',18,107)
+road([(16,103),(15,103),(15,110),(18,110)])
+
+# ================= Puelmapu (east of the Andes)
+river_ew(18,56,W-1,1.0,.3)                           # the Neuquén
+river_ew(70,56,W-1,1.0,1.9)                          # the Limay
+ell(66,47,4.0,2.0,'~')                               # Lago Aluminé
+ell(70,88,9.0,3.2,'~');ell(72,88,2,1,',')            # Nahuel Huapi with its island
+put(54,58,'z');pt('lanin',54,58)                     # the Lanin, on the border
+for y in range(36,56):                               # pewen around Ruka Choroy and Aluminé
+    for x in range(56,70):
+        if get(x,y) in (',','b') and random.random()<.35:put(x,y,'y')
+stamp(60,39,"""
+,,,,,,,
+,RRR,R,
+,RRR,,,
+,,,,I,,
+""");rect(60,39,66,42,',');stamp(60,39,"""
+,,,,,,,
+,RRR,,,
+,RRR,,,
+,,,,I,,
+""");pt('rukachoroy_sign',64,42);pt('puelche',62,42)
+stamp(78,12,"""
+999999999999
+9,,7,,,,7,,9
+9,,,,,7,,,,9
+9,7,,,,,,7,9
+9,,,,7,,,,,9
+99999d999999
+""");pt('g_oil',83,17);pt('oil_sign',85,18)            # Vaca Muerta: a fenced oil field (a later chapter)
+put(85,18,'I');put(84,18,',');put(82,18,',')
+stamp(80,84,"""
+,7777,
+,7777,
+,,,,I,
+""");pt('bariloche_sign',84,86)
+# roads in Puelmapu: from the three passes
+road([(55,9),(66,9),(66,36),(62,36),(62,42)])
+road([(55,OY+21),(62,OY+21),(62,42)])
+road([(62,42),(62,66),(76,66),(76,86)])
+road([(55,92),(66,92),(66,86),(76,86)])
+road([(66,22),(83,22),(83,18)])
+for x in range(56,W):
+    for y in (18,19,70,71):
+        if get(x,y)=='~' and any(get(x,yy)=='=' for yy in (y-1,y+1,y-2,y+2)):put(x,y,'=')
+# G13 the Lanin stone (Llankapan reads the old story)
+put(57,58,'d');pt('g_lanin',57,58);road([(62,58),(58,58)])
+# G14 a sick püdü by Nahuel Huapi (Rayen)
+stamp(58,78,"""
+yyyyy
+y,C,y
+y,,,y
+yydyy
+""");pt('g_pudu2',60,81);pt('nahuel_chest2',60,79);road([(60,82),(60,86),(66,86)])
+
+# ================= closed edges
+for x in range(W):
+    for y in (0,1):
+        if g[y][x] not in ('~','u'):g[y][x]='i' if x<56 else '#'
+    for y in (H-2,H-1):
+        if g[y][x] not in ('~','u'):g[y][x]='T' if x<56 else '#'
+for y in range(H):
+    for x in (W-2,W-1):
+        if g[y][x] not in ('~',):g[y][x]='#'
 rows=[''.join(r) for r in g]
 
-# ---------------- walk check
-WALKS=set('.,"=_PmgpSqkAb@aweCI')            # C and I are not walkable in the game; treat as goals here
-def reach(start,open_gates):
+# ================= walk check (the ferry links boat_n and boat_s)
+def reach(start,open_gates,block=()):
     seen={start};q=deque([start])
     while q:
         x,y=q.popleft()
-        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
-            X,Y=x+dx,y+dy
-            if not(0<=X<W and 0<=Y<H) or (X,Y) in seen:continue
+        nb=[(x+dx,y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))]
+        if (x,y)==tuple(PTS['boat_n']):nb.append(tuple(PTS['boat_s']))
+        if (x,y)==tuple(PTS['boat_s']):nb.append(tuple(PTS['boat_n']))
+        for X,Y in nb:
+            if not(0<=X<W and 0<=Y<H) or (X,Y) in seen or (X,Y) in block:continue
             c=rows[Y][X]
             if c in ('C','I'):seen.add((X,Y));continue
-            if c in '.,"=_aWwe' or (c=='d' and (X,Y) in open_gates):seen.add((X,Y));q.append((X,Y))
+            if c in '.,"=_aWwebI' or (c=='d' and (X,Y) in open_gates):seen.add((X,Y));q.append((X,Y))
     return seen
+NPCB={tuple(PTS['nwerken'])}
 gates=[(x,y) for y in range(H) for x in range(W) if rows[y][x]=='d']
 chests=[(x,y) for y in range(H) for x in range(W) if rows[y][x]=='C']
-start=(13,27)
-NPC={(20,13),(37,24),(44,21),(30,42)}
-def reach2(open_gates):
-    global rows
-    saved=rows;rows=[''.join('#' if (x,y) in NPC else c for x,c in enumerate(r)) for y,r in enumerate(saved)]
-    try:return reach(start,open_gates)
-    finally:rows=saved
-allg=set(gates);base=reach2(allg)
-print('chests reachable with every gate shut:',[c for c in chests if c in reach2(set())])
+start=tuple(PTS['start'])
+allg=set(gates);base=reach(start,allg,NPCB)
+print('chests reachable with every gate shut:',[c for c in chests if c in reach(start,set(),NPCB)])
 for c in chests:
     if c not in base:print(' chest',c,'UNREACHABLE');continue
-    need=[gt for gt in gates if c not in reach2(allg-{gt})]
-    print(' chest',c,'needs gates',need)
+    print(' chest',c,'needs gates',[gt for gt in gates if c not in reach(start,allg-{gt},NPCB)])
 for gt in gates:
-    if not any((gt[0]+a,gt[1]+b) in reach2(allg) for a,b in((1,0),(-1,0),(0,1),(0,-1))):print(' gate',gt,'CANNOT BE REACHED')
-for name,p in (('Lof Kurümawida entrance',(20,12)),('Temuko messenger',(37,24)),('Williche end',(30,42)),('pass',(47,21)),('salmonera sign',(19,31))):
-    print(name,p,'reachable' if p in reach2(set()) or any((p[0]+a,p[1]+b) in base for a,b in((1,0),(-1,0),(0,1),(0,-1))) else 'NOT reachable')
-open(os.path.join(ROOT,'src','worldrows.js'),'w',encoding='utf-8').write('/* Wallmapu, the world map: tools/wallmapu.py */\nMAPROWS.wallmapu='+json.dumps(rows,ensure_ascii=False)+';\n')
-print('\n'.join(rows))
+    if not any((gt[0]+a,gt[1]+b) in base for a,b in((1,0),(-1,0),(0,1),(0,-1))):print(' gate',gt,'CANNOT BE REACHED')
+free=reach(start,set(),NPCB)
+for name in PTS:
+    p=tuple(PTS[name])
+    ok=p in free or any((p[0]+a,p[1]+b) in free for a,b in((1,0),(-1,0),(0,1),(0,-1)))
+    if not ok:print(' place',name,p,'not reachable with every gate shut')
+open(os.path.join(ROOT,'src','worldrows.js'),'w',encoding='utf-8').write('/* Wallmapu, the world map: tools/wallmapu.py */\nMAPROWS.wallmapu='+json.dumps(rows,ensure_ascii=False)+';\nconst WORLDPTS='+json.dumps(PTS)+';\n')
+open('/tmp/wallmapu.txt','w').write('\n'.join(rows))
+print(W,'x',H,'written')
