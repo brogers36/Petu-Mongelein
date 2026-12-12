@@ -228,3 +228,22 @@ function caveMouth(){if(HCACHE.cave)return HCACHE.cave;const [cv,c]=mk(24,16);
   if(ch==='e'&&CAVES[PLACE_AT[x+','+y]]){const cv=caveMouth();return {y:y-.2,cvs:cv,dx:x*T-4,dy:y*T-6,sh:null}}
   if(ch==='*')return old('T',x,y);
   return old(ch,x,y)}}
+/* ---------- scenery never hides a puzzle ----------
+   A tree, roof or peak drawn in front of a puzzle (blocks, plates, grates, keys, locks, stones, chests) or of the
+   floor around it is see-through where it covers them.  On the world map the same goes for chests, gates and
+   entrances, except the chests of the hidden pockets, which are meant to be found. */
+{const PZ='BOGLkKHCQqE';
+ const oldBL=buildLayers;buildLayers=function(){oldBL.apply(this,arguments);if(!M||!PROPS)return;
+  const keep=new Set();
+  if(M.world){const hidden=new Set(Object.keys(HIDDEN).map(h=>WORLDPTS[h+'_chest']&&WP(h+'_chest')).filter(Boolean));
+    for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const c=grid[y][x];if((c==='C'||c==='d'||c==='e')&&!hidden.has(x+','+y))keep.add(x+','+y)}}
+  else for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const c=grid[y][x];if(!(PZ.includes(c)||(M.chests&&M.chests[x+','+y])))continue;
+    for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const X=x+a,Y=y+b;if(X<0||Y<0||X>=M.w||Y>=M.h)continue;const cc=grid[Y][X];if(PZ.includes(cc)||WALK.has(cc))keep.add(X+','+Y)}}
+  if(!keep.size)return;
+  const pts=[...keep].map(k=>k.split(',').map(Number));
+  for(const p of PROPS){if(!p.cvs||!p.cvs.width)continue;let mask=null;
+    for(const [x,y] of pts){if(p.y<=y+.95)continue;
+      const L=Math.max(p.dx,x*T),R2=Math.min(p.dx+p.cvs.width,x*T+16),Tp=Math.max(p.dy,y*T),Bt=Math.min(p.dy+p.cvs.height,y*T+16);if(R2<=L||Bt<=Tp)continue;
+      if(!mask)mask=mk(p.cvs.width,p.cvs.height);mask[1].fillStyle='#000';mask[1].fillRect(L-p.dx,Tp-p.dy,R2-L,Bt-Tp)}
+    if(!mask)continue;
+    const [cv,c]=mk(p.cvs.width,p.cvs.height);c.drawImage(p.cvs,0,0);c.globalCompositeOperation='destination-out';c.globalAlpha=.62;c.drawImage(mask[0],0,0);p.cvs=cv}}}

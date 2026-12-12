@@ -292,7 +292,7 @@ function victory(){
   if(S.pw.gold){gold*=2;S.pw.gold=0}
   S.xp+=xp;S.gold+=gold;
   const after=SONGS.win;after.after=()=>mapSong();playSong('win');
-  const ls=[L('','Wewiyiñ!','¡Ganamos!'),L('','+'+numW(gold)+' ngülliw · +'+xp+' kimün','Ganan '+numP(gold)+' ngülliw y '+xp+' de kimün.')];
+  const np=S.party.length,ls=[np>2?L('','Wewiñ!','¡Ganamos!'):np===2?L('','Wewiyu!','¡Ganamos los dos!'):L('','Wewün!','¡Gané!'),L('','+'+numW(gold)+' ngülliw · +'+xp+' kimün','Ganan '+numP(gold)+' ngülliw y '+xp+' de kimün.')];
   while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;for(const x of S.party)S.pm[x].hp=Math.min(maxHP(x),S.pm[x].hp+6);
     const l=L('','Doy kimün!','¡Más conocimiento! Todos llegan a kimün '+S.lvl+': más newen y más fuerza.');l.fx=()=>sfx('lvl');ls.push(l)}
   for(const x of S.party)if(S.pm[x].hp<=0)S.pm[x].hp=1;
