@@ -419,7 +419,7 @@ function pineTree(v){const k='pine'+v;if(PCACHE[k])return PCACHE[k];const W=30,H
   for(let q=0;q<10;q++){const x=8+((q*7+v*3)%14),y=10+((q*11+v)%26);R(c,x,y,1,1,'#4a7a34')}
   outline(cvs,'#071407');return PCACHE[k]=cvs}
 function treeCanvas(v,style){
-  style=style||'lafken';if(style==='pino')return pineTree(v);if(style==='quemado')return burntTree(v);if(CT&&CTLEAF[style])return ctTree(v,style);const k='tree'+style+v;if(PCACHE[k])return PCACHE[k];
+  style=style||'lafken';if(style==='pino')return pineTree(v);if(style==='pewen'&&typeof wSpr==='function')return v===2?wSpr('roble'):wSpr('pewen');if(style==='quemado')return burntTree(v);if(CT&&CTLEAF[style])return ctTree(v,style);const k='tree'+style+v;if(PCACHE[k])return PCACHE[k];
   if(style==='koyam'){const [cvs,c]=mk(24,30);
     R(c,10,17,4,11,'#5a3a1e');R(c,12,17,2,11,'#3e2612');R(c,9,27,6,1,'#4a2e16');R(c,7,15,4,2,'#5a3a1e');R(c,13,14,4,2,'#5a3a1e');R(c,11,20,1,3,'#7a5230');
     const lobes=[[7,11,5.5,4.5],[16,10,5.5,4.5],[11.5,6,7,5],[12,12,6,3.5],[5+v%2,7,3.5,3],[18-v%2,6,3.5,3]];

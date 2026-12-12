@@ -8,7 +8,7 @@ range with its pewen; the Nagche heartland (Temukuykuy) and Alto Biobío (Ralko)
 East of the Andes, Puelmapu: Pino Hachado pass, Vaca Muerta, Ruka Choroy and Lago Aluminé, the Lanin, and
 Nahuel Huapi with the Cardenal Samoré pass.
 Tiles: ~ water  . sand  b steppe  , grass  " tall grass  = road  W wheat  a ash  T roble  o koyam  i pine  y pewen
-h burnt trunk  u mountain  z volcano  # boulder  R ruka  7 shed  9 fence  6 salmon cage  e entrance  d gate  C chest  I sign
+h burnt trunk  u mountain  z volcano  # boulder  R ruka  K city houses  7 shed  9 fence  6 salmon cage  e entrance  d gate  C chest  I sign
 A walk check at the end proves every chest behind a gate needs that gate.  Run: python3 tools/wallmapu.py"""
 import os,math,json,random
 from collections import deque
@@ -411,6 +411,78 @@ y,,,y
 yydyy
 """);pt('g_pudu2',60,81);pt('nahuel_chest2',60,79);road([(60,82),(60,86),(66,86)])
 
+# ================= lofs and cities
+# No central lof: each lof is its own community under its own lonko, scattered over its fütal mapu; the cities
+# (Temuko, Ainil, Chawra Kawin...) mix Mapuche and wingka.  Every place is a 'e' entrance on open ground beside a road,
+# a ruka (lof) or a block of houses 'K' (city) behind it and a sign beside it.
+OFF[:]=[0,0]
+OPEN=(',','b','"')
+def site(key,kind,tx,ty,R=9):
+    best=None
+    for y in range(max(3,ty-R),min(H-3,ty+R+1)):
+        for x in range(max(3,tx-R),min(W-3,tx+R+1)):
+            if get(x,y) not in OPEN:continue
+            if not any(get(x+a,y+b)=='=' for a,b in((1,0),(-1,0),(0,1),(0,-1))):continue
+            blk=[(x+dx,y+dy) for dx in ((-1,0) if kind=='lof' else (-1,0,1)) for dy in ((-1,) if kind=='lof' else (-2,-1))]
+            if not all(get(a,b) in OPEN+('T','i','o','y') for a,b in blk):continue
+            sx=x+1 if get(x+1,y) in OPEN else (x-1 if get(x-1,y) in OPEN else None)
+            if sx is None:continue
+            d=(x-tx)**2+(y-ty)**2
+            if best is None or d<best[0]:best=(d,x,y,blk,sx)
+    assert best,key
+    _,x,y,blk,sx=best
+    for a,b in blk:put(a,b,'R' if kind=='lof' else 'K')
+    put(x,y,'e');put(sx,y,'I');pt(key,x,y);pt(key+'_sign',sx,y)
+def entry(key,nx,ny,city=False,R=5):
+    """an entrance into a place already drawn on the map (its rukas, or its sheds turned into houses)"""
+    if city:
+        for y in range(ny-5,ny+3):
+            for x in range(nx-6,nx+7):
+                if get(x,y)=='7':put(x,y,'K')
+    best=None;mark='K' if city else 'R'
+    for y in range(ny-R,ny+R+1):
+        for x in range(nx-R,nx+R+1):
+            if get(x,y) not in OPEN:continue
+            if not any(get(x+a,y+b)==mark for a,b in((0,-1),(1,0),(-1,0))):continue
+            if not any(get(x+a,y+b) in OPEN+('=',) for a,b in((1,0),(-1,0),(0,1))):continue
+            d=(x-nx)**2+(y-ny)**2
+            if best is None or d<best[0]:best=(d,x,y)
+    assert best,key
+    _,x,y=best;put(x,y,'e');pt(key,x,y)
+# roads to the places that had none
+road([(44,56),(44,70),(46,70)])                      # the foothills behind the forestry fence
+road([(78,66),(78,76)])
+road([(84,22),(95,22)])                             # on to Neuken
+road([(30,75),(12,75)])                             # the coast road south of the Kangkan (Imperial)
+# the lofs, by fütal mapu
+entry('l_lleulleu',10,21)                            # Lafkenmapu
+site('l_pilmaiken','lof',11,33)
+site('l_wapi','lof',14,74)
+entry('l_temukuykuy',36,14)                          # Lelfünmapu: Nagche and Wenteche
+site('l_rupukura','lof',33,62)
+site('l_maniwe','lof',28,23)
+site('l_folilko','lof',46,70)                        # Inapiremapu, the foothills
+entry('l_ralko',45,11)                               # Pewenmapu
+site('l_pewenko','lof',46,13)
+entry('l_williche',11,92)                            # Willimapu
+site('l_rawe','lof',35,86)
+site('l_puyewe','lof',44,93)
+entry('l_chilwe',12,105)
+entry('l_rukachoroy',64,42)                          # Puelmapu
+site('l_pichileufu','lof',72,23)
+site('l_laninpewen','lof',63,55)
+site('l_limay','lof',79,76)
+# the cities
+entry('c_temuko',37,55,city=True)
+entry('c_ainil',13,85,city=True)
+entry('c_melipulli',35,94,city=True)
+entry('c_bariloche',84,86,city=True)
+site('c_kanete','city',18,25)
+site('c_chawrakawin','city',28,90)
+site('c_kastro','city',18,101)
+site('c_neuken','city',93,23)
+site('c_junin','city',64,65)
+
 # ================= closed edges
 for x in range(W):
     for y in (0,1):
@@ -434,7 +506,8 @@ def reach(start,open_gates,block=()):
             if not(0<=X<W and 0<=Y<H) or (X,Y) in seen or (X,Y) in block:continue
             c=rows[Y][X]
             if c in ('C','I'):seen.add((X,Y));continue
-            if c in '.,"=_aWwebI' or (c=='d' and (X,Y) in open_gates):seen.add((X,Y));q.append((X,Y))
+            if c in '.,"=_aWwb' or (c=='d' and (X,Y) in open_gates):seen.add((X,Y));q.append((X,Y))
+            elif c=='e':seen.add((X,Y))                 # an entrance: you step on it and go in
     return seen
 NPCB={tuple(PTS['nwerken'])}
 gates=[(x,y) for y in range(H) for x in range(W) if rows[y][x]=='d']
