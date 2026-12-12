@@ -131,7 +131,7 @@ const ABIL={
   epewtun:{m:'Epewtun',cost:3,es:'un epew confunde a los enemigos'},
   ngurekan:{m:'Ngürekan',cost:3,es:'tejido protector: menos daño por dos rondas'}};
 function doAbil(id){
-  const ab=ABIL[MEMBERS[id].abil];S.sp-=ab.cost;B.queue.shift();const ls=[];
+  const ab=ABIL[MEMBERS[id].abil];S.sp-=ab.cost;B.queue.shift();const ls=[];if(S.pm[id])S.pm[id].abilT=36;
   if(MEMBERS[id].abil==='werkun'){B.buff=3;const l=L(mName(id),'Kom kiñe piwke ngeiñ!','¡Todos somos un solo corazón! (todos pegan más fuerte por tres rondas)');l.fx=()=>{sfx('lvl');B.flash=10};ls.push(l)}
   else if(MEMBERS[id].abil==='inaltu'){B.guard=id;const l=L(mName(id),'Iñche müten kewaechi!','¡Pégame solo a mí! (esta ronda los golpes van a '+mName(id)+', y aguanta el doble)');l.fx=()=>sfx('block');ls.push(l)}
   else if(MEMBERS[id].abil==='kimeltun'){for(const e of aliveE())e.weak=Math.max(e.weak,2);
@@ -171,7 +171,7 @@ function pickItem(){
     if(k.startsWith&&k.startsWith('o:'))return useObj(k.slice(2));
     const it=ITEMS[k],tg=S.party.filter(x=>it.rev?true:S.pm[x].hp>0);
     choose({m:it.m,es:'¿Para quién?'},tg.map(x=>({m:mName(x)+' · '+S.pm[x].hp+'/'+maxHP(x),v:x})),x=>{B.pcur=B.queue[0];if(x===null)return pickItem();
-      const l=useItem(k,x);if(!l){sfx('bad');return pickItem()}B.queue.shift();say([l],nextActor)},true,true,(i,o)=>{B.pcur=o.v})},true);
+      const l=useItem(k,x);if(!l){sfx('bad');return pickItem()}if(S.pm[B.queue[0]])S.pm[B.queue[0]].itemT=24;B.queue.shift();say([l],nextActor)},true,true,(i,o)=>{B.pcur=o.v})},true);
 }
 /* ---------- cultural objects and companions ---------- */
 function useObj(k){
@@ -287,6 +287,7 @@ function bossStage(cb){
   cb();
 }
 function victory(){
+  B.won=1;
   const xp=B.en.reduce((a,e)=>a+(e.T||ET[e.t]).xp,0);let gold=B.en.reduce((a,e)=>{const g=(e.T||ET[e.t]).gold;return a+g[0]+rnd(g[1]-g[0]+1)},0);
   if(S.pw.gold){gold*=2;S.pw.gold=0}
   S.xp+=xp;S.gold+=gold;

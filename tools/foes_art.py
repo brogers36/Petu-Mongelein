@@ -1,0 +1,96 @@
+"""Battle art from the Gemini sheets (flat #FF00FF key) for the enemies and the party's extended battle poses.
+  art/foes/<enemy>.png      creatures and machines: 2 x 2 cells, facing right  -> idle A, idle B, attack, hurt
+  art/foes/<guard>.png      the human foes: 4 x 4 walking sheet, row 4 = stance, wind-up, strike, hurt (facing left)
+  art/sheets/<m>_battle.png party member: 4 x 4, facing left (see BX below)
+Every sheet is cut on its exact grid, so the frames keep the registration Gemini drew; each set is scaled so the first
+frame fills the size the old sprite had, and the frames share one canvas centred on that first frame's body, feet on
+its bottom row.  Writes src/foeart.js (FOEART, FOEHUM, PARTYBX).  Run: python3 tools/foes_art.py"""
+import os,sys,json
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from sheet_cut import shrink
+from sheets_pm import outline,encode,bbox
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FO=os.path.join(ROOT,'art','foes');SH=os.path.join(ROOT,'art','sheets');OUT=os.path.join(ROOT,'src','foeart.js')
+
+# creature/machine: battle box (w,h) and map box (w,h), the sizes the old sprites had in the game
+CREAT={'pichifotra':((26,21),(14,11)),'fotra':((34,28),(14,11)),'pichitrufken':((26,23),(14,12)),'trufken':((34,30),(14,12)),
+       'dron':((30,16),(14,8)),'kamion':((88,49),(44,26)),'kosechadora':((117,57),(59,32)),'plastiko':((168,119),(84,60)),
+       'trufkenfucha':((112,132),(56,67)),'ruperto2':((119,91),(60,46))}
+AURA={'plastiko':'60,160,60','trufkenfucha':'255,90,20','ruperto2':'120,90,40'}
+HUMAN={'guardia':52,'guardia2':59,'operario':53}          # visible height of the old battle sprite
+PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray']
+
+def cells(path,rows,cols):
+    """cut a sheet on its exact grid -> [[RGBA cell]] with the magenta keyed out and its pink cast removed"""
+    im=Image.open(path).convert('RGB');a=np.asarray(im).astype(np.int16);H,W=a.shape[:2]
+    r,g,b=a[...,0],a[...,1],a[...,2];mag=np.minimum(r,b)-g
+    bg=(mag>60)&(np.abs(r-b)<120)
+    fg=ndimage.binary_opening(~bg,iterations=1);fg=ndimage.binary_erosion(fg,iterations=1)
+    lab,n=ndimage.label(fg);sz=ndimage.sum(fg,lab,range(1,n+1));small=np.isin(lab,np.nonzero(sz<30)[0]+1);fg&=~small
+    q=a.copy();tint=(np.minimum(q[...,0],q[...,2])-q[...,1]>14)
+    q[...,1]=np.where(tint,np.minimum(q[...,0],q[...,2])-6,q[...,1])        # translucent smoke, rotors, nets: grey, not pink
+    rgba=np.zeros((H,W,4),np.uint8);rgba[...,:3]=np.clip(q,0,255);rgba[...,3]=fg*255
+    ch=H/rows;cw=W/cols
+    return [[Image.fromarray(rgba[int(rr*ch):int((rr+1)*ch),int(cc*cw):int((cc+1)*cw)],'RGBA') for cc in range(cols)] for rr in range(rows)]
+
+def frameset(frames,scale,base=0,pad=1):
+    """scale the cells, outline them, crop all to one canvas: centred on frame `base`'s body, bottom = its feet"""
+    sm=[outline(shrink(f,scale)) for f in frames]
+    x0,y0,x1,y1=bbox(sm[base]);ax=(x0+x1)/2;foot=y1
+    top=min(bbox(f)[1] for f in sm)
+    R=max(max(ax-bbox(f)[0],bbox(f)[2]-ax) for f in sm)
+    L=int(np.floor(ax-R))-pad;Rr=int(np.ceil(ax+R))+pad
+    out=[]
+    for f in sm:
+        c=Image.new('RGBA',(Rr-L,foot-top+pad),(0,0,0,0));c.paste(f,(-L,-top),f)
+        out.append(c)
+    return out
+
+def fitscale(f,box):
+    x0,y0,x1,y1=bbox(f);return min(box[0]/(x1-x0),box[1]/(y1-y0))
+
+def breath(im):
+    """idle B for a standing figure: the upper body one pixel lower"""
+    a=np.asarray(im).copy();b=a.copy();_,y0,_,y1=bbox(im);split=y0+int((y1-y0)*.62)
+    b[y0+1:split+1]=a[y0:split];b[y0]=0;return Image.fromarray(b,'RGBA')
+
+def creature(name):
+    c=cells(os.path.join(FO,name+'.png'),2,2);fr=[c[0][0],c[0][1],c[1][0],c[1][1]]
+    bb,mb=CREAT[name];s=fitscale(fr[0],bb);sm=fitscale(fr[0],mb)
+    return {'b':frameset(fr,s),'m':frameset(fr[:2],sm)}
+
+def human(name):
+    p=os.path.join(FO,name+'.png');c=cells(p,4,4)
+    stance=c[3][0];s=HUMAN[name]/(bbox(stance)[3]-bbox(stance)[1])
+    st,strike,hurt=frameset([c[3][0],c[3][2],c[3][3]],s)
+    return {'bat':[st,breath(st),strike,hurt]}
+
+def member(name):
+    """the extended battle sheet: idle A, idle B, ready, run | wind-up, strike, follow-through, step back |
+    ability x3, item | hurt, knocked out, rising, victory.  Standing figure 46 px, like the old battle frames."""
+    c=cells(os.path.join(SH,name+'_battle.png'),4,4);fr=[c[r][k] for r in range(4) for k in range(4)]
+    s=46/(bbox(fr[0])[3]-bbox(fr[0])[1])
+    return {'bx':frameset(fr,s)}
+
+def main():
+    A={};Hm={};P={}
+    for n in CREAT:
+        if os.path.exists(os.path.join(FO,n+'.png')):
+            pal,fr=encode(creature(n));A[n]={'pal':pal,**fr}
+            if n in AURA:A[n]['aura']=AURA[n]
+    for n in HUMAN:
+        if os.path.exists(os.path.join(FO,n+'.png')):pal,fr=encode(human(n));Hm[n]={'pal':pal,**fr}
+    for n in PARTY:
+        if os.path.exists(os.path.join(SH,n+'_battle.png')):pal,fr=encode(member(n));P[n]={'pal':pal,**fr}
+    js=('/* Battle art cut from the Gemini sheets in art/foes/ and art/sheets/*_battle.png by tools/foes_art.py (do not edit by hand) */\n'
+        'const FOEART='+json.dumps(A,ensure_ascii=False,separators=(',',':'))+';\n'
+        'const FOEHUM='+json.dumps(Hm,ensure_ascii=False,separators=(',',':'))+';\n'
+        'const PARTYBX='+json.dumps(P,ensure_ascii=False,separators=(',',':'))+';\n')
+    open(OUT,'w',encoding='utf-8').write(js);print('wrote',OUT,len(js)//1024,'KB')
+    for D in (A,Hm,P):
+        for k,v in D.items():print(' ',k,{g:(len(fs[0][0]),len(fs[0]),len(fs)) for g,fs in v.items() if g not in ('pal','aura')},len(v['pal']),'colours')
+
+if __name__=='__main__':main()

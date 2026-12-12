@@ -630,7 +630,7 @@ function renderBattle(){
     if(BG[pa])c.drawImage(BG[pa],0,0);if(painted&&paintedBG(pa)){nightSky(c);animPainted(c,pa)}else animBG(pa)}
   if(B.intro>0)B.intro--;
   const al=B.en.filter(e=>!e.dead||e.fadeT>0),n=al.length,base=148;
-  al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,Math.floor(frame/12)%2);
+  al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,foeFrame(e,Math.floor(frame/12)%2));
     const bossI=al.findIndex(x=>ET[x.t].boss),others=al.filter(x=>!ET[x.t].boss),oi=others.indexOf(e);
     const cx=bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?112:Math.round(22+oi*34);let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
@@ -740,9 +740,10 @@ function renderBattle(){
     let x=p.x,y=p.y;if(cur){x-=10+Math.round(Math.abs(Math.sin(frame/9))*2)}
     if(B.intro>0)x+=Math.round(B.intro*1.5);
     let fr=cur?[0,1,0,3][Math.floor(frame/10)%4]:0;if(m.lunge>0){m.lunge--;fr=2;x-=Math.min(6,m.lunge)}
-    const sp=ctCharSpriteMid(MEMBERS[id].look,'left',fr);
+    const pose=partyPose(id,m,cur),sp=pose||ctCharSpriteMid(MEMBERS[id].look,'left',fr);
     ell(c,x,y+1,12,3.2,'rgba(16,26,12,.38)');ell(c,x,y+1,8,2.2,'rgba(0,0,14,.3)');
-    if(m.hp<=0){c.save();c.translate(x+2,y-4);c.rotate(Math.PI/2);c.globalAlpha=.8;c.drawImage(sp,-sp.width/2,-sp.height/2+6);c.restore();c.globalAlpha=1}
+    if(m.hp<=0&&pose){c.globalAlpha=.85;c.drawImage(sp,x-Math.floor(sp.width/2),y-sp.height+3);c.globalAlpha=1}
+    else if(m.hp<=0){c.save();c.translate(x+2,y-4);c.rotate(Math.PI/2);c.globalAlpha=.8;c.drawImage(sp,-sp.width/2,-sp.height/2+6);c.restore();c.globalAlpha=1}
     else{if(m.hitT>0){m.hitT--;if(m.hitT%4<2)c.globalAlpha=.3;x+=m.hitT%2?2:-2}c.drawImage(sp,x-Math.floor(sp.width/2),y-sp.height+3);c.globalAlpha=1}
     if(cur&&frame%20<15){const ay=y-sp.height-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,x-5+k,ay+k,11-k*2,1,'#ffe040');R(c,x-6+k,ay+k,1,1,'#181018');R(c,x+5-k,ay+k,1,1,'#181018')}R(c,x-6,ay-1,13,1,'#181018')}
     if(B.guard===id)OV.push(()=>txt('⛨',x-16,y-10,'#a0e0ff',10));

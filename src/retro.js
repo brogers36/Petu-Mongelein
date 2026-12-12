@@ -302,12 +302,13 @@ function withFeet(src,fr){
   return cv}
 function enemyCanvas(t,size,fr,noaura){
   const key=t+size+'_'+fr+(noaura?'n':'');if(ECACHE[key])return ECACHE[key];
+  if(typeof FOEART!=='undefined'&&FOEART[t])return ECACHE[key]=foeArtCanvas(t,size,fr,noaura);
   const cv0=enemyCanvas0(t,size,fr,noaura);if(typeof ET!=='undefined'&&ET[t]&&ET[t].look)return ECACHE[key]=cv0;
   const sp=typeof SPR2!=='undefined'&&SPR2[t]?((size>=40&&SPR2[t+'@b'])||SPR2[t]):null;
   return ECACHE[key]=(sp&&sp.hand)?cv0:repaintSmall(cv0,{amp:.9,capG:Math.max(4,Math.min(cv0.width,cv0.height)/3.4),capP:4})}
 function enemyCanvas0(t,size,fr,noaura){
   const key=t+size+'_'+fr+(noaura?'n':'')+'0';if(ECACHE[key])return ECACHE[key];
-  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){if(typeof SPR2!=='undefined'&&SPR2['hero_'+ET[t].look])return ECACHE[key]=mirror(tplCanvas('hero_'+ET[t].look,fr?1:0,1));if(size>=36)return ECACHE[key]=ctCharSpriteMid(ET[t].look,'right',fr?1:0);const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
+  if(typeof ET!=='undefined'&&ET[t]&&ET[t].look&&t!=='ruperto'){if(typeof SPR2!=='undefined'&&SPR2['hero_'+ET[t].look])return ECACHE[key]=mirror(tplCanvas('hero_'+ET[t].look,fr,1));if(size>=36)return ECACHE[key]=ctCharSpriteMid(ET[t].look,'right',fr?1:0);const sp=ctCharSprite(ET[t].look,'down',fr?2:0),k=Math.max(1,size/24),[cv,cc]=mk(Math.round(18*k),Math.round(sp.height*k));cc.imageSmoothingEnabled=false;cc.drawImage(sp,0,0,cv.width,cv.height);return ECACHE[key]=cv}
   if(typeof SPR2!=='undefined'&&SPR2[t]){const d=SPR2[t],hb=size>=40&&SPR2[t+'@b'],k=hb?1:size>=40?(d.big||1):1,base=hb?tplCanvas(t+'@b',fr,1):tplCanvas(t,fr,k);
     if(!d.aura||noaura)return ECACHE[key]=base;
     const pd=6*k,[cv,cc]=mk(base.width+pd*2,base.height+pd);
