@@ -6,7 +6,7 @@
    ============================================================ */
 for(const t in FOEART){const d=FOEART[t];SPR2['fa_'+t]={pal:d.pal,f:d.b,hand:1};SPR2['fam_'+t]={pal:d.pal,f:d.m,hand:1}}
 for(const lk in FOEHUM){const d=FOEHUM[lk];SPR2['hero_'+lk]={pal:d.pal,f:d.bat,big:1,aura:0,hand:1,poses:1}}
-for(const id in PARTYBX){const d=PARTYBX[id];SPR2['bx_'+id]={pal:d.pal,f:d.bx,hand:1}}
+for(const id in PARTYBX){const d=PARTYBX[id];SPR2['bx_'+id]={pal:d.pal,f:d.bx,hand:1};if(d.vx)SPR2['vx_'+id]={pal:d.pal,f:d.vx,hand:1}}
 /* the art a creature is drawn from: battle size (as big as ET's bs) or the small map pair */
 function foeArtCanvas(t,size,fr,noaura){
   const bat=size>=ET[t].bs,base=bat?tplCanvas('fa_'+t,fr%4,1):tplCanvas('fam_'+t,fr%2,1),aura=FOEART[t].aura;
@@ -25,7 +25,7 @@ function partyPose(id,m,cur){
   else if(m.abilT>0){m.abilT--;i=8+Math.min(2,Math.floor((36-m.abilT)/12))}
   else if(m.itemT>0){m.itemT--;i=11}
   else if(m.lunge>0)i=m.lunge>12?4:m.lunge>5?5:6;
-  else if(B&&B.won)i=15;
+  else if(B&&B.won){if(SPR2['vx_'+id])return tplCanvas('vx_'+id,Math.floor(frame/18)%2,1);i=15}
   else if(cur)i=Math.floor(frame/14)%2?2:0;
   else i=Math.floor(frame/22)%2;
   return tplCanvas('bx_'+id,i,1)}

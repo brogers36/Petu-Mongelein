@@ -85,7 +85,8 @@ def body_only(im):
     return Image.fromarray(a,'RGBA')
 
 def kallfuray_fix(fr):
-    """victory: the werken's call. Fist raised and calling out (her ability's opening pose, without the sound rings)."""
+    """victory: the werken's call. Fist raised and calling out (her ability's opening pose, without the sound rings);
+    replaced in the game by art/sheets/kallfuray_victory.png when that sheet is present"""
     fr=list(fr);fr[15]=body_only(fr[8]);return fr
 
 def wenuray_fix(fr):
@@ -100,7 +101,11 @@ def member(name):
     c=cells(os.path.join(SH,name+'_battle.png'),4,4);fr=[c[r][k] for r in range(4) for k in range(4)]
     if name in FIX:fr=FIX[name](fr)
     s=46/(bbox(fr[0])[3]-bbox(fr[0])[1])
-    return {'bx':frameset(fr,s)}
+    out={'bx':frameset(fr,s)}
+    vp=os.path.join(SH,name+'_victory.png')                 # optional: a two-frame victory loop drawn on its own (1 x 2 cells)
+    if os.path.exists(vp):
+        v=cells(vp,1,2)[0];sv=47/(bbox(v[0])[3]-bbox(v[0])[1]);out['vx']=frameset(v,sv)
+    return out
 
 def main():
     A={};Hm={};P={}
