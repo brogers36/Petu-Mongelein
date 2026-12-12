@@ -68,10 +68,37 @@ def human(name):
     st,strike,hurt=frameset([c[3][0],c[3][2],c[3][3]],s)
     return {'bat':[st,breath(st),strike,hurt]}
 
+def ochre_belt(im):
+    """Wenuray's belt: Gemini wove it in red checks; her walking sheet has it ochre. Red becomes the dress's ochre."""
+    a=np.asarray(im).astype(np.float32);r,g,b,al=a[...,0],a[...,1],a[...,2],a[...,3]
+    red=(al>0)&(r>90)&(g<.42*r)&(b<.5*r)
+    lum=(.6*r+.4*g)/255.0                                   # brightness of the red thread
+    lo=np.array([118,78,22.]);hi=np.array([222,168,74.])    # ochre ramp from her dress
+    t=np.clip((lum-.25)/.55,0,1)[...,None];new=lo+(hi-lo)*t
+    out=a.copy();out[...,:3]=np.where(red[...,None],new,a[...,:3]);return Image.fromarray(out.astype(np.uint8),'RGBA')
+
+def body_only(im):
+    """keep the figure, drop effects floating free of it (her sound rings)"""
+    a=np.asarray(im).copy();lab,n=ndimage.label(a[...,3]>0)
+    if n>1:
+        sz=ndimage.sum(np.ones(lab.shape),lab,range(1,n+1));keep=1+int(np.argmax(sz));a[lab!=keep]=0
+    return Image.fromarray(a,'RGBA')
+
+def kallfuray_fix(fr):
+    """victory: the werken's call. Fist raised and calling out (her ability's opening pose, without the sound rings)."""
+    fr=list(fr);fr[15]=body_only(fr[8]);return fr
+
+def wenuray_fix(fr):
+    """the belt in every frame but the three of Ngürekan, where her red woven band is drawn across it"""
+    return [f if i in (8,9,10) else ochre_belt(f) for i,f in enumerate(fr)]
+
+FIX={'kallfuray':kallfuray_fix,'wenuray':wenuray_fix}
+
 def member(name):
     """the extended battle sheet: idle A, idle B, ready, run | wind-up, strike, follow-through, step back |
     ability x3, item | hurt, knocked out, rising, victory.  Standing figure 46 px, like the old battle frames."""
     c=cells(os.path.join(SH,name+'_battle.png'),4,4);fr=[c[r][k] for r in range(4) for k in range(4)]
+    if name in FIX:fr=FIX[name](fr)
     s=46/(bbox(fr[0])[3]-bbox(fr[0])[1])
     return {'bx':frameset(fr,s)}
 
