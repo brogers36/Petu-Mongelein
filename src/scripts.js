@@ -53,7 +53,7 @@ function shop(){
   function list(){
     const opts=[];
     for(const k in ITEMS)opts.push({m:ITEMS[k].m+'  ·  '+ITEMS[k].p,g:gl(ITEMS[k].p+' ngülliw · '+ITEMS[k].es),v:'i:'+k});
-    for(const k in GEAR)opts.push({m:GEAR[k].m+'  ·  '+GEAR[k].p,g:gl(S.gear[k]?'(ya lo tienen)':GEAR[k].p+' ngülliw · '+GEAR[k].es),v:'g:'+k,dis:!!S.gear[k]});
+    for(const k in GEAR)if(!GEAR[k].nobuy)opts.push({m:GEAR[k].m+'  ·  '+GEAR[k].p,g:gl(S.gear[k]?'(ya lo tienen)':GEAR[k].p+' ngülliw · '+GEAR[k].es),v:'g:'+k,dis:!!S.gear[k]});
     opts.push({m:'Pewkayal',g:gl('Hasta luego (salir)'),v:'x'});
     choose({m:numW(S.gold)+' ngülliw',es:'Tienen '+S.gold+' ngülliw.'},opts,v=>{
       if(v===null||v==='x')return say([L('Ngillakafe','Pewkayal!','¡Hasta luego!')]);

@@ -8,7 +8,7 @@ range with its pewen; the Nagche heartland (Temukuykuy) and Alto Biobío (Ralko)
 East of the Andes, Puelmapu: Pino Hachado pass, Vaca Muerta, Ruka Choroy and Lago Aluminé, the Lanin, and
 Nahuel Huapi with the Cardenal Samoré pass.
 Tiles: ~ water  . sand  b steppe  , grass  " tall grass  = road  W wheat  a ash  T roble  o koyam  i pine  y pewen
-h burnt trunk  u mountain  z volcano  # boulder  R ruka  K city houses  7 shed  9 fence  6 salmon cage  e entrance  d gate  C chest  I sign
+h burnt trunk  u mountain  z volcano  # boulder  R ruka  $ city houses  7 shed  9 fence  6 salmon cage  e entrance  d gate  C chest  I sign
 A walk check at the end proves every chest behind a gate needs that gate.  Run: python3 tools/wallmapu.py"""
 import os,math,json,random
 from collections import deque
@@ -414,7 +414,7 @@ yydyy
 # ================= lofs and cities
 # No central lof: each lof is its own community under its own lonko, scattered over its fütal mapu; the cities
 # (Temuko, Ainil, Chawra Kawin...) mix Mapuche and wingka.  Every place is a 'e' entrance on open ground beside a road,
-# a ruka (lof) or a block of houses 'K' (city) behind it and a sign beside it.
+# a ruka (lof) or a block of houses '$' (city) behind it and a sign beside it.
 OFF[:]=[0,0]
 OPEN=(',','b','"')
 def site(key,kind,tx,ty,R=9):
@@ -431,15 +431,15 @@ def site(key,kind,tx,ty,R=9):
             if best is None or d<best[0]:best=(d,x,y,blk,sx)
     assert best,key
     _,x,y,blk,sx=best
-    for a,b in blk:put(a,b,'R' if kind=='lof' else 'K')
+    for a,b in blk:put(a,b,'R' if kind=='lof' else '$')
     put(x,y,'e');put(sx,y,'I');pt(key,x,y);pt(key+'_sign',sx,y)
 def entry(key,nx,ny,city=False,R=5):
     """an entrance into a place already drawn on the map (its rukas, or its sheds turned into houses)"""
     if city:
         for y in range(ny-5,ny+3):
             for x in range(nx-6,nx+7):
-                if get(x,y)=='7':put(x,y,'K')
-    best=None;mark='K' if city else 'R'
+                if get(x,y)=='7':put(x,y,'$')
+    best=None;mark='$' if city else 'R'
     for y in range(ny-R,ny+R+1):
         for x in range(nx-R,nx+R+1):
             if get(x,y) not in OPEN:continue
@@ -483,6 +483,54 @@ site('c_kastro','city',18,101)
 site('c_neuken','city',93,23)
 site('c_junin','city',64,65)
 
+# ================= secrets: hidden pockets behind a false tree, and caves
+# A '*' looks like any tree but can be walked through; behind it, a chest no road leads to.
+TREES=('T','o','i','y')
+WALKS=(',','.','"','=','b','a')
+def hidden(key,tx,ty,R=10):
+    best=None
+    for y in range(max(3,ty-R),min(H-3,ty+R+1)):
+        for x in range(max(3,tx-R),min(W-3,tx+R+1)):
+            if get(x,y) not in TREES:continue
+            for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                if get(x-dx,y-dy) not in WALKS:continue          # the false tree touches open ground on one side
+                cx,cy=x+dx,y+dy                                   # the chest, one further in
+                if get(cx,cy) not in TREES:continue
+                ring=[(cx+a,cy+b) for a in (-1,0,1) for b in (-1,0,1) if (a,b)!=(0,0) and (cx+a,cy+b)!=(x,y)]
+                if any(get(a,b) not in TREES for a,b in ring):continue
+                side=[(x+a,y+b) for a,b in ((dy,dx),(-dy,-dx))]
+                if any(get(a,b) not in TREES for a,b in side):continue
+                d=(x-tx)**2+(y-ty)**2
+                if best is None or d<best[0]:best=(d,x,y,cx,cy)
+    if best is None and R>3:                               # no grove thick enough: plant one, then look again
+        for yy in range(ty-2,ty+3):
+            for xx in range(tx-2,tx+3):
+                if get(xx,yy) in OPEN:put(xx,yy,'y' if tx>=56 else 'T')
+        return hidden(key,tx,ty,R=3)
+    assert best,key
+    _,x,y,cx,cy=best;put(x,y,'*');put(cx,cy,'C');pt(key,x,y);pt(key+'_chest',cx,cy)
+hidden('hid1',14,16)          # by Lago Lleulleu
+hidden('hid2',17,79)          # the coast south of the Kangkan
+hidden('hid3',33,28)          # near Lof Mañiwe
+hidden('hid4',46,64)          # the foothills, near Lof Folilko
+hidden('hid5',31,84)          # Lago Ranco
+hidden('hid6',70,54)          # a pewen grove on the Puelmapu steppe
+def cave(key,tx,ty,R=9):
+    """a cave mouth: two boulders over an entrance on open ground"""
+    best=None
+    for y in range(max(3,ty-R),min(H-3,ty+R+1)):
+        for x in range(max(3,tx-R),min(W-3,tx+R+1)):
+            if get(x,y) not in OPEN or get(x,y-1) not in OPEN+TREES+('u','#') or get(x+1,y-1) not in OPEN+TREES+('u','#'):continue
+            if not any(get(x+a,y+b) in WALKS for a,b in((0,1),(1,0),(-1,0))):continue
+            d=(x-tx)**2+(y-ty)**2
+            if best is None or d<best[0]:best=(d,x,y)
+    assert best,key
+    _,x,y=best;put(x,y-1,'#');put(x+1,y-1,'#');put(x,y,'e');pt(key,x,y)
+cave('cave_nahuel',25,19)     # Nahuelbuta: the stones and the plates
+cave('cave_puyewe',46,96)     # under the volcano: the locked doors
+cave('cave_chilwe',10,108)    # a sea cave on Chilwe
+cave('cave_limay',84,72)      # the Limay canyon
+
 # ================= closed edges
 for x in range(W):
     for y in (0,1):
@@ -506,7 +554,7 @@ def reach(start,open_gates,block=()):
             if not(0<=X<W and 0<=Y<H) or (X,Y) in seen or (X,Y) in block:continue
             c=rows[Y][X]
             if c in ('C','I'):seen.add((X,Y));continue
-            if c in '.,"=_aWwb' or (c=='d' and (X,Y) in open_gates):seen.add((X,Y));q.append((X,Y))
+            if c in '.,"=_aWwb*' or (c=='d' and (X,Y) in open_gates):seen.add((X,Y));q.append((X,Y))
             elif c=='e':seen.add((X,Y))                 # an entrance: you step on it and go in
     return seen
 NPCB={tuple(PTS['nwerken'])}

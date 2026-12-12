@@ -171,14 +171,14 @@ function genPlace(key){
     const plaza=(x,y)=>x>=9&&x<=15&&y>s1&&y<mid,feria=(x,y)=>x>=17&&x<=23&&y>mid&&y<mid+4;
     for(const [bx0,bx1] of [[2,7],[9,15],[17,23],[25,30]])for(const by of [top,s1+1,mid+1,mid+4]){
       let x=bx0;while(x+2<=bx1){const ww=2+Math.floor(r()*2);if(x+ww-1>bx1)break;
-        if(by+1<H-1&&!plaza(x,by)&&!feria(x,by)&&!plaza(x+ww-1,by+1)&&!feria(x+ww-1,by+1)&&blockFree(x,by,ww,2))fill(x,by,ww,2,'H');x+=ww+1}}
+        if(by+1<H-1&&!plaza(x,by)&&!feria(x,by)&&!plaza(x+ww-1,by+1)&&!feria(x+ww-1,by+1)&&blockFree(x,by,ww,2))fill(x,by,ww,2,'$');x+=ww+1}}
     for(const [x,y] of [[10,s1+1],[14,s1+1],[10,s1+4],[14,s1+4]])if(free(x,y))g[y][x]='T';      /* the plaza */
     for(const [x,y] of [[18,mid+2],[19,mid+2],[21,mid+2]])if(free(x,y))g[y][x]=(x===19?'M':'U');   /* the feria */
   }
   const tp=city?.02:d.trees==='pewen'?.09:d.steppe?.03:.06;
   for(let y=top;y<H-1;y++)for(let x=1;x<W-1;x++){
     if(g[y][x]!==','||Math.abs(x-ex)<=1)continue;
-    const near=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>'=RHFUYWMVZ'.includes(g[y+b][x+a]));
+    const near=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>'=R$FUYWMVZ'.includes(g[y+b][x+a]));
     if(!near&&r()<tp)g[y][x]='T';else if(d.steppe&&!near&&r()<.08)g[y][x]='"'}
   g[H-1][ex]='=';
   const sx=ex+1,sy=H-2;if(g[sy][sx]==='=')g[sy][sx-2]='I';else g[sy][sx]='I';
@@ -243,10 +243,10 @@ function houseCanvas(bw,bh,seed){
 function cityTile(x,y){const k='ct'+((x*7+y*13)%5);if(HCACHE[k])return HCACHE[k];const s=(x*7+y*13)%5,h=houseCanvas(1,1,s*11+3);return HCACHE[k]=h}
 const PLACE_AT={};for(const key in PLACEDEF)if(WORLDPTS[key])PLACE_AT[WP(key)]=key;
 {const old=worldProp;worldProp=function(ch,x,y){
-  if(ch==='K'){const cv=cityTile(x,y);return {y:y+.9,cvs:cv,dx:x*T+8-(cv.width>>1),dy:y*T+16-cv.height,sh:[x*T+8,y*T+15,8,2]}}
+  if(ch==='$'){const cv=cityTile(x,y);return {y:y+.9,cvs:cv,dx:x*T+8-(cv.width>>1),dy:y*T+16-cv.height,sh:[x*T+8,y*T+15,8,2]}}
   if(ch==='e'&&PLACE_AT[x+','+y])return null;
   return old(ch,x,y)}}
 function houseProp(x,y){
-  let bw=0,bh=0;while(x+bw<M.w&&grid[y][x+bw]==='H')bw++;while(y+bh<M.h&&grid[y+bh][x]==='H')bh++;
+  let bw=0,bh=0;while(x+bw<M.w&&grid[y][x+bw]==='$')bw++;while(y+bh<M.h&&grid[y+bh][x]==='$')bh++;
   const cv=houseCanvas(bw,bh,Math.floor(h2(x,y,17)*97));
   return {y:y+bh-.1,cvs:cv,dx:x*T-2,dy:y*T+bh*16-cv.height,sh:[x*T+bw*8,y*T+bh*16-1,bw*8+2,3]}}
