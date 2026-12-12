@@ -531,10 +531,157 @@ cave('cave_puyewe',46,96)     # under the volcano: the locked doors
 cave('cave_chilwe',10,108)    # a sea cave on Chilwe
 cave('cave_limay',84,72)      # the Limay canyon
 
+# ================= Pikunmapu, the north: from the Biobío up to the Aconcagua (added Dec 2026)
+# NN new rows go on top; everything drawn above moves down by NN.  South to north: Ñuble and the Itata (pine
+# plantations), the Maule (fields and agroindustry in the central valley, a pulp mill at the river's mouth),
+# Santiago between the Maipo and the Mapocho, and the Aconcagua valley, where the plantations on the hills take
+# the river's water and its lower bed runs dry.  East of the Andes: Cuyo, drier than Neuquén, with Mendoza's
+# irrigated oasis, the Malargüe country and the Río Colorado.  Passes: Pehuenche (Talka to Malargüe) and
+# Los Libertadores (the Aconcagua to Mendoza).
+NN=72
+g=[[',' for _ in range(W)] for _ in range(NN)]+g
+H=len(g)
+for k in PTS:PTS[k][1]+=NN
+OFF[:]=[0,0]
+random.seed(11)
+BAY=lambda Y:2 if 12<=Y<=16 else 0                       # the bay of Valparaíso
+def cN(Y):return coastA(Y-NN)+BAY(Y)
+def aN(Y):return andesA(Y-NN)-(2 if Y<22 else 1 if Y<46 else 0)   # the Andes grow wider to the north
+for Y in range(0,NN+3):                                  # the old pine border on the Biobío (rows NN..NN+2) opens up
+    xc=cN(Y);row=g[Y]
+    for x in range(W):row[x]=','
+    for x in range(0,xc):row[x]='~'
+    row[xc]='.';row[xc+1]='.'
+    for x in range(aN(Y),56):row[x]='u'
+    for x in range(56,W):
+        r=random.random();row[x]='"' if r<.03 else '#' if r<.09 else 'b'
+    for x in range(56,60):
+        if row[x]=='b' and random.random()<.35:row[x]=','
+for Y in range(0,NN+3):
+    for x in range(cN(Y)+2,aN(Y)):
+        if g[Y][x]!=',':continue
+        v=n(x,Y,1.1)
+        if Y>=58:                                        # Ñuble and the Itata: pine plantations
+            if v>.15:g[Y][x]='i'
+            elif v>-.2 and random.random()<.15:g[Y][x]='T'
+        elif Y>=38:                                      # the Maule: pine on the coast range, open valley inland
+            if x<cN(Y)+12 and v>-.1:g[Y][x]='i'
+            elif v>1.25:g[Y][x]='T'
+        else:                                            # Santiago and the Aconcagua: dry hills, espino, dry grass
+            if v>1.15:g[Y][x]='o'
+            elif v>.25:g[Y][x]='b'
+            elif v<-1.0:g[Y][x]='"'
+for (fx,fy,fw,fh) in ((25,41,3,2),(30,43,4,2),(40,40,3,2),(26,53,3,2),(41,55,3,2),(31,57,4,1),(44,45,2,2),(24,46,2,2)):
+    rect(fx,fy,fx+fw-1,fy+fh-1,'W')                      # fields and vineyards in the central valley
+river_we(64,cN(64),aN(64)-1,1.0,2.2)                     # the Itata
+river_we(50,cN(50),aN(50)-1,1.0,.5)                      # the Maule
+river_we(35,cN(35),aN(35)-1,1.0,1.4)                     # the Maipo
+river_we(26,24,aN(26)-1,.6,.3,width=1)                   # the Mapocho, through Santiago
+for x in range(cN(9),aN(9)):                             # the Aconcagua: water by the sea, a dry bed inland
+    yy=9+int(round(.8*math.sin(x/5.0+.9)))
+    for k in (0,1):
+        if get(x,yy+k)!='u':put(x,yy+k,'~' if x<cN(9)+5 or (x%9==0 and k==0) else '.')
+pt('aconcagua_sign',25,11)
+# Santiago: a grid of blocks, streets every few tiles, the Mapocho through the middle, open ground around it
+rect(27,21,45,33,',')
+for y in range(22,33):
+    for x in range(28,45):
+        put(x,y,'=' if (x-28)%4==3 or (y-22)%3==2 else '$')
+for x in range(28,45):                                    # the Mapocho runs along one street, bridged at the cross streets
+    if (x-28)%4!=3:put(x,27,'~')
+for y in (21,33):
+    for x in range(27,46):put(x,y,',')
+# the Aconcagua plantations: avocado trees in rows on the hills, behind a fence, taking the river's water
+stamp(30,3,"""
+99999999999
+9o,o,o,o,o9
+9,,,,,,,,,9
+9o,o,o,o,o9
+9,,,,,,,,,9
+99999999999
+""");pt('palta_sign',35,9)
+stamp(40,3,"""
+999999
+9o,o,9
+9,,,,9
+9o,o,9
+999999
+""")
+# the Maule: an agroindustrial packing plant by the valley's fields, and a pulp mill at the river's mouth
+stamp(38,42,"""
+9999999
+9,77,,9
+9,77,,9
+9,,,,,9
+9999999
+""");pt('agro_sign',41,47)
+stamp(cN(46)+3,45,"""
+9999999
+977,779
+977,779
+9,,,,,9
+9999999
+""");pt('celulosa_sign',cN(NN-3)+5,52)
+stamp(cN(14)+1,13,"""
+77,7
+77,7
+""")                                                     # the port of Valparaíso
+# east of the Andes: Mendoza's oasis and vineyards, the Malargüe oil field, the Río Colorado
+for y in range(8,22):
+    for x in range(70,88):
+        if ((x-79)/9)**2+((y-14.5)/7)**2<=1:put(x,y,'W' if (x+y)%7==0 and y>10 else ',')
+river_ew(18,56,W-1,.6,1.1)                               # the Río Mendoza
+river_ew(66,56,W-1,1.0,2.6)                              # the Río Colorado, between Mendoza and Neuquén
+stamp(74,55,"""
+99999999
+9,7,,7,9
+9,,7,,,9
+99999999
+""");pt('malargue_oil_sign',77,59)
+put(53,10,'u');put(52,10,'u')                            # the Aconcagua itself, on the border
+# roads: Ruta 5 north to Santiago and on to the Aconcagua; the coast road; the two passes; Cuyo's road north
+road([(36,NN+3),(36,35)]);road([(36,35),(26,35),(26,8)])
+road([(36,34),(36,33)])
+road([(36,NN-3),(cN(NN-3)+4,NN-3),(cN(NN-3)+4,51)])     # the coast road: Penko, then north to the Maule's mouth
+road([(36,48),(aN(48)-1,48)]);road([(56,48),(70,48),(70,50)]);[put(x,47,'u') or put(x,49,'u') for x in range(aN(48),56)]
+road([(26,14),(aN(14)-1,14)]);road([(56,14),(76,14)]);[put(x,13,'u') or put(x,15,'u') for x in range(aN(14),56)]
+for x in range(aN(48),56):put(x,48,'=')
+for x in range(aN(14),56):put(x,14,'=')
+road([(66,NN+9),(66,48)]);road([(66,48),(66,14)])
+road([(36,55),(30,55)])                                  # to Lof Pikunko
+road([(26,9),(38,9)])                                    # along the dry river to the plantations
+road([(70,50),(70,60),(77,60)])                          # to the Malargüe oil field
+pt('pehuenche_sign',aN(48)-2,47);pt('libertadores_sign',aN(14)-6,13)
+pt('biobio_sign',37,NN+2)
+def sign(name):
+    """put a sign on the open tile nearest its point that touches a road"""
+    tx,ty=PTS[name];best=None
+    for y in range(ty-3,ty+4):
+        for x in range(tx-3,tx+4):
+            if get(x,y) not in OPEN+('.',):continue
+            if not any(get(x+a,y+b)=='=' for a,b in((1,0),(-1,0),(0,1),(0,-1))):continue
+            d=(x-tx)**2+(y-ty)**2
+            if best is None or d<best[0]:best=(d,x,y)
+    assert best,name
+    _,x,y=best;put(x,y,'I');PTS[name]=[x,y]
+for s in ('aconcagua_sign','palta_sign','agro_sign','celulosa_sign','malargue_oil_sign','pehuenche_sign','libertadores_sign','biobio_sign'):sign(s)
+# the places of the north
+site('c_penko','city',cN(NN-5)+6,NN-5)                 # Concepción
+site('c_talka','city',39,47)                             # Talca
+site('l_pikunko','lof',29,54)                            # a lof in the Maule (invented name)
+entry('c_santiago',36,33,city=True)
+site('l_pudawel','lof',24,24)                            # Mapuche of Santiago: a ruka on the city's west side (invented)
+site('c_kilota','city',24,12)                            # Quillota, in the Aconcagua valley
+site('c_mendoza','city',77,15)
+site('l_malalwe','lof',69,51)                            # southern Mendoza, near Malargüe (invented name)
+hidden('hid7',cN(56)+6,56)    # the pines of the Maule coast
+hidden('hid8',40,18)          # the espino hills above Santiago
+for i,(fx,fy) in enumerate(((36,62),(cN(58)+5,58),(33,44),(30,30),(26,16),(66,30),(60,52),(80,24))):pt('foeN%d'%(i+1),fx,fy)
+
 # ================= closed edges
 for x in range(W):
     for y in (0,1):
-        if g[y][x] not in ('~','u'):g[y][x]='i' if x<56 else '#'
+        if g[y][x] not in ('~','u'):g[y][x]='#'                   # the dry hills north of the Aconcagua
     for y in (H-2,H-1):
         if g[y][x] not in ('~','u'):g[y][x]='T' if x<56 else '#'
 for y in range(H):

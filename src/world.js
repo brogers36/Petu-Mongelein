@@ -1,7 +1,7 @@
 /* ============================================================
    WALLMAPU · the semi-open world
    The world map (src/worldrows.js, made by tools/wallmapu.py, with WORLDPTS naming its places) links the lofs.
-   Travel is free: north to the Biobío, south to Chilwe, east over the passes into Puelmapu. The story is linear
+   Travel is free: north past the Biobío to the Aconcagua, south to Chilwe, east over the passes into Puelmapu. The story is linear
    (the coast first, then the Nagche land); the side quests are not, and they open with
    - community permission (the Nagche werken asks who you are),
    - a party member (Nawel's strength, Llankapan's reading, Rayen's lawen),
@@ -21,9 +21,16 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
    [WP('camp_sign')]:[L('','FORESTAL PINORAMA · PROHIBIDO EL PASO','(El cartel está en castellano.)'),L('','Trewa mew kuñiwküley.','Lo cuidan perros.')],
    [WP('temuko_sign')]:[L('','Temuko · Wenteche mapu','Temuco, en tierra wenteche')],
    [WP('lleulleu_sign')]:[L('','Lof Lleulleu · Lafkenche mapu','Comunidad del lago Lleulleu, tierra lafkenche')],
-   [WP('temukuykuy_sign')]:[L('','Lof Temukuykuy · Nagche mapu','Comunidad Temucuicui, tierra nagche')],
+   [WP('temukuykuy_sign')]:[L('','Lof Temukuyen · Nagche mapu','Comunidad Temukuyen, tierra nagche')],
    [WP('ralko_sign')]:[L('','Lof Ralko · Pewenche mapu','Ralko, en el Alto Biobío (tierra pewenche)')],
-   [WP('biobio_sign')]:[L('','Biobío lewfü. Fey püle wingka ñi pino müten.','Río Biobío. Más allá solo hay pinos de los wingka.')],
+   [WP('biobio_sign')]:[L('','Biobío lewfü. Fey püle Pikunmapu.','Río Biobío. Al otro lado, Pikunmapu: la tierra del norte.')],
+   [WP('aconcagua_sign')]:[L('','Aconcagua lewfü','Río Aconcagua. Más arriba el cauce está seco: el agua no llega al mar.')],
+   [WP('palta_sign')]:[L('','AGRÍCOLA LA PALTA DORADA · PROHIBIDO EL PASO','(El cartel está en castellano.) Los paltos riegan; el río no.')],
+   [WP('agro_sign')]:[L('','AGROINDUSTRIAL VALLE VERDE · PROHIBIDO EL PASO','(El cartel está en castellano.) Huele a pesticida.')],
+   [WP('celulosa_sign')]:[L('','PLANTA CELULOSA PINORAMA','(El cartel está en castellano.) La planta echa sus aguas al río Maule.')],
+   [WP('malargue_oil_sign')]:[L('','PETROLERA · PROHIBIDO EL PASO','(El cartel está en castellano.)')],
+   [WP('pehuenche_sign')]:[L('','Paso Pehuenche','(El nombre está en castellano.) Por aquí se cruza la cordillera hacia Malargüe.')],
+   [WP('libertadores_sign')]:[L('','Paso Los Libertadores','(El nombre está en castellano.) Por aquí se cruza la cordillera hacia Mendoza, junto al Aconcagua.')],
    [WP('ainil_sign')]:[L('','Ainil','Valdivia')],
    [WP('williche_sign')]:[L('','Wente Williche mapu','Tierra williche de la costa (San Juan de la Costa)')],
    [WP('ptomontt_sign')]:[L('','Puerto Montt','(El nombre está en castellano.)')],
@@ -88,25 +95,34 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
    {id:'ralko',kind:'npc',look:'nanaN',fem:1,...WAT('ralko_elder'),dir:'down',fixed:1,talk:()=>ralkoTalk(),bub:['Biobío...']},
    {id:'lleukid',kind:'npc',look:'childf',fem:1,...WAT('lleu_kid'),dir:'down',fixed:1,talk:()=>konew('lleu1'),bub:['Konew!']},
    {id:'lleufisher',kind:'npc',look:'fisherw',fem:1,...WAT('lleu_fisher'),dir:'left',fixed:1,talk:()=>say([L('Lafkenche challwafe','Lleulleu lafken petu liftuley. Salmonera tüfa mew konlay.','El lago Lleulleu todavía está limpio. La salmonera no ha entrado aquí.'),L('Lafkenche challwafe','Iñchiñ adkintukeiñ taiñ lafken.','Nosotros cuidamos nuestro lago.')])},
-   {id:'temelder',kind:'npc',look:'elder',...WAT('temukuykuy_elder'),dir:'down',fixed:1,talk:()=>{say([L('Nagche fücha','Tüfa Temukuykuy, Nagche mapu ñi piuke.','Esto es Temucuicui, el corazón de la tierra nagche.')],()=>konew('tem1'))},bub:['Konew!']},
+   {id:'temelder',kind:'npc',look:'elder',...WAT('temukuykuy_elder'),dir:'down',fixed:1,talk:()=>{say([L('Nagche fücha','Tüfa Temukuyen, Nagche mapu ñi piuke.','Esto es Temukuyen, el corazón de la tierra nagche.')],()=>konew('tem1'))},bub:['Konew!']},
    {id:'chilelder',kind:'npc',look:'kuku',fem:1,...WAT('chilwe_elder'),dir:'down',fixed:1,talk:()=>konew('chil1'),bub:['Konew!']},
    {id:'boatn',kind:'npc',look:'fisher',...WAT('boat_n',0,0),dir:'down',fixed:1,talk:()=>ferry('s'),bub:['Wampu!']},
    {id:'boats',kind:'npc',look:'fisher',...WAT('boat_s',1,0),dir:'up',fixed:1,talk:()=>ferry('n'),bub:['Wampu!']},
-   {kind:'enemy',x:25,y:57,party:['pichifotra','pichifotra'],lv:[2,2],area:'coast'},
-   {kind:'enemy',x:21,y:59,party:['guardia','dron'],lv:[3,2],area:'coast'},
-   {kind:'enemy',x:18,y:46,party:['operario'],lv:[6,3],area:'pinal'},
-   {kind:'enemy',x:36,y:41,party:['dron','dron'],lv:[5,3],area:'field'},
-   {kind:'enemy',x:32,y:42,party:['pichitrufken','trufken'],lv:[7,4],area:'burnt'},
-   {kind:'enemy',x:34,y:58,party:['guardia2'],lv:[5,3],area:'field'},
-   {kind:'enemy',x:34,y:68,party:['operario','dron'],lv:[6,3],area:'forest'},
-   {kind:'enemy',x:42,y:53,party:['operario','trufken'],lv:[8,4],area:'pinal'},
-   {kind:'enemy',x:36,y:12,party:['operario','operario'],lv:[6,3],area:'pinal'},
-   {kind:'enemy',x:20,y:24,party:['dron','guardia'],lv:[5,3],area:'field'},
-   {kind:'enemy',x:36,y:86,party:['fotra','pichifotra'],lv:[6,3],area:'forest'},
-   {kind:'enemy',x:24,y:90,party:['guardia','guardia'],lv:[6,3],area:'coast'},
-   {kind:'enemy',x:72,y:22,party:['dron','guardia2'],lv:[7,4],area:'field'},
-   {kind:'enemy',x:62,y:56,party:['trufken','pichitrufken'],lv:[7,4],area:'forest'},
-   {kind:'enemy',x:76,y:76,party:['operario','dron'],lv:[7,4],area:'field'}]};
+   {kind:'enemy',x:25,y:129,party:['pichifotra','pichifotra'],lv:[2,2],area:'coast'},
+   {kind:'enemy',x:21,y:131,party:['guardia','dron'],lv:[3,2],area:'coast'},
+   {kind:'enemy',x:18,y:118,party:['operario'],lv:[6,3],area:'pinal'},
+   {kind:'enemy',x:36,y:113,party:['dron','dron'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:32,y:114,party:['pichitrufken','trufken'],lv:[7,4],area:'burnt'},
+   {kind:'enemy',x:34,y:130,party:['guardia2'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:34,y:140,party:['operario','dron'],lv:[6,3],area:'forest'},
+   {kind:'enemy',x:42,y:125,party:['operario','trufken'],lv:[8,4],area:'pinal'},
+   {kind:'enemy',x:36,y:84,party:['operario','operario'],lv:[6,3],area:'pinal'},
+   {kind:'enemy',x:20,y:96,party:['dron','guardia'],lv:[5,3],area:'field'},
+   {kind:'enemy',x:36,y:158,party:['fotra','pichifotra'],lv:[6,3],area:'forest'},
+   {kind:'enemy',x:24,y:162,party:['guardia','guardia'],lv:[6,3],area:'coast'},
+   {kind:'enemy',x:72,y:94,party:['dron','guardia2'],lv:[7,4],area:'field'},
+   {kind:'enemy',x:62,y:128,party:['trufken','pichitrufken'],lv:[7,4],area:'forest'},
+   {kind:'enemy',x:76,y:148,party:['operario','dron'],lv:[7,4],area:'field'},
+   /* Pikunmapu, the north */
+   {kind:'enemy',...WAT('foeN1'),party:['operario','operario'],lv:[7,4],area:'pinal'},
+   {kind:'enemy',...WAT('foeN2'),party:['guardia','dron'],lv:[7,4],area:'pinal'},
+   {kind:'enemy',...WAT('foeN3'),party:['dron','dron','guardia'],lv:[8,4],area:'field'},
+   {kind:'enemy',...WAT('foeN4'),party:['guardia2','operario'],lv:[8,4],area:'field'},
+   {kind:'enemy',...WAT('foeN5'),party:['guardia2','dron'],lv:[9,4],area:'field'},
+   {kind:'enemy',...WAT('foeN6'),party:['dron','guardia2'],lv:[8,4],area:'field'},
+   {kind:'enemy',...WAT('foeN7'),party:['operario','dron'],lv:[8,4],area:'field'},
+   {kind:'enemy',...WAT('foeN8'),party:['guardia','guardia2'],lv:[9,4],area:'field'}]};
 {const m=MAPS.wallmapu;m.rows=MAPROWS.wallmapu;m.w=m.rows[0].length;m.h=m.rows.length;
   /* the salmonera's sludge: every 'd' without its own entry; it goes when the coast is freed */
   m.rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const k=x+','+y;if(ch==='d'&&!m.gates[k])m.gates[k]={kind:'sludge',need:{flag:'free1'},flag:'free1',under:'.',no:MUD}}));

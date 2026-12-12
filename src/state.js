@@ -34,7 +34,7 @@ function joinParty(id){if(S.party.includes(id))return;S.party.push(id);S.pm[id]=
 function newState(){return{gloss:LANG,map:'ruka',x:6,y:7,lvl:1,xp:0,gold:20,
   party:['kallfuray'],pm:{kallfuray:{id:'kallfuray',hp:30,st:{}}},
   items:{kulon:2,diwen:1,ngulliw:0,kofke:0,lawen:0,charki:0,mudai:0,merken:0},gear:{},obj:[],pets:[],flags:{},sp:0,keys:0,
-  pw:{speed:0,pewen:0,gold:0},save:{map:'ruka',x:6,y:7}}}
+  pw:{speed:0,pewen:0,gold:0},save:{map:'ruka',x:6,y:7},wn:1}}
 function persist(){try{if(M){S.map=CUR;S.x=P.x;S.y=P.y}localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function loadSave(){try{const t=localStorage.getItem(SAVE_KEY);return t?JSON.parse(t):null}catch(e){return null}}
 const heroLook=()=>MEMBERS[S.party[0]].look;

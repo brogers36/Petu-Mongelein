@@ -25,8 +25,8 @@ const QUESTS={
   done:[L('Kuku','Ñi makuñ! Chaltu may, pu weche.','¡Mi makuñ! Gracias, jóvenes.')],gift:()=>{S.gold+=40;S.items.kofke+=2;return L('','Meli mari ngülliw ka epu kofke.','Cuarenta ngülliw y dos kofke.')}},
  fun:{t:'collect',title:L('','Kuku ñi kachu','El huerto de la kuku'),giver:'l_rupukura',look:'kuku',fem:1,who:'Kuku',
   ask:[L('Kuku','Ñi kachu mew kom lifi. Fün duamün: awar, kachilla ka poñü.','En mi huerto todo se secó. Necesito semillas: haba, trigo y papa.'),
-       L('Kuku','Kake lof mew müley. Wapi, Folilko ka Rawe mew ramtukaymün.','Las hay en otras comunidades. Pregunten en Wapi, Folilko y Rawe.')],
-  wait:[L('Kuku','Awar, kachilla ka poñü ñi fün. Wapi, Folilko ka Rawe mew.','Semillas de haba, trigo y papa. En Wapi, Folilko y Rawe.')],
+       L('Kuku','Kake lof mew müley. Wapiko, Folilko ka Rawe mew ramtukaymün.','Las hay en otras comunidades. Pregunten en Wapiko, Folilko y Rawe.')],
+  wait:[L('Kuku','Awar, kachilla ka poñü ñi fün. Wapiko, Folilko ka Rawe mew.','Semillas de haba, trigo y papa. En Wapiko, Folilko y Rawe.')],
   parts:{awar:{place:'l_wapi',who:'Ngankafe',look:'elder',give:L('Ngankafe','Kuku ñi kachu mew? Tüfa awar ñi fün.','¿Para el huerto de la kuku? Aquí hay semillas de haba.'),gl:'semillas de haba'},
          kachilla:{place:'l_folilko',who:'Ngankafe',look:'vecino',give:L('Ngankafe','Kuku ñi kachu mew? Tüfa kachilla ñi fün.','¿Para el huerto de la kuku? Aquí hay semillas de trigo.'),gl:'semillas de trigo'},
          pone:{place:'l_rawe',who:'Ngankafe',look:'kuku',fem:1,give:L('Ngankafe','Kuku ñi kachu mew? Tüfa poñü ñi fün.','¿Para el huerto de la kuku? Aquí hay semillas de papa.'),gl:'semillas de papa'}},
@@ -46,9 +46,9 @@ const QUESTS={
   wait:[L('Challwafe','Chilwe lof mew müley ñi llika.','Mi red está en la comunidad de Chilwe.')],
   found:L('','Kiñe llika! Kastro mew challwafe ñi llika.','¡Una red! Es la de la pescadora de Kastro.'),
   done:[L('Challwafe','Ñi llika! Chaltu may, lamngen.','¡Mi red! Gracias, hermano.')],gift:()=>{S.gold+=50;S.items.kofke+=2;return L('','Kechu mari ngülliw ka epu kofke.','Cincuenta ngülliw y dos kofke.')}},
- werkun1:{t:'deliver',title:L('','Werkün: Lleulleu ka Temukuykuy','Mensaje: de Lleulleu a Temukuykuy'),giver:'l_lleulleu',look:'vecino',who:'Werken',to:'l_temukuykuy',
-  ask:[L('Werken','Lonko kiñe dungu werküy Temukuykuy lonko mew. Yeaymün?','El lonko manda un mensaje al lonko de Temukuykuy. ¿Lo llevan ustedes?')],
-  wait:[L('Werken','Temukuykuy lonko mew yeaymün tüfa dungu.','Lleven este mensaje al lonko de Temukuykuy.')],
+ werkun1:{t:'deliver',title:L('','Werkün: Lleulleu ka Temukuyen','Mensaje: de Lleulleu a Temukuyen'),giver:'l_lleulleu',look:'vecino',who:'Werken',to:'l_temukuykuy',
+  ask:[L('Werken','Lonko kiñe dungu werküy Temukuyen lonko mew. Yeaymün?','El lonko manda un mensaje al lonko de Temukuyen. ¿Lo llevan ustedes?')],
+  wait:[L('Werken','Temukuyen lonko mew yeaymün tüfa dungu.','Lleven este mensaje al lonko de Temukuyen.')],
   arrive:[L('Lonko','Lleulleu lonko ñi dungu? Kümey. Kiñe trawün mew dunguaiñ.','¿Un mensaje del lonko de Lleulleu? Bien. Hablaremos en un trawün.')],
   gift:()=>{S.items.ngulliw+=3;S.gold+=20;return L('','Küla ngülliw ka epu mari ngülliw.','Tres piñones y veinte ngülliw.')}},
  werkun2:{t:'deliver',title:L('','Werkün: Rawe ka Wente Williche','Mensaje: de Rawe a Wente Williche'),giver:'l_rawe',look:'vecino',who:'Werken',to:'l_williche',
@@ -99,7 +99,7 @@ for(const id in QUESTS){const q=QUESTS[id];
   if(q.inPlace)addToPlace(q.inPlace,{chest:'q:'+id});
   if(q.parts)for(const p in q.parts){const P2=q.parts[p];addToPlace(P2.place,{id:'q_'+id+'_'+p,look:P2.look,fem:P2.fem,talk:()=>partTalk(id,p)})}}
 /* the quest items and treasure hidden behind a false tree on the world map */
-const HIDDEN={hid1:'q:makun',hid2:'q:remo',hid3:'w_hid3',hid4:'w_hid4',hid5:'w_hid5',hid6:'w_hid6'};
+const HIDDEN={hid1:'q:makun',hid2:'q:remo',hid3:'w_hid3',hid4:'w_hid4',hid5:'w_hid5',hid6:'w_hid6',hid7:'w_hid7',hid8:'w_hid8'};
 for(const h in HIDDEN)if(WORLDPTS[h+'_chest'])MAPS.wallmapu.chests[WP(h+'_chest')]=HIDDEN[h];
 
 function questTalk(id){
@@ -132,6 +132,8 @@ for(const id in QUESTS){const q=QUESTS[id];if(q.t!=='deliver')continue;const m=M
     w_hid4:()=>{S.items.mudai+=3;S.items.ngulliw+=4;return L('','Küla mudai ka meli ngülliw!','Tres mudai y cuatro piñones.')},
     w_hid5:()=>{S.items.charki+=3;S.gold+=50;return L('','Küla charki ka kechu mari ngülliw!','Tres charki y cincuenta ngülliw.')},
     w_hid6:()=>{S.items.merken+=3;S.gold+=60;return L('','Küla merkeñ ka kayu mari ngülliw!','Tres merkeñ y sesenta ngülliw.')},
+    w_hid7:()=>{S.items.kofke+=3;S.gold+=80;return L('','Küla kofke ka pura mari ngülliw!','Tres kofke y ochenta ngülliw.')},
+    w_hid8:()=>{S.items.lawen+=2;S.items.charki+=2;S.gold+=90;return L('','Epu lawen, epu charki ka aylla mari ngülliw!','Dos lawen, dos charki y noventa ngülliw.')},
     g_trapelakucha:()=>{S.gear.trapelakucha=1;return L('','Kiñe trapelakucha!','Un trapelakucha de plata: defensa +1 para todos.')},
     g_wuno:()=>{S.gear.wuno=1;return L('','Kiñe wüño!','Un wüño, palo de palin antiguo: las palabras de poder limpian más.')},
     g_trariwe:()=>{if(S.gear.trariwe){S.gold+=80;return L('','Pura mari ngülliw!','Ochenta ngülliw.')}S.gear.trariwe=1;return L('','Kiñe trariwe!','Una faja tejida (trariwe): +6 de vida máxima para todos.')},
