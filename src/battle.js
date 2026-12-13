@@ -205,7 +205,7 @@ function callPet(id,p){
     ls.push(Object.assign(L('','Püdü küpay.','El püdü llega saltando con hierbas en la boca: todos +14.'),{fx:()=>{sfx('heal');spark(200,90,'#a0ffa0',16)}}))}
   if(p==='chine'){for(const e of aliveE()){e.weak=3;if(!ET[e.t].boss&&Math.random()<.4)e.stun=1}
     ls.push(Object.assign(L('','Chiñe küpay!','El chiñe levanta la cola... ¡qué olor! Los enemigos quedan débiles.'),{fx:()=>{for(const e of aliveE()){const q=epos(e);spark(q.x,q.y,'#c8e070',10)}}}))}
-  if(p==='pangi'){const e=aliveE().sort((a,b)=>b.hp-a.hp)[0],fx=[];const d=cleanse(e,20+S.lvl*4,fx);
+  if(p==='pangi'){const e=aliveE().sort((a,b)=>b.hp-a.hp)[0],fx=[];B.pet.tg=e;const d=cleanse(e,20+S.lvl*4,fx);
     ls.push(Object.assign(L('','Pangi wirarüy!','El pangi ruge frente a '+e.label+' (−'+d+').'),{fx:()=>{const q=epos(e);e.hit=14;pop(q.x,q.y-10,'-'+d,'#ffd060');e.pend=0;sfx('hit');B.shake=10}}),...fx)}
   if(p==='namku'){for(const e of aliveE()){const fx=[];const d=ET[e.t].fly?cleanse(e,14+S.lvl*3,fx)*1:cleanse(e,4,fx);e.gr=3;ls.push(L('',e.label+' −'+d,''))}
     ls[1].fx=()=>{for(const e of B.en){if(e.pend){const q=epos(e);e.hit=10;pop(q.x,q.y-10,'-'+e.pend,'#ffffff');e.pend=0}}sfx('hit')}}

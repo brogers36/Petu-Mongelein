@@ -731,7 +731,8 @@ function renderBattle(){
   if(!paintedBG(B.area)){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);
-  if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>150)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
+  if(B.pet&&summonArt(B.pet.t))drawSummon(c,B.pet);
+  else if(B.pet){const pt=B.pet;pt.tt++;if(pt.x>150)pt.x-=3;const sp=enemyCanvas(pt.t,48,Math.floor(frame/8)%2),bob=Math.round(Math.abs(Math.sin(frame/7))*(pt.t==='pudu'?4:2));
     ell(c,pt.x+sp.width/2,pt.y+sp.height,sp.width/2.4,3,'rgba(0,0,0,.3)');c.drawImage(sp,pt.x,pt.y-bob-(pt.t==='namku'?30+Math.round(Math.sin(frame/13)*6):0));
     if(pt.tt>260){pt.x+=4;if(pt.x>LW+40)B.pet=null}}
   // party panel (right column)
