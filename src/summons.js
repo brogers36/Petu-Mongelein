@@ -43,3 +43,19 @@ function drawSummon(c,pt){
   let sp=tplCanvas('r2a_'+k,fr,1);if(flip)sp=flipped(sp);
   const x=Math.round(pt.x),y=GROUND-sp.height+yo;
   ell(c,x+sp.width/2,GROUND,sp.width/2.6,3,'rgba(0,0,0,'+(yo<-10?.15:.3)+')');c.drawImage(sp,x,y)}
+/* ---------- the objects in battle: their sound and their drawn effect ---------- */
+{const reg=(key,pal,f)=>{SPR2[key]={pal,f,hand:1}};for(const k of ['trutruka','foye','lazu','wada','kaskawilla','pifillka'])if(R2ART['o_'+k])reg('r2o_'+k,R2ART['o_'+k].pal,R2ART['o_'+k].x)}
+const OBJSND={trutruka:'trut',foye:'foye',lazu:'lazu',wada:'wada',kaskawilla:'kask',pifillka:'pifi'};
+function objFx(k,e){sfx(OBJSND[k]||'cast');if(SPR2['r2o_'+k])B.ofx={k,t:0,e}}
+function drawObjFx(c,o){
+  const k=o.k,n=SPR2['r2o_'+k].f.length,LEN={trutruka:90,pifillka:60,kaskawilla:80,wada:80,foye:70,lazu:60}[k]||70;o.t++;
+  if(o.t>LEN){B.ofx=null;return}
+  const p=o.t/LEN,fi=Math.min(n-1,Math.floor(p*(n+.6))),fc=tplCanvas('r2o_'+k,fi,1);
+  const al=B.en.filter(x=>!x.dead&&x.px!=null),ex=al.length?al.reduce((s,x)=>s+x.px,0)/al.length:80;let x,y;
+  if(k==='trutruka'){x=185-p*70;y=108}
+  else if(k==='pifillka'){x=176+p*70;y=84}
+  else if(k==='kaskawilla'){x=166;y=92+Math.sin(o.t/4)*2}
+  else if(k==='wada'){x=ex+30-p*20;y=110}
+  else if(k==='foye'){x=(ex+190)/2;y=104}
+  else{const t=o.e&&o.e.px!=null?o.e:null;x=t?t.px:ex;y=t?t.py:110}
+  const fade=p>.8&&fi===n-1?Math.max(0,(1-p)/.2):1;c.globalAlpha=fade;c.drawImage(fc,Math.round(x-fc.width/2),Math.round(y-fc.height/2));c.globalAlpha=1}

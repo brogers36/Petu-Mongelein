@@ -179,19 +179,19 @@ function useObj(k){
   if(k==='pifillka')return choose({m:'Pifillka',es:'¿A quién llamas? (cuesta newen ✦)'},S.pets.map(p=>({m:PETS[p].m+' · '+PETS[p].cost+'✦',g:gl(PETS[p].es),v:p,dis:(S.sp||0)<PETS[p].cost})).concat([{m:'◀',g:gl('Volver'),v:'x'}]),p=>{
     if(!p||p==='x')return pickItem();callPet(id,p)},true);
   B.used[k]=1;B.queue.shift();const ls=[];
-  if(k==='trutruka'){const l=L(mName(id),'Trutruka!','El sonido largo de la trutruka retumba.');l.fx=()=>sfx('trut');ls.push(l);
+  if(k==='trutruka'){const l=L(mName(id),'Trutruka!','El sonido largo de la trutruka retumba.');l.fx=()=>objFx('trutruka');ls.push(l);
     for(const e of aliveE()){if(ET[e.t].boss){e.weak=Math.max(e.weak,2)}else e.stun=1}
     ls.push(L('','Kom kayñe ñüküfküley.','Los enemigos se quedan quietos: pierden su turno (los jefes solo se debilitan).'))}
   if(k==='lazu'){const al=aliveE().filter(e=>!ET[e.t].boss&&!ET[e.t].machine);
     if(!al.length){B.used[k]=0;B.queue.unshift(id);sfx('bad');return say([L('','Traringelay.','Aquí no hay a quién amarrar (máquinas y jefes no se amarran).')],battleMenu)}
     return choose({m:'Lazu: iney?',es:'¿A quién amarras?'},al.map(e=>({m:e.label,v:B.en.indexOf(e)})),i=>{B.cursor=null;if(i===null){B.used[k]=0;B.queue.unshift(id);return battleMenu()}
-      const e=B.en[i];e.sl=2;say([Object.assign(L(mName(id),'Trarifiñ '+e.label+'!','¡Lo amarro! ('+e.label+' pierde dos turnos)'),{fx:()=>sfx('block')})],nextActor)},true,false,(i,o)=>{B.cursor=o.v})}
-  if(k==='wada'){const l=L(mName(id),'Wada!','Agita la wada: su sonido seco recorre el campo.');l.fx=()=>{sfx('trut');B.shake=4};ls.push(l);
+      const e=B.en[i];e.sl=2;say([Object.assign(L(mName(id),'Trarifiñ '+e.label+'!','¡Lo amarro! ('+e.label+' pierde dos turnos)'),{fx:()=>objFx('lazu',e)})],nextActor)},true,false,(i,o)=>{B.cursor=o.v})}
+  if(k==='wada'){const l=L(mName(id),'Wada!','Agita la wada: su sonido seco recorre el campo.');l.fx=()=>{objFx('wada');B.shake=4};ls.push(l);
     for(const e of aliveE()){e.weak=Math.max(e.weak,3);if(!ET[e.t].boss&&!ET[e.t].sboss&&Math.random()<.4)e.stun=Math.max(e.stun,1)}
     ls.push(L('','Kom kayñe newen ngewelay.','Todos los enemigos quedan débiles tres rondas; algunos se quedan quietos.'))}
   if(k==='kaskawilla'){const up=S.party.filter(x=>S.pm[x].hp<=0);for(const x of up)S.pm[x].hp=Math.round(maxHP(x)*.45);
-    const l=L(mName(id),'Kaskawilla!',up.length?'Suenan los cascabeles: '+up.map(mName).join(', ')+' se levantan.':'Suenan los cascabeles... pero nadie estaba caído.');l.fx=()=>{sfx('heal');B.flash=8};ls.push(l)}
-  if(k==='foye'){const l=L(mName(id),'Foye!','Alza la rama de foye: su olor limpio llega a todos.');l.fx=()=>{sfx('cast');B.flash=10;for(const e of aliveE()){const q=epos(e);spark(q.x,q.y,'#b0ffb0',14)}};ls.push(l);
+    const l=L(mName(id),'Kaskawilla!',up.length?'Suenan los cascabeles: '+up.map(mName).join(', ')+' se levantan.':'Suenan los cascabeles... pero nadie estaba caído.');l.fx=()=>{objFx('kaskawilla');B.flash=8};ls.push(l)}
+  if(k==='foye'){const l=L(mName(id),'Foye!','Alza la rama de foye: su olor limpio llega a todos.');l.fx=()=>{objFx('foye');B.flash=10;for(const e of aliveE()){const q=epos(e);spark(q.x,q.y,'#b0ffb0',14)}};ls.push(l);
     const fx=[];for(const e of aliveE()){const d=cleanse(e,Math.round(atk(id)*1.5+6),fx);fx.push(L('',e.label+' −'+d,''))}
     fx[0]&&(fx[0].fx=()=>{for(const e of aliveE()){if(e.pend){const q=epos(e);e.hit=10;pop(q.x,q.y-10,'-'+e.pend,'#c8f0ff');e.pend=0}}sfx('heal')});
     const gone=aliveE().filter(e=>e.hp<=0&&!ET[e.t].boss).map(goneLine);
@@ -200,7 +200,7 @@ function useObj(k){
 }
 function callPet(id,p){
   const pt=PETS[p];S.sp-=pt.cost;B.used.pifillka=1;B.queue.shift();B.pet={t:p,x:LW+20,y:128,tt:0};
-  const ls=[Object.assign(L(mName(id),'Küpape '+pt.m+'!','¡Que venga el '+pt.m+'! (suena la pifillka)'),{fx:()=>sfx('trut')})];
+  const ls=[Object.assign(L(mName(id),'Küpape '+pt.m+'!','¡Que venga el '+pt.m+'! (suena la pifillka)'),{fx:()=>objFx('pifillka')})];
   if(p==='pudu'){for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+14)}
     ls.push(Object.assign(L('','Püdü küpay.','El püdü llega saltando con hierbas en la boca: todos +14.'),{fx:()=>{sfx('heal');spark(200,90,'#a0ffa0',16)}}))}
   if(p==='chine'){for(const e of aliveE()){e.weak=3;if(!ET[e.t].boss&&Math.random()<.4)e.stun=1}

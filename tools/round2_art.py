@@ -26,6 +26,9 @@ def each(fr,hs):
 ANIMAL={'pudu':34,'chine':22,'pangi':38,'namku':38}
 FXH={'pudu':66,'chine':54,'pangi':60,'namku':64}
 FXORDER={'chine':[3,2,1,0]}                 # Gemini drew the stink cloud from fade to start
+# the objects' effects (art/summons/obj_<k>.png, 4 x 1): height of the biggest frame in game pixels; the foye is flipped
+# so the branch is on the party's side and the sweep goes toward the enemies
+OBJ={'trutruka':52,'foye':64,'lazu':34,'wada':60,'kaskawilla':56,'pifillka':22}
 
 def main():
     D={}
@@ -41,6 +44,13 @@ def main():
         s=FXH[k]/max(bbox(x[big])[3]-bbox(x[big])[1],1)
         fx=frameset(x,s,base=big)
         pal,fr2=encode({'a':f,'x':fx});D[k]={'pal':pal,**fr2}
+    for k,h in OBJ.items():
+        x=cells(os.path.join(SU,'obj_'+k+'.png'),1,4)[0]
+        if k=='foye':x=[f.transpose(Image.FLIP_LEFT_RIGHT) for f in x]
+        x=[f for f in x if (np.asarray(f)[...,3]>0).sum()>400]   # a fade frame drawn in pink is keyed away with the background: the game fades the last frame instead
+        big=max(range(len(x)),key=lambda i:(lambda b:(b[2]-b[0])*(b[3]-b[1]))(bbox(x[i])))
+        fx=frameset(x,h/max(bbox(x[big])[3]-bbox(x[big])[1],1),base=big)
+        pal,fr2=encode({'x':fx});D['o_'+k]={'pal':pal,**fr2}
     js='/* Round 2 art cut by tools/round2_art.py from art/world/pinar_*.png and art/summons/ (do not edit by hand) */\nconst R2ART='+json.dumps(D,separators=(',',':'))+';\n'
     open(OUT,'w').write(js);print('wrote',OUT,len(js)//1024,'KB')
     for k,v in D.items():

@@ -415,25 +415,14 @@ function playNote(ch,e,t,sd){
       g2.gain.setValueAtTime(ch.v*(strong?.28:.18),t);g2.gain.exponentialRampToValueAtTime(.001,t+.12);o2.connect(g2);g2.connect(AU.mus);o2.start(t);o2.stop(t+.14);
       const s=c.createBufferSource();s.buffer=AU.noise;lp.type='lowpass';lp.frequency.value=strong?900:1400;const gn=c.createGain();
       gn.gain.setValueAtTime(ch.v*(strong?.45:.3),t);gn.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(lp);lp.connect(gn);gn.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+.06);return}
-    if(e.n==='x'||e.n==='X'){   // kaskawilla: a cluster of small bells, three shakes close together
-      for(let j=0;j<3;j++){const s=c.createBufferSource();s.buffer=AU.noise;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=6200+j*900;f.Q.value=6;const g=c.createGain(),tt=t+j*.018;
-        g.gain.setValueAtTime(ch.v*(e.n==='X'?.6:.32)*(1-j*.25),tt);g.gain.exponentialRampToValueAtTime(.001,tt+.05);s.connect(f);f.connect(g);g.connect(AU.mus);s.start(tt,Math.random()*.5);s.stop(tt+.06)}
-      return}
+    if(e.n==='x'||e.n==='X'){   // kaskawilla: a cluster of small bells, shaken
+      for(let j=0;j<3;j++)bellVoice([1175,1397,1568][j],t+j*.012,ch.v*(e.n==='X'?.35:.2),AU.mus,.3);return}
     if(e.n==='k'){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(ch.v,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(AU.mus);o.start(t);o.stop(t+.15)}
     else{const s=c.createBufferSource();s.buffer=AU.noise;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=e.n==='h'?7000:e.n==='c'?4200:1600;const g=c.createGain();const dur=e.n==='h'?.04:e.n==='c'?.9:.12;
       g.gain.setValueAtTime(ch.v*(e.n==='h'?.35:e.n==='c'?.6:.7),t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+dur+.01)}
     return}
-  if(ch.inst==='trutruka'){   // trutruka: a long cane horn, the lips sliding up into each harmonic, a brassy swell
-    const f=nf(e.n),dur=e.len*sd,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o2.type='square';
-    o.frequency.setValueAtTime(f*.94,t);o.frequency.exponentialRampToValueAtTime(f,t+.09);o2.frequency.setValueAtTime(f*.94*2,t);o2.frequency.exponentialRampToValueAtTime(f*2,t+.09);
-    lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(1800,t+.25);lp.frequency.linearRampToValueAtTime(1100,t+dur);lp.Q.value=3;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.08);g.gain.linearRampToValueAtTime(ch.v*.8,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur*.98);
-    const og=c.createGain();og.gain.value=.25;o2.connect(og);og.connect(lp);o.connect(lp);lp.connect(g);g.connect(AU.mus);o.start(t);o2.start(t);o.stop(t+dur);o2.stop(t+dur);return}
-  if(ch.inst==='pifilka'){   // pifilka: a stopped wooden whistle, shrill and breathy, the pitch dropping as the breath runs out
-    const f=nf(e.n),dur=Math.min(e.len*sd,.22),o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.setValueAtTime(f,t+dur*.6);o.frequency.exponentialRampToValueAtTime(f*.9,t+dur);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AU.mus);o.start(t);o.stop(t+dur);
-    const s=c.createBufferSource();s.buffer=AU.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=8;const gn=c.createGain();
-    gn.gain.setValueAtTime(ch.v*1.6,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(bp);bp.connect(gn);gn.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+dur);return}
+  if(ch.inst==='trutruka'){trutVoice(nf(e.n),t,Math.max(.2,e.len*sd),ch.v*1.25,AU.mus,.35);return}
+  if(ch.inst==='pifilka'){pifiVoice(nf(e.n),t,Math.min(e.len*sd,.2),ch.v*2.6,AU.mus,.25);return}
   const o=c.createOscillator(),g=c.createGain();o.type=ch.w;o.frequency.value=nf(e.n);
   let dur=e.len*sd;
   if(ch.chug){const o2=c.createOscillator();o2.type=ch.w;o2.frequency.value=nf(e.n)*1.006;o2.connect(g);o2.start(t);o2.stop(t+dur);
@@ -447,6 +436,47 @@ function tone(type,f0,f1,dur,vol,delay){
   o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AU.sfx);o.start(t);o.stop(t+dur+.02)}
 function noiseBurst(dur,vol,hp,delay){if(!AU.c||AU.muted)return;const c=AU.c,t=c.currentTime+(delay||0),s=c.createBufferSource();s.buffer=AU.noise;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||800;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(AU.sfx);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+/* ---------- the instruments (Dec 2026): voices shared by the songs and the battle sounds ----------
+   trutruka: a long cane horn with a cow-horn bell; the lips slide up into each harmonic, raspy and brassy, a slow vibrato
+   pifilka: a stopped wooden whistle with two notes, shrill and breathy
+   kaskawilla: small brass bells on a strap, shaken: bright inharmonic partials that ring
+   wada: a gourd rattle full of seeds: dry shakes made of many tiny clicks
+   Every voice sends a little to a shared room so the instruments sound played in the open, not in a box. */
+function auRev(){const c=AU.c;if(AU.rev)return AU.rev;const len=Math.floor(c.sampleRate*1.7),b=c.createBuffer(2,len,c.sampleRate);
+  for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.4)}
+  const cv=c.createConvolver();cv.buffer=b;const g=c.createGain();g.gain.value=.32;cv.connect(g);g.connect(AU.m);return AU.rev=cv}
+function auRasp(){if(AU.rasp)return AU.rasp;const n=1024,cv=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;cv[i]=Math.tanh(x*2.2)}return AU.rasp=cv}
+function trutVoice(f,t,dur,v,dest,send){const c=AU.c,g=c.createGain(),lp=c.createBiquadFilter(),ws=c.createWaveShaper();ws.curve=auRasp();
+  const os=[['sawtooth',1,1],['sawtooth',1.004,.8],['square',2,.18]].map(([ty,m,a])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;
+    o.frequency.setValueAtTime(f*m*.9,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.11);og.gain.value=a;o.connect(og);og.connect(lp);return o});
+  if(dur>.35){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.012,t+.45);l.connect(lg);for(const o of os)lg.connect(o.frequency);l.start(t);l.stop(t+dur+.05)}
+  lp.type='lowpass';lp.Q.value=4;lp.frequency.setValueAtTime(320,t);lp.frequency.linearRampToValueAtTime(2300,t+.16);lp.frequency.linearRampToValueAtTime(1500,t+Math.max(.2,dur*.7));lp.frequency.linearRampToValueAtTime(600,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.07);g.gain.linearRampToValueAtTime(v*.85,t+dur*.6);g.gain.linearRampToValueAtTime(v*.95,t+dur*.85);g.gain.linearRampToValueAtTime(0,t+dur);
+  lp.connect(ws);ws.connect(g);g.connect(dest);if(send){const sg=c.createGain();sg.gain.value=send;g.connect(sg);sg.connect(auRev())}
+  const s=c.createBufferSource();s.buffer=AU.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1300;bp.Q.value=.9;const ng=c.createGain();   // breath
+  ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(v*.22,t+.04);ng.gain.exponentialRampToValueAtTime(v*.05,t+.25);ng.gain.linearRampToValueAtTime(0,t+dur);
+  s.connect(bp);bp.connect(ng);ng.connect(dest);s.start(t,Math.random()*.4);s.stop(t+dur);for(const o of os){o.start(t);o.stop(t+dur+.02)}}
+function pifiVoice(f,t,dur,v,dest,send){const c=AU.c,g=c.createGain();
+  for(const [ty,m,a] of [['sine',1,1],['triangle',2,.12],['sine',3,.05]]){const o=c.createOscillator(),og=c.createGain();o.type=ty;
+    o.frequency.setValueAtTime(f*m*.93,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.025);o.frequency.setValueAtTime(f*m,t+dur*.7);o.frequency.exponentialRampToValueAtTime(f*m*.96,t+dur);
+    og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.02)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v*.9,t+dur*.6);g.gain.exponentialRampToValueAtTime(.001,t+dur);g.connect(dest);
+  if(send){const sg=c.createGain();sg.gain.value=send;g.connect(sg);sg.connect(auRev())}
+  const s=c.createBufferSource();s.buffer=AU.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.05;bp.Q.value=5;const ng=c.createGain();   // the breath across the hole
+  ng.gain.setValueAtTime(v*1.4,t);ng.gain.exponentialRampToValueAtTime(v*.25,t+.05);ng.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(bp);bp.connect(ng);ng.connect(dest);s.start(t,Math.random()*.4);s.stop(t+dur)}
+function bellVoice(f,t,v,dest,send){const c=AU.c;
+  for(const [m,a,d] of [[1,1,.9],[2.76,.5,.55],[5.4,.28,.3],[8.93,.14,.18]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.003);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(dest);
+    if(send){const sg=c.createGain();sg.gain.value=send;g.connect(sg);sg.connect(auRev())}o.start(t);o.stop(t+d+.02)}}
+function rattleShake(t,len,v,dest){const c=AU.c,n=Math.round(len*260);
+  for(let i=0;i<n;i++){const tt=t+Math.random()*len,s=c.createBufferSource();s.buffer=AU.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600+Math.random()*3200;bp.Q.value=2.5;
+    const g=c.createGain(),d=.006+Math.random()*.01,env=Math.sin(Math.PI*(tt-t)/len);g.gain.setValueAtTime(v*(.4+.6*env)*(.5+Math.random()*.5),tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);
+    s.connect(bp);bp.connect(g);g.connect(dest);s.start(tt,Math.random()*.9);s.stop(tt+d+.005)}
+  const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(380,t+len);   // the gourd's hollow body
+  g.gain.setValueAtTime(v*.25,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(dest);o.start(t);o.stop(t+len+.02)}
+function swish(t,dur,f0,f1,v,dest){const c=AU.c,s=c.createBufferSource();s.buffer=AU.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;
+  bp.frequency.setValueAtTime(f0,t);bp.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+dur*.4);g.gain.linearRampToValueAtTime(0,t+dur);
+  s.connect(bp);bp.connect(g);g.connect(dest);s.start(t,Math.random()*.4);s.stop(t+dur+.01)}
 function sfx(n){
   if(!AU.c||AU.muted)return;
   switch(n){
@@ -470,7 +500,19 @@ function sfx(n){
     const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.5,t+.04);g.gain.setValueAtTime(.5,t+.2);g.gain.exponentialRampToValueAtTime(.001,t+.34);
     sN.connect(f);f.connect(g);g.connect(AU.sfx);sN.start(t,Math.random()*.4);sN.stop(t+.4);
     tone('sawtooth',70,52,.3,.22);tone('square',46,40,.3,.12);break}
-  case 'trut':{['G3','G3','D4'].forEach((x,i)=>{tone('sawtooth',nf(x)*.99,nf(x),.3,.3,i*.22);tone('sawtooth',nf(x)*1.008,nf(x)*1.01,.3,.2,i*.22)});tone('sawtooth',nf('G4'),nf('G4')*1.01,.55,.3,.66);noiseBurst(.1,.12,900,.66);break}
+  case 'trut':{const t=AU.c.currentTime+.02;   // the trutruka's call: the low note, the harmonic above it, then the long high cry
+    trutVoice(nf('G3'),t,.42,.11,AU.sfx,.5);trutVoice(nf('D4'),t+.46,.38,.1,AU.sfx,.5);trutVoice(nf('G4'),t+.88,1.05,.12,AU.sfx,.6);break}
+  case 'pifi':{const t=AU.c.currentTime+.02,hi=nf('E6'),lo=nf('C#6');   // the pifilka's two notes, high and low, the last one held
+    [[hi,0,.11],[lo,.13,.11],[hi,.28,.11],[lo,.41,.11],[hi,.58,.1],[lo,.7,.32]].forEach(([f,d,l])=>pifiVoice(f,t+d,l,.15,AU.sfx,.35));break}
+  case 'kask':{const t=AU.c.currentTime+.02;   // three shakes of the kaskawilla, each a cluster of bells
+    for(let sh=0;sh<3;sh++)for(let b=0;b<4;b++)bellVoice([1175,1397,1568,1760][(b+sh)%4]*(1+(Math.random()-.5)*.01),t+sh*.2+b*.014+Math.random()*.01,.09*(sh===2?1.2:1),AU.sfx,.5);break}
+  case 'wada':{const t=AU.c.currentTime+.02;   // shk, shk, shk, shkkkk
+    [[0,.1],[.2,.1],[.4,.1],[.6,.34]].forEach(([d,l])=>rattleShake(t+d,l,.8,AU.sfx));break}
+  case 'foye':{const t=AU.c.currentTime+.02;   // the branch swept through the air, its leaves rustling, a clear shimmer as it cleans
+    swish(t,.55,700,4200,.45,AU.sfx);for(let k=0;k<14;k++)swish(t+.05+k*.04,.05,3000+Math.random()*2500,2500,.12,AU.sfx);
+    ['C6','E6','G6','C7'].forEach((x,i)=>bellVoice(nf(x)/2.2,t+.3+i*.07,.05,AU.sfx,.6));break}
+  case 'lazu':{const t=AU.c.currentTime+.02;   // the lasso whirled, thrown, and pulled tight
+    swish(t,.18,400,900,.35,AU.sfx);swish(t+.2,.18,450,1000,.35,AU.sfx);swish(t+.42,.3,1600,300,.45,AU.sfx);noiseBurst(.04,.5,2500,.74);tone('triangle',180,90,.12,.35,.74);break}
   }
 }
 

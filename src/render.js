@@ -796,6 +796,7 @@ function renderBattle(){
        R(c,fx2,fy-5,1,6,gr(.7));R(c,fx2-2,fy-2,2,1,gr(1.1));R(c,fx2+1,fy-3,2,1,gr(1.1));
        R(c,fx2-1,fy-8,3,3,col);R(c,fx2,fy-9,1,1,col);R(c,fx2,fy-5,1,1,col);R(c,fx2-2,fy-7,1,1,col);R(c,fx2+2,fy-7,1,1,col);R(c,fx2,fy-7,1,1,ctr)}
      for(let k=0;k<3;k++){const sx=Math.round(cx0+(hs(k,8)-.5)*W*1.4),sy=Math.round(base-hs(k,9)*H*.3);R(c,sx,sy,3,2,sh(.8));R(c,sx,sy,2,1,sh(1.1))}}}
+  if(B.ofx)drawObjFx(c,B.ofx);   // object effects go over the party and the enemies
   B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,20,'center'))}
   if(B.flash>0){c.fillStyle='rgba(255,255,255,'+(B.flash/16)+')';c.fillRect(0,0,LW,LH);B.flash--}
   if(B.red>0){c.fillStyle='rgba(255,0,0,'+(B.red/30)+')';c.fillRect(0,0,LW,LH);B.red--}
