@@ -210,6 +210,7 @@ function postBoss2(o){
   say([L('','Trufken ngewelay. Doña Taladra ñi papel müten mapu mew tranaley.','Ya no hay ceniza. Solo quedan los papeles de Doña Taladra tirados en la tierra.'),
     L('','Minche mapu mew ko dungüy... Witrunko wiñotuy!','Bajo la tierra suena el agua... ¡El estero vuelve!'),
     L('Llankapan','Mawida choyüay. Koyam, foye, lemu: kom wiñotuay.','El bosque va a brotar. Roble, canelo, lingue: todo volverá.'),
+    L('Llankapan','Tañi chillkatuwe mew wirintukuley: «Pülata ñi pepi ingekenon».','En la puerta de mi escuela está escrito: «El dinero no se puede comer».'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
     Object.assign(L('','Mawida ka choyüy.','Los pinos caen solos y el bosque nativo brota entre las cenizas. La comunidad recupera el agua.'),{fx:()=>sfx('lvl')}),
     landsLeft()],()=>{loadMap('nlof',20,10)});

@@ -68,3 +68,7 @@ Pushing to `main` rebuilds the Android APK with Capacitor and publishes it to th
 The page checks `version.txt` on launch, so installed copies (PWA and APK) pick up new builds automatically. The APK has its own app id (`io.github.brogers36.petumongelein`) and its own signing key, so it installs beside Kewün ñi Newen rather than over it.
 
 © 2026 Brandon M. A. Rogers · Todos los derechos reservados. Prohibido usar este sitio para entrenar inteligencia artificial.
+
+## Sources for in-game text
+
+- The forest saying on the poster by the school in Lof Kurümawida ("Trantungele ti kiñelewechi aliwen...") follows the Mapudungun version shared by @frases.mapuzungun, respelled in the game's grafemario (Unificado).

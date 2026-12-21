@@ -60,7 +60,9 @@ salmonera:{lv:[5,3],name:'Salmonera Lodomar',g:{es:'El recinto de la salmonera'}
 Object.assign(MAPS,{
 nlof:{name:'Lof Kurümawida',g:{es:'La comunidad Kurümawida, entre los pinos'},floor:',',bg:'field',song:'nagLof',pal:'nagche',trees:'pino',region:'nagche',pave:1,lv:[6,3],
  edges:{left:{to:'wallmapu',x:20,y:13},right:{to:'pinal',x:1,y:8,req:'llanka',reqMsg:[L('','Chillkatuwe mew dungunge.','Antes de entrar al pinar, habla con el profesor en la escuela.')]}},
- signs:{'7,9':[L('','Lof Kurümawida · Petu mongeleiñ','Comunidad Kurümawida · Todavía estamos vivos')]},
+ signs:{'7,9':[L('','Lof Kurümawida · Petu mongeleiñ','Comunidad Kurümawida · Todavía estamos vivos')],
+  '19,7':[L('','Trantungele ti kiñelewechi aliwen, ka ti kiñelewechi lewfü füñapuweñmangele,','Un afiche en la puerta de la escuela: «Cuando el último árbol sea cortado, cuando el último río sea envenenado,'),
+    L('','challwangele ti kiñelewechi challwa, fey wüla ngüneduamaymi, pülata ñi pepi ingekenon.','y cuando el último pez sea pescado, solo entonces te darás cuenta de que el dinero no se puede comer.»')]},
  ents:[{id:'chofer2',kind:'npc',look:'vecino',x:2,y:9,dir:'up',fixed:1,talk:()=>choferTalk('lof',30,9),bub:['Mikro!']},
    {id:'nlonko',kind:'npc',look:'nanaN',fem:1,x:21,y:7,talk:()=>nlonkoTalk(),bub:['Ko ngewelay...']},
    {id:'llanka0',kind:'npc',look:'llankapan',x:16,y:7,dir:'down',fixed:1,flag:'llanka',talk:()=>llankaTalk(),bub:['Chillkatun!']},

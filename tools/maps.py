@@ -108,6 +108,7 @@ c.r(3,5,3,2,'R');c.r(9,5,3,2,'R');c.r(26,5,3,2,'R')           # rukas
 c.r(14,4,5,3,'R')                                                 # the school (bigger)
 c.r(4,11,3,2,'R');c.r(28,11,3,2,'R')
 c.p(20,6,'F');c.p(23,6,'V');c.p(7,9,'I');c.p(12,11,'U')
+c.p(19,7,'I')                     # the poster by the school door (the forest saying)
 c.r(16,11,6,1,'w');c.r(16,12,1,2,'w');c.r(21,10,1,1,'w')          # the dry stream bed
 c.r(9,13,3,1,'"');c.r(24,13,2,1,'"')
 for (x,y) in [(1,13),(32,13),(13,14),(22,14),(31,5)]:c.p(x,y,'T')
