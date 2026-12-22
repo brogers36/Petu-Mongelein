@@ -105,9 +105,9 @@ function doWord(ids,w,tgt){
   if(spiced)head.es+=' (¡con merkeñ: el doble!)';
   for(const e of targets){const T=ET[e.t],k=enemyKind(T);let mult=W.kind?(W.kind===k?2:.7):1;
     if(w==='winotu'&&k==='human'&&!T.boss&&e.hp<=e.max*.5){e.hp=0;e.pend=1;fx.push(L('',e.label+' allkütuy...',e.label+' escucha... y se va.'));continue}
-    if(w==='nukuf'&&k==='machine'&&!T.boss){e.stun=Math.max(e.stun,1)}
+    if(w==='nukuf'&&k==='machine'&&!T.boss&&!T.sboss){e.stun=Math.max(e.stun,1)}
     const d=cleanse(e,Math.round(P0*mult+rnd(3)),fx);
-    fx.push(L('',e.label+' −'+d+(w==='nukuf'&&k==='machine'&&!T.boss&&e.hp>0?' · ñüküfküley':''),''))}
+    fx.push(L('',e.label+' −'+d+(w==='nukuf'&&k==='machine'&&!T.boss&&!T.sboss&&e.hp>0?' · ñüküfküley':''),''))}
   fx[0].fx=()=>{for(const e of targets){const p=epos(e);spark(p.x,p.y,'#a0e8ff',12);if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#c8f0ff');sfx('heal');e.pend=0}}};
   const gone=targets.filter(e=>e.hp<=0&&!ET[e.t].boss).map(goneLine);
   say([head].concat(fx,gone),()=>{for(const e of targets)if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)});
@@ -141,7 +141,7 @@ function doAbil(id){
   else if(MEMBERS[id].abil==='kimeltun'){for(const e of aliveE())e.weak=Math.max(e.weak,2);
     const kinds=aliveE().map(e=>e.label+': '+({human:'che',machine:'makina',dirt:'fotra'}[enemyKind(ET[e.t])]||'?')).join(' · ');
     const l=L(mName(id),'Kimnge! Tüfa '+kinds+'.','El kimeltuchefe muestra qué es cada uno ('+kinds+'): quedan débiles por dos rondas.');l.fx=()=>{sfx('lvl');B.flash=8};ls.push(l)}
-  else if(MEMBERS[id].abil==='epewtun'){for(const e of aliveE())if(!ET[e.t].boss)e.stun=Math.max(e.stun,1);
+  else if(MEMBERS[id].abil==='epewtun'){for(const e of aliveE())if(!ET[e.t].boss&&!ET[e.t].sboss)e.stun=Math.max(e.stun,1);
     const l=L(mName(id),'Kiñe epew nütramkayan...','Cuenta un epew: los enemigos se quedan escuchando y pierden el turno (los jefes no).');l.fx=()=>sfx('cast');ls.push(l)}
   else if(MEMBERS[id].abil==='ngurekan'){B.weave=2;
     const l=L(mName(id),'Ngürekan!','Teje una protección: dos rondas con la mitad del daño.');l.fx=()=>{sfx('block');B.flash=6};ls.push(l)}
@@ -194,7 +194,7 @@ function useObj(k){
     if(!p||p==='x')return pickItem();callPet(id,p)},true);
   B.used[k]=1;B.queue.shift();const ls=[];
   if(k==='trutruka'){const l=L(mName(id),'Trutruka!','El sonido largo de la trutruka retumba.');l.fx=()=>objFx('trutruka');ls.push(l);
-    for(const e of aliveE()){if(ET[e.t].boss){e.weak=Math.max(e.weak,2)}else e.stun=1}
+    for(const e of aliveE()){if(ET[e.t].boss||ET[e.t].sboss){e.weak=Math.max(e.weak,2)}else e.stun=1}
     ls.push(L('','Kom kayñe ñüküfküley.','Los enemigos se quedan quietos: pierden su turno (los jefes solo se debilitan).'))}
   if(k==='lazu'){const al=aliveE().filter(e=>!ET[e.t].boss&&!ET[e.t].machine);
     if(!al.length){B.used[k]=0;B.queue.unshift(id);sfx('bad');return say([L('','Traringelay.','Aquí no hay a quién amarrar (máquinas y jefes no se amarran).')],battleMenu)}
@@ -217,7 +217,7 @@ function callPet(id,p){
   const ls=[Object.assign(L(mName(id),'Küpape '+pt.m+'!','¡Que venga el '+pt.m+'! (suena la pifillka)'),{fx:()=>objFx('pifillka')})];
   if(p==='pudu'){for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+14)}
     ls.push(Object.assign(L('','Püdü küpay.','El püdü llega saltando con hierbas en la boca: todos +14.'),{fx:()=>{sfx('heal');spark(200,90,'#a0ffa0',16)}}))}
-  if(p==='chine'){for(const e of aliveE()){e.weak=3;if(!ET[e.t].boss&&Math.random()<.4)e.stun=1}
+  if(p==='chine'){for(const e of aliveE()){e.weak=3;if(!ET[e.t].boss&&!ET[e.t].sboss&&Math.random()<.4)e.stun=1}
     ls.push(Object.assign(L('','Chiñe küpay!','El chiñe levanta la cola... ¡qué olor! Los enemigos quedan débiles.'),{fx:()=>{for(const e of aliveE()){const q=epos(e);spark(q.x,q.y,'#c8e070',10)}}}))}
   if(p==='pangi'){const e=aliveE().sort((a,b)=>b.hp-a.hp)[0],fx=[];B.pet.tg=e;const d=cleanse(e,20+S.lvl*4,fx);
     ls.push(Object.assign(L('','Pangi wirarüy!','El pangi ruge frente a '+e.label+' (−'+d+').'),{fx:()=>{const q=epos(e);e.hit=14;pop(q.x,q.y-10,'-'+d,'#ffd060');e.pend=0;sfx('hit');B.shake=10}}),...fx)}
@@ -265,6 +265,7 @@ function enemyPhase(){
       if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+14);ls.push(Object.assign(L(e.label,'Madera, madera, madera! Rakian...','¡Madera, madera, madera! Voy a contar los troncos... (se distrae y recupera 14)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#e8a020',12)}}));continue}
       if(Math.random()<.2){ls.push(L(e.label,'Tañi motosierra arrancalay!','¡Mi motosierra no arranca! (pierde el turno)'));continue}
       hit(e,1.1,'motosierra mew wirarfi');continue}
+    if(SBA[e.t]&&SBA[e.t](e,T,ls))continue;
     if(T.machine&&T.fly&&Math.random()<.3){ls.push(L('',e.label+' lelifi kom.',e.label+' los graba a todos con su cámara (nada más).'));continue}
     hit(e)}
   for(const e of aliveE()){if(e.weak>0)e.weak--;if(e.gr>0)e.gr--}

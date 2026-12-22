@@ -82,8 +82,7 @@ function edge(d){
 }
 function setTileFlag(x,y){S.flags['t:'+CUR+':'+x+','+y]=1;grid[y][x]=M.floor}
 function onStep(){
-  const sb=M.sbt;
-  if(sb&&!S.flags[sb.flag]&&!(sb.req&&!S.flags[sb.req])&&sb.t.indexOf(P.x+','+P.y)>=0)return sbossWake(sb);
+  const sb=sbtsOf(M).find(s=>s.t.indexOf(P.x+','+P.y)>=0);if(sb)return sbossWake(sb);
   const c=grid[P.y][P.x];P.bump=0;
   if(c==='e'&&enterPlace(P.x+','+P.y))return;
   if(c==='A'){warpMenu();return}

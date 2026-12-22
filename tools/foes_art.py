@@ -18,7 +18,8 @@ FO=os.path.join(ROOT,'art','foes');SH=os.path.join(ROOT,'art','sheets');OUT=os.p
 # creature/machine: battle box (w,h) and map box (w,h), the sizes the old sprites had in the game
 CREAT={'pichifotra':((26,21),(14,11)),'fotra':((34,28),(14,11)),'pichitrufken':((26,23),(14,12)),'trufken':((34,30),(14,12)),
        'dron':((30,16),(14,8)),'kamion':((118,66),(50,29)),'kosechadora':((152,74),(66,36)),'plastiko':((168,119),(84,60)),
-       'trufkenfucha':((112,132),(56,67)),'ruperto2':((119,91),(60,46))}
+       'trufkenfucha':((112,132),(56,67)),'ruperto2':((119,91),(60,46)),
+       'katrun':((104,122),(50,58)),'trayenko':((112,104),(54,50)),'mollfun':((108,136),(52,64)),'palta':((98,114),(48,56)),'papel':((112,122),(54,58))}
 AURA={'plastiko':'60,160,60','trufkenfucha':'255,90,20','ruperto2':'120,90,40'}
 HUMAN={'guardia':52,'guardia2':59,'operario':53}          # visible height of the old battle sprite
 PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen']
