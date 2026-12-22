@@ -28,12 +28,13 @@ function startBattle(party0,o){
   mode='battle';document.body.classList.add('inb');banner.style.display='none';held.up=held.down=held.left=held.right=0;
   CURLV=o.lv||(o.ent&&o.ent.lv)||M.lv||null;
   B={en:party0.map(mkEnemy),o,shake:0,area:(o.ent&&o.ent.area)||battleArea(),turn:0,cursor:null,pcur:null,pops:[],parts:[],flash:0,red:0,intro:24,
-    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:null};
+    queue:[],charge:null,used:{},buff:0,guard:null,argI:0,pet:null,taking:null,snap:null,atb:typeof atbWant==='function'&&atbWant(o)?1:0};
   relabel();sfx('enc');playSong(rsong(o.boss||o.sboss?'boss':'battle'));
   const n=B.en.length,same=party0.every(t=>t===party0[0]),nm0=same?ET[party0[0]].name:'kayñe';
   say([L('','Müley '+numW(n)+' '+nm0+'!','¡Hay '+n+' '+(same?nm0:'enemigos ('+party0.map(t=>ET[t].name).join(', ')+')')+'!')],newRound);
 }
-const aliveE=()=>B.en.filter(e=>!e.dead);
+const aliveE=()=>B.only?[B.only]:B.en.filter(e=>!e.dead);   // B.only: one enemy acting by itself (src/atb.js)
+const liveN=()=>B.en.filter(e=>!e.dead).length;
 const mName=id=>MEMBERS[id].name;
 function newRound(){B.queue=S.party.filter(id=>S.pm[id].hp>0);
   if(B.charge){const c=B.charge;B.charge=null;
@@ -100,7 +101,7 @@ function doWord(ids,w,tgt){
   const targets=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead);
   if(!targets.length)return say([head,L('','Ngewelay.','Ya no está.')],nextActor);
   let spiced=0;for(const x of ids)if(B.spice&&B.spice[x]){spiced=1;delete B.spice[x]}
-  const spread=targets.length>1?(n>1?.8:.6):1,P0=power(ids)*spread*(spiced?2:1);
+  const spread=targets.length>1?(B.spread||(n>1?.8:.6)):1,P0=power(ids)*spread*(spiced?2:1);
   if(spiced)head.es+=' (¡con merkeñ: el doble!)';
   for(const e of targets){const T=ET[e.t],k=enemyKind(T);let mult=W.kind?(W.kind===k?2:.7):1;
     if(w==='winotu'&&k==='human'&&!T.boss&&e.hp<=e.max*.5){e.hp=0;e.pend=1;fx.push(L('',e.label+' allkütuy...',e.label+' escucha... y se va.'));continue}
@@ -238,13 +239,13 @@ function enemyPhase(){
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
     if(e.t==='ruperto'){
-      if(B.turn%3===1&&aliveE().length<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia! Guardia! Chew müleymi?! Küpange!','¡Guardia! ¡Guardia! ¿¡Dónde estás!? ¡Ven! (aparece '+ne.label+')'));continue}
+      if(B.turn%3===1&&liveN()<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia! Guardia! Chew müleymi?! Küpange!','¡Guardia! ¡Guardia! ¿¡Dónde estás!? ¡Ven! (aparece '+ne.label+')'));continue}
       if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado doy nien! Ley kelluenew!','¡Jajaja! ¡Tengo más abogados! ¡La ley me ayuda! (saca otro papel: +1 protección)'));continue}
       if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+12);ls.push(Object.assign(L(e.label,'Jajaja! Ngülliw, ngülliw, ngülliw! Rakian...','¡Jajaja! ¡Plata, plata, plata! Voy a contar... (se distrae contando billetes y recupera 12)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#4ad070',12)}}));continue}
       if(Math.random()<.25){ls.push(L(e.label,'Rüf weda ngeymün! Tañi cigarro ñamüy!','¡Son unos malvados! ¡Se me cayó el puro! (pierde el turno)'));continue}
       hit(e,1,'wirarfi');continue}
     if(false){
-      if(B.turn%3===0&&aliveE().length<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
+      if(B.turn%3===0&&liveN()<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.7)-def(x));m.hp=Math.max(0,m.hp-d)}
         ls.push(Object.assign(L('','Fotra Ruperto kom fotrantükufi!','¡Una ola de fango negro cae sobre todos!'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
       hit(e,1.2);continue}
@@ -256,10 +257,10 @@ function enemyPhase(){
     if(e.t==='trufkenfucha'){
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.9)-def(x));m.hp=Math.max(0,m.hp-d)}
         ls.push(Object.assign(L('','Trufken Fücha kom trufkentükufi!','El gigante de ceniza sopla ceniza ardiente sobre todos.'),{fx:()=>{B.shake=12;B.red=12;sfx('hurt')}}));continue}
-      if(B.turn%4===3&&aliveE().length<4){const ne=mkEnemy('pichitrufken');B.en.push(ne);relabel();ls.push(L('','Trufken Fücha mew pichi trufken tripay.','Del gigante se desprende '+ne.label+'.'));continue}
+      if(B.turn%4===3&&liveN()<4){const ne=mkEnemy('pichitrufken');B.en.push(ne);relabel();ls.push(L('','Trufken Fücha mew pichi trufken tripay.','Del gigante se desprende '+ne.label+'.'));continue}
       hit(e,1.2,'fotrantükufi');continue}
     if(e.t==='taladra'){
-      if(B.turn%3===1&&aliveE().length<4){const ne=mkEnemy('operario');B.en.push(ne);relabel();ls.push(L(e.label,'Operario! Operario! Kom katrümün!','¡Operario! ¡Operario! ¡Corten todo! (aparece '+ne.label+')'));continue}
+      if(B.turn%3===1&&liveN()<4){const ne=mkEnemy('operario');B.en.push(ne);relabel();ls.push(L(e.label,'Operario! Operario! Kom katrümün!','¡Operario! ¡Operario! ¡Corten todo! (aparece '+ne.label+')'));continue}
       if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado ka papel elueneu!','¡Jajaja! ¡Mi abogado me dio otro papel! (+1 protección)'));continue}
       if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+14);ls.push(Object.assign(L(e.label,'Madera, madera, madera! Rakian...','¡Madera, madera, madera! Voy a contar los troncos... (se distrae y recupera 14)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#e8a020',12)}}));continue}
       if(Math.random()<.2){ls.push(L(e.label,'Tañi motosierra arrancalay!','¡Mi motosierra no arranca! (pierde el turno)'));continue}
@@ -267,7 +268,7 @@ function enemyPhase(){
     if(T.machine&&T.fly&&Math.random()<.3){ls.push(L('',e.label+' lelifi kom.',e.label+' los graba a todos con su cámara (nada más).'));continue}
     hit(e)}
   for(const e of aliveE()){if(e.weak>0)e.weak--;if(e.gr>0)e.gr--}
-  if(B.buff>0)B.buff--;if(B.weave>0)B.weave--;B.guard=null;B.turn++;
+  if(!B.atb){if(B.buff>0)B.buff--;if(B.weave>0)B.weave--;B.guard=null;B.turn++}
   say(ls.length?ls:[L('','...','')],()=>{
     if(!S.party.some(x=>S.pm[x].hp>0))return defeat();
     newRound()});

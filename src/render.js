@@ -630,9 +630,10 @@ function renderBattle(){
     if(BG[pa])c.drawImage(BG[pa],0,0);if(painted&&paintedBG(pa)){nightSky(c);animPainted(c,pa)}else animBG(pa)}
   if(B.intro>0)B.intro--;
   const al=B.en.filter(e=>!e.dead||e.fadeT>0),n=al.length,base=148;
-  al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,foeFrame(e,Math.floor(frame/12)%2));
+  if(B.atb){al.sort((a,b)=>(a.ay||148)-(b.ay||148));atbUnder(c)}
+  al.forEach((e,i)=>{const base=B.atb&&e.ay!==undefined?Math.round(e.ay):148,Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,foeFrame(e,Math.floor(frame/12)%2));
     const bossI=al.findIndex(x=>ET[x.t].boss),others=al.filter(x=>!ET[x.t].boss),oi=others.indexOf(e);
-    const cx=bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?112:Math.round(22+oi*34);let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
+    const cx=B.atb&&e.ax!==undefined?Math.round(e.ax):bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?112:Math.round(22+oi*34);let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
@@ -725,7 +726,8 @@ function renderBattle(){
     {const bw=Math.max(28,Math.min(60,sz*.7)),bx=Math.round(cx-bw/2),by=Math.max(13,y-7);
       R(c,bx-1,by-1,bw+2,4,'#181018');R(c,bx,by,bw,2,'#4a1a1f');R(c,bx,by,Math.max(0,Math.round(bw*e.hp/e.max)),2,'#f07028');R(c,bx,by,Math.max(0,Math.round(bw*e.hp/e.max)),1,'#ffb070');
       OV.push(()=>txt(e.label,cx,by-4,'#ffffff',9,'center'))}
-    const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e);
+    if(B.atb)atbBar(c,e,cx,y,sz);
+    const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e)||(B.mark&&B.mark.includes(e));
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });
   if(!paintedBG(B.area)){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
@@ -766,7 +768,7 @@ function renderBattle(){
     S.party.forEach((id,i)=>{const m=S.pm[id],mx=maxHP(id),y=sy+8+i*rh,cur=B.pcur===id,inq=B.queue&&B.queue.includes(id),col=m.hp<=0?'#a07070':cur?'#ffe27a':inq?'#ffffff':'#a8a8c8';
       if(cur&&frame%30<22)R(c,128,y-6,123,rh,'#3a44a8');
       OV.push(()=>{txt((cur?'>':' ')+MEMBERS[id].name,129,y,col,fs);txt(Math.max(0,m.hp)+'/',204,y,col,fs,'right');txt(String(mx),222,y,col,fs,'right')});
-      R(c,226,y-4,22,3,'#181018');R(c,227,y-3,20,1,'#4a1a1f');R(c,227,y-3,Math.max(0,Math.round(20*m.hp/mx)),1,m.hp/mx>.3?'#60d060':'#f07028')})}
+      R(c,226,y-4,22,3,'#181018');R(c,227,y-3,20,1,'#4a1a1f');R(c,227,y-3,Math.max(0,Math.round(20*m.hp/mx)),1,m.hp/mx>.3?'#60d060':'#f07028');if(B.atb)atbGauge(c,id,y)})}
   {const sk=Math.max(0,...B.en.map(e=>e.sink||0));
    if(sk>170){const f=Math.min(1,(sk-170)/70),sinkers=B.en.filter(e=>e.sink),cx0=Math.round(sinkers.reduce((a,e)=>a+(e.px||84),0)/Math.max(1,sinkers.length));
      // colours come from the ground the battle is drawn on, so the mound belongs to whatever map this is
@@ -815,6 +817,7 @@ function loopBody(ts){
   while(_acc>=1000/60&&steps<4){_acc-=1000/60;steps++;
     frame++;
     if(mode==='map'&&M)updateMap();
+    else if(mode==='battle'&&B&&B.atb)atbTick();
   }
   if(!steps)return;
   OV=[];
