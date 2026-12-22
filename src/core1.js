@@ -4,6 +4,11 @@
 const W=512,H=448,LW=256,LH=224,T=16,VY=0,VH=LH;
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
 const LO=document.createElement('canvas');LO.width=LW;LO.height=LH;const lx=LO.getContext('2d');lx.imageSmoothingEnabled=false;
+/* Dec 2026 (Brandon: the graphics at the level of Kewün Newen and Kuyfi Mapu): the overworld frame is drawn at twice the
+   resolution (HDK=2) with a 2x transform, so every coordinate stays in game pixels; only art with twice the detail
+   (src/hd.js: the people, the wekufü on the map, the ground and the objects) shows it. Battles, titles and cutscenes stay at 1x. */
+let HDK=1;
+function setHD(k){if(k!==HDK||LO.width!==LW*k||LO.height!==LH*k){HDK=k;LO.width=LW*k;LO.height=LH*k}lx.setTransform(k,0,0,k,0,0);lx.imageSmoothingEnabled=false}
 const $=id=>document.getElementById(id);
 const CT=true;
 const SAVE_KEY='petu_mongelein_v1'+(window.KEWUN_MASTER?'_maestro':''),MUTE_KEY='petu_mongelein_mute';

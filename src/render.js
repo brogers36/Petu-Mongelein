@@ -175,7 +175,7 @@ function renderMap(){
   cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
   CAM.x=cx;CAM.y=cy;
   const wf=Math.floor(frame/18)%3,f4=Math.floor(frame/8)%4;
-  c.drawImage(LAYERS[wf],-cx,VY-cy);
+  c.drawImage(LAYERS[wf],-cx,VY-cy);if(HDK>1)hdGroundOverlay(c,wf,cx,cy);
   const x0=Math.max(0,Math.floor(cx/T)-1),y0=Math.max(0,Math.floor(cy/T)-1),x1=Math.min(M.w-1,Math.ceil((cx+LW)/T)),y1=Math.min(M.h-1,Math.ceil((cy+VH)/T)+1);
   const glows=[];
   // pulsing markers on real map exits, so openings read through the scenery
@@ -191,22 +191,22 @@ function renderMap(){
     if(X>-T&&X<LW&&Y>VY-T&&Y<VY+VH)c.drawImage(sbtCanvas(Math.floor(frame/14)%2),X,Y)}
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const ch=grid[y][x];if(!DYN.has(ch))continue;
     const X=x*T-cx,Y=y*T-cy+VY,anim=ch==='F'||ch==='X'||ch==='v'||ch==='A';
-    if(M.world&&(ch==='C'||ch==='I')){const s=wSpr(ch==='C'?'chest':'sign');ell(c,X+8,Y+15,6,2,'rgba(0,0,0,.28)');c.drawImage(s,X+8-(s.width>>1),Y+16-s.height);continue}
+    if(M.world&&(ch==='C'||ch==='I')){const s=wSpr(ch==='C'?'chest':'sign');ell(c,X+8,Y+15,6,2,'rgba(0,0,0,.28)');drawProp(c,s,X+8-(s.width>>1),Y+16-s.height);continue}
     if((ch==='N'||ch==='J')&&M.pz){const kk=x+','+y,t=M.pz.tiles[kk];if(t){const lit=PZ.lit.has(kk);ell(c,X+8,Y+15,6,2,'rgba(0,0,0,.28)');
       c.drawImage(dynCanvas(ch,ch==='N'?(lit?1:0):t.col+'|'+(lit?1:0)),X,Y);if(lit)glows.push([X+8,Y+6]);
       if(Math.abs(x-P.x)+Math.abs(y-P.y)<7)OV.push(()=>txt(t.lab,X+8,Y-2,ch==='J'?t.col:'#e0f4ff',12,'center'));continue}}
     if(ch==='A'){drawWarpRing(c,X+8,Y+9);continue}
     if(ch==='@'){drawPortal(c,X+8,Y+9);continue}
     if(BOB.has(ch)){const b=Math.round(Math.sin(frame/10+x)*1.5);ell(c,X+8,Y+14,4,1.5,'rgba(0,0,0,.25)');c.drawImage(dynCanvas(ch,0),X,Y-3+b);if(frame%40<6)R(c,X+13,Y+1+b,1,1,'#ffffff')}
-    else{if('CIK'.includes(ch))ell(c,X+8,Y+15,7,2,'rgba(0,0,0,.28)');c.drawImage(dynCanvas(ch,anim?f4:0),X,Y)}
+    else{if('CIK'.includes(ch))ell(c,X+8,Y+15,7,2,'rgba(0,0,0,.28)');drawProp(c,dynCanvas(ch,anim?f4:0),X,Y)}
     if(ch==='F')glows.push([X+8,Y+8])}
   const list=[];
   for(const p of PROPS){const sx=p.dx-cx,sy=p.dy-cy+VY;if(sx>LW+40||sy>LH+40||sx<-80||sy<-80)continue;
-    list.push({y:p.y,d:()=>{if(CT){ell(c,p.sh[0]-cx+4,p.sh[1]-cy+VY+1,p.sh[2]*1.7,p.sh[3]*2.4,'rgba(0,10,20,.2)');ell(c,p.sh[0]-cx+2,p.sh[1]-cy+VY,p.sh[2]*1.1,p.sh[3]*1.4,'rgba(0,10,20,.22)')}else ell(c,p.sh[0]-cx+1,p.sh[1]-cy+VY,p.sh[2],p.sh[3],'rgba(0,0,0,.28)');
+    list.push({y:p.y,d:()=>{if(!p.sh);else if(CT){ell(c,p.sh[0]-cx+4,p.sh[1]-cy+VY+1,p.sh[2]*1.7,p.sh[3]*2.4,'rgba(0,10,20,.2)');ell(c,p.sh[0]-cx+2,p.sh[1]-cy+VY,p.sh[2]*1.1,p.sh[3]*1.4,'rgba(0,10,20,.22)')}else ell(c,p.sh[0]-cx+1,p.sh[1]-cy+VY,p.sh[2],p.sh[3],'rgba(0,0,0,.28)');
       if(p.loom)c.drawImage(loomCanvas((frame/50)%15),sx,sy);
       else if(p.door){c.drawImage(doorwayCanvas(frame%44<6?1:0),sx,sy);ell(c,sx+5,sy+13,7,3,'rgba(255,200,110,'+(.10+.05*Math.sin(frame/9))+')')}
       else if(p.pot){c.drawImage(potCanvas(f4),sx,sy);for(let k=0;k<4;k++){const a=((frame+k*18)%72)/72;R(c,sx+6+Math.round(Math.sin(a*6+k)*2),sy+2-a*12,2,2,'rgba(240,240,240,'+(.7-a*.7)+')')}}
-      else c.drawImage(p.cvs,sx,sy);
+      else drawProp(c,p.cvs,sx,sy);
       if(p.smoke)for(let k=0;k<4;k++){const a=((frame+k*40)%160)/160;ell(c,sx+20+Math.sin(a*5+k)*3+a*8,sy+6-a*22,2+a*4,1.5+a*3,'rgba(220,220,224,'+(.55-a*.5)+')')}
       if(p.board)OV.push(()=>{ctx.font='bold 11px ui-monospace,monospace';ctx.fillStyle='#f0f0e0';ctx.textAlign='center';ctx.fillText('Mari mari',(sx+12)*2,(sy+7)*2);ctx.fillText('kiñe epu küla',(sx+12)*2,(sy+12)*2+1);ctx.textAlign='left'})}})}
   for(const sc of SCN)if(sc.type==='palin'){
@@ -234,7 +234,7 @@ function renderMap(){
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
       ell(c,sx+8,sy+14,sz/3,2,'rgba(0,0,0,.3)');
       if(S.pw.pewen>0&&frame%10<5)c.globalAlpha=.55;
-      c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
+      drawFoeMap(c,cvs,t,Math.floor(frame/10)%2,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
       if(e.party.length>1)OV.push(()=>txt('×'+e.party.length,sx+13,sy+3,'#ffffff',12))}}});
   // Chrono Trigger-style followers: the party walks in a line behind the leader
   if(!SNAP){const last=TRAIL[TRAIL.length-1];if(!last||Math.abs(last.x-P.fx)+Math.abs(last.y-P.fy)>.01){TRAIL.push({x:P.fx,y:P.fy,dir:P.dir});if(TRAIL.length>80)TRAIL.shift()}
@@ -250,7 +250,7 @@ function renderMap(){
       const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const sx=Math.round(e.fx*T-cx),sy=Math.round(e.fy*T-cy+VY);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
-      c.globalAlpha=.5;c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
+      c.globalAlpha=.5;drawFoeMap(c,cvs,t,Math.floor(frame/10)%2,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
     }}
   for(const [rx,ry] of RUKAS)for(let k=0;k<5;k++){const ph=((frame+k*28)%140)/140;ell(c,rx-cx+Math.sin(ph*6+k)*3*ph,ry-cy+VY-ph*28,2+ph*5,(2+ph*5)*.8,'rgba(225,225,235,'+(.4*(1-ph))+')')}
   for(let k=0;k<26;k++){const wx=Math.floor(h2(k,frame>>3,91)*LW),wy=Math.floor(h2(k,frame>>3,92)*LH),mx=Math.floor((wx+cx)/T),my=Math.floor((wy-VY+cy)/T);
@@ -818,6 +818,7 @@ function loopBody(ts){
   }
   if(!steps)return;
   OV=[];
+  setHD(((mode==='map'&&M)||(mode==='battle'&&B))&&HD_ON()?2:1);
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B)renderBattle();
   else if(mode==='cut')renderCut();

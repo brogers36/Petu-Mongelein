@@ -21,7 +21,7 @@ CREAT={'pichifotra':((26,21),(14,11)),'fotra':((34,28),(14,11)),'pichitrufken':(
        'trufkenfucha':((112,132),(56,67)),'ruperto2':((119,91),(60,46))}
 AURA={'plastiko':'60,160,60','trufkenfucha':'255,90,20','ruperto2':'120,90,40'}
 HUMAN={'guardia':52,'guardia2':59,'operario':53}          # visible height of the old battle sprite
-PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray']
+PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen']
 
 def cells(path,rows,cols):
     """cut a sheet on its exact grid -> [[RGBA cell]] with the magenta keyed out and its pink cast removed"""

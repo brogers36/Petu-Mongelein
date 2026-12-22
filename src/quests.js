@@ -79,6 +79,57 @@ const QUESTS={
   ask:[L('Ngürekafe','Ñi makuñ Junín mew ngillatuan. Iñche engu amuaymün?','Voy a vender mis ponchos en Junín. ¿Vienen conmigo?')],
   walk:[L('Ngürekafe','Kümey, amuaiñ.','Bien, vamos.')],
   done:[L('Ngürekafe','Junín mew akuiñ. Tüfa eymün mew.','Llegamos a Junín. Esto es para ustedes.')],gift:()=>{S.gear.trariwe?S.gold+=80:S.gear.trariwe=1;return L('','Kiñe trariwe!','Una faja tejida (trariwe): más vida para todos. (Si ya la tenían, ochenta ngülliw.)')}},
+ /* ---------- Dec 2026: the three heroes from Kewün Newen and Kuyfi Mapu join through these (recruit:1) */
+ r_lienkura:{t:'collect',recruit:'lienkura',title:L('','Lienkura ñi chillka','El cuaderno de Lienkura'),giver:'l_lafkenmawida',look:'lienkura',fem:1,who:'Lienkura',
+  ask:[L('Lienkura','Mari mari! Iñche Lienkura. Kom lafkenche nemül wirintukuken ñi chillka mew.','¡Hola! Soy Lienkura. Anoto en mi cuaderno todas las palabras lafkenche.'),
+       L('Lienkura','Küla nemül petu duamniefiñ. Pu fücha che Lleulleu, Pilmaiken ka Wapiko mew kimniey.','Me faltan tres palabras. Las saben los mayores de Lleulleu, Pilmaiken y Wapiko.'),
+       L('Lienkura','Ramtukaymün? Feymew eymün engün amuan.','¿Les preguntan? Después voy con ustedes.')],
+  wait:[L('Lienkura','Lleulleu, Pilmaiken ka Wapiko mew pu fücha che ramtukaymün.','Pregunten a los mayores de Lleulleu, Pilmaiken y Wapiko.')],
+  parts:{kollof:{place:'l_lleulleu',who:'Fücha',look:'elder',give:L('Fücha','Lienkura ñi chillka mew? «Kollof»: lafken mew trokikeiñ, kofke reke iñkeiñ.','¿Para el cuaderno de Lienkura? «Kollof»: lo sacamos del mar y lo comemos como pan.'),gl:'la palabra «kollof» (cochayuyo)'},
+         wampu:{place:'l_pilmaiken',who:'Fücha',look:'elder',give:L('Fücha','«Wampu»: kuyfi aliwen mew dewmakefuiñ, lafken mew amukefuiñ.','«Wampu»: antes lo hacíamos de un árbol y salíamos al mar en él.'),gl:'la palabra «wampu» (canoa)'},
+         lafkenche:{place:'l_wapi',who:'Kuku',look:'kuku',fem:1,give:L('Kuku','«Ngenko»: ko ñi ngen. Yamfinge ko, feyti ngenko adkintukey.','«Ngenko»: el dueño del agua. Respeta el agua: él la cuida.'),gl:'la palabra «ngenko»'}},
+  done:[L('Lienkura','Kom nemül nieyiñ! Chaltu may.','¡Ya tenemos todas las palabras! Gracias.'),
+        L('Lienkura','Fillke nemül mew müley newen. Fewla eymün engün amuan.','En cada palabra hay poder. Ahora voy con ustedes.')],
+  gift:()=>{joinParty('lienkura');sfx('lvl');return L('','Lienkura kellualu ngey.','Lienkura se une. Su newen, «Kewün newen», golpea a todos los enemigos con palabras; su palabra es «Choyün».')}},
+ r_liwen:{t:'escort',recruit:'liwen',title:L('','Liwen ñi rüpü','El camino de Liwen'),giver:'l_kuyfiko',look:'liwen',fem:1,who:'Liwen',to:'l_pewenko',
+  ask:[L('Liwen','Mari mari. Iñche Liwen.','Hola. Soy Liwen.'),
+       L('Liwen','Kom chem kake rume ngey. Tüfa mapu kimlafiñ; pewen müten kimfiñ.','Todo es tan distinto. No reconozco esta tierra; solo reconozco los pewenes.'),
+       L('Liwen','Pewenko mew, pewen ñi lof mew, yeaen?','¿Me llevan a Pewenko, la comunidad de los pewenes?')],
+  walk:[L('Liwen','Amuaiñ. Ülkantuan rüpü mew.','Vamos. Voy cantando en el camino.')],
+  done:[L('Liwen','Feyti ül... Kimfiñ tüfa ül. Iñche ñi chuchu ülkantukefuy.','Esa canción... Conozco esa canción. Mi abuela la cantaba.'),
+        L('Liwen','Chem antü am fewla? Kimlan. Welu kümey: eymün engün amuan.','¿Qué día será hoy? No sé. Pero está bien: voy con ustedes.')],
+  gift:()=>{joinParty('liwen');sfx('lvl');return L('','Liwen kellualu ngey.','Liwen se une. Su newen, «Ülkantun», protege a todos con su canto; su palabra es «Ürkütun».')}},
+ r_ayelen:{t:'collect',recruit:'ayelen',title:L('','Pichikeche ñi palin','El palin de los niños'),giver:'l_pailawe',look:'ayelen',fem:1,who:'Ayelen',
+  ask:[L('Ayelen','Mari mari! Iñche Ayelen. Pichikeche ñi palin dewmaleiñ.','¡Hola! Soy Ayelen. Estamos organizando un palin de niños.'),
+       L('Ayelen','Welu wüño ka pali ngelay, ka kake lof ñi pichikeche duamniyiñ.','Pero no hay wüño ni pali, y necesitamos a los niños de otra comunidad.'),
+       L('Ayelen','Rüpükura mew wüño, Temukuyen mew pali müley. Kallfükura ñi pichikeche ka mütrümaymün?','En Rüpükura hay wüño, en Temukuyen hay una pali. ¿Y invitan a los niños de Kallfükura?')],
+  wait:[L('Ayelen','Rüpükura mew wüño, Temukuyen mew pali, ka Kallfükura ñi pichikeche.','Wüño en Rüpükura, la pali en Temukuyen, y los niños de Kallfükura.')],
+  parts:{wuno:{place:'l_rupukura',who:'Fücha',look:'elder',give:L('Fücha','Palin mew? Tüfa wüño yemün.','¿Para el palin? Lleven estos wüño.'),gl:'unos wüño'},
+         pali:{place:'l_temukuykuy',who:'Kuku',look:'kuku',fem:1,give:L('Kuku','Tüfa kiñe pali. Ñi chaw dewmafi kuyfi.','Aquí tienen una pali. La hizo mi padre hace tiempo.'),gl:'una pali'},
+         kona:{place:'l_kallfukura',who:'Pichi wentru',look:'child',give:L('Pichi wentru','Palin?! May, amuaiñ!','¿¡Palin!? ¡Sí, vamos!'),gl:'a los niños de Kallfükura'}},
+  done:[L('Ayelen','Kom nieyiñ! Fewla palikayiñ!','¡Tenemos todo! ¡Ahora a jugar palin!'),
+        L('','Pichikeche palikey, ka ayüwküleyngün.','Los niños juegan palin y están felices.'),
+        L('Ayelen','Eymün engün amuan. Ayüwün mew kelluaeymün.','Voy con ustedes. Les ayudaré con alegría.')],
+  gift:()=>{joinParty('ayelen');sfx('lvl');return L('','Ayelen kellualu ngey.','Ayelen se une. Su newen, «Ayekan», cura y fortalece a todos; su palabra es «Ayüwün».')}},
+ /* ---------- Dec 2026: side quests in the new places */
+ werkun3:{t:'deliver',title:L('','Werkün: Angol ka Kallfükura','Mensaje: de Angol a Kallfükura'),giver:'c_angol',look:'teacher',fem:1,who:'Radio mapuche',to:'l_kallfukura',
+  ask:[L('Radio mapuche','Radio mew kiñe trawün wirintukuiñ. Kallfükura ñaña lonko kimay. Yeaymün tüfa dungu?','En la radio anunciamos un trawün. La ñaña lonko de Kallfükura debe saberlo. ¿Le llevan el mensaje?')],
+  wait:[L('Radio mapuche','Kallfükura ñaña lonko mew yeaymün tüfa dungu.','Lleven este mensaje a la ñaña lonko de Kallfükura.')],
+  arrive:[L('Ñaña lonko','Trawün Angol mew? Kümey, kom amuaiñ.','¿Un trawün en Angol? Bien, iremos todos.')],
+  gift:()=>{S.items.kofke+=2;S.gold+=40;return L('','Epu kofke ka meli mari ngülliw.','Dos kofke y cuarenta ngülliw.')}},
+ ngurewe:{t:'fetch',title:L('','Ñamüy ñi ngürewe','La herramienta de tejer'),giver:'c_pukon',look:'kuku',fem:1,who:'Ngürekafe',inPlace:'l_kuyfiko',
+  ask:[L('Ngürekafe','Pukon mew ngürekan ngillakeiñ. Welu ñi ngürewe Kuyfiko mew kanaltuy. Küpaltuaymi?','En Pucón vendo mis tejidos. Pero dejé mi ngürewe en Kuyfiko. ¿Me lo traes?')],
+  wait:[L('Ngürekafe','Kuyfiko mew müley ñi ngürewe.','Mi ngürewe está en Kuyfiko.')],
+  found:L('','Kiñe ngürewe! Pukon mew ngürekafe ñi ngürewe.','¡Un ngürewe! Es el de la tejedora de Pucón.'),
+  done:[L('Ngürekafe','Ñi ngürewe! Fewla ka ngürekayan.','¡Mi ngürewe! Ahora puedo volver a tejer.')],gift:()=>{S.gold+=60;S.items.lawen+=1;return L('','Kayu mari ngülliw ka kiñe lawen.','Sesenta ngülliw y un lawen.')}},
+ merken:{t:'bring',title:L('','Trawün mew iyael','Comida para el trawün'),giver:'c_pangipulli',look:'seller',who:'Kocinera',need:{merken:2},
+  ask:[L('Kocinera','Trawün mew iyael dewmayan, welu merkeñ ngelay. Epu merkeñ küpaltuaymün?','Voy a cocinar para el trawün, pero no tengo merkén. ¿Me traen dos merkén?')],
+  wait:[L('Kocinera','Epu merkeñ duamniefiñ.','Necesito dos merkén.')],
+  done:[L('Kocinera','Merkeñ! Fewla kom ñi iyael kümeay.','¡Merkén! Ahora toda la comida va a quedar rica.')],gift:()=>{S.items.charki+=3;S.items.mudai+=1;return L('','Küla charki ka kiñe mudai.','Tres charki y un mudai.')}},
+ esc_feria:{t:'escort',title:L('','Kuku Angol feria mew','La kuku va a la feria de Angol'),giver:'l_kallfukura',look:'kuku',fem:1,who:'Kuku',to:'c_angol',
+  ask:[L('Kuku','Ñi poñü Angol feria mew ngillakayan. Kiñe che engu amuan. Amuaiñ?','Voy a vender mis papas en la feria de Angol. Quiero ir con alguien. ¿Vamos?')],
+  walk:[L('Kuku','Kümey, amuaiñ.','Bien, vamos.')],
+  done:[L('Kuku','Angol mew akuiñ! Chaltu may, pu weche.','¡Llegamos a Angol! Gracias, jóvenes.')],gift:()=>{S.items.kofke+=2;S.items.ngulliw+=2;S.gold+=30;return L('','Epu kofke, epu ngülliw ka küla mari ngülliw.','Dos kofke, dos piñones y treinta ngülliw.')}},
  esc_wirin:{t:'escort',title:L('','Mapu ñi üy','Los nombres de la tierra'),giver:'c_ainil',look:'teacher',fem:1,who:'Chillkatufe',to:'l_rawe',
   ask:[L('Chillkatufe','Mapu ñi üy wirikan. Rawe lof mew fücha che ramtuan. Iñche engu amuaymün?','Escribo los nombres de los lugares. Quiero preguntar a los mayores de Rawe. ¿Vienen conmigo?')],
   walk:[L('Chillkatufe','Amuaiñ!','¡Vamos!')],
@@ -118,7 +169,7 @@ function questTalk(id){
 function finish(id){const q=QUESTS[id];qset(id,2);sfx('lvl');const g=q.gift();persist();say((q.done||q.arrive).concat([g]))}
 function partTalk(id,p){const q=QUESTS[id],P2=q.parts[p];
   if(qs(id)!==1)return say([L(P2.who,'Mari mari! Chumleymi?','¡Hola! ¿Cómo estás?')]);
-  if(S.flags['qp:'+id+':'+p])return say([L(P2.who,'Kuku mew yeaymün.','Llévenselas a la kuku.')]);
+  if(S.flags['qp:'+id+':'+p])return say([L(P2.who,q.who+' mew yeaymün.','Llévenselo a '+(q.who==='Kuku'?'la kuku':q.who)+'.')]);
   S.flags['qp:'+id+':'+p]=1;persist();sfx('pick');say([P2.give,L('','('+P2.gl+')','Tienen '+P2.gl+'.')])}
 /* deliveries: the lonko (or the city's Mapuche resident) who receives the message */
 for(const id in QUESTS){const q=QUESTS[id];if(q.t!=='deliver')continue;const m=MAPS[q.to];if(!m)continue;
@@ -154,7 +205,7 @@ function spawnFollower(){
 {const old=loadMap;loadMap=function(...a){const r=old.apply(this,a);
   /* who still has something to ask (!), who waits for a message, who has left with the party */
   for(const id in QUESTS){const q=QUESTS[id],st=qs(id),g=ents.find(e=>e.id==='q_'+id);
-    if(g){if(q.t==='escort'&&st>=1)ents=ents.filter(e=>e!==g);else g.bub=st?null:['!']}
+    if(g){if((q.t==='escort'&&st>=1)||(q.recruit&&st===2))ents=ents.filter(e=>e!==g);else g.bub=st?null:['!']}
     if(q.t==='deliver'&&CUR===q.to){const t=ents.find(e=>e.id===q.to+'_'+(q.toNpc||'lonko'));if(t&&st===1)t.bub=['!']}}
   if(S.esc){if(CUR===S.esc.to){const id=S.esc.id;S.esc=null;finish(id)}else spawnFollower()}return r}}
 {const old=onStep;onStep=function(){const e=S.esc&&ents.find(e=>e.id==='esc');

@@ -111,6 +111,29 @@ const PLACEDEF={
     L('Lonko','Ufisa ka chiwa nieiñ.','Tenemos ovejas y cabras.')]},
   folk:[{look:'kuku',fem:1,who:'Kuku',lines:[L('Kuku','Petrolera tüfa mew ka konpay.','La petrolera también llegó aquí.')]}]},
  /* ---------- the cities */
+ /* ---------- Dec 2026: new lofs (invented names) */
+ l_lafkenmawida:{kind:'lof',name:'Lof Lafkenmawida',es:'Comunidad Lafkenmawida, entre el mar y el monte · Lafkenmapu',water:1,trees:'lafken',paliwe:1,
+  lonko:{look:'lonko',who:'Lonko',lines:[L('Lonko','Mari mari, pu weche. Tüfa Lof Lafkenmawida.','Hola, jóvenes. Esta es la comunidad Lafkenmawida.'),
+    L('Lonko','Tüfa mew lafken ka mawida müley. Epu mew mongekeiñ.','Aquí hay mar y monte. Vivimos de los dos.')]},
+  folk:[{look:'kuku',fem:1,who:'Papay Wentelao',lines:[L('Papay Wentelao','Mari mari, pu weche. Ñi ñawe Lienkura kom nemül kintukey.','Hola, jóvenes. Mi hija Lienkura anda buscando todas las palabras.'),
+      L('Papay Wentelao','Kuyfi kewün rume ayüfi. Pu fücha che mew ramtukakey.','Le encanta la lengua antigua. Siempre les pregunta a los mayores.')]},
+    {look:'fisher',who:'Challwafe',lines:[L('Challwafe','Kollof trokikeiñ lafken mew, ka mawida mew foye.','Sacamos cochayuyo del mar, y canelo del monte.')]},
+    {look:'child',who:'Pichi wentru',lines:[L('Pichi wentru','Lienkura ñi chillka mew fentren nemül müley!','¡En el cuaderno de Lienkura hay muchísimas palabras!')]}]},
+ l_kallfukura:{kind:'lof',name:'Lof Kallfükura',es:'Comunidad Kallfükura, junto al camino del valle · Lelfünmapu (nagche)',trees:'koyam',garden:1,
+  lonko:{look:'nanaN',fem:1,who:'Ñaña lonko',lines:[L('Ñaña lonko','Mari mari, pu weche. Tüfa Lof Kallfükura.','Hola, jóvenes. Esta es la comunidad Kallfükura.'),
+    L('Ñaña lonko','Iñchiñ nagche ngeiñ. Kamion fentren rupakey taiñ rüpü mew.','Somos nagche. Pasan muchos camiones por nuestro camino.')]},
+  folk:[{look:'elder',who:'Fücha',lines:[L('Fücha','Kuyfi kawellu mew Angol püle amukefuiñ.','Antes íbamos a caballo hasta Angol.')]},
+    {look:'childf',fem:1,who:'Pichi domo',lines:[L('Pichi domo','Palin ayükefiñ! Welu wüño ngelay.','¡Me gusta el palin! Pero no tenemos wüño.')]}]},
+ l_pailawe:{kind:'lof',name:'Lof Pailawe',es:'Comunidad Pailawe, al noreste de Temuco · Lelfünmapu (wenteche)',trees:'koyam',paliwe:1,garden:1,
+  lonko:{look:'lonko',who:'Lonko',lines:[L('Lonko','Mari mari, pu weche. Tüfa Lof Pailawe. Iñchiñ wenteche ngeiñ.','Hola, jóvenes. Esta es la comunidad Pailawe. Somos wenteche.'),
+    L('Lonko','Ayelen taiñ paliwe mew müley. Pichikeche ñi palin dewmaley.','Ayelen está en nuestra cancha de palin. Está organizando un palin de niños.')]},
+  folk:[{look:'kuku',fem:1,who:'Kuku',lines:[L('Kuku','Ayelen ayüwün nieyey kom antü.','Ayelen anda alegre todos los días.')]},
+    {look:'child',who:'Pichi wentru',lines:[L('Pichi wentru','Palikayan! Palikayan!','¡Voy a jugar palin! ¡Voy a jugar palin!')]}]},
+ l_kuyfiko:{kind:'lof',name:'Lof Kuyfiko',es:'Comunidad Kuyfiko, al pie de la cordillera, entre pewenes · Pewenmapu',trees:'pewen',water:1,
+  lonko:{look:'lonko',who:'Lonko',lines:[L('Lonko','Mari mari, pu weche. Tüfa Lof Kuyfiko.','Hola, jóvenes. Esta es la comunidad Kuyfiko.'),
+    L('Lonko','Kiñe pichi domo akuy, kimlafiyiñ. Pewen mew anükey, ka ülkantukey.','Llegó una joven que no conocemos. Se sienta junto a los pewenes y canta.')]},
+  folk:[{look:'elder',who:'Fücha',lines:[L('Fücha','Feyti domo kuyfi ül ülkantukey. Iñche ñi kuku feyti ül ülkantukefuy.','Esa joven canta una canción antigua. Mi abuela cantaba esa canción.')]},
+    {look:'childf',fem:1,who:'Pichi domo',lines:[L('Pichi domo','Ramtufiñ: «Chew tuwimi?» Feypi: «Kuyfi mew».','Le pregunté: «¿De dónde eres?» Dijo: «De antes».')]}]},
  c_temuko:{kind:'city',name:'Temuko',es:'Temuco',cl:1,trees:'koyam',
   wingka:[L('Vecina','Oigan, ¿ustedes hablan mapudungun? Mi abuela lo hablaba; yo nunca aprendí.','(en castellano)')],
   mapu:[L('Lamngen','Mari mari, lamngen! Temuko mew ka mapudungukeiñ.','¡Hola, hermano! En Temuco también hablamos mapudungun.')]},
@@ -152,7 +175,17 @@ const PLACEDEF={
   mapu:[L('Lamngen','Mari mari! Tüfa mew ka mapudungukeiñ.','¡Hola! Aquí también hablamos mapudungun.')]},
  c_mendoza:{kind:'city',name:'Mendoza',es:'Mendoza',ar:1,trees:'chacay',steppe:1,
   wingka:[L('Vecino','Acá todo es vino y acequias, che; sin el agua de la cordillera esto es puro desierto.','(en castellano)')],
-  mapu:[L('Lamngen','Mari mari! Mendoza mew ka mapudungukeiñ.','¡Hola! En Mendoza también hablamos mapudungun.')]}};
+  mapu:[L('Lamngen','Mari mari! Mendoza mew ka mapudungukeiñ.','¡Hola! En Mendoza también hablamos mapudungun.')]},
+ /* ---------- Dec 2026: new towns, by their Mapudungun names */
+ c_angol:{kind:'city',name:'Angol',es:'Angol, al pie de Nahuelbuta',cl:1,trees:'koyam',
+  wingka:[L('Feriante','¡Lleve papas, mijo! Las traen de las comunidades, son las mejores.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Angol mew ka mapuche müleiñ. Fentren kamion rupakey, pino yekey.','¡Hola! En Angol también hay mapuche. Pasan muchos camiones cargados de pino.')]},
+ c_pukon:{kind:'city',name:'Pukon',es:'Pucón, a orillas del Mallolafken (lago Villarrica)',cl:1,trees:'pewen',water:1,
+  wingka:[L('Turista','Che, ¿el volcán siempre echa humo así? ¡Qué lindo esto!','(en castellano, con acento argentino)')],
+  mapu:[L('Lamngen','Mari mari! Rukapillan ñi pünon mew müleiñ. Pu turista kimlay taiñ nütram.','¡Hola! Vivimos a los pies del Rukapillan. Los turistas no conocen nuestra historia.')]},
+ c_pangipulli:{kind:'city',name:'Pangipulli',es:'Panguipulli, junto al lago',cl:1,trees:'mawida',water:1,
+  wingka:[L('Vecino','La represa que querían hacer acá... la paramos entre todos.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Tüfa mew fentren lafken müley: kom petu liftuley.','¡Hola! Aquí hay muchos lagos: todos siguen limpios.')]}};
 
 /* ---------- making a place's map ---------- */
 function prng(s){let h=2166136261>>>0;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);

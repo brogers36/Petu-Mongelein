@@ -137,7 +137,7 @@ MAPS.lof.edges.left.x=WORLDPTS.start[0];MAPS.lof.edges.left.y=WORLDPTS.start[1];
 MAPS.nlof.edges.left.x=WORLDPTS.nwerken[0];MAPS.nlof.edges.left.y=WORLDPTS.nwerken[1];
 
 /* ---------- gates ---------- */
-function gateMet(n){return n.member?S.party.includes(n.member):n.pet?S.pets.includes(n.pet):n.flag?!!S.flags[n.flag]:false}
+function gateMet(n){return n.member?inRoster(n.member):n.pet?S.pets.includes(n.pet):n.flag?!!S.flags[n.flag]:false}
 function gateTiles(){if(!M.gates)return;
   for(const k in M.gates){const g=M.gates[k];if(g.stay||!S.flags[g.flag])continue;const [x,y]=k.split(',').map(Number);if(grid[y]&&grid[y][x]==='d')grid[y][x]=g.under||M.floor}
   if(M.world){for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const c=grid[y][x];
@@ -176,7 +176,7 @@ const LANDS={
 function closedLand(id){const d=LANDS[id],land=d.who.split(' ')[0];
   say([L(d.who,'Mari mari, pu weche. '+d.m,'Hola, jóvenes. '+d.es),
     L(d.who,'Petu trawülayiñ. Kiñe antü kom trawüaiñ.','Todavía no hacemos nuestro trawün. Un día nos vamos a reunir todos.')]
-    .concat(d.more||[]).concat(d.mem&&S.party.includes(d.mem)?d.own:[])
+    .concat(d.more||[]).concat(d.mem&&inRoster(d.mem)?d.own:[])
     .concat([L('','('+land+' mapu ñi nütram · deumangeay)','(La historia de la tierra '+land.toLowerCase()+': en construcción.)')]));
 }
 function ralkoTalk(){

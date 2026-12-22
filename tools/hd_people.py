@@ -1,0 +1,27 @@
+"""The people on the map at twice the detail (Dec 2026, Brandon: bring the graphics up to Kewün Newen and Kuyfi Mapu).
+The same Gemini sheets as tools/sheets_pm.py (art/sheets/<look>.png), cut the same way, but the map frames are made
+at 60 px tall (48 for children) instead of 30, so src/hd.js can draw them at half size on the 2x map frame: same
+place, same size, twice the pixels.  Writes src/owhd.js (OWHD: look -> down/up/left, four PNG frames each).
+Run: python3 tools/hd_people.py"""
+import os,sys,io,json,base64
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from sheets_pm import cut,shrink,trim_rows,outline,sharpen_edges,uncrop,bbox,PARTY,PEOPLE,SMALL,WALK,SH
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'src','owhd.js')
+def png(im):b=io.BytesIO();im.save(b,'PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+def look(name,party):
+    rows=cut(os.path.join(SH,name+'.png'),4 if party else 3,4)
+    front,back,side=rows[0],rows[1],rows[2]
+    if front[0].info.get('y0',9)<=1:front=[uncrop(f,back[0]) for f in front]
+    x0,y0,x1,y1=bbox(front[0]);s=(48 if name in SMALL else 60)/(y1-y0)
+    G={}
+    for key,row in (('down',front),('up',back),('left',side)):
+        fr=trim_rows([shrink(f,s) for f in row]);fr=[outline(sharpen_edges(f)) for f in fr]
+        G[key]=[png(fr[i]) for i in WALK]
+    return G
+def main():
+    D={}
+    for n in PARTY:D[n]=look(n,True)
+    for n in PEOPLE:D[n]=look(n,False)
+    js='/* the people on the map at 2x, cut from art/sheets/ by tools/hd_people.py (do not edit by hand) */\nconst OWHD='+json.dumps(D,separators=(',',':'))+';\n'
+    open(OUT,'w').write(js);print('wrote',OUT,len(js)//1024,'KB',len(D),'looks')
+if __name__=='__main__':main()

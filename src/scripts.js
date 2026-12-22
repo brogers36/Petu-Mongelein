@@ -129,7 +129,7 @@ function landsLeft(){
   return L('','Nagche mapu liftungey. Lafken mapu petu kutranküley.','La tierra nagche quedó limpia. La costa todavía está enferma: vuelvan al lof Kallfülafken por Wallmapu.');
 }
 /* the speaker who is there: the first of these in the party */
-const who=(...ids)=>MEMBERS[ids.find(i=>S.party.includes(i))||S.party[0]].name;
+const who=(...ids)=>MEMBERS[ids.find(i=>inRoster(i))||S.party[0]].name;
 function goTitle(){
   persist();active=null;menu.style.display='none';dlg.style.display='none';banner.style.display='none';B=null;
   mode='title';document.body.classList.remove('inb');$('title').style.display='';$('bCont').style.display='';AU.name=null;playSong('intro');

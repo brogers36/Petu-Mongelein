@@ -129,7 +129,10 @@ const ABIL={
   lawentun:{m:'Lawentun',cost:3,es:'la lawentuchefe cura a todos (+12) y levanta a los caídos'},
   kimeltun:{m:'Kimeltun',cost:2,es:'el kimeltuchefe muestra el punto débil del enemigo'},
   epewtun:{m:'Epewtun',cost:3,es:'un epew confunde a los enemigos'},
-  ngurekan:{m:'Ngürekan',cost:3,es:'tejido protector: menos daño por dos rondas'}};
+  ngurekan:{m:'Ngürekan',cost:3,es:'tejido protector: menos daño por dos rondas'},
+  kewunnewen:{m:'Kewün newen',cost:3,es:'«la lengua es poder»: un golpe de palabras a todos los enemigos'},
+  ulkantun:{m:'Ülkantun',cost:3,es:'su canto protege: dos rondas con la mitad del daño, y +6 de vida a todos'},
+  ayekan:{m:'Ayekan',cost:3,es:'su alegría contagia: +6 de vida a todos y todos pegan más fuerte por dos rondas'}};
 function doAbil(id){
   const ab=ABIL[MEMBERS[id].abil];S.sp-=ab.cost;B.queue.shift();const ls=[];if(S.pm[id])S.pm[id].abilT=36;
   if(MEMBERS[id].abil==='werkun'){B.buff=3;const l=L(mName(id),'Kom kiñe piwke ngeiñ!','¡Todos somos un solo corazón! (todos pegan más fuerte por tres rondas)');l.fx=()=>{sfx('lvl');B.flash=10};ls.push(l)}
@@ -143,6 +146,16 @@ function doAbil(id){
     const l=L(mName(id),'Ngürekan!','Teje una protección: dos rondas con la mitad del daño.');l.fx=()=>{sfx('block');B.flash=6};ls.push(l)}
   else if(MEMBERS[id].abil==='lawentun'){for(const x of S.party){const m=S.pm[x];if(m.hp<=0)m.hp=Math.round(maxHP(x)*.3);else m.hp=Math.min(maxHP(x),m.hp+12)}
     const l=L(mName(id),'Lawentufiñ kom pu che.','Curo a todos (+12; los caídos se levantan).');l.fx=()=>{sfx('heal');spark(200,90,'#80ff90',18)};ls.push(l)}
+  else if(MEMBERS[id].abil==='kewunnewen'){const tg=aliveE(),fx=[],d0=Math.round(atk(id)*1.6+4);
+    const head=L(mName(id),'Ti kewün ta newen!','¡La lengua es poder! (un golpe de palabras a cada enemigo)');head.fx=()=>{sfx('cast');B.flash=10;B.shake=4};
+    for(const e of tg){const d=cleanse(e,d0+rnd(3),fx);fx.push(L('',e.label+' −'+d,''))}
+    if(fx.length)fx[0].fx=()=>{for(const e of tg){const p=epos(e);spark(p.x,p.y,'#ffe080',12);if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffe080');e.pend=0}}};
+    const gone=tg.filter(e=>e.hp<=0&&!ET[e.t].boss).map(goneLine);
+    return say([head].concat(fx,gone),()=>{for(const e of tg)if(e.hp<=0&&!e.dead){e.dead=true;e.fadeT=20}bossStage(nextActor)})}
+  else if(MEMBERS[id].abil==='ulkantun'){B.weave=Math.max(B.weave||0,2);for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+6)}
+    const l=L(mName(id),'Ülkantuan!','¡Voy a cantar! (dos rondas con la mitad del daño; +6 de vida a todos)');l.fx=()=>{sfx('pifi');spark(200,90,'#a0e0ff',16)};ls.push(l)}
+  else if(MEMBERS[id].abil==='ayekan'){B.buff=Math.max(B.buff||0,2);for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+6)}
+    const l=L(mName(id),'Ayüwün mew!','¡Con alegría! (+6 de vida a todos; pegan más fuerte por dos rondas)');l.fx=()=>{sfx('kask');B.flash=8};ls.push(l)}
   say(ls,nextActor);
 }
 /* ---------- weupin: oratory against a boss ---------- */

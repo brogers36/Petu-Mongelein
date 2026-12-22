@@ -11,7 +11,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SH=os.path.join(ROOT,'art','sheets');OUT=os.path.join(ROOT,'src','sheets.js')
 CH=('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{}~'
     +''.join(chr(c) for c in range(0x391,0x3a2))+''.join(chr(c) for c in range(0x3a3,0x3ca)))
-PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray']
+PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen']
 PEOPLE=['kuku','lonko','nanaN','elder','fisher','fisherw','seller','vecino','teacher','palinA','palinB','childf','child']
 SMALL={'child','childf'}
 CUTCAST=set(PARTY)|{'kuku','fisher','fisherw','vecino'}

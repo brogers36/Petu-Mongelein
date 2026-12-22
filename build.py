@@ -4,7 +4,7 @@
 """
 import os,sys,subprocess,time
 ROOT=os.path.dirname(os.path.abspath(__file__))
-ORDER=['core1','audio','ui','state','spr','spr2','paintbg','retro','polish','sheets','cast','foeart','poses','maprows','worldrows','worldart','maps','mapstate','maplogic','cutlogic','scripts','world','places','quests','pause','battle','render','r2art','summons','boot']
+ORDER=['core1','audio','ui','state','spr','spr2','paintbg','retro','polish','sheets','cast','foeart','poses','maprows','worldrows','worldart','maps','mapstate','maplogic','cutlogic','scripts','world','places','quests','pause','battle','render','r2art','summons','party','owhd','landart','bthd','hd','boot']
 MASTER='--master' in sys.argv
 src=lambda f:open(os.path.join(ROOT,'src',f),encoding='utf-8').read()
 try:BUILD=subprocess.run(['git','rev-parse','--short','HEAD'],cwd=ROOT,capture_output=True,text=True).stdout.strip() or time.strftime('%Y%m%d%H%M%S')

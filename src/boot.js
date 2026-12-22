@@ -22,7 +22,7 @@ function worldMigrate(sv){if(sv.wn)return;const N=72;
 playSong('intro');
 $('bNew').onclick=()=>{auInit();S=newState();S.gloss=LANG;$('title').style.display='none';startCut()};
 $('bCont').onclick=()=>{
-  auInit();const sv=loadSave();if(!sv)return;worldMigrate(sv);
+  auInit();const sv=loadSave();if(!sv)return;worldMigrate(sv);if(!sv.roster)sv.roster=(sv.party||[]).slice();if(sv.party&&sv.party.length>PARTYMAX)sv.party=sv.party.slice(0,PARTYMAX);
   S=Object.assign(newState(),sv);for(const k in ITEMS)if(S.items[k]===undefined)S.items[k]=0;S.gloss=LANG;S.pw={speed:0,pewen:0,gold:0};$('title').style.display='none';mode='map';AU.name=null;loadMap(MAPS[S.map]?S.map:'ruka',S.x,S.y);
 };
 if(CT){const st=document.createElement('style');st.textContent=`.box{background:linear-gradient(180deg,#5a6a9e 0%,#2a3468 50%,#141a3c 100%)!important;border:3px solid #e8ecf8!important;border-radius:4px!important;box-shadow:inset 0 0 0 1px #9aa2c8,inset -2px -2px 0 1px #5a5e74,0 0 0 2px #000!important}

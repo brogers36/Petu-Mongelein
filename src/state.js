@@ -18,7 +18,14 @@ const MEMBERS={
   nanku:{name:'Ñanku',look:'nanku',terr:'williche',role:'ngütramkafe',hp:28,atk:5,def:1,abil:'epewtun',word:'allkutu',
     es:'Williche · ngütramkafe (cuenta las historias, en la radio comunitaria)'},
   wenuray:{name:'Wenuray',look:'wenuray',fem:1,terr:'puelche',role:'ngürekafe',hp:32,atk:5,def:2,abil:'ngürekan',
-    es:'Puelche (Neuquén) · ngürekafe (tejedora)'}};
+    es:'Puelche (Neuquén) · ngürekafe (tejedora)'},
+  /* Dec 2026: three heroes from Kewün Newen and Kuyfi Mapu, each joining through a side quest (optional) */
+  lienkura:{name:'Lienkura',look:'lienkura',fem:1,terr:'lafkenche',role:'chillkatufe',hp:30,atk:6,def:1,abil:'kewunnewen',word:'choyu',
+    es:'Lafkenche · chillkatufe (aprende y junta las palabras de los mayores)'},
+  liwen:{name:'Liwen',look:'liwen',fem:1,terr:'pewenche',role:'ülkantufe',hp:26,atk:4,def:2,abil:'ulkantun',word:'urkutu',
+    es:'Pewenche · ülkantufe (cantora; parece venir de otro tiempo)'},
+  ayelen:{name:'Ayelen',look:'ayelen',fem:1,terr:'wenteche',role:'palife',hp:34,atk:6,def:1,abil:'ayekan',word:'ayuw',
+    es:'Wenteche · palife (jugadora de palin)'}};
 const TERR={lafkenche:'Lafkenche',nagche:'Nagche',wenteche:'Wenteche',pewenche:'Pewenche',williche:'Williche',puelche:'Puelche'};
 
 function mStats(id){const b=MEMBERS[id],l=S.lvl-1;return{max:b.hp+l*5+(S.gear.makun?4:0),atk:b.atk+l+(S.gear.trarilonko?2:0),def:b.def+Math.floor(l/2)+(S.gear.makun?1:0)}}
@@ -32,7 +39,7 @@ function xpNeed(){return 12+S.lvl*12}
 function healAll(){for(const id of S.party){S.pm[id].hp=maxHP(id);S.pm[id].st={}}}
 function joinParty(id){if(S.party.includes(id))return;S.party.push(id);S.pm[id]={id,hp:maxHP(id),st:{}}}
 function newState(){return{gloss:LANG,map:'ruka',x:6,y:7,lvl:1,xp:0,gold:20,
-  party:['kallfuray'],pm:{kallfuray:{id:'kallfuray',hp:30,st:{}}},
+  party:['kallfuray'],roster:['kallfuray'],pm:{kallfuray:{id:'kallfuray',hp:30,st:{}}},
   items:{kulon:2,diwen:1,ngulliw:0,kofke:0,lawen:0,charki:0,mudai:0,merken:0},gear:{},obj:[],pets:[],flags:{},sp:0,keys:0,
   pw:{speed:0,pewen:0,gold:0},save:{map:'ruka',x:6,y:7},wn:1}}
 function persist(){try{if(M){S.map=CUR;S.x=P.x;S.y=P.y}localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
@@ -52,7 +59,10 @@ const WORDS={
   monge:{m:'Mongen',say:['Mongeaymi!','Mongeaymu!','Mongeaymün!'],es:'vivir: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
   kim:{m:'Kimün',say:['Kimaymi!','Kimaymu!','Kimaymün!'],es:'entender: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
   allkutu:{m:'Allkütun',say:['Allkütuaymi!','Allkütuaymu!','Allkütuaymün!'],es:'escuchar: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
-  trawu:{m:'Trawün',say:['Trawüaymi!','Trawüaymu!','Trawüaymün!'],es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'}};
+  trawu:{m:'Trawün',say:['Trawüaymi!','Trawüaymu!','Trawüaymün!'],es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'},
+  choyu:{m:'Choyün',say:['Choyüaymi!','Choyüaymu!','Choyüaymün!'],es:'brotar: la palabra de Lienkura; del fango vuelve a brotar la tierra',kind:'dirt'},
+  urkutu:{m:'Ürkütun',say:['Ürkütuaymi!','Ürkütuaymu!','Ürkütuaymün!'],es:'descansar: la palabra de Liwen; su canto hace descansar a las máquinas',kind:'machine'},
+  ayuw:{m:'Ayüwün',say:['Ayüwaymi!','Ayüwaymu!','Ayüwaymün!'],es:'alegrarse: la palabra de Ayelen; la persona se alegra y vuelve con su gente',kind:'human'}};
 const nIdx=n=>n<=1?0:n===2?1:2;   // what is said to the enemy: future 2s/2d/2p (-a-ymi/-ymu/-ymün), passive -nge- for liftun
 const WORDGL={human:'persona',machine:'máquina',dirt:'fango'};
 function memberWords(id){return['liftu',MEMBERS[id].word]}

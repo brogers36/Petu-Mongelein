@@ -531,6 +531,22 @@ cave('cave_puyewe',46,96)     # under the volcano: the locked doors
 cave('cave_chilwe',10,108)    # a sea cave on Chilwe
 cave('cave_limay',84,72)      # the Limay canyon
 
+# Dec 2026: new villages and towns (invented lof names; the towns are real, by their Mapudungun names).
+# Placed by hand: the entrance 'e' at (x,y), its ruka (lof) or houses (town) above it, the sign beside it, and a
+# short spur to the nearest road where there is none.
+def place_at(key,kind,x,y,sign=1,spur=None):
+    if spur:road(spur)
+    blk=[(x-1,y-1),(x,y-1)] if kind=='lof' else [(x+dx,y+dy) for dx in (-1,0,1) for dy in (-2,-1)]
+    for a,b in blk:put(a,b,'R' if kind=='lof' else '$')
+    put(x,y,'e');put(x+sign,y,'I');pt(key,x,y);pt(key+'_sign',x+sign,y)
+place_at('l_lafkenmawida','lof',17,45,-1)                         # Lafkenmapu: Lienkura's lof, inland from the coast road
+place_at('l_kallfukura','lof',35,45,-1)                           # Lelfünmapu (nagche): beside the main road
+place_at('l_pailawe','lof',40,43,-1,spur=[(37,44),(40,44)])       # Lelfünmapu (wenteche): Ayelen's lof, north-east of Temuko
+place_at('l_kuyfiko','lof',44,30,1,spur=[(37,30),(43,30)])        # Pewenmapu foothills: where young Liwen turns up
+place_at('c_angol','city',26,30,1,spur=[(26,31),(36,31)])         # Angol
+place_at('c_pukon','city',46,62,1,spur=[(44,62),(45,62)])         # Pukon (Pucón), by Mallolafken
+place_at('c_pangipulli','city',40,78,1,spur=[(37,78),(39,78)])    # Pangipulli (Panguipulli)
+
 # ================= Pikunmapu, the north: from the Biobío up to the Aconcagua (added Dec 2026)
 # NN new rows go on top; everything drawn above moves down by NN.  South to north: Ñuble and the Itata (pine
 # plantations), the Maule (fields and agroindustry in the central valley, a pulp mill at the river's mouth),
