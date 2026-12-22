@@ -636,6 +636,7 @@ function renderBattle(){
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
+    if(duoHides(e))return;   // drawn together (src/cashduo.js)
     if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
     if(e.tree){ // she takes root: bark climbs the figure, a trunk and branches grow out of her, flowers and animals gather
       const st=e.tree++,w=cvs.width,h=cvs.height,bark=Math.min(1,st/70),grow=st<50?0:Math.min(1,(st-50)/120),bloom=st<150?0:Math.min(1,(st-150)/120);
@@ -729,6 +730,7 @@ function renderBattle(){
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e)||(B.mark&&B.mark.includes(e));
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });
+  drawDuo(c);
   if(!paintedBG(B.area)){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);

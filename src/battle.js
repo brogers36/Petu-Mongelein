@@ -104,7 +104,7 @@ function doWord(ids,w,tgt){
   const spread=targets.length>1?(B.spread||(n>1?.8:.6)):1,P0=power(ids)*spread*(spiced?2:1);
   if(spiced)head.es+=' (¡con merkeñ: el doble!)';
   for(const e of targets){const T=ET[e.t],k=enemyKind(T);let mult=W.kind?(W.kind===k?2:.7):1;
-    if(w==='winotu'&&k==='human'&&!T.boss&&e.hp<=e.max*.5){e.hp=0;e.pend=1;fx.push(L('',e.label+' allkütuy...',e.label+' escucha... y se va.'));continue}
+    if(w==='winotu'&&k==='human'&&!T.boss&&!T.sboss&&e.hp<=e.max*.5){e.hp=0;e.pend=1;fx.push(L('',e.label+' allkütuy...',e.label+' escucha... y se va.'));continue}
     if(w==='nukuf'&&k==='machine'&&!T.boss&&!T.sboss){e.stun=Math.max(e.stun,1)}
     const d=cleanse(e,Math.round(P0*mult+rnd(3)),fx);
     fx.push(L('',e.label+' −'+d+(w==='nukuf'&&k==='machine'&&!T.boss&&!T.sboss&&e.hp>0?' · ñüküfküley':''),''))}

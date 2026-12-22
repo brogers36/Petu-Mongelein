@@ -12,7 +12,8 @@ SH=os.path.join(ROOT,'art','sheets');OUT=os.path.join(ROOT,'src','sheets.js')
 CH=('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{}~'
     +''.join(chr(c) for c in range(0x391,0x3a2))+''.join(chr(c) for c in range(0x3a3,0x3ca)))
 PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen']
-PEOPLE=['kuku','lonko','nanaN','elder','fisher','fisherw','seller','vecino','teacher','palinA','palinB','childf','child']
+PEOPLE=['kuku','lonko','nanaN','elder','fisher','fisherw','seller','vecino','teacher','palinA','palinB','childf','child','duo_tall','duo_short']
+TALL={'duo_tall':38,'duo_short':28}          # map height of the cartoon pair
 SMALL={'child','childf'}
 CUTCAST=set(PARTY)|{'kuku','fisher','fisherw','vecino'}
 PETS={'pudu':('side','h',46),'chine':('side','h',46),'pangi':('side','h',50),'namku':('front','h',62)}
@@ -102,7 +103,7 @@ def person(name,party):
     stand=front[0];x0,y0,x1,y1=bbox(stand);hsrc=y1-y0
     G={}
     # ---- map frames: 30 px tall figure (24 for children) + 1 px outline
-    hm=(24 if name in SMALL else 30);s=hm/hsrc
+    hm=TALL.get(name,24 if name in SMALL else 30);s=hm/hsrc
     for key,row in (('down',front),('up',back),('left',side)):
         fr=trim_rows([shrink(f,s) for f in row])
         fr=[outline(sharpen_edges(f)) for f in fr]

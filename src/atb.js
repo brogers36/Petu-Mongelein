@@ -12,7 +12,7 @@
 let ATB_ALL=false,ATB_ACTIVE=false,TRIAL=null;
 const atbWant=o=>TRIAL?TRIAL.sys==='new':ATB_ALL;
 const SPD={kallfuray:7,nawel:5,rayen:6,llankapan:5,nanku:6,wenuray:6,lienkura:7,liwen:8,ayelen:9};
-const ESPD={guardia:4,guardia2:4,dron:6,fotra:3,pichifotra:5,kamion:2.6,operario:4,trufken:3.4,pichitrufken:5,kosechadora:2.6,ruperto:6,taladra:6,plastiko:6,trufkenfucha:5,katrun:4.5,trayenko:5.5,mollfun:5.5,palta:6,papel:6.5};
+const ESPD={guardia:4,guardia2:4,dron:6,fotra:3,pichifotra:5,kamion:2.6,operario:4,trufken:3.4,pichitrufken:5,kosechadora:2.6,ruperto:6,taladra:6,plastiko:6,trufkenfucha:5,katrun:4.5,trayenko:5.5,mollfun:5.5,palta:6,papel:6.5,duo_tall:5.2,duo_short:5.2};
 const GRATE=.07,ACTRATE=.35;          // gauge per tick and speed point; how fast time runs while someone is acting
 const FOEATK=1.9,FOEHP=1.6;
 const AREA={liftu:'one',winotu:'one',nukuf:'line',monge:'circle',kim:'line',allkutu:'circle',trawu:'circle',choyu:'circle',urkutu:'line',ayuw:'circle'};
@@ -68,7 +68,7 @@ function atbTick(){
   if(J){J.t--;
     if(J.t<=0){J.i++;
       if(J.i<J.lines.length){const l=J.lines[J.i];J.t=lineTime(l);bannerShow(l);if(l.fx)l.fx()}
-      else if((B.pet||B.ofx)&&(J.w=(J.w||0)+1)<260){J.i--;J.t=1}
+      else if((B.pet||B.ofx||(B.duo&&!B.duo.end))&&(J.w=(J.w||0)+1)<260){J.i--;J.t=1}
       else{BNR.style.display='none';B.jobs.shift();if(J.cb)J.cb();if(!B||!B.atb||B.modal)return}}}
   const pick=active&&active.kind==='menu';
   if(pick&&B.actor&&S.pm[B.actor].hp<=0)closeMenu();
@@ -151,7 +151,7 @@ function doJoint(j,tg){
   if(j.id==='mutrum'){const al=tg.filter(e=>!e.still),cx=tg.some(e=>ET[e.t].boss)?42:80,cy=138;al.forEach((e,i)=>{const a=i*6.28/Math.max(1,al.length);e.tx=cx+Math.cos(a)*15;e.ty=cy+Math.sin(a)*7;e.pull=60;e.mvT=420})}
   for(const e of tg){const d=cleanse(e,Math.round(P0+rnd(3)),fx);fx.push(L('',e.label+' −'+d,''));
     if(j.id==='dungu')e.g=Math.max(0,e.g-50);
-    if(j.id==='nutram'){e.weak=Math.max(e.weak,2);if(ET[e.t].human&&!ET[e.t].boss)e.stun=Math.max(e.stun,1)}}
+    if(j.id==='nutram'){e.weak=Math.max(e.weak,2);if(ET[e.t].human&&!ET[e.t].boss&&!ET[e.t].sboss)e.stun=Math.max(e.stun,1)}}
   if(j.id==='ulkantu')heal(8);
   if(j.id==='kellu'){heal(18);B.weave=Math.max(B.weave||0,2)}
   if(fx.length){const f=fx[fx.length-1];f.fx=()=>{for(const e of tg){const p=epos(e);spark(p.x,p.y,'#ffe080',14);if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffe080');e.pend=0}}sfx('heal')}}
@@ -170,16 +170,18 @@ function atbGauge(c,id,y){if(!B.g)return;const g=B.g[id]||0;R(c,226,y-1,22,3,'#1
 /* ---------- the trial fights: started from the title of the MAESTRO copy; they never touch the saved game ---------- */
 {const old=persist;persist=function(){if(!TRIAL)old()}}
 const TSB=['katrun','trayenko','mollfun','palta','papel'];
+const TDUO={m:'El dúo de la plata',en:['duo_tall','duo_short'],o:{lv:[5,4],sboss:1}};
 const TFIGHT={normal:{m:'Pelea normal',es:'guardia, kurü fotra, pichi fotra y dron',en:['guardia','fotra','dron','pichifotra'],o:{lv:[5,3]}},
   boss:{m:'Jefe: Don Ruperto Lodo',es:'con un guardia y weupin',en:['ruperto','guardia'],o:{lv:[5,3],boss:1}}};
 for(const k of TSB)TFIGHT[k]={m:ET[k].name,en:[k],o:{lv:[5,4],sboss:1}};
-function trialBosses(){choose({m:'Jefes secretos'},TSB.map(k=>({m:ET[k].name+' · NUEVO',v:k+':new'})).flatMap((o,i)=>[o,{m:ET[TSB[i]].name+' · actual',v:TSB[i]+':old'}]).concat([{m:'◀',v:'x'}]),v=>{if(!v||v==='x')return trialMenu();const [f,sys]=v.split(':');trialStart(f,sys)},true)}
+TFIGHT.duo=TDUO;
+function trialBosses(){choose({m:'Jefes secretos'},[{m:'El dúo de la plata · NUEVO',v:'duo:new'},{m:'El dúo · actual',v:'duo:old'}].concat(TSB.map(k=>({m:ET[k].name+' · NUEVO',v:k+':new'})).flatMap((o,i)=>[o,{m:ET[TSB[i]].name+' · actual',v:TSB[i]+':old'}])).concat([{m:'◀',v:'x'}]),v=>{if(!v||v==='x')return trialMenu();const [f,sys]=v.split(':');trialStart(f,sys)},true)}
 function trialMenu(){
   mode='title';$('title').style.display='none';
   choose({m:'Prueba de batalla',es:''},[
     {m:'Pelea normal · sistema NUEVO',g:TFIGHT.normal.es,v:'normal:new'},{m:'Jefe · sistema NUEVO',g:'Don Ruperto y un guardia, con weupin',v:'boss:new'},
     {m:'Pelea normal · sistema actual',g:'la misma pelea, para comparar',v:'normal:old'},{m:'Jefe · sistema actual',g:'el mismo jefe, para comparar',v:'boss:old'},
-    {m:'Jefes secretos',g:'los cinco nuevos, en los dos sistemas',v:'sb'},
+    {m:'Jefes secretos',g:'los cinco y el dúo de la plata, en los dos sistemas',v:'sb'},
     {m:'Tiempo: '+(ATB_ACTIVE?'activo':'espera'),g:ATB_ACTIVE?'el tiempo sigue mientras eliges':'el tiempo se detiene mientras eliges',v:'time'},
     {m:'Traducción: '+(LANG==='es'?'sí':'no'),v:'gl'},{m:'◀ Volver al título',v:'x'}],v=>{
     if(v==='sb')return trialBosses();
