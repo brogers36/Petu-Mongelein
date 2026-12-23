@@ -10,7 +10,7 @@ from matplotlib.colors import rgb_to_hsv
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sheet_cut import load_mask,seam
 SH=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'art','sheets')
-GEMINI={'t_mujer','t_hombre','t_lamngen','t_peni','t_joven','t_joven2','t_nina','t_nino','t_abuela','t_abuelo'}   # Brandon's own Gemini sheets (Dec 22): never overwritten here
+GEMINI={'t_mujer','t_hombre','t_lamngen','t_peni','t_joven','t_joven2','t_nina','t_nino','t_abuela','t_abuelo','t_tren','t_feria'}   # Brandon's own Gemini sheets (Dec 22): never overwritten here
 hx=lambda s:np.array([int(s[i:i+2],16) for i in (1,3,5)],float)
 class Doll:
     def __init__(s,base,rows=3):
