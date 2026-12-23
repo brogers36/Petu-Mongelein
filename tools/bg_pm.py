@@ -385,7 +385,47 @@ def represa():
             for d in range(-w,w+1):s.px(x,min(H-1,y0+d),CONC[max(0,min(6,int(5-(d+w)/(2.*w)*5)))] if abs(d)<w else CONC[0])
     bm.vignette(s,.32);return s,{'hz':HZ}
 
-ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa)]
+def humedal():                                                                             # Chapter 5: the wetland at Ainil, black water, the pulp mill across it
+    s=bm.Pic();HZ=88;XX,YY,W,H=bm.XX,bm.YY,bm.W,bm.H
+    GSKY=bm.P('#5a6468','#6a7476','#7a8484','#8a9490','#9aa29a','#aab0a4','#bcbeae','#ccccba');bm.sky(s,HZ,GSKY);bm.clouds(s,[(60,18,40,8,71),(170,30,34,7,72),(300,14,44,9,73),(370,36,26,6,74)],bm.P('#7a827e','#8c9490','#a2a8a0','#b8bcb0','#cccec0','#dcdccc'),HZ)
+    m=(YY>=78+4*np.sin(XX/23))&(YY<100);bm.paint(s,m,.25+bm.fbm(XX/7,YY/4,75)*.5,bm.P('#1c2e26','#26402e','#34543a','#466a48','#5c8058'))
+    for x0,w,y0 in ((210,13,30),(238,10,44),(262,15,22)):                                    # chimneys and steam
+        mm=(XX>=x0)&(XX<x0+w)&(YY>=y0)&(YY<96);bm.paint(s,mm,.95-(XX-x0)/w*.7,CONC)
+        for y in range(y0+4,y0+18):
+            if (y-y0)%8<4:
+                for x in range(x0,x0+w):s.px(x,y,'#a83c30' if x<x0+w*.6 else '#7a2a22')
+        for i in range(9):
+            cx=x0+w/2+i*9;cy=y0-3-i*2.2;r=5+i*1.8;d=np.hypot(XX-cx,(YY-cy)*1.5);mm=(d<r)&(YY<90);bm.paint(s,mm,.75-d/r*.4+bm.fbm(XX/4,YY/3,80+i)*.2-(YY-cy)/r*.2,bm.P('#8c8a7c','#a09e8e','#b6b4a2','#cccab8','#dedcca'))
+    mm=(XX>=186)&(XX<300)&(YY>=70)&(YY<98);bm.paint(s,mm,.7-(YY-70)/28*.4-(XX%6<1)*.2,CONC)
+    for x in range(192,296,13):
+        for y in range(78,85):
+            for q in range(6):s.px(x+q,y,'#f0c860' if y<84 else '#a88430')
+    BLK=bm.P('#120f0c','#1c1712','#28211a','#362d22','#463a2c','#5a4c38','#726248');m=(YY>=98);bm.paint(s,m,.5-(YY-98)/126*.25+bm.fbm(XX/26,YY/2.6,76)*.5-.22,BLK)
+    r=np.random.RandomState(8)
+    for x in range(W):s.px(x,98,'#8a7c5c');s.px(x,99,'#5a4c38')
+    for i in range(3):                                                                       # the mill's reflection
+        for y in range(102,122):
+            x=int((216,242,269)[i]+math.sin(y/3.)*2)
+            if y%3:
+                for q in range(8):s.px(x+q,y,'#4a4438')
+    for _ in range(46):                                                                      # yellow foam
+        cx,cy=r.randint(0,W),r.randint(102,126);w=3+(cy-100)//6
+        for q in range(-w,w):s.px(min(W-1,max(0,cx+q)),cy,'#cfc49a');(abs(q)<w*.6 and s.px(min(W-1,max(0,cx+q)),cy-1,'#e8e0bc'))
+    m=(YY>126+5*np.sin(XX/31)+2*np.sin(XX/11));bm.paint(s,m,.25+bm.fbm(XX/7,YY/4,77)*.45,bm.GRASS)               # the bank they stand on
+    for x in range(W):
+        y=int(126+5*math.sin(x/31)+2*math.sin(x/11));s.px(x,y,bm.GRASS[6]);s.px(x,y-1,'#1c1712')
+    for x0,x1 in ((0,96),(312,W)):                                                             # reeds at both sides
+        for _ in range(120):
+            x=r.randint(x0,x1);b=r.randint(118,152);h=r.randint(26,58);l=r.rand()*10-5
+            for d in range(h):
+                k=d/h;xx=int(x+l*k*k);
+                if 0<=xx<W:s.px(xx,b-d,('#3a4a24','#5a6c34','#7c8a44')[r.randint(3)] if d<h-6 else '#7a5230')
+    for cx,cy,col in ((130,112,'#e04838'),(176,118,'#a8e0e8'),(286,115,'#f0c840'),(236,107,'#f4f4f0')):                 # bottles adrift
+        for y in range(-3,3):
+            for x in range(-8,8):s.px(cx+x,cy+y,'#14161c' if y in(-3,2) or x in(-8,7) else ('#ffffff' if y==-2 else col))
+    bm.vignette(s,.35);return s,{'hz':HZ}
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal)]
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))

@@ -12,7 +12,7 @@
 let ATB_ALL=false,ATB_ACTIVE=false,TRIAL=null;
 const atbWant=o=>TRIAL?TRIAL.sys==='new':ATB_ALL;
 const SPD={kallfuray:7,nawel:5,rayen:6,llankapan:5,nanku:6,wenuray:6,lienkura:7,liwen:8,ayelen:9,kuyen:7};
-const ESPD={sequia:5.5,tubo:4,baron:5.5,guardia:4,guardia2:4,dron:6,fotra:3,pichifotra:5,kamion:2.6,operario:4,trufken:3.4,pichitrufken:5,kosechadora:2.6,ruperto:6,taladra:6,plastiko:6,trufkenfucha:5,katrun:4.5,trayenko:5.5,mollfun:5.5,palta:6,papel:6.5,duo_tall:5.2,duo_short:5.2};
+const ESPD={capitan:5.5,plastiko5:6,bolsa:6,sequia:5.5,tubo:4,baron:5.5,guardia:4,guardia2:4,dron:6,fotra:3,pichifotra:5,kamion:2.6,operario:4,trufken:3.4,pichitrufken:5,kosechadora:2.6,ruperto:6,taladra:6,plastiko:6,trufkenfucha:5,katrun:4.5,trayenko:5.5,mollfun:5.5,palta:6,papel:6.5,duo_tall:5.2,duo_short:5.2};
 const GRATE=.07,ACTRATE=.35;          // gauge per tick and speed point; how fast time runs while someone is acting
 const FOEATK=1.9,FOEHP=1.6;
 const AREA={liftu:'one',winotu:'one',nukuf:'line',monge:'circle',kim:'line',allkutu:'circle',trawu:'circle',choyu:'circle',urkutu:'line',ayuw:'circle'};

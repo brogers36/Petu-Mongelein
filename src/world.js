@@ -278,9 +278,11 @@ function worldGround(){
     for(let q=-1;q<=1;q++){const Y=Math.max(0,Math.min(H0-1,iy+q)),bq=q<0?b0:q?b2:b1;for(let p=-1;p<=1;p++){const X=Math.max(0,Math.min(W0-1,ix+p)),k=C[Y*W0+X],w=(vote[k]+=bq*(p<0?a0:p?a2:a1));if(w>bw){bw=w;best=k}}}
     for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++)vote[C[Math.max(0,Math.min(H0-1,iy+q))*W0+Math.max(0,Math.min(W0-1,ix+p))]]=0;
     kind[gy*mw+gx]=best}
+  const BLK=!S.flags.free5;
   const wetK=k=>k===ID.sea||k===ID.shallow||k===ID.river;
   for(let gy=0;gy<mh;gy++)for(let gx=0;gx<mw;gx++){
     const at=gy*mw+gx,k=kind[at],t=TX[k],ti=((gy&31)*32+(gx&31))*4,q=at*4;let r=t[ti],g=t[ti+1],b=t[ti+2];
+    if((k===ID.river||k===ID.shallow)&&BLK&&gy>150*T&&gy<157*T&&gx<31*T){const l=(r+g+b)/3,m=Math.min(1,Math.max(0,(gx/T-4+(h2(gx>>2,gy>>2,161)-.5)*2)/5));r+=(l*.62-r)*m;g+=(l*.52-g)*m;b+=(l*.4-b)*m}   /* the black river at Ainil, until Chapter 5 is done */
     if(k===ID.rock){const l=(r+g+b)/3;r=g=b=l*.78;r+=6;b+=10}
     // foam and wet sand where land and water meet
     const wet=wetK(k),k2=kind[Math.min(mh-1,gy+2)*mw+gx],k3=kind[Math.max(0,gy-2)*mw+gx],k4=kind[gy*mw+Math.min(mw-1,gx+2)],k5=kind[gy*mw+Math.max(0,gx-2)];

@@ -730,6 +730,8 @@ pt('c3_loma',39,119);pt('c3_loma_sign',40,119)
 # Chapter 4: the way in at the foot of the Ralko dam
 put(42,79,'e');put(41,79,'I')
 pt('c4_lecho',42,79);pt('c4_lecho_sign',41,79)
+# Chapter 5: the pulp mill on the river at Ainil, its sheds along the bank
+rect(20,155,24,156,'7');put(21,157,'e');put(22,157,'I');pt('c5_lewfu',21,157);pt('c5_lewfu_sign',22,157)
 # Concepción and San Pedro de la Paz, either side of the Biobío, with a bridge between them (src/biobio.js holds the
 # twelve maps): two ways into San Pedro, by the bridge (Histórico) and from the south (Lomas Coloradas)
 road([(17,70),(17,75)]);road([(17,75),(17,81)]);road([(17,80),(19,80)]);road([(17,81),(17,82)])

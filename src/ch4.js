@@ -364,7 +364,7 @@ function c4Alliance(){S.flags.c4_done=1;S.gear.metawe=1;S.gold+=120;healAll();
     L('Ñaña','Willi püle, Ainil mew, ka lewfü kutranküley. Kurü ko yeniey, pi.','Al sur, en Valdivia, otro río está enfermo. Dicen que lleva agua negra.'),
     L('Ñanku','Tañi mapu tati. Radio mew ka allkün.','Esa es mi tierra. También lo oí en la radio.'),
     L('Kallfüray','Willi püle amuaiñ.','Iremos hacia el sur.'),
-    L('','(Willimapu ñi nütram · deumangeay)','(Capítulo 5, Willimapu: en construcción.)')]),c4Refresh)}
+    L('','Ainil waria mew amumün.','Capítulo 5: vayan a Ainil (Valdivia).')]),c4Refresh)}
 
 /* ---------- the main road in the quest log ---------- */
 function mainStep4(q){const f=S.flags;
@@ -376,4 +376,4 @@ function mainStep4(q){const f=S.flags;
   if(!f.c4_rest)return q('Ralko mew ñaña dunguaeymünmew.','Capítulo 4: hablen con la ñaña en Ralko.');
   if(!f.c4_done){const n=3-c4Planted(),l=[n?'siembren en la orilla, al pie de la represa ('+numP(n)+')':0,f.c4_r1?0:'lleven la carta al lonko de Pewenko',f.c4_r2?0:'lleven la carta al pescador de Boca Sur'].filter(x=>x);
     return l.length?q('Lewfü inaltu nganmün, ka chillka yemün.','Capítulo 4: '+l.join('; ')+'.'):q('Ralko mew wiñomün.','Capítulo 4: vuelvan donde la ñaña de Ralko.')}
-  return q('Willimapu ñi nütram deumangeay.','Capítulo 5, Willimapu: en construcción. Mientras tanto, hay muchos encargos y lugares por conocer.')}
+  return mainStep5(q)}

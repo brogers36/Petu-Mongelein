@@ -99,11 +99,11 @@ function gpix(gx,gy,f,gov){
       const nar=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx+1,ty)))||(isLand(gAt(tx,ty-1))&&isLand(gAt(tx,ty+1))),r=nar?6:WB[ty][tx]<=90?15:11;
       if(dx<r&&dy<r)dl=Math.min(dl,r-Math.hypot(r-dx,r-dy))}
     if(!M.lava&&dl<12){const off=coastOff(tx,ty,gx,gy);const lg=dl<off||isB(tx,ty)?nearLand(tx,ty,lx,ly):null;if(lg==='b')dl=99;else{if(dl<off){if(lg&&lg!=='~'){if(off-dl<1.6&&(lg==='.'||lg==='='))return PL.S1;return gpix(gx,gy,f,lg==='='?'.':lg)}}dl-=off}}
-    if(dl<1)return M.lava?[40,16,12]:PL.W0;
-    if(dl<2.2+(((gx>>1)+f)%3===0?1:0))return M.lava?[255,236,150]:PL.WF;
-    if(dl<3.6)return M.lava?[255,170,60]:PL.W3;
+    const BW=blackWater();if(dl<1)return M.lava?[40,16,12]:BW?[34,27,22]:PL.W0;
+    if(dl<2.2+(((gx>>1)+f)%3===0?1:0))return M.lava?[255,236,150]:BW?[214,202,156]:PL.WF;
+    if(dl<3.6)return M.lava?[255,170,60]:BW?[146,128,92]:PL.W3;
     let dep=dl<99?dl:wdep(gx,gy);dep+=Math.sin(gx*.09+gy*.05)*1.6+Math.sin(gx*.031-gy*.07)*2;
-    const TIERS=M.lava?[[255,200,80],[250,150,40],[230,100,30],[200,70,24],[170,50,20],[140,36,16]]:[[104,152,228],[80,128,214],[64,108,198],[52,90,180],[42,74,160],[34,60,140]];
+    const TIERS=BW?[[112,96,70],[92,78,56],[74,62,46],[60,50,38],[48,40,32],[38,32,27]]:M.lava?[[255,200,80],[250,150,40],[230,100,30],[200,70,24],[170,50,20],[140,36,16]]:[[104,152,228],[80,128,214],[64,108,198],[52,90,180],[42,74,160],[34,60,140]];
     let ti=dep<6?0:dep<10?1:dep<16?2:dep<24?3:dep<34?4:5;
     const nb=[6,10,16,24,34][ti];if(ti<5&&nb-dep<1.4&&((GFN(gx)+GFN(gy))&1)===0)ti++;
     let col=TIERS[ti];

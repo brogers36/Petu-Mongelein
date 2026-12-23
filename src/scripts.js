@@ -116,6 +116,7 @@ function postBoss(o){
   if(M.region==='nagche')return postBoss2(o);
   if(M.region==='wenteche')return postBoss3(o);
   if(M.region==='pewenche')return postBoss4(o);
+  if(M.region==='williche'&&CUR==='c5_muelle')return postBoss5(o);
   S.flags.free1=1;healAll();persist();
   say([L('','Fotra ngewelay. Don Ruperto ñi papel müten mapu mew tranaley.','Ya no hay fango. Solo quedan los papeles de Don Ruperto tirados en la tierra.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),
