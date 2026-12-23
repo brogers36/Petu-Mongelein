@@ -633,7 +633,7 @@ function renderBattle(){
   if(B.atb){al.sort((a,b)=>(a.ay||148)-(b.ay||148));atbUnder(c)}
   al.forEach((e,i)=>{const base=B.atb&&e.ay!==undefined?Math.round(e.ay):148,Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,foeFrame(e,Math.floor(frame/12)%2));
     const bossI=al.findIndex(x=>ET[x.t].boss),others=al.filter(x=>!ET[x.t].boss),oi=others.indexOf(e);
-    const cx=B.atb&&e.ax!==undefined?Math.round(e.ax):bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?112:Math.round(22+oi*34);let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
+    const cx=B.atb&&e.ax!==undefined?Math.round(e.ax):bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?112:oi?Math.round(22+oi*34):28;let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
@@ -718,7 +718,7 @@ function renderBattle(){
       c.drawImage(tcv,cx-Math.floor(cvs.width/2),y+ly);
     }
     if(e.dead)return;
-    if(e.seals&&e.seals.length){for(let k=0;k<e.seals.length;k++){const px=cx-e.seals.length*7+k*14,py=y-14+Math.sin(frame/14+k)*2;
+    if(e.seals&&e.seals.length){for(let k=0;k<e.seals.length;k++){const hw=Math.max(28,Math.min(60,sz*.7))/2+5,sd=cx+hw+e.seals.length*13>LW?-1:1,px=Math.round(sd>0?cx+hw+k*13:cx-hw-11-k*13),py=Math.max(13,y-7)-9+Math.sin(frame/14+k)*1.5;   /* papers beside the bar, clear of the name */
         R(c,px,py,11,13,'#f8f4e0');R(c,px,py,11,1,'#d8d0b0');for(let q=0;q<4;q++)R(c,px+2,py+3+q*2,7-(q%2)*2,1,'#8a8070');R(c,px+7,py+9,3,3,'#c02020')}}
     if(false){const cyS=y+cvs.height/2;
       for(let k=0;k<e.seals.length;k++){

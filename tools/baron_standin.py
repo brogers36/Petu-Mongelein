@@ -75,4 +75,4 @@ def frame(kind):
     return Image.fromarray(q.clip(0,255).astype(np.uint8)).resize((N,N),Image.NEAREST)
 g=Image.new('RGB',(2*N,2*N))
 for i,k in enumerate(('a','b','atk','hurt')):g.paste(frame(k),(i%2*N,i//2*N))
-g.save(os.path.join(ROOT,'art','foes','baron.png'))
+g.save(os.path.join(ROOT,'art','held','ch456_flat_v1','baron.png'))

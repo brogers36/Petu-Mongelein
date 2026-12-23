@@ -1,5 +1,5 @@
 """Dr. Mercurio and the mercury blob (azogue), drawn stand-ins until Gemini sheets arrive (Dec 2026).  Same layout and pen as
-tools/sequia_standin.py.  Once a finished sheet replaces a file, do not run this."""
+tools/sequia_standin.py.  Brandon's finished sheets replaced them on 23 Dec 2026, so this writes to art/held/ch456_flat_v1 only."""
 import os,math,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sequia_standin import Pen,H,INK,N,ROOT,drop
@@ -57,4 +57,4 @@ if __name__=='__main__':
     for name,fn in (('mercurio',mercurio),('azogue',azogue)):
         g=Image.new('RGB',(2*N,2*N))
         for i,k in enumerate(('a','b','atk','hurt')):g.paste(fn(k),(i%2*N,i//2*N))
-        g.save(os.path.join(ROOT,'art','foes',name+'.png'))
+        g.save(os.path.join(ROOT,'art','held','ch456_flat_v1',name+'.png'))
