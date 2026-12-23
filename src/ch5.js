@@ -64,7 +64,9 @@ MAPS.wallmapu.enter[WP('c5_lewfu')]={to:'c5_lewfu',x:1,y:10,dir:'right',req:'c5_
   S.flags.c4_done?L('Kallfüray','Wüne Wente Williche mew trawüaiñ. Feymew konaiñ.','Primero nos reunimos en Wente Williche. Después entramos.'):L('Kallfüray','Petu konlayaiñ. Ka dungu wüne dewmayaiñ.','Todavía no entramos. Primero terminaremos lo otro.')])};
 MAPS.wallmapu.signs[WP('c5_lewfu_sign')]=[L('','CELULOSA NUEVO AMANECER','(El cartel está en castellano.)')];
 MAPS.c5_lewfu.edges.left.x=WORLDPTS.c5_lewfu[0]-1;MAPS.c5_lewfu.edges.left.y=WORLDPTS.c5_lewfu[1];
-const blackWater=()=>!S.flags.free5&&(CUR.startsWith('c5_')||CUR==='c_ainil');                       /* used by gpix (src/mapstate.js) */
+/* spoiled water, used by gpix (src/mapstate.js): e edge, f foam, w shallow, t six depths */
+const WBLACK={e:[34,27,22],f:[214,202,156],w:[146,128,92],t:[[112,96,70],[92,78,56],[74,62,46],[60,50,38],[48,40,32],[38,32,27]]},WRUST={e:[104,58,24],f:[255,236,176],w:[246,206,120],t:[[240,186,84],[228,160,60],[208,134,46],[182,108,40],[150,84,36],[116,64,32]]};
+const waterTint=()=>!S.flags.free5&&(CUR.startsWith('c5_')||CUR==='c_ainil')?WBLACK:!S.flags.free6&&(CUR==='c6_estepa'||CUR==='c6_tunel')?WRUST:null;
 
 {const old=loadMap;loadMap=function(...a){const r=old.apply(this,a),f=S.flags;
   if(['c_ainil','l_williche','l_chilwe'].includes(CUR))c5People();
@@ -292,7 +294,7 @@ function c5Alliance(){S.flags.c5_done=1;S.gear.pichiradio=1;S.gold+=140;healAll(
     L('Radio','Mari mari! Iñche Wenuray, Puelmapu mew mülen. Iney allkütuley?','¡Hola! Soy Wenuray, estoy en Puelmapu. ¿Quién está escuchando?'),
     L('Radio','Tüfa mew ko kutrantukey pu kulliñ. Küpamün, pu lamngen!','Aquí el agua enferma a los animales. ¡Vengan, hermanos!'),
     L('Kallfüray','Puelmapu mew amuaiñ.','Iremos a Puelmapu.'),
-    L('','(Puelmapu ñi nütram · deumangeay)','(Capítulo 6, Puelmapu: en construcción.)')]),c5Refresh)}
+    L('','Ruka Choroy lof mew amumün.','Capítulo 6: crucen la cordillera hasta el lof Ruka Choroy.')]),c5Refresh)}
 function mainStep5(q){const f=S.flags;
   if(!f.c5_nanku)return q('Ainil waria mew amumün: Ñanku mew dungumün.','Capítulo 5: vayan a Ainil (Valdivia) y hablen con Ñanku, el joven de la radio.');
   if(!f.c5_plan){const l=[f.c5_cisne?0:'a la pescadora (Valdivia)',f.c5_obrera?0:'a la trabajadora (Valdivia)',f.c5_mar?0:'a la pescadora de Chiloé (lof Chilwe, en bote)'].filter(x=>x);
@@ -301,4 +303,4 @@ function mainStep5(q){const f=S.flags;
   if(!f.free5)return q('Muelle mew Capitán Plástico kintufimün.','Capítulo 5: busquen al Capitán Plástico en el muelle, detrás de la planta.');
   if(!f.c5_rest)return q('Wente Williche mew lonko dunguaeymünmew.','Capítulo 5: hablen con el lonko de Wente Williche.');
   if(!f.c5_done){const n=5-c5Heaps(),l=[n?'saquen el plástico del humedal ('+numP(n)+')':0,f.c5_grab?0:'lleven la grabadora al lof Chilwe'].filter(x=>x);return l.length?q('Lewfü liftumün, ka grabadora yemün.','Capítulo 5: '+l.join('; ')+'.'):q('Wente Williche mew wiñomün.','Capítulo 5: vuelvan donde el lonko de Wente Williche.')}
-  return q('Puelmapu ñi nütram deumangeay.','Capítulo 6, Puelmapu: en construcción. Mientras tanto, hay muchos encargos y lugares por conocer.')}
+  return mainStep6(q)}

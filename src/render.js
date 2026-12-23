@@ -639,6 +639,7 @@ function renderBattle(){
     e.px=cx;e.py=y+cvs.height/3;
     if(duoHides(e))return;   // drawn together (src/cashduo.js)
     if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
+    if(e.bloom){drawBloom(c,e,cvs,cx,base,y);return}       // Dr. Mercurio's ending (src/ch6.js)
     if(e.reef){drawReef(c,e,cvs,cx,base,y);return}         // Capitán Plástico's ending (src/ch5.js)
     if(e.spring){drawSpring(c,e,cvs,cx,base,y);return}   // Doña Sequía's ending (src/ch4.js)
     if(e.tree){ // she takes root: bark climbs the figure, a trunk and branches grow out of her, flowers and animals gather

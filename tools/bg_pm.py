@@ -425,7 +425,53 @@ def humedal():                                                                  
             for x in range(-8,8):s.px(cx+x,cy+y,'#14161c' if y in(-3,2) or x in(-8,7) else ('#ffffff' if y==-2 else col))
     bm.vignette(s,.35);return s,{'hz':HZ}
 
-ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal)]
+def laboratorio():                                                                         # Chapter 6: the laboratory cut into the rock, vats of gold and mercury
+    s=bm.Pic();HZ=112;XX,YY,W,H=bm.XX,bm.YY,bm.W,bm.H
+    ROCK=bm.P('#1a1410','#2a2018','#3c2e22','#50402e','#66523c','#7e684c','#98805e');bm.paint(s,YY<118,.42+bm.fbm(XX/22,YY/13,91)*.75-.32-abs(YY-60)/60*.12,ROCK)
+    r=np.random.RandomState(12)
+    for _ in range(16):                                                                       # veins of gold
+        x,y=r.randint(0,W),r.randint(6,100);d=r.rand()*2-1
+        for i in range(r.randint(10,30)):
+            x+=1;y+=d+(r.rand()-.5)*2
+            if 0<=x<W and 0<=int(y)<116:s.px(x,int(y),'#f0c030');s.px(x,int(y)+1,'#9a6a10')
+    for x0 in (0,130,262,388):                                                                # timber props
+        for x in range(x0,min(W,x0+10)):
+            for y in range(0,118):s.px(x,y,WOODY[min(4,int((x-x0)/2.2))])
+    for y in range(10,20):
+        for x in range(W):s.px(x,y,WOODY[min(4,(y-10)//2)])
+    bm.ground(s,116,CONC,base=.36,pool=.45)
+    y=120.;st=4.
+    while y<H:
+        for x in range(W):s.px(x,int(y),CONC[1])
+        y+=st;st*=1.35
+    for y in range(118,H):
+        for x in range(W):
+            k=(x-200)*(40./(y-78))
+            if abs(k%30)<30./(y-78)*1.1:s.px(x,y,CONC[1])
+    def vat(x0,w,y0,y1,ramp,lv):
+        m=(XX>=x0-2)&(XX<x0+w+2)&(YY>=y0-2)&(YY<y1+2);s.p[m]=(20,22,28);m=(XX>=x0)&(XX<x0+w)&(YY>=y0)&(YY<y1);t=(XX-x0)/w
+        bm.paint(s,m,.85-t*.5,bm.P('#5a7078','#7a929a','#9ab4bc','#bcd4da','#dceef2'));m2=m&(YY>=lv);bm.paint(s,m2,.85-t*.65+bm.fbm(XX/6,YY/6,92)*.16-.08,ramp)
+        for x in range(x0,x0+w):s.px(x,lv,ramp[-1]);s.px(x,lv+1,ramp[-1])
+        for i in range(14):
+            a,b=r.randint(x0+3,x0+w-3),r.randint(lv+4,y1-3);s.px(a,b,ramp[-1]);s.px(a+1,b,ramp[-1])
+        for y in range(y0,y1):s.px(x0+3,y,'#f4fcff');s.px(x0+4,y,'#f4fcff')
+        for yy in (y0-6,y1-2):
+            for y in range(yy,yy+7):
+                for x in range(x0-4,x0+w+4):s.px(x,y,'#141418' if y in(yy,yy+6) or x in(x0-4,x0+w+3) else ('#f8dc70' if y==yy+1 else '#c89018' if y<yy+4 else '#8a5e10'))
+    GOLD=bm.P('#8a5a08','#b87e10','#dca420','#f4c838','#ffe880');MERC=bm.P('#4a5462','#707c8c','#98a4b4','#c0ccd8','#f0f6fa');TOX=bm.P('#3a6a1c','#589430','#7cbc48','#a4dc68','#d8f8a0')
+    vat(24,44,34,122,MERC,56);vat(84,34,48,120,TOX,70);vat(290,36,46,120,TOX,62);vat(340,42,32,122,GOLD,50)
+    for (x0,x1,y) in ((68,84,62),(118,290,30),(326,340,58)):                                    # pipes between them
+        for x in range(x0,x1):
+            for d in range(-4,5):s.px(x,y+d,'#141418' if abs(d)==4 else ('#f0b888' if d==-3 else '#c8804a' if d<1 else '#8a5028'))
+    for x0 in (150,196,240):                                                                    # hanging lamps
+        for y in range(20,40):s.px(x0,y,'#141418')
+        d=np.hypot(XX-x0,(YY-46)*.8);lvl=np.floor(np.clip(1-d/54,0,1)*4+bm.BAYF);m=(lvl>0);k=(lvl[m]*.075)[:,None];s.p[m]=(s.p[m]*(1-k)+bm.hx('#ffe49a')*k).astype(np.uint8)
+        for y in range(38,45):
+            for x in range(x0-(y-36),x0+(y-35)):s.px(x,y,'#2e3a34' if y<44 else '#fff4c0')
+    bm.vignette(s,.35);return s,{'hz':HZ}
+WOODY=bm.P('#6e4c2c','#8a6238','#7a5430','#4e3420','#2c1c10')
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio)]
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
