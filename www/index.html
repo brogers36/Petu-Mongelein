@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='347def9-202612222009';
+window.KEWUN_BUILD='f572f44-202612222013';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -1861,6 +1861,7 @@ function coastOff(tx,ty,gx,gy){const narrow=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx
   const o=.5+vnoise(gx,gy,15,93)*7.5+vnoise(gx,gy,5,94)*1.8;return narrow?Math.min(o,3):o}
 const gsb=(gx,gy)=>-3.5+vnoise(gx,gy,11,95)*9+vnoise(gx,gy,4,96)*1.5;   // where grass meets sand: >0 grass reaches into the sand tile, <0 sand into the grass tile
 /* paths meet grass along the same kind of soft line, a little tighter, and every corner between two kinds of ground is a quarter circle */
+const isB=(x,y)=>gAt(x,y-1)==='b'||gAt(x,y+1)==='b'||gAt(x-1,y)==='b'||gAt(x+1,y)==='b';   // a bridge stands over the water: no bank beside it
 const psb=(gx,gy)=>-1.6+vnoise(gx,gy,13,87)*4.2;
 function softDist(tx,ty,lx,ly,pred,r){let d=edgeDist(tx,ty,lx,ly,pred);const E=15.5,dx=Math.min(pred(gAt(tx-1,ty))?lx+.5:99,pred(gAt(tx+1,ty))?E-lx:99),dy=Math.min(pred(gAt(tx,ty-1))?ly+.5:99,pred(gAt(tx,ty+1))?E-ly:99);
   if(dx<r&&dy<r)d=Math.min(d,r-Math.hypot(r-dx,r-dy));return d}
@@ -1876,7 +1877,7 @@ function gpix(gx,gy,f,gov){
       const E=15.5,dx=Math.min(isLand(gAt(tx-1,ty))?lx+.5:99,isLand(gAt(tx+1,ty))?E-lx:99),dy=Math.min(isLand(gAt(tx,ty-1))?ly+.5:99,isLand(gAt(tx,ty+1))?E-ly:99);
       const nar=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx+1,ty)))||(isLand(gAt(tx,ty-1))&&isLand(gAt(tx,ty+1))),r=nar?6:WB[ty][tx]<=90?15:11;
       if(dx<r&&dy<r)dl=Math.min(dl,r-Math.hypot(r-dx,r-dy))}
-    if(!M.lava&&dl<12){const off=coastOff(tx,ty,gx,gy);if(dl<off){const lg=nearLand(tx,ty,lx,ly);if(lg&&lg!=='~'){if(off-dl<1.6&&(lg==='.'||lg==='='))return PL.S1;return gpix(gx,gy,f,lg==='='?'.':lg)}}dl-=off}
+    if(!M.lava&&dl<12){const off=coastOff(tx,ty,gx,gy);const lg=dl<off||isB(tx,ty)?nearLand(tx,ty,lx,ly):null;if(lg==='b')dl=99;else{if(dl<off){if(lg&&lg!=='~'){if(off-dl<1.6&&(lg==='.'||lg==='='))return PL.S1;return gpix(gx,gy,f,lg==='='?'.':lg)}}dl-=off}}
     if(dl<1)return M.lava?[40,16,12]:PL.W0;
     if(dl<2.2+(((gx>>1)+f)%3===0?1:0))return M.lava?[255,236,150]:PL.WF;
     if(dl<3.6)return M.lava?[255,170,60]:PL.W3;
@@ -5752,7 +5753,7 @@ function* hdGroundJob(){
 let HDG=null;   // {L: the LAYERS array it was made from, c: [2x canvases], job}
 function hdGround(wf){if(HDK<2||!M||M.world||!LAYERS||!LAYERS[wf])return null;
   if(!HDG||HDG.L!==LAYERS)HDG={L:LAYERS,c:null,ms:0,job:hdGroundJob()};
-  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
+  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<8);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
   return HDG.c&&HDG.c[wf]||null}
 {const old=hdGroundOverlay;hdGroundOverlay=function(c,wf,cx,cy){const g=hdGround(wf);
   if(!g)return M.world?old.apply(this,arguments):undefined;

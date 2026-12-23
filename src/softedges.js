@@ -53,7 +53,7 @@ function* hdGroundJob(){
 let HDG=null;   // {L: the LAYERS array it was made from, c: [2x canvases], job}
 function hdGround(wf){if(HDK<2||!M||M.world||!LAYERS||!LAYERS[wf])return null;
   if(!HDG||HDG.L!==LAYERS)HDG={L:LAYERS,c:null,ms:0,job:hdGroundJob()};
-  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
+  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<8);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
   return HDG.c&&HDG.c[wf]||null}
 {const old=hdGroundOverlay;hdGroundOverlay=function(c,wf,cx,cy){const g=hdGround(wf);
   if(!g)return M.world?old.apply(this,arguments):undefined;

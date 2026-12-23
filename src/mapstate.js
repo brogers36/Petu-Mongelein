@@ -82,6 +82,7 @@ function coastOff(tx,ty,gx,gy){const narrow=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx
   const o=.5+vnoise(gx,gy,15,93)*7.5+vnoise(gx,gy,5,94)*1.8;return narrow?Math.min(o,3):o}
 const gsb=(gx,gy)=>-3.5+vnoise(gx,gy,11,95)*9+vnoise(gx,gy,4,96)*1.5;   // where grass meets sand: >0 grass reaches into the sand tile, <0 sand into the grass tile
 /* paths meet grass along the same kind of soft line, a little tighter, and every corner between two kinds of ground is a quarter circle */
+const isB=(x,y)=>gAt(x,y-1)==='b'||gAt(x,y+1)==='b'||gAt(x-1,y)==='b'||gAt(x+1,y)==='b';   // a bridge stands over the water: no bank beside it
 const psb=(gx,gy)=>-1.6+vnoise(gx,gy,13,87)*4.2;
 function softDist(tx,ty,lx,ly,pred,r){let d=edgeDist(tx,ty,lx,ly,pred);const E=15.5,dx=Math.min(pred(gAt(tx-1,ty))?lx+.5:99,pred(gAt(tx+1,ty))?E-lx:99),dy=Math.min(pred(gAt(tx,ty-1))?ly+.5:99,pred(gAt(tx,ty+1))?E-ly:99);
   if(dx<r&&dy<r)d=Math.min(d,r-Math.hypot(r-dx,r-dy));return d}
@@ -97,7 +98,7 @@ function gpix(gx,gy,f,gov){
       const E=15.5,dx=Math.min(isLand(gAt(tx-1,ty))?lx+.5:99,isLand(gAt(tx+1,ty))?E-lx:99),dy=Math.min(isLand(gAt(tx,ty-1))?ly+.5:99,isLand(gAt(tx,ty+1))?E-ly:99);
       const nar=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx+1,ty)))||(isLand(gAt(tx,ty-1))&&isLand(gAt(tx,ty+1))),r=nar?6:WB[ty][tx]<=90?15:11;
       if(dx<r&&dy<r)dl=Math.min(dl,r-Math.hypot(r-dx,r-dy))}
-    if(!M.lava&&dl<12){const off=coastOff(tx,ty,gx,gy);if(dl<off){const lg=nearLand(tx,ty,lx,ly);if(lg&&lg!=='~'){if(off-dl<1.6&&(lg==='.'||lg==='='))return PL.S1;return gpix(gx,gy,f,lg==='='?'.':lg)}}dl-=off}
+    if(!M.lava&&dl<12){const off=coastOff(tx,ty,gx,gy);const lg=dl<off||isB(tx,ty)?nearLand(tx,ty,lx,ly):null;if(lg==='b')dl=99;else{if(dl<off){if(lg&&lg!=='~'){if(off-dl<1.6&&(lg==='.'||lg==='='))return PL.S1;return gpix(gx,gy,f,lg==='='?'.':lg)}}dl-=off}}
     if(dl<1)return M.lava?[40,16,12]:PL.W0;
     if(dl<2.2+(((gx>>1)+f)%3===0?1:0))return M.lava?[255,236,150]:PL.WF;
     if(dl<3.6)return M.lava?[255,170,60]:PL.W3;
