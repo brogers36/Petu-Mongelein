@@ -258,7 +258,7 @@ function c6Alliance(){S.flags.c6_done=1;S.gear.lama=1;S.gold+=160;healAll();buil
   say(F4([L('Wenuray','Dewma! Gulumapu ñi ngümin, Puelmapu ñi kal.','¡Lista! El dibujo de Gulumapu, la lana de Puelmapu.')]).concat([L('Werken','Kiñe füw katrürumekey. Fentren füw, no.','Un solo hilo se corta de repente. Muchos hilos, no.'),
     L('Werken','Eymün ka füw ngeymün fewla.','Ustedes también son hilo ahora.'),Object.assign(L('','Kiñe lama ka pataka kayu mari ngülliw!','La lama de la familia: +6 de vida y defensa +1 para todos. Y ciento sesenta ngülliw.'),{fx:()=>sfx('lvl')})],F4([
     L('Küyen','Meli lof, meli dungu. El Corazón mew kom amuaiñ, kisu no.','(en castellano y mapudungun) «Al Corazón iremos todos, no solos.»'),
-    L('Kallfüray','Feley. Wüne ürkütuaiñ.','Así es. Primero vamos a descansar.')]),[L('','(Mawida miñche ñi nütram · deumangeay)','(Capítulo 7, debajo de la cordillera: en construcción.)')]),c6Refresh)}
+    L('Kallfüray','Feley. Wüne ürkütuaiñ.','Así es. Primero vamos a descansar.')]),F4([L('Ñanku','Radio mew kiñe weda dungu akuy: Mapocho lewfü karü ngetuy!','Llegó una mala noticia a la radio: ¡el río Mapocho se puso verde!'),L('Kallfüray','Wüne lewfü. Pikunmapu mew amuaiñ, Ruka Pudawel mew.','Primero el río. Vamos a Pikunmapu, a la Ruka Pudawel.')])),c6Refresh)}
 function mainStep6(q){const f=S.flags;
   if(!f.c6_wenu)return q('Puelmapu mew amumün: Ruka Choroy lof mew Wenuray müley.','Capítulo 6: crucen la cordillera hasta el lof Ruka Choroy, en Puelmapu. Ahí está Wenuray.');
   if(!f.c6_plan){const l=[f.c6_weku?0:'al weku (Pichi Lewfü)',f.c6_palu?0:'a la palu (Limay)',f.c6_chuchu?0:'a la chuchu (Pewenko, en Gulumapu)'].filter(x=>x);
@@ -267,4 +267,4 @@ function mainStep6(q){const f=S.flags;
   if(!f.free6)return q('Laboratorio mew Dr. Mercurio kintufimün.','Capítulo 6: busquen al Dr. Mercurio en el laboratorio, al fondo de la mina.');
   if(!f.c6_rest)return q('Ruka Choroy mew werken dunguaeymünmew.','Capítulo 6: hablen con la werken de Ruka Choroy.');
   if(!f.c6_done){const l=[f.c6_lana?0:'la lana (weku, Pichi Lewfü)',f.c6_tinte?0:'el color (palu, Limay)',f.c6_ngumin?0:'el dibujo (chuchu, Pewenko)'].filter(x=>x);return l.length?q('Lama ñi füw kintumün.','Capítulo 6: junten para el tejido '+l.join(', ')+'.'):q('Ruka Choroy mew wiñomün.','Capítulo 6: vuelvan a Ruka Choroy con todo.')}
-  return q('Mawida miñche ñi nütram deumangeay.','Capítulo 7, debajo de la cordillera: en construcción. Mientras tanto, hay muchos encargos y lugares por conocer.')}
+  return mainStep7(q)}

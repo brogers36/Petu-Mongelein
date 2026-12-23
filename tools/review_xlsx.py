@@ -87,6 +87,11 @@ STAGES=[
   +[('(parentesco)','weku','hermano de la madre'),('(parentesco)','palu','hermana del padre'),('(parentesco)','chuchu','madre de la madre'),('(parentesco · distractor)','malle','hermano del padre'),('(parentesco · distractor)','ñukentu','hermana de la madre'),('(parentesco · distractor)','laku','padre del padre'),('Weku','Jaja! «malle» no: «weku» pingen.','¡Jaja! «malle» no: me dicen «weku».')]
   +args(SRC('ch6.js'),'BOSSARG.mercurio=[','Object.assign(SBA,{mercurio')+[('Dr. Mercurio','Fuñapue mawün nagi!','¡Cae una lluvia de veneno sobre todos!'),('Dr. Mercurio','Dr. Mercurio milla iy.','Se come una pepita de oro.')]
   +[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch6.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch6.js'))]),
+ ('22 Pikunmapu','Capítulo 7 · el río verde (nuevo, sin revisar): Ruka Pudawel, las tres voces, el trawün en la ciudad, las seis máquinas del agua, Don Cardenillo, el barro y las lechugas. Inspirado en la contaminación del Mapocho (nov-dic 2026); la mina y el villano son inventados',
+  [r for r in lines(re.sub(r'L\(K,',"L('Lonko / Kuku / Feriante / Küdawfe',",SRC('ch7.js'))) if '{' not in r[1]]+[('(opción)',m,e) for m,e in re.findall(r"\{m:'([^']+)',g:gl\('([^']+)'\)",SRC('ch7.js'))]+[('(menú)',m,e) for m,e in re.findall(r"choose\(\{m:'([^']+)',es:'([^']+)'\}",SRC('ch7.js'))]
+  +[('(máquinas)',m,e) for m,e in re.findall(r"[VCRBFS]:\['([^']+)','([^']+)'\]",SRC('ch7.js'))]+[('(máquinas)',m,e) for m,e in re.findall(r"no\('([^']+)','([^']+)'\)",SRC('ch7.js'))]
+  +args(SRC('ch7.js'),'BOSSARG.cardenillo=[','Object.assign(SBA,{cardenillo')+[('Don Cardenillo','Karü ko witruy!','¡Se rebalsa una ola de agua verde sobre todos!'),('Don Cardenillo','Don Cardenillo cal tukuwi.','Se echa cal encima, para verse limpio.'),('Lonko','Rangkül wiñotuy. Üñüm ka.','Volvieron los juncos. Los pájaros también.'),('Lonko','Lewfü petu tremolelay. Welu mongeley.','El río todavía no está sano. Pero está vivo.')]
+  +[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch7.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch7.js'))]),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()

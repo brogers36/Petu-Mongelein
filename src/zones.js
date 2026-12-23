@@ -6,7 +6,7 @@
    ============================================================ */
 const ZONE={},ZWALL={},ZONEK={};let ZLOCK=null,ZOFF=null;
 {const W=MAPS.wallmapu,rows=W.rows,at=(x,y)=>rows[y]&&rows[y][x],OPEN=new Set([',','.','"','b']),tile={};
-  const kindOf=k=>k.startsWith('cave_')?'cave':WILDS[k]?'wild':k==='c3_loma'||k==='c4_lecho'||k==='c5_lewfu'||k==='c6_estepa'?'7':k.startsWith('c_')?'$':'R';
+  const kindOf=k=>k.startsWith('cave_')?'cave':WILDS[k]?'wild':k==='c3_loma'||k==='c4_lecho'||k==='c5_lewfu'||k==='c6_estepa'||k==='c7_ribera'?'7':k.startsWith('c_')?'$':'R';
   for(const ek in W.enter){const key=W.enter[ek].to,[ex,ey]=ek.split(',').map(Number),kd=kindOf(key);tile[key]=[ex,ey];ZONE[ek]=key;
     if(kd==='cave'){for(const [a,b] of [[0,-1],[1,-1]])if(at(ex+a,ey+b)==='#')ZWALL[(ex+a)+','+(ey+b)]=key;continue}
     if(kd!=='wild')ZONEK[key]=1;

@@ -734,6 +734,8 @@ pt('c4_lecho',42,79);pt('c4_lecho_sign',41,79)
 rect(20,155,24,156,'7');put(21,157,'e');put(22,157,'I');pt('c5_lewfu',21,157);pt('c5_lewfu_sign',22,157)
 # Chapter 6: the gold mine on the steppe, between Rayenlelfün and the Limay
 rect(81,131,84,132,'7');put(82,133,'e');put(83,133,'I');pt('c6_estepa',82,133);pt('c6_estepa_sign',83,133)
+# Chapter 7: the copper mine above Santiago, where the river comes out of the mountains
+rect(46,31,47,32,'7');put(46,33,'e');put(47,33,'I');pt('c7_ribera',46,33);pt('c7_ribera_sign',47,33)
 # Concepción and San Pedro de la Paz, either side of the Biobío, with a bridge between them (src/biobio.js holds the
 # twelve maps): two ways into San Pedro, by the bridge (Histórico) and from the south (Lomas Coloradas)
 road([(17,70),(17,75)]);road([(17,75),(17,81)]);road([(17,80),(19,80)]);road([(17,81),(17,82)])

@@ -471,7 +471,13 @@ def laboratorio():                                                              
     bm.vignette(s,.35);return s,{'hz':HZ}
 WOODY=bm.P('#6e4c2c','#8a6238','#7a5430','#4e3420','#2c1c10')
 
-ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio)]
+def relave():                                                                             # Chapter 7: the green water, from the dam's backdrop
+    r=represa();s=r[0];p=s.p.astype(int);R1,G1,B1=p[...,0],p[...,1],p[...,2]
+    m=(B1>G1+8)&(B1>R1+30);m[:72]=False;m[118:]=False;l=(R1*.3+G1*.59+B1*.11)/255
+    cols=np.array([[14,46,36],[34,102,74],[62,150,100],[108,190,128],[214,250,214]]);t=np.clip(l*1.25,0,.999)*4;i=t.astype(int);f=(t-i)[...,None];g=cols[i]*(1-f)+cols[np.minimum(i+1,4)]*f
+    s.p[m]=g[m].astype(np.uint8);return r
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio), ('relave', relave)]
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
