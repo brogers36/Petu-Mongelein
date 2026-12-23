@@ -224,8 +224,8 @@ Object.assign(SBA,{mercurio(e,T,ls){
 {const old=bossStage;bossStage=function(cb){const fb=B.en.find(e=>ET[e.t].bloom&&e.dead&&!e.taken);if(!fb)return old.apply(this,arguments);
   const mins=B.en.filter(e=>e!==fb&&!e.dead);for(const e of mins){e.taken=1;e.dead=false;e.hp=0;e.sink=1}fb.taken=1;fb.dead=false;fb.hp=0;
   const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
-  const ls=[Object.assign(L('','Dr. Mercurio ñi milla kom lluwüy.','Todo el oro del Dr. Mercurio se derrite.'),{fx:()=>{fb.bloom=1;B.shake=8;sfx('cast');hold(2200)}}),
-    Object.assign(L('','Mapu milla pütokoy, ka chod rayen choyüy.','La tierra se bebe el oro, y brotan flores amarillas.'),{fx:()=>{sfx('heal');hold(2600)}}),
+  const ls=[Object.assign(L('','Dr. Mercurio kom milla ngetuy.','El Dr. Mercurio se vuelve todo de oro.'),{fx:()=>{fb.bloom=1;B.shake=8;sfx('cast');hold(2200)}}),
+    Object.assign(L('','Milla wüdamuy, ka mapu mew chod rayen choyüy.','El oro se deshace, y de la tierra brotan flores amarillas.'),{fx:()=>{sfx('heal');hold(2600)}}),
     Object.assign(L('','Kiñe choike küpay, ka kiñe luan.','Llega un ñandú, y un guanaco.'),{fx:()=>{B.flash=10;sfx('lvl');hold(2600)}}),
     L('','Ñuke Mapu Dr. Mercurio nüfi: fewla rayenlelfün ngey. Tüfachi milla langümkelay.','Ñuke Mapu toma al Dr. Mercurio: ahora es un campo de flores. Este oro no mata a nadie.')];
   if(typeof atbModal==='function'&&B.atb)atbModal();

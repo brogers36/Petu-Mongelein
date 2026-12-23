@@ -92,6 +92,8 @@ STAGES=[
   +[('(máquinas)',m,e) for m,e in re.findall(r"[VCRBFS]:\['([^']+)','([^']+)'\]",SRC('ch7.js'))]+[('(máquinas)',m,e) for m,e in re.findall(r"no\('([^']+)','([^']+)'\)",SRC('ch7.js'))]
   +args(SRC('ch7.js'),'BOSSARG.cardenillo=[','Object.assign(SBA,{cardenillo')+[('Don Cardenillo','Karü ko witruy!','¡Se rebalsa una ola de agua verde sobre todos!'),('Don Cardenillo','Don Cardenillo cal tukuwi.','Se echa cal encima, para verse limpio.'),('Lonko','Rangkül wiñotuy. Üñüm ka.','Volvieron los juncos. Los pájaros también.'),('Lonko','Lewfü petu tremolelay. Welu mongeley.','El río todavía no está sano. Pero está vivo.')]
   +[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch7.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch7.js'))]),
+ ('23 Finales','Los finales de los jefes (nuevo, sin revisar): lo que dice el juego mientras cada uno se transforma. Los de Don Ruperto y Doña Taladra no cambian; los de Doña Sequía y el Dr. Mercurio tienen líneas nuevas en sus pestañas (19 y 21)',
+  [('(final) '+k,m,e) for k,body in re.findall(r"(\w+):(\[\[.*?\]\])",SRC('ends.js').split('const END9={')[1].split('function endSay')[0]) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",body)]),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()

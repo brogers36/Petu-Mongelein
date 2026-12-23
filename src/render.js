@@ -638,7 +638,9 @@ function renderBattle(){
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
     if(duoHides(e))return;   // drawn together (src/cashduo.js)
+    if(e.sink>250&&B.en.some(x=>x.e9))return;
     if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
+    if(end9(c,e,cx,base))return;                        // the endings in Brandon's art (src/ends.js)
     if(e.verdin){drawVerdin(c,e,cvs,cx,base,y);return}     // Don Cardenillo's ending (src/ch7.js)
     if(e.bloom){drawBloom(c,e,cvs,cx,base,y);return}       // Dr. Mercurio's ending (src/ch6.js)
     if(e.reef){drawReef(c,e,cvs,cx,base,y);return}         // Capitán Plástico's ending (src/ch5.js)
@@ -677,7 +679,7 @@ function renderBattle(){
           ell(c,ax+sp.width/2,base+2,sp.width/2.6,3,'rgba(0,0,0,.3)');c.drawImage(sp,ax,base-sp.height+2)}}
       return}
     if(e.sink){ // Ñuke Mapu: the enemy turns into toxic waste, then roots wrap it and drag it into the earth
-      const st=e.sink++,w=cvs.width,h=cvs.height,T1=60,T2=100,T3=240;
+      const st=e.sink++,w=cvs.width,h=cvs.height,T1=60,T2=100,T3=240;if(st>T3+10&&B.en.some(x=>x.e9))return;
       const melt=Math.min(1,st/T1);                       // 0..1 turning into waste
       const pull=st<T2?0:Math.min(1,(st-T2)/(T3-T2));      // 0..1 dragged down
       const sinkY=Math.round(pull*pull*(h+10));
@@ -776,7 +778,7 @@ function renderBattle(){
       OV.push(()=>{txt((cur?'>':' ')+MEMBERS[id].name,129,y,col,fs);txt(Math.max(0,m.hp)+'/',204,y,col,fs,'right');txt(String(mx),222,y,col,fs,'right')});
       R(c,226,y-4,22,3,'#181018');R(c,227,y-3,20,1,'#4a1a1f');R(c,227,y-3,Math.max(0,Math.round(20*m.hp/mx)),1,m.hp/mx>.3?'#60d060':'#f07028');if(B.atb)atbGauge(c,id,y)})}
   {const sk=Math.max(0,...B.en.map(e=>e.sink||0));
-   if(sk>170){const f=Math.min(1,(sk-170)/70),sinkers=B.en.filter(e=>e.sink),cx0=Math.round(sinkers.reduce((a,e)=>a+(e.px||84),0)/Math.max(1,sinkers.length));
+   if(sk>170&&!B.en.some(e=>e.e9)){const f=Math.min(1,(sk-170)/70),sinkers=B.en.filter(e=>e.sink),cx0=Math.round(sinkers.reduce((a,e)=>a+(e.px||84),0)/Math.max(1,sinkers.length));
      // colours come from the ground the battle is drawn on, so the mound belongs to whatever map this is
      if(!B.kc){try{const d=c.getImageData(cx0,base+6,1,1).data;B.kc=[d[0],d[1],d[2]]}catch(e){B.kc=[90,150,70]}}
      const [r0,g0,b0]=B.kc,sh=(k,a)=>'rgba('+Math.round(r0*k)+','+Math.round(g0*k)+','+Math.round(b0*k)+','+(a===undefined?1:a)+')';

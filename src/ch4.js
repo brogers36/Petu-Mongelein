@@ -324,9 +324,9 @@ Object.assign(SBA,{sequia(e,T,ls){
 {const old=bossStage;bossStage=function(cb){const fb=B.en.find(e=>ET[e.t].spring&&e.dead&&!e.taken);if(!fb)return old.apply(this,arguments);
   const mins=B.en.filter(e=>e!==fb&&!e.dead);for(const e of mins){e.taken=1;e.dead=false;e.hp=0;e.sink=1}fb.taken=1;fb.dead=false;fb.hp=0;
   const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
-  const ls=[Object.assign(L('',fb.label+' ñi bota mew ko tripay.','De las botas de Doña Sequía empieza a salir agua.'),{fx:()=>{fb.spring=1;B.shake=8;sfx('cast');hold(2200)}}),
+  const ls=[Object.assign(L('',fb.label+' ñi estanque trafoy. Ko tripay!','El estanque de Doña Sequía se rompe. ¡Sale el agua!'),{fx:()=>{fb.spring=1;B.shake=8;sfx('cast');hold(2200)}}),
     Object.assign(L('','Ñi trawa lif ngetuy, ko reke.','Su piel se vuelve transparente, como el agua.'),{fx:()=>{sfx('heal');hold(2200)}}),
-    Object.assign(L('','Mapu mew kiñe wüfko tripay. Pangke choyüy ñi inafül.','De la tierra nace un manantial. A su alrededor brotan nalcas.'),{fx:()=>{B.flash=10;sfx('lvl');hold(2600)}}),
+    Object.assign(L('','Mapu mew kiñe wüfko tripay. Rangkül choyüy ñi inafül.','De la tierra nace un manantial. A su alrededor brotan juncos y helechos.'),{fx:()=>{B.flash=10;sfx('lvl');hold(2600)}}),
     L('','Ñuke Mapu '+fb.label+' nüfi: fewla wüfko ngey. Kom che pütokoay, iney no rume kullilayay.','Ñuke Mapu toma a Doña Sequía: ahora es un manantial. Toda la gente va a beber, y nadie va a pagar.')];
   if(typeof atbModal==='function'&&B.atb)atbModal();
   say(ls,()=>{for(const e of mins){e.dead=true;e.fadeT=1}fb.dead=true;fb.fadeT=1;victory()})}}
