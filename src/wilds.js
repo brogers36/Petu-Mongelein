@@ -38,7 +38,7 @@ const WILDS={
     {look:'childf',fem:1,at:[18,10],who:'Pichi domo',lines:[L('Pichi domo','Kiñe lame pefiñ! Kurantu mew umawküley.','¡Vi un lobo marino! Está durmiendo entre las piedras.')]}],
   foes:[{x:14,y:8,party:['pichifotra','pichifotra','pichifotra'],lv:[6,4]}]},
  w_areko:{name:'Are ko',es:'Aguas calientes: aquí se descansa',floor:',',bg:'forest',trees:'mawida',song:'lof',rows:wildRows('T',',',[
-   '####,,,,,,,,,,,,,,,,####','#,,,,~~~~,,,,,,~~~~,,,C#',',,,,~~~~~~,,,,~~~~~~,,,,',',,,,#~~~~#,,,,#~~~~#,,,,','T,,,,####,,,,,,####,,,,T',',,,,,,,,,,,,,,,,,,,,,,,,',',,"",,,,,,F,,,,,,,"",,,,',',,,,,,,,,,,,,,,,,,,,,,,,',',,T,,,,,,,,,,,,,,,,T,,,,',',,,,,,,,,,,,=,,,,,,,,,,,']),
+   '####,,,,,,,,,,,,,,,,####','#,,,,~~~~,,,,,,~~~~,,,C#',',,,,~~~~~~,,,,~~~~~~,,,,',',,,,~~~~~~,,,,~~~~~~,,,,','T,,,,####,,,,,,####,,,,T',',,,,,,,,,,,,,,,,,,,,,,,,',',,"",,,,,,F,,,,,,,"",,,,',',,,,,,,,,,,,,,,,,,,,,,,,',',,T,,,,,,,,,,,,,,,,T,,,,',',,,,,,,,,,,,=,,,,,,,,,,,']),
   chest:()=>{S.items.mudai+=3;return L('','Küla mudai!','Tres mudai.')},
   folk:[{look:'kuku',fem:1,at:[9,8],who:'Kuku',talk:()=>say([L('Kuku','Are ko mew ürkütupamün. Fütra mawida ñi piuke ka are ngey.','Vengan a descansar en el agua caliente. El corazón de la gran montaña también es caliente.')],
       ()=>{healAll();S.sp=SPMAX;persist();sfx('heal');say([L('','Kom tamün newen wiñotuy.','Todos recuperan sus fuerzas.')])})}],foes:[]},
@@ -55,7 +55,7 @@ const WILDS={
     {look:'childf',fem:1,at:[7,5],who:'Pichi domo',lines:[L('Pichi domo','Tüfachi pewen doy fücha ngey tañi laku ñi laku mew!','¡Este pewen es más viejo que el abuelo de mi abuelo!')]}],
   foes:[{x:18,y:4,party:['operario','dron'],lv:[8,4]}]},
  w_chadi:{name:'Chadiwe',es:'La salina: tierra blanca de sal',floor:'.',bg:'field',trees:'chacay',song:'epew',pal:'salar',rows:wildRows('#','.',[
-   '........................','..#.............777..C..','................777.....','....~~~........9999999..','...~~~~~................','....~~~.......#.........','..................~~~...','.#...............~~~~~..','..................~~~...','............=...........']),
+   '........................','..#.............777..C..','................777.....','....~~~~.......9999999..','...~~~~~................','...~~~~.......#.........','.................~~~~...','.#...............~~~~~..','..................~~~~..','............=...........']),
   chest:()=>{S.items.charki+=4;S.gold+=40;return L('','Meli charki ka meli mari ngülliw!','Cuatro charki y cuarenta ngülliw.')},
   signs:{},
   folk:[{look:'elder',at:[9,7],who:'Chadife',lines:[L('Chadife','Tüfa mew kuyfi chadi yekefuiñ, ka Gulu mapu mew trafkintukefuiñ.','Desde antiguo sacábamos sal aquí y la intercambiábamos en Gulumapu, al otro lado de la cordillera.'),L('Chadife','Fewla kake che «litio» kintupay.','Ahora otra gente viene a buscar «litio».')]}],

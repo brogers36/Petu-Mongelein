@@ -252,24 +252,39 @@ function worldGround(){
     if(ch==='i')return 'grass2';if(ch==='d'||ch==='C'||ch==='I'||ch==='e')return noRec?null:near(x,y);
     if(east&&ch===',')return 'grass';
     const v=h2(x>>2,y>>2,31);return v<.08?'flowers':'grass'}
-  const C=[];for(let y=0;y<M.h;y++){C.push([]);for(let x=0;x<M.w;x++)C[y].push(cls(x,y))}
-  const TX={};for(const k of ['grass','grass2','flowers','tall','sand','road','sea','shallow','river','wheat','ash','steppe'])TX[k]=wTex(k);TX.rock=TX.steppe;TX.yard=TX.road;
-  // smooth noise for the edges: a coarse random grid, interpolated
-  const NW=Math.ceil(mw/12)+2,NH=Math.ceil(mh/12)+2,nx=new Float32Array(NW*NH),ny=new Float32Array(NW*NH);
-  for(let i=0;i<NW*NH;i++){nx[i]=h2(i,7,3)*12-6;ny[i]=h2(i,9,5)*12-6}
-  const samp=(a,gx,gy)=>{const fx=gx/12,fy=gy/12,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,i=iy*NW+ix;return (a[i]*(1-tx)+a[i+1]*tx)*(1-ty)+(a[i+NW]*(1-tx)+a[i+NW+1]*tx)*ty};
-  const WATS=new Set(['sea','shallow','river']);
+  /* soft edges (Dec 22, 2026): every pixel looks at the nine tiles around it, each weighted by a smooth bump, and takes the kind of
+     ground that weighs most.  Straight borders stay where they are, corners become curves and staircases become slopes. */
+  const NAMES=['grass','grass2','flowers','tall','sand','road','sea','shallow','river','wheat','ash','steppe','rock','yard'],ID={};NAMES.forEach((k,i)=>ID[k]=i);
+  const W0=M.w,H0=M.h,C=new Uint8Array(W0*H0);for(let y=0;y<H0;y++)for(let x=0;x<W0;x++)C[y*W0+x]=ID[cls(x,y)];
+  { /* a river that reaches the sea stays a river: shallows only near deep water */
+    const D=new Uint8Array(W0*H0).fill(99),q=[];for(let i=0;i<C.length;i++)if(C[i]===ID.sea){D[i]=0;q.push(i)}
+    for(let h=0;h<q.length;h++){const i=q[h],x=i%W0;if(D[i]>=5)continue;for(const [ok,n] of [[x>0,i-1],[x<W0-1,i+1],[i>=W0,i-W0],[i<C.length-W0,i+W0]])if(ok&&D[n]===99&&(C[n]===ID.shallow)){D[n]=D[i]+1;q.push(n)}}
+    for(let i=0;i<C.length;i++)if(C[i]===ID.shallow&&D[i]===99)C[i]=ID.river}
+  const FL=new Uint8Array(W0*H0);   // tiles whose eight neighbours are all the same need no weighing
+  for(let y=1;y<H0-1;y++)for(let x=1;x<W0-1;x++){const i=y*W0+x,k=C[i];FL[i]=C[i-1]===k&&C[i+1]===k&&C[i-W0]===k&&C[i+W0]===k&&C[i-W0-1]===k&&C[i-W0+1]===k&&C[i+W0-1]===k&&C[i+W0+1]===k?1:0}
+  const TX=NAMES.map(k=>wTex(k==='rock'?'steppe':k==='yard'?'road':k));
+  // smooth noise so no border is ruler-straight: a coarse random grid, interpolated
+  const NC=18,NW=Math.ceil(mw/NC)+2,NH=Math.ceil(mh/NC)+2,nx=new Float32Array(NW*NH),ny=new Float32Array(NW*NH);
+  for(let i=0;i<NW*NH;i++){nx[i]=h2(i,7,3)*9-4.5;ny[i]=h2(i,9,5)*9-4.5}
+  const samp=(a,gx,gy)=>{const fx=gx/NC,fy=gy/NC,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),i=iy*NW+ix;return (a[i]*(1-sx)+a[i+1]*sx)*(1-sy)+(a[i+NW]*(1-sx)+a[i+NW+1]*sx)*sy};
+  const kind=new Uint8Array(mw*mh),vote=new Float32Array(NAMES.length);
   for(let gy=0;gy<mh;gy++)for(let gx=0;gx<mw;gx++){
-    const wx=Math.max(0,Math.min(mw-1,gx+samp(nx,gx,gy))),wy=Math.max(0,Math.min(mh-1,gy+samp(ny,gx,gy)));
-    let k=C[(wy/T)|0][(wx/T)|0];const t=TX[k],ti=((gy&31)*32+(gx&31))*4,q=(gy*mw+gx)*4;
-    let r=t[ti],g=t[ti+1],b=t[ti+2];
-    if(k==='rock'){const l=(r+g+b)/3;r=g=b=l*.78;r+=6;b+=10}
+    const wx=Math.max(0,Math.min(mw-.01,gx+.5+samp(nx,gx,gy)))/T,wy=Math.max(0,Math.min(mh-.01,gy+.5+samp(ny,gx,gy)))/T,ix=wx|0,iy=wy|0,i0=iy*W0+ix;
+    if(FL[i0]){kind[gy*mw+gx]=C[i0];continue}
+    const u=wx-ix,v=wy-iy,a0=.5*(1-u)*(1-u),a2=.5*u*u,a1=1-a0-a2,b0=.5*(1-v)*(1-v),b2=.5*v*v,b1=1-b0-b2;let best=C[i0],bw=0;
+    for(let q=-1;q<=1;q++){const Y=Math.max(0,Math.min(H0-1,iy+q)),bq=q<0?b0:q?b2:b1;for(let p=-1;p<=1;p++){const X=Math.max(0,Math.min(W0-1,ix+p)),k=C[Y*W0+X],w=(vote[k]+=bq*(p<0?a0:p?a2:a1));if(w>bw){bw=w;best=k}}}
+    for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++)vote[C[Math.max(0,Math.min(H0-1,iy+q))*W0+Math.max(0,Math.min(W0-1,ix+p))]]=0;
+    kind[gy*mw+gx]=best}
+  const wetK=k=>k===ID.sea||k===ID.shallow||k===ID.river;
+  for(let gy=0;gy<mh;gy++)for(let gx=0;gx<mw;gx++){
+    const at=gy*mw+gx,k=kind[at],t=TX[k],ti=((gy&31)*32+(gx&31))*4,q=at*4;let r=t[ti],g=t[ti+1],b=t[ti+2];
+    if(k===ID.rock){const l=(r+g+b)/3;r=g=b=l*.78;r+=6;b+=10}
     // foam and wet sand where land and water meet
-    const k2=C[(Math.min(mh-1,wy+2)/T)|0][(wx/T)|0],k3=C[(Math.max(0,wy-2)/T)|0][(wx/T)|0],k4=C[(wy/T)|0][(Math.min(mw-1,wx+2)/T)|0],k5=C[(wy/T)|0][(Math.max(0,wx-2)/T)|0];
-    const wet=WATS.has(k),edge=[k2,k3,k4,k5].some(z=>WATS.has(z)!==wet);
-    if(edge&&wet&&((gx+gy)&1||h2(gx,gy,4)<.5)){r=r*.3+200;g=g*.3+225;b=b*.3+228}
-    else if(edge&&!wet&&(k==='sand'||k==='steppe')){r*=.82;g*=.82;b*=.86}
-    else if(edge&&!wet){r*=.9;g*=.9;b*=.9}
+    const wet=wetK(k),k2=kind[Math.min(mh-1,gy+2)*mw+gx],k3=kind[Math.max(0,gy-2)*mw+gx],k4=kind[gy*mw+Math.min(mw-1,gx+2)],k5=kind[gy*mw+Math.max(0,gx-2)];
+    if(wetK(k2)!==wet||wetK(k3)!==wet||wetK(k4)!==wet||wetK(k5)!==wet){
+      if(wet){if((gx+gy)&1||h2(gx,gy,4)<.5){r=r*.3+200;g=g*.3+225;b=b*.3+228}}
+      else if(k===ID.sand||k===ID.steppe){r*=.82;g*=.82;b*=.86}
+      else{r*=.9;g*=.9;b*=.9}}
     o[q]=r;o[q+1]=g;o[q+2]=b;o[q+3]=255}
   c.putImageData(img,0,0);return cv}
 /* a fence tile, posts and two rails, in the tileset's wood */

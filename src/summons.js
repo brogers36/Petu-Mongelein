@@ -11,10 +11,10 @@
 {const old=treeCanvas;treeCanvas=function(v,style){if(style==='pino')return tplCanvas('r2pine_t',[0,3,1][((v%3)+3)%3],1);return old(v,style)}}
 /* the needle floor */
 const PINEFLOOR=(()=>{const g=R2ART.ground,a=new Uint8Array(g.w*g.h*3);for(let i=0;i<a.length;i++)a[i]=parseInt(g.px.substr(i*2,2),16);return {w:g.w,h:g.h,a}})();
-{const old=gpix;gpix=function(gx,gy,f){
-  if(M&&M.trees==='pino'&&!M.world){const g=GT[gy>>4]&&GT[gy>>4][gx>>4];
-    if(g===','){const i=((gy%PINEFLOOR.h)*PINEFLOOR.w+(gx%PINEFLOOR.w))*3,a=PINEFLOOR.a;return [a[i],a[i+1],a[i+2]]}}
-  return old(gx,gy,f)}}
+{const old=gpix;gpix=function(gx,gy,f,gov){
+  if(M&&M.trees==='pino'&&!M.world){const g=gov||GT[gy>>4]&&GT[gy>>4][gx>>4];
+    if(g===','){const i=((Math.max(0,Math.floor(gy))%PINEFLOOR.h)*PINEFLOOR.w+(Math.max(0,Math.floor(gx))%PINEFLOOR.w))*3,a=PINEFLOOR.a;return [a[i],a[i+1],a[i+2]]}}
+  return old(gx,gy,f,gov)}}
 /* by the paths, a few trees are something else: a sapling, a stump, a log pile, slash, a broken-top pine */
 {const old=buildLayers;buildLayers=function(){old.apply(this,arguments);if(!M||M.world||M.trees!=='pino'||!PROPS)return;
   for(const p of PROPS){if(!p.sh||!p.cvs)continue;const x=(p.sh[0]-8)/T,y=(p.sh[1]-14)/T;if(x%1||y%1||!grid[y]||grid[y][x]!=='T')continue;
