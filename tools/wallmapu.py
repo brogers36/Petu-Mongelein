@@ -682,7 +682,7 @@ def sign(name):
     _,x,y=best;put(x,y,'I');PTS[name]=[x,y]
 for s in ('aconcagua_sign','palta_sign','agro_sign','celulosa_sign','malargue_oil_sign','pehuenche_sign','libertadores_sign','biobio_sign'):sign(s)
 # the places of the north
-site('c_penko','city',cN(NN-5)+6,NN-5)                 # Concepción
+site('c_penko','city',cN(NN-5)+6,NN-5)                 # Penco
 site('c_talka','city',39,47)                             # Talca
 site('l_pikunko','lof',29,54)                            # a lof in the Maule (invented name)
 entry('c_santiago',36,33,city=True)
@@ -727,6 +727,12 @@ wild('w_chadi',82,104,1,spur=[(67,105),(82,105)])                         # a sa
 # Chapter 3: the incinerator north of Temuko, its sheds behind the entrance
 rect(37,117,40,118,'7');put(39,119,'e');put(40,119,'I');put(37,119,'=');put(38,119,'=')
 pt('c3_loma',39,119);pt('c3_loma_sign',40,119)
+# Concepción and San Pedro de la Paz, either side of the Biobío, with a bridge between them (src/biobio.js holds the
+# twelve maps): two ways into San Pedro, by the bridge (Histórico) and from the south (Lomas Coloradas)
+road([(17,70),(17,75)]);road([(17,75),(17,81)]);road([(17,80),(19,80)]);road([(17,81),(17,82)])
+rect(18,72,24,75,',');rect(19,72,23,73,'$');put(21,74,'e');put(22,74,'I');pt('c_concepcion',21,74);pt('c_concepcion_sign',22,74);road([(17,75),(21,75)])
+rect(16,79,24,79,',');put(17,79,'=');put(16,80,',');put(16,76,',');rect(18,79,23,81,',');rect(19,79,22,79,'$');road([(17,80),(19,80)]);put(20,80,'e');put(21,80,'I');pt('c_sanpedro',20,80);pt('c_sanpedro_sign',21,80)
+rect(19,83,23,85,',');rect(20,83,22,83,'$');put(20,84,'e');put(21,84,'I');pt('c_lomas',20,84);pt('c_lomas_sign',21,84);put(19,84,'=')
 for i,(fx,fy) in enumerate(((22,42),(42,58),(24,148),(38,170),(74,104),(80,125),(60,33))):pt('foeD%d'%(i+1),fx,fy)
 
 # ================= closed edges

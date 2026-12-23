@@ -70,6 +70,8 @@ STAGES=[
   lines(SRC('ch3.js'))+[('(opción)',m,e) for m,e in re.findall(r"\{m:'([^']+)',g:gl\('([^']+)'\)",SRC('ch3.js'))]+args(SRC('ch3.js'),'BOSSARG.baron=[','Object.assign(SBA,{baron')
   +[('(cómo se apaga · trabajador o letrero)',m,e) for m,e in re.findall(r"L\(w,'([^']+)','([^']+)'\)",SRC('ch3.js'))]+[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch3.js'))]
   +[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch3.js'))]+[('Küyen','Nülay! Kom ñi dungu pen.','¡Se abrió! Veo todo lo que esconde.')]),
+ ('18 San Pedro','Concepción y San Pedro de la Paz (nuevo, sin revisar): letreros y gente de los diez barrios, el puente, el encargo del trawün, los cofres',
+  lines(SRC('biobio.js'))+[('(nombre del lugar)',m,e) for m,e in re.findall(r"b\.done\('([^']+)','([^']+)'",SRC('biobio.js'))]+[('(menú del tren)','Chew amuaymün?','Biotrén: ¿a qué estación van?')]),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()

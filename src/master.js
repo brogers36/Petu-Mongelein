@@ -21,6 +21,7 @@ const MCHK=[
   {m:'Willi · Chilwe',es:'Al sur, en Chiloé (con la costa liberada)',lvl:6,at:['wallmapu',14,176],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
   {m:'Puelmapu',es:'En Ruka Choroy, al otro lado de la cordillera, con la costa liberada',lvl:6,at:['wallmapu',63,114],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
   {m:'Pikunmapu · Santiago',es:'Al norte, frente a Santiago',lvl:8,at:['wallmapu',WORLDPTS.c_santiago[0],WORLDPTS.c_santiago[1]+1],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
+  {m:'Concepción · San Pedro',es:'En San Pedro Histórico, frente a la papay del trawün',lvl:8,at:['c_sanpedro',24,17],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
   {m:'Wenteche · inicio',es:'Capítulo 3: en Kurümawida, con el mapa de Doña Taladra',lvl:10,at:['nlof',20,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2']},
   {m:'Wenteche · Rüpükura',es:'Capítulo 3: al llegar al lof Rüpükura',lvl:10,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3']},
   {m:'Wenteche · trawün',es:'Capítulo 3: ya escucharon a todos',lvl:10,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard']},
