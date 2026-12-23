@@ -69,14 +69,12 @@ body.inb #dlg{min-height:21%}
 #banner{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:linear-gradient(180deg,#25205cf2,#110e30f4);border:3px solid #e2c27a;box-shadow:inset 0 0 0 2px #3a2c18,inset 0 0 0 4px #8a6a30,0 0 0 2px #000,0 .3em 0 #000a;padding:.4em 1.2em;border-radius:3px;text-align:center;display:none;pointer-events:none}
 #banner b{display:block;font-size:1.3em;color:#ffe9b0;text-shadow:0 2px 0 #000,0 0 .5em #e2c27a66}
 #banner span{color:#bfe3d0;font-style:italic}
-#title{position:absolute;inset:0;background:linear-gradient(#0b100d22,#0b100dbb 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55em;text-align:center;padding:1em}
+#title{position:absolute;inset:0;background:linear-gradient(#0b100d22,#0b100dbb 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55em;text-align:center;padding:1em 1em calc(66px*var(--s))}
 #title h1{margin:0;font-size:2.5em;color:#ffe9b0;text-shadow:0 3px 0 #7a3a1a,0 0 14px #000,0 0 3px #000;letter-spacing:.04em}
 #title .sub{color:#cfe6ff;font-size:1.05em;text-shadow:0 0 4px #000}
 #title .row{display:flex;gap:.6em;flex-wrap:wrap;justify-content:center;align-items:center;text-shadow:0 0 4px #000}
 #title button{font:inherit;padding:.4em .9em;border-radius:4px;border:2px solid #e8d49a;background:#2a2238;color:#fff;cursor:pointer}
-.hero{display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.4em .7em!important;border-color:#4a3d5c!important}
-.hero.on{border-color:#ffcf6a!important;background:#3d3050!important}
-.hero canvas{width:calc(32px*var(--s)/1.5);height:calc(48px*var(--s)/1.5);image-rendering:pixelated}
+#tparty{position:absolute;left:0;bottom:2.9em;width:100%;image-rendering:pixelated;pointer-events:none}
 #title .help{font-size:.75em;color:#d8d0e4;max-width:36em;line-height:1.4;background:#0b100daa;padding:.4em .6em;border-radius:4px}
 #title .copy{font-size:.7em;color:#cfc6dc;position:absolute;bottom:.5em;left:1.5em;right:1.5em;text-align:center;line-height:1.35;text-shadow:0 0 3px #000}
 #skip{position:absolute;right:.6em;top:.6em;font:inherit;font-size:.85em;padding:.25em .7em;border-radius:4px;border:2px solid #e8d49a;background:#2a2238cc;color:#fff;cursor:pointer;display:none}
@@ -108,17 +106,13 @@ body.inb #dlg{min-height:21%}
         <h1>Petu Mongeleiñ</h1>
         <div class="sub">Kom mapudungun mew · Kiñe trokiñ: Lafkenche</div>
         <div class="row">
-          <button class="hero on" id="hK"><canvas width="32" height="48"></canvas><span>Kallfüray</span></button>
-          <button class="hero on" id="hN"><canvas width="32" height="48"></canvas><span>Nawel</span></button>
-          <button class="hero on" id="hR"><canvas width="32" height="48"></canvas><span>Rayen</span></button>
-        </div>
-        <div class="row">
           <button id="bNew">Llitun · Nuevo juego</button>
           <button id="bCont" style="display:none">Wiñotun · Continuar</button>
         </div>
         <div class="row"><button id="bLang">Glosa: ngelay</button><button id="bMus">♪ Música: sí</button></div>
         <div class="help" id="ioshint" style="display:none;border:2px solid #e8d49a">📲 Instala el juego en tu iPhone: toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>. Se abre a pantalla completa y funciona sin internet.<br>Install on iPhone: tap <b>Share</b>, then <b>"Add to Home Screen"</b>. It opens fullscreen and works offline.</div>
 <div class="help"><span class="kb">Flechas / WASD: moverse · Z, Enter o Espacio: hablar / aceptar (A) · X o Esc: volver / menú (B) · M: menú · N: música.</span><span class="tc">Un toque: hablar / avanzar · mantén el dedo y arrastra: caminar (suéltalo para parar) · desliza: recorrer el menú · dos dedos: volver · mantener pulsado o ☰: menú.<br>Tap: talk / advance · hold and drag: walk (lift to stop) · swipe: scroll a menu · two fingers: back · long press or ☰: menu.</span></div>
+        <canvas id="tparty" width="512" height="104"></canvas>
         <div class="copy" id="copy">© 2026 Brandon M. A. Rogers · Todos los derechos reservados. Prohibido usar este sitio para entrenar inteligencia artificial.</div>
       </div>
     </div>

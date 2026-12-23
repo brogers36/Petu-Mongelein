@@ -12,8 +12,13 @@ function updLang(){$('copy').textContent='© 2026 Brandon M. A. Rogers · Todos 
 $('bLang').onclick=()=>{LANG=LANG==='es'?'none':'es';updLang()};
 $('bMus').onclick=()=>toggleMute();
 $('bMus').textContent=AU.muted?'♪ Ül: ngelay':'♪ Ül: müley';$('pN').textContent=AU.muted?'♪×':'♪';
-for(const [id,lk] of [['hK','kallfuray'],['hN','nawel'],['hR','rayen']]){const cvs=$(id).querySelector('canvas'),c=cvs.getContext('2d');c.imageSmoothingEnabled=false;
-  let t=0;setInterval(()=>{t++;c.clearRect(0,0,32,48);c.drawImage(ctCharSprite(lk,'down',Math.floor(t)%4),0,0,18,32,4,0,27,48)},180)}
+/* the party along the shore: they breathe, and one after another takes a few steps in place */
+{const cv=$('tparty'),c=cv.getContext('2d'),im=new Image(),n=TPARTY.who.length,{w,h}=TPARTY;let t=0;
+  const draw=()=>{if($('title').style.display==='none'||!im.complete)return;t++;c.imageSmoothingEnabled=false;c.clearRect(0,0,512,104);
+    const turn=Math.floor(t/12)%(n+3),gap=(512-20)/n;
+    for(let i=0;i<n;i++){const x=Math.round(10+gap*(i+.5)-w/2),fr=i===turn?t%4:0,b=i!==turn&&(t+i*3)%10<5?1:0;
+      c.fillStyle='rgba(10,8,20,.4)';c.beginPath();c.ellipse(x+w/2,101,19,3,0,0,7);c.fill();c.drawImage(im,fr*w,i*h,w,h-b,x,2+b,w,h-b)}};
+  im.onload=draw;im.src=TPARTY.src;setInterval(draw,170)}
 $('title').addEventListener('pointerdown',()=>{auInit();if(!AU.name)playSong('intro')});
 /* saves made before Pikunmapu (Dec 2026) was added on top of the world map: move their world positions down */
 function worldMigrate(sv){if(sv.wn)return;const N=72;
