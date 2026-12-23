@@ -210,7 +210,7 @@ Object.assign(KONEW,{
   chil1:{who:'Williche kuku',q:[L('Williche kuku','Konew! Pun mew pelomtukey, antü mew ellkawkey; wenu mew fentren müley. Chem am?','¡Adivinanza! De noche alumbra, de día se esconde; en el cielo hay muchas. ¿Qué es?')],
     o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimeymi.','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});
 /* entering a lof from the world map */
-function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;if(E.req&&!S.flags[E.req]){sfx('bad');say(E.reqMsg());return true}if(held.down)ZLOCK='down';sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
+function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;if(E.req&&!S.flags[E.req]){sfx('bad');say(E.reqMsg());return true}const hd=heldDir(),X2=hd&&MAPS[E.to].edges&&MAPS[E.to].edges[hd];if(held.down||X2&&X2.to==='wallmapu')ZLOCK=held.down?'down':hd;sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
 /* the chests out in the world */
 {const old=openChest2;openChest2=function(x,y,what){
   const W={w_log:()=>{S.items.charki+=2;S.items.diwen+=2;return L('','Epu charki ka epu diweñ!','Dos charki y dos diweñ.')},
