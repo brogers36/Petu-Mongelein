@@ -189,8 +189,8 @@ const trainman=(b,x,y)=>b.npc('tren','vecino',x,y,{talk:()=>biotren(b.key),bub:[
  /* a lagoon to the north-east */
  b.lake(60,4.5,6,2);b.trees(50,1,70,7,.18);
  /* Parque Ecuador and the Cerro Caracol */
- b.box(50,31,69,45,',');b.path([[50,33],[56,33],[56,36],[66,36],[66,40],[54,40],[54,43],[62,43]],1);for(let y=32;y<46;y++)for(let x=50;x<70;x++)if(b.at(x,y)===','&&![[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>b.at(x+i,y+j)==='=')&&h2(x,y,31)<.62)b.put(x,y,h2(x,y,32)<.2?'#':'T');
- b.b('torreon',62,41,3,2);b.sign(61,44,L('','Cerro Caracol','El mirador: desde aquí se ve todo el Biobío'),L('Llankapan','Tüfachi lewfü: kuyfi Wallmapu ñi afpun trokingefuy.','Este río: antiguamente se lo consideraba el límite de Wallmapu.'));b.chest(66,42);b.put(66,41,'=');b.put(65,42,',');
+ b.box(50,31,69,45,',');b.path([[50,33],[56,33],[56,36],[66,36],[66,40],[54,40],[54,43],[62,43]],1,'.');b.box(50,30,50,33,'.');for(let y=32;y<46;y++)for(let x=50;x<70;x++)if(b.at(x,y)===','&&![[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>'=.'.includes(b.at(x+i,y+j)||'?'))&&h2(x,y,31)<.62)b.put(x,y,h2(x,y,32)<.2?'#':'T');
+ b.b('torreon',62,41,3,2);b.sign(61,44,L('','Cerro Caracol','El mirador: desde aquí se ve todo el Biobío'),L('Llankapan','Tüfachi lewfü: kuyfi Wallmapu ñi afpun trokingefuy.','Este río: antiguamente se lo consideraba el límite de Wallmapu.'));b.chest(66,42);b.put(66,41,'.');b.put(65,42,',');
  b.lamps([[23,17],[34,17],[37,27],[47,27],[21,27],[37,37],[49,17],[34,37],[21,37],[49,29]]);b.trees(1,1,70,45,.05);b.rim();b.vr(35,0,2);
  b.b('paradero',37,16,2,1);
  b.npc('chofer','vecino',39,17,{talk:()=>micro('c_concepcion'),bub:['¡Súbanse!']});trainman(b,16,44);

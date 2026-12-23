@@ -12,9 +12,11 @@ SH=os.path.join(ROOT,'art','sheets');OUT=os.path.join(ROOT,'src','sheets.js')
 CH=('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{}~'
     +''.join(chr(c) for c in range(0x391,0x3a2))+''.join(chr(c) for c in range(0x3a3,0x3ca)))
 PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen','kuyen']
-PEOPLE=['kuku','lonko','nanaN','elder','fisher','fisherw','seller','vecino','teacher','palinA','palinB','childf','child','duo_tall','duo_short']
+PEOPLE=['kuku','lonko','nanaN','elder','fisher','fisherw','seller','vecino','teacher','palinA','palinB','childf','child','duo_tall','duo_short',
+        't_hombre','t_hombre2','t_peni','t_pescador','t_tren','t_jardin','t_joven','t_joven2','t_mujer','t_mujer2','t_lamngen','t_profe','t_nina','t_nino','t_abuelo','t_abuela','t_feria']   # townspeople: tools/townsfolk.py
+ROWS4={'t_joven','t_joven2'}                 # drawn from party sheets, which have a fourth row
 TALL={'duo_tall':38,'duo_short':28}          # map height of the cartoon pair
-SMALL={'child','childf'}
+SMALL={'child','childf','t_nina','t_nino'}
 CUTCAST=set(PARTY)|{'kuku','fisher','fisherw','vecino'}
 PETS={'pudu':('side','h',46),'chine':('side','h',46),'pangi':('side','h',50),'namku':('front','h',62)}
 # walking cycle used by the map: game frames 0..3 = stand, step, stand, other step
@@ -97,7 +99,7 @@ def uncrop(f,ref):
     im=Image.fromarray(out.clip(0,255).astype(np.uint8),'RGBA');im.info['y0']=0;return im
 
 def person(name,party):
-    rows=cut(os.path.join(SH,name+'.png'),4 if party else 3,4)
+    rows=cut(os.path.join(SH,name+'.png'),4 if party or name in ROWS4 else 3,4)
     front,back,side=rows[0],rows[1],rows[2]
     if front[0].info.get('y0',9)<=1:front=[uncrop(f,back[0]) for f in front]   # head cut off by the top of the sheet
     stand=front[0];x0,y0,x1,y1=bbox(stand);hsrc=y1-y0

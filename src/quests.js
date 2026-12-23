@@ -293,8 +293,12 @@ function caveMouth(){if(HCACHE.cave)return HCACHE.cave;const [cv,c]=mk(24,16);
   if(!keep.size)return;
   const pts=[...keep].map(k=>k.split(',').map(Number));
   for(const p of PROPS){if(!p.cvs||!p.cvs.width)continue;let mask=null;
+    /* the 2x drawing, when there is one, so the see-through copy looks like its neighbours */
+    const lk=p.cvs._lk,im=lk&&!/^tree_pewen/.test(lk)&&typeof kyLandIm==='function'?kyLandIm(lk):null,hi=im||HDP.get(p.cvs)||null,cv0=p.cvs,dx0=p.dx,dy0=p.dy;
+    if(im){const w=im.naturalWidth>>1,h=im.naturalHeight>>1,ox=p.dx+p.cvs.width/2,oy=p.dy+p.cvs.height,[lo,l]=mk(w,h);l.imageSmoothingEnabled=true;l.drawImage(im,0,0,w,h);p.cvs=lo;p.dx=Math.round(ox-w/2);p.dy=oy-h}
     for(const [x,y] of pts){if(p.y<=y+.95)continue;
       const L=Math.max(p.dx,x*T),R2=Math.min(p.dx+p.cvs.width,x*T+16),Tp=Math.max(p.dy,y*T),Bt=Math.min(p.dy+p.cvs.height,y*T+16);if(R2<=L||Bt<=Tp)continue;
       if(!mask)mask=mk(p.cvs.width,p.cvs.height);mask[1].fillStyle='#000';mask[1].fillRect(L-p.dx,Tp-p.dy,R2-L,Bt-Tp)}
-    if(!mask)continue;
-    const [cv,c]=mk(p.cvs.width,p.cvs.height);c.drawImage(p.cvs,0,0);c.globalCompositeOperation='destination-out';c.globalAlpha=.62;c.drawImage(mask[0],0,0);p.cvs=cv}}}
+    if(!mask){p.cvs=cv0;p.dx=dx0;p.dy=dy0;continue}
+    const [cv,c]=mk(p.cvs.width,p.cvs.height);c.drawImage(p.cvs,0,0);c.globalCompositeOperation='destination-out';c.globalAlpha=.62;c.drawImage(mask[0],0,0);p.cvs=cv;
+    if(hi){const W2=cv.width*2,H2=cv.height*2,[h2c,hc]=mk(W2,H2);hc.drawImage(hi,0,0,W2,H2);hc.globalCompositeOperation='destination-out';hc.globalAlpha=.62;hc.drawImage(mask[0],0,0,W2,H2);HDP.set(cv,h2c)}}}}

@@ -5,11 +5,11 @@ place, same size, twice the pixels.  Writes src/owhd.js (OWHD: look -> down/up/l
 Run: python3 tools/hd_people.py"""
 import os,sys,io,json,base64
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from sheets_pm import cut,shrink,trim_rows,outline,sharpen_edges,uncrop,bbox,PARTY,PEOPLE,SMALL,TALL,WALK,SH
+from sheets_pm import cut,shrink,trim_rows,outline,sharpen_edges,uncrop,bbox,PARTY,PEOPLE,ROWS4,SMALL,TALL,WALK,SH
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'src','owhd.js')
 def png(im):b=io.BytesIO();im.save(b,'PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 def look(name,party):
-    rows=cut(os.path.join(SH,name+'.png'),4 if party else 3,4)
+    rows=cut(os.path.join(SH,name+'.png'),4 if party or name in ROWS4 else 3,4)
     front,back,side=rows[0],rows[1],rows[2]
     if front[0].info.get('y0',9)<=1:front=[uncrop(f,back[0]) for f in front]
     x0,y0,x1,y1=bbox(front[0]);s=2*TALL.get(name,24 if name in SMALL else 30)/(y1-y0)
