@@ -4,6 +4,7 @@ at 60 px tall (48 for children) instead of 30, so src/hd.js can draw them at hal
 place, same size, twice the pixels.  Writes src/owhd.js (OWHD: look -> down/up/left, four PNG frames each).
 Run: python3 tools/hd_people.py"""
 import os,sys,io,json,base64
+from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sheets_pm import cut,shrink,trim_rows,outline,sharpen_edges,uncrop,bbox,PARTY,PEOPLE,ROWS4,SMALL,TALL,WALK,SH
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'src','owhd.js')
@@ -16,8 +17,20 @@ def look(name,party):
     G={}
     for key,row in (('down',front),('up',back),('left',side)):
         fr=trim_rows([shrink(f,s) for f in row]);fr=[outline(sharpen_edges(f)) for f in fr]
-        G[key]=[png(fr[i]) for i in WALK]
-    return G
+        G[key]=[fr[i] for i in WALK]
+    return strip(G)
+def strip(G):
+    """all twelve frames of a character side by side in one picture: {s: png, f: {dir: [[x,w,h] x4]}} (frame 2 repeats frame 0)"""
+    fr=[];pos={}
+    for d in G:
+        pos[d]=[]
+        for im in G[d]:
+            k=next((q for q in fr if q[1] is im),None)
+            if k is None:k=(sum(q[1].width for q in fr),im);fr.append(k)
+            pos[d].append([k[0],im.width,im.height])
+    W=Image.new('RGBA',(sum(q[1].width for q in fr),max(q[1].height for q in fr)),(0,0,0,0))
+    for x,im in fr:W.paste(im,(x,0))
+    return {'s':png(W),'f':pos}
 def main():
     D={}
     for n in PARTY:D[n]=look(n,True)

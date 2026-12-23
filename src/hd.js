@@ -24,15 +24,18 @@ function sc2xCv(src){const w=src.width,h=src.height;if(!w||!h)return src;let s;
   const [o,oc]=mk(w*2,h*2),od=oc.createImageData(w*2,h*2);od.data.set(sc2xData(s,w,h));oc.putImageData(od,0,0);return o}
 /* ---------- 1) people ---------- */
 const OWHDI={};
+/* each character is one picture with its frames side by side (tools/hd_people.py); they are cut out once it has loaded */
 function owhd(look){if(typeof OWHD==='undefined'||!OWHD[look])return null;let q=OWHDI[look];
-  if(!q){q=OWHDI[look]={};for(const d in OWHD[look])q[d]=OWHD[look][d].map(u=>{const i=new Image();i.src=u;return i})}
-  for(const d in q)if(!q[d].every(i=>i.complete&&i.naturalWidth>0))return null;return q}
+  if(!q){q=OWHDI[look]={im:new Image(),f:null};q.im.src=OWHD[look].s}
+  if(!q.f){if(!q.im.complete||!q.im.naturalWidth)return null;q.f={};const cut={};
+    for(const d in OWHD[look].f)q.f[d]=OWHD[look].f[d].map(([x,w,h])=>{if(!cut[x]){const [cv,c]=mk(w,h);c.drawImage(q.im,x,0,w,h,0,0,w,h);cut[x]=cv}return cut[x]})}
+  return q.f}
 {const _dc=drawChar;drawChar=function(c,look,x,y,dir,fr,seated){
   if(c!==lx||HDK<2||seated)return _dc.apply(this,arguments);
   const q=owhd(look);if(!q)return _dc.apply(this,arguments);
   const d=dir==='right'?'left':(q[dir]?dir:'down'),flip=dir==='right',f=(fr|0)%4,i=[0,1,0,2][f]===0?0:f,im=q[d][i];
   if(!im)return _dc.apply(this,arguments);
-  const w=im.naturalWidth/2,h=im.naturalHeight/2,X=Math.round((x+9-w/2)*2)/2,Y=y+16-h;
+  const w=im.width/2,h=im.height/2,X=Math.round((x+9-w/2)*2)/2,Y=y+16-h;
   ell(c,x+9,y+15,8,2.8,'rgba(16,26,12,.22)');ell(c,x+9,y+15,5.5,1.9,'rgba(0,6,20,.32)');
   if(flip){c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(im,0,0,w,h);c.restore()}else c.drawImage(im,X,Y,w,h)}}
 /* preload every look's frames shortly after start, so nobody pops from 1x to 2x on the first screen */
