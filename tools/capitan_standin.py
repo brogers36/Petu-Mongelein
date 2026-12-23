@@ -1,5 +1,5 @@
 """Capitán Plástico and the plastic-bag jellyfish (bolsa), drawn stand-ins until Gemini sheets arrive (Dec 2026).  Same layout and pen as
-tools/sequia_standin.py.  Once a Gemini sheet replaces a file, take it out of the list below."""
+tools/sequia_standin.py.  Brandon's finished sheets replaced them on 23 Dec 2026, so this writes to art/held/ch45_standins only."""
 import os,math,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sequia_standin import Pen,H,INK,N,ROOT,drop
@@ -64,4 +64,4 @@ if __name__=='__main__':
     for name,fn in (('capitan',capitan),('bolsa',bolsa)):
         g=Image.new('RGB',(2*N,2*N))
         for i,k in enumerate(('a','b','atk','hurt')):g.paste(fn(k),(i%2*N,i//2*N))
-        g.save(os.path.join(ROOT,'art','foes',name+'.png'))
+        g.save(os.path.join(ROOT,'art','held','ch45_standins',name+'.png'))

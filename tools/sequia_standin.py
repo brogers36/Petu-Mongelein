@@ -1,5 +1,5 @@
 """Doña Sequía and the pipe snake (tubo filu), drawn stand-ins until Gemini sheets arrive (Dec 2026).  Same 2 x 2 layout as
-tools/baron_standin.py (idle A, idle B, attack, hurt; facing right; magenta key).  Once a Gemini sheet replaces a file, take it out of the list below."""
+tools/baron_standin.py (idle A, idle B, attack, hurt; facing right; magenta key).  Brandon's finished sheets replaced them on 23 Dec 2026, so this writes to art/held/ch45_standins only."""
 import os,math
 import numpy as np,cairocffi as cairo
 from PIL import Image
@@ -90,4 +90,4 @@ if __name__=='__main__':
     for name,fn in (('sequia',sequia),('tubo',tubo)):
         g=Image.new('RGB',(2*N,2*N))
         for i,k in enumerate(('a','b','atk','hurt')):g.paste(fn(k),(i%2*N,i//2*N))
-        g.save(os.path.join(ROOT,'art','foes',name+'.png'))
+        g.save(os.path.join(ROOT,'art','held','ch45_standins',name+'.png'))
