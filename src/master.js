@@ -27,7 +27,13 @@ const MCHK=[
   {m:'Wenteche · trawün',es:'Capítulo 3: ya escucharon a todos',lvl:10,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard']},
   {m:'Wenteche · planta',es:'Capítulo 3: con Küyen, en el cerro quemado',lvl:11,at:['c3_loma',1,6],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan']},
   {m:'Wenteche · jefe',es:'Frente al Barón del Humo',lvl:12,at:['c3_horno',19,7],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard']},
-  {m:'Wenteche · trafkintu',es:'Sin humo: la papay y las semillas',lvl:13,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3']}];
+  {m:'Wenteche · trafkintu',es:'Sin humo: la papay y las semillas',lvl:13,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3']},
+  {m:'Pewenmapu · inicio',es:'Capítulo 4: al llegar al lof Ralko',lvl:13,at:['l_ralko',MAPS.l_ralko.arrive[0],MAPS.l_ralko.arrive[1]],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3','c3done']},
+  {m:'Pewenmapu · trawün',es:'Capítulo 4: ya escucharon a todos',lvl:13,at:['l_ralko',MAPS.l_ralko.arrive[0],MAPS.l_ralko.arrive[1]],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3','c3done','c4heard']},
+  {m:'Pewenmapu · lecho seco',es:'Capítulo 4: en el lecho del Biobío, al pie de la represa',lvl:13,at:['c4_lecho',22,25],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3','c3done','c4heard','c4plan']},
+  {m:'Pewenmapu · canal',es:'Capítulo 4: las ruedas y los cuatro canales',lvl:13,at:['c4_canal',1,6],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3','c3done','c4heard','c4plan','c4gate']},
+  {m:'Pewenmapu · jefa',es:'Frente a Doña Sequía',lvl:14,at:['c4_valvula',18,7],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3','c3done','c4heard','c4plan','c4gate']},
+  {m:'Pewenmapu · la orilla',es:'El río volvió: sembrar y llevar la carta',lvl:14,at:['l_ralko',MAPS.l_ralko.arrive[0],MAPS.l_ralko.arrive[1]],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3','c3done','c4heard','c4plan','c4gate','free4']}];
 const MSET={
   chuchu:s=>{s.flags.chuchu1=1;s.obj.push('pifillka');s.pets.push('pudu')},
   trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};s.obj.push('foye')},
@@ -42,6 +48,7 @@ const MSET={
   free2:s=>{s.flags.free2=1},
   c3:s=>{s.flags.c3=1},c3heard:s=>{s.flags.c3_lonko=s.flags.c3_work=s.flags.c3_papay=s.flags.c3_kuyen=1},
   c3plan:s=>{s.flags.c3_plan='a';s.roster=s.party.concat(['kuyen']);s.pm.kuyen={id:'kuyen',hp:1,st:{}}},c3yard:s=>{s.flags.c3_kamion=1;s.flags['gate:c3_patio']=1},free3:s=>{s.flags.free3=1},
+  c3done:s=>{s.flags.c3_seed=3;s.flags.c3_done=1;s.gear.trarikuwu=1},c4heard:s=>{s.flags.c4_nana=s.flags.c4_fucha=s.flags.c4_kuku=s.flags.c4_mar=1},c4plan:s=>{s.flags.c4_plan='c'},c4gate:s=>{s.flags.c4_kamion=1},free4:s=>{s.flags.free4=1;s.flags['gate:c4_lecho']=1},
   nagpermit:s=>{s.flags.nagpermit=1}};
 function mBuild(c){
   const s=newState();

@@ -316,7 +316,76 @@ def yard():   # Nagche: the forestry camp: clear-cut hills, stacked logs, a corr
     return s, {'hz': HZ}
 
 
-ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard)]
+# Chapter 4 (Dec 2026): the dry bed of the Biobío below the dam, and the canal on top of it
+BED=bm.P('#3a2a1c','#52402c','#6e583c','#8a7050','#a68a64','#c0a67c','#d8c49a')
+CONC=bm.P('#2c3036','#444a52','#5c636c','#767e88','#929aa4','#b0b6be','#ccd0d6')
+WATR=bm.P('#183a68','#20508a','#2c68ac','#4488c8','#6cace0','#a4d0f0','#e0f4fc')
+def damwall(s,x0,x1,y0,y1,n,openg=False):
+    XX,YY=bm.XX,bm.YY;m=(XX>=x0)&(XX<x1)&(YY>=y0)&(YY<y1);bm.paint(s,m,.78-(YY-y0)/(y1-y0)*.4+bm.fbm(XX/9,YY/3,77)*.16-.08,CONC)
+    for y in range(y0+6,y1,9):
+        for x in range(x0,x1):s.px(x,y,CONC[2]);s.px(x,y+1,CONC[5])
+    for x in range(x0,x1):s.px(x,y0,CONC[6]);s.px(x,y0+1,CONC[6]);s.px(x,y0+3,CONC[1])
+    for x in range(x0+2,x1,7):
+        for d in range(1,6):s.px(x,y0-d,CONC[1])
+    for x in range(x0,x1):s.px(x,y0-5,'#e0b838')
+    w=(x1-x0)//n
+    for i in range(n):
+        a=x0+i*w+w//4;b=a+w//2
+        for x in range(a-1,b+1):
+            for y in range(y0+9,y1):s.px(x,y,CONC[0] if x in(a-1,b) or y<y0+11 else ('#8c4630' if (y-y0)%6 else '#5e2a1c') if x>a+1 and x<b-2 else '#1c2026')
+def lecho():
+    s=bm.Pic();HZ=84;XX,YY,W,H=bm.XX,bm.YY,bm.W,bm.H
+    bm.sky(s,HZ,bm.SKY,sun=(310,70,46));bm.clouds(s,[(80,22,26,5,51),(250,14,20,4,52)],bm.CLOUD,HZ)
+    bm.range_layer(s,36,66,20,104,bm.MNT,ridge_w=4,lo=.25,gain=.9,fade=bm.SKY[7],snow=(58,4))
+    damwall(s,96,308,62,112,6)
+    for side in (0,1):                                                                    # dry banks closing in on both sides
+        m=(YY>=92)&(YY<128)&((XX<96+(YY-92)*.6) if side==0 else (XX>306-(YY-92)*.6));bm.paint(s,m,.3+bm.fbm(XX/8,YY/4,81+side)*.5,bm.GRASS)
+    bm.ground(s,110,BED,base=.42,pool=.42)
+    r=np.random.RandomState(9)
+    pts=[(r.randint(0,W),110+int((r.rand()**1.4)*(H-110))) for _ in range(95)]             # cracked mud: borders between cells
+    PX=np.array([p[0] for p in pts]);PY=np.array([p[1] for p in pts]);SC=1+(YY-110)/50.
+    D=np.stack([np.hypot((XX-a)/SC,(YY-b)/SC*2.1) for a,b in zip(PX,PY)]);D.sort(axis=0);cr=(D[1]-D[0]<1.15)&(YY>112);s.p[cr]=bm.hx(BED[0]) if isinstance(BED[0],str) else BED[0]
+    ed=(D[1]-D[0]>=1.15)&(D[1]-D[0]<2.1)&(YY>112);s.p[ed]=(s.p[ed]*.6+np.array([216,196,154])*.4).astype(np.uint8)
+    for cx,cy,rx,ry,sd in [(46,150,22,11,1),(352,146,20,10,2),(24,214,34,17,3),(380,212,30,16,4),(118,130,9,5,5),(286,128,10,5,6)]:bm.boulder(s,cx,cy,rx,ry,sd,CONC)
+    for y in range(112,H):                                                               # the last thread of water
+        x0=236+int(math.sin(y/11)*9+(y-112)*.35);w=1+(y-112)//16
+        for x in range(x0,x0+w):s.px(x,y,WATR[4 if x-x0 else 6])
+    bm.vignette(s,.3);return s,{'hz':HZ}
+def represa():
+    s=bm.Pic();HZ=80;XX,YY,W,H=bm.XX,bm.YY,bm.W,bm.H
+    bm.sky(s,HZ,bm.SKY);bm.clouds(s,[(60,20,28,5,61),(200,12,20,4,62),(340,26,24,5,63)],bm.CLOUD,HZ)
+    bm.range_layer(s,37,48,22,82,bm.MNT,ridge_w=4,lo=.25,gain=.9,fade=bm.SKY[7],snow=(42,4))
+    m=(YY>=74)&(YY<104);bm.paint(s,m,.75-(YY-74)/30*.45+bm.fbm(XX/14,YY/1.6,64)*.22-.1,WATR)                    # the river, held back
+    for x in range(0,W):s.px(x,74,WATR[6]);s.px(x,75,WATR[5])
+    r=np.random.RandomState(6)
+    for _ in range(90):
+        x,y=r.randint(0,W),r.randint(78,102)
+        for i in range(r.randint(3,9)):s.px(min(W-1,x+i),y,WATR[6])
+    m=(YY>=102)&(YY<118);bm.paint(s,m,.75-(YY-102)/16*.35+bm.fbm(XX/7,YY/3,65)*.14,CONC)
+    for x in range(W):s.px(x,102,CONC[6]);s.px(x,117,CONC[0]);s.px(x,103,CONC[6])
+    for x in range(8,W,34):
+        for y in range(84,103):s.px(x,y,CONC[1]);s.px(x+1,y,'#e0b838')
+    for x in range(W):
+        for y in (85,93):s.px(x,y,'#e0b838');s.px(x,y+1,'#8a6a18')
+    bm.ground(s,118,CONC,base=.42,pool=.4)
+    for y in range(120,H):
+        for x in range(0,W):
+            k=(x-200)*(40./(y-78))
+            if abs(k%30)<30./(y-78)*1.1:s.px(x,y,CONC[1])
+    y=122.;st=4.
+    while y<H:
+        for x in range(W):s.px(x,int(y),CONC[1]);s.px(x,min(H-1,int(y)+1),CONC[5])
+        y+=st;st*=1.35
+    def wheel(cx,cy,R):
+        d=np.hypot(XX-cx,YY-cy);a=np.arctan2(YY-cy,XX-cx);ring=(abs(d-R)<4.2);sp=(d<R)&(abs(np.sin(a*3))*d<2.2);o=(abs(d-R)<5.6)|((d<R)&(abs(np.sin(a*3))*d<3.4))
+        st=(abs(XX-cx)<5)&(YY>cy)&(YY<cy+R+14);bm.paint(s,st,.3+(XX-cx)/14.,CONC);s.p[o]=(20,18,24);mm=ring|sp;s.p[mm]=(196,54,40);hi=mm&(a<-1.2)&(a>-2.9);s.p[hi]=(240,124,98);s.p[d<4]=(232,184,56)
+    wheel(34,112,20);wheel(368,112,20)
+    for y0,w in ((150,7),(196,12)):                                                        # pipes along the floor
+        for x in list(range(0,46+w*2))+list(range(W-46-w*2,W)):
+            for d in range(-w,w+1):s.px(x,min(H-1,y0+d),CONC[max(0,min(6,int(5-(d+w)/(2.*w)*5)))] if abs(d)<w else CONC[0])
+    bm.vignette(s,.32);return s,{'hz':HZ}
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa)]
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))

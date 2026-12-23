@@ -275,7 +275,7 @@ function loadMap(id,x,y,quiet){TALKER=null;
   if(S.flags['pz:'+id]){for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='E')grid[yy][xx]=M.floor;if(M.pz)for(const k in M.pz.tiles)PZ.lit.add(k)}
   if(!awake(M.region))for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='A')grid[yy][xx]=M.floor;
   if(S.flags.free1)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='6')grid[yy][xx]='~';
-  if(M.region==='wenteche'?S.flags.free3:S.flags.free2)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++){const ch=grid[yy][xx];if(ch==='w')grid[yy][xx]='~';else if(ch==='a')grid[yy][xx]=',';else if(ch==='h')grid[yy][xx]='T';else if(ch==='8')grid[yy][xx]='"'}
+  if(M.region==='wenteche'?S.flags.free3:M.region==='pewenche'?S.flags.free4:S.flags.free2)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++){const ch=grid[yy][xx];if(ch==='w')grid[yy][xx]='~';else if(ch==='a')grid[yy][xx]=',';else if(ch==='h')grid[yy][xx]='T';else if(ch==='8')grid[yy][xx]='"'}
   if(S.flags.wind)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='X')grid[yy][xx]=M.floor;
   if(S.flags.snow)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='^')grid[yy][xx]=M.floor;
   if(S.flags.bramble)for(let yy=0;yy<M.h;yy++)for(let xx=0;xx<M.w;xx++)if(grid[yy][xx]==='Ñ')grid[yy][xx]=M.floor;

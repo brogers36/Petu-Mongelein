@@ -236,6 +236,8 @@ function wSpr(k){return WCACHE['s'+k]||(WCACHE['s'+k]=wDecode(WORLDART.spr[k]))}
 function wTex(k){if(WCACHE['t'+k])return WCACHE['t'+k];const cv=wDecode(WORLDART.tex[k]),d=cv.getContext('2d').getImageData(0,0,32,32).data;return WCACHE['t'+k]=d}
 /* ground: each tile has a terrain; textures cover 2x2 tiles; edges are pushed about by a smooth noise so
    coasts, roads and forest floors meet raggedly, with foam on the water's edge and wet sand along it */
+/* the river's bed between the dam and Concepción: every water tile there but one thread */
+function bioDry(x,y){if(x<24||x>47||y<74||y>78)return false;let top=y;while(grid[top-1][x]==='~')top--;let bot=y;while(grid[bot+1][x]==='~')bot++;if(top===bot)return false;return y!==(h2(x>>2,3,97)<.5?top:bot)&&!(x%4===0&&true)}
 function worldGround(){
   const mw=M.w*T,mh=M.h*T,[cv,c]=mk(mw,mh),img=c.createImageData(mw,mh),o=img.data;
   const sea=Array.from({length:M.h},()=>new Uint8Array(M.w));{const q=[];for(let y=0;y<M.h;y++)if(grid[y][0]==='~'){sea[y][0]=1;q.push([0,y])}
@@ -246,6 +248,7 @@ function worldGround(){
   const near=(x,y)=>{const m={};for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=M.w||Y>=M.h)continue;const k=cls(X,Y,1);if(k)m[k]=(m[k]||0)+1}let best=null,bn=0;for(const k in m)if(m[k]>bn){bn=m[k];best=k}return best||'grass'};
   function cls(x,y,noRec){const ch=grid[y][x],east=x>=56;
     if(ch!=='='&&ZONE[x+','+y]&&ZONEK[ZONE[x+','+y]])return 'yard';                    /* the trodden ground at a lof's or a city's door */
+    if(ch==='~'&&!S.flags.free4&&bioDry(x,y))return 'sand';                              /* the Biobío below the dam, a thread of water until Chapter 4 is done */
     if(ch==='~'||ch==='6')return sea[y][x]?(dist[y][x]>=3?'sea':'shallow'):'river';
     if(ch==='.')return 'sand';if(ch==='b'||ch==='#'&&east)return 'steppe';if(ch==='=')return 'road';if(ch==='W')return 'wheat';
     if(ch==='a'||ch==='h')return 'ash';if(ch==='"')return east?'steppe':'tall';if(ch==='7')return 'road';if(ch==='u'||ch==='z')return 'rock';

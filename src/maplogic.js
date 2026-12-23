@@ -44,7 +44,7 @@ function tryMove(d){
   if(c==='L')return unlock(nx,ny);
   if(c==='E'){if(!P.bump){P.bump=1;say([N('Una puerta de piedra tallada. No se mueve: algo cerca debe abrirla.','A carved stone door. It will not move: something nearby must open it.')])}return}
   if(c==='d'){if(!P.bump){P.bump=1;gateTalk(nx,ny)}return}
-  if(c==='G'){if(!P.bump){P.bump=1;sfx('bad');say([L('','Kiñe malal. Losa mew nülakey.','Una reja cierra el paso. Las losas del suelo la abren.')])}return}
+  if(c==='G'){if(!P.bump){P.bump=1;sfx('bad');say(M.gateMsg||[L('','Kiñe malal. Losa mew nülakey.','Una reja cierra el paso. Las losas del suelo la abren.')])}return}
   P.bump=0;
   if(!walk(nx,ny))return;
   P.ox=P.x;P.oy=P.y;P.x=nx;P.y=ny;P.t=0;P.moving=true;P.spd=S.pw.speed>0?.22:.125;

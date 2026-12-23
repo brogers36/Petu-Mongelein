@@ -51,7 +51,7 @@ c3_patio:{lv:[11,4],name:'Planta Energía Limpia',g:{es:'El patio: la basura de 
        '9,7777,,,,,,,,,,,,,,rrrr999999,,,9',
        '9,,,,,,,,,,,C,,,,,,,,,,,,,,,,9,,,9',
        '9999999999999999999999999999999999'].map((r,y)=>y===7?'========================G=========':r),
- edges:{left:{to:'c3_loma',x:32,y:5},right:{to:'c3_horno',x:1,y:7}},
+ edges:{left:{to:'c3_loma',x:32,y:5},right:{to:'c3_horno',x:1,y:7}},gateMsg:[L('','Kiñe malal. Küla tablero ñüküfle, nülayay.','Una reja. Se abrirá cuando los tres tableros estén apagados.')],
  chests:{'23,2':'c3_c3','12,12':'c3_c4'},
  ents:[{kind:'enemy',x:12,y:6,party:['operario','dron'],human:1},
    {kind:'enemy',x:7,y:9,party:['trufken','pichitrufken']},
@@ -302,7 +302,7 @@ function c3Alliance(){S.flags.c3_done=1;S.gear.trarikuwu=1;S.gold+=100;healAll()
     Object.assign(L('','Kiñe trariküwü ka pataka ngülliw!','Una pulsera tejida (trariküwü): +4 de vida y defensa +1 para todos. Y cien ngülliw.'),{fx:()=>sfx('lvl')}),
     L('Lonko','Pewenche peñi ka weñangküley: Biobío lewfü trapelküley, pi.','Los hermanos pewenche también están tristes: dicen que el río Biobío está amarrado.'),
     L('Rayen','Tañi mapu... Fey mew amuaiñ.','Mi tierra... Hacia allá iremos.'),
-    L('','(Pewenmapu ñi nütram · deumangeay)','(Capítulo 4, Pewenmapu: en construcción.)')].filter(l=>l.who!=='Rayen'||inRoster('rayen')),c3Refresh)}
+    L('','Ralko lof mew amumün.','Capítulo 4: vayan al lof Ralko, en el Alto Biobío.')].filter(l=>l.who!=='Rayen'||inRoster('rayen')),c3Refresh)}
 
 /* ---------- the main road, always first in the quest log (Dungu) ---------- */
 function mainStep(){const f=S.flags,q=(m,es)=>L('',m,es);
@@ -317,5 +317,5 @@ function mainStep(){const f=S.flags,q=(m,es)=>L('',m,es);
   if(f.c3_seed===1)return q('Temuko feria mew trafkintu müley.','Capítulo 3: lleven las semillas al trafkintu, en la feria de Temuco.');
   if(f.c3_seed===2)return q('Papay mew yemün fün.','Capítulo 3: lleven las semillas nuevas a la papay de Rüpükura.');
   if(!f.c3_done)return q('Rüpükura lonko mew dungumün.','Capítulo 3: hablen con el lonko de Rüpükura.');
-  return q('Pewenmapu ñi nütram deumangeay.','Capítulo 4, Pewenmapu: en construcción. Mientras tanto, hay muchos encargos y lugares por conocer.')}
+  return mainStep4(q)}
 {const old=questLog;questLog=function(){say([mainStep()],()=>old())}}
