@@ -10,6 +10,7 @@ from matplotlib.colors import rgb_to_hsv
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sheet_cut import load_mask,seam
 SH=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'art','sheets')
+GEMINI={'t_mujer','t_hombre','t_lamngen','t_peni','t_joven','t_joven2','t_nina','t_nino','t_abuela','t_abuelo'}   # Brandon's own Gemini sheets (Dec 22): never overwritten here
 hx=lambda s:np.array([int(s[i:i+2],16) for i in (1,3,5)],float)
 class Doll:
     def __init__(s,base,rows=3):
@@ -96,6 +97,7 @@ class Doll:
     def skin(s,col):
         m=s.src;h=rgb_to_hsv(np.clip(m,0,255)/255);k=s.fg&(h[...,0]*360>8)&(h[...,0]*360<33)&(h[...,1]>.4)&(h[...,1]<.82)&(h[...,2]>.38)&(s.fy<.72)&(np.abs(s.im-m).sum(-1)<12);s.dye(k,col,.78)
     def save(s,name):
+        if name in GEMINI:return
         s.im[~s.fg]=(255,0,255);Image.fromarray(np.clip(s.im,0,255).astype(np.uint8)).save(os.path.join(SH,name+'.png'))
 K=(20,16,20)
 def backpack(col,dark):
