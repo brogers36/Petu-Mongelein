@@ -694,6 +694,41 @@ hidden('hid7',cN(56)+6,56)    # the pines of the Maule coast
 hidden('hid8',40,18)          # the espino hills above Santiago
 for i,(fx,fy) in enumerate(((36,62),(cN(58)+5,58),(33,44),(30,30),(26,16),(66,30),(60,52),(80,24))):pt('foeN%d'%(i+1),fx,fy)
 
+# ================= Dec 2026, second round: more cities, lofs and open country to walk into (rows as they are now, with the north on top)
+# Lof names are invented; the towns are real, by their Mapudungun names or spelling.
+place_at('c_alimapu','city',16,16,1,spur=[(25,17),(16,17)])               # Alimapu (Valparaíso), above the port
+place_at('c_rankawa','city',33,41,1,spur=[(35,42),(33,42)])               # Rankawa (Rancagua)
+place_at('c_chillan','city',40,60,-1,spur=[(37,61),(40,61)])              # Chillan
+place_at('c_arawko','city',13,81,-1,spur=[(16,96),(16,92),(18,92),(18,81),(14,81)])   # Arawko, at the mouth of the Biobío
+place_at('c_karawe','city',19,151,1,spur=[(16,147),(16,152),(19,152)])    # Karawe (Carahue), by the Imperial
+place_at('c_lonkoche','city',33,150,-1,spur=[(35,151),(33,151)])          # Lonkoche
+place_at('c_sapala','city',72,101,1,spur=[(67,102),(72,102)])             # Sapala (Zapala)
+place_at('l_mankekura','lof',45,57,-1,spur=[(37,58),(45,58)])             # Pewenmapu, the foothills of Ñuble
+place_at('l_lafkenkura','lof',16,101,1,spur=[(11,102),(16,102)])          # Lafkenmapu
+place_at('l_foyemawida','lof',22,127,1,spur=[(19,128),(22,128)])          # Lelfünmapu (nagche)
+place_at('l_kulonko','lof',34,135,1,spur=[(34,136),(31,136),(31,130)])    # Lelfünmapu (wenteche)
+place_at('l_wenulewfu','lof',42,180,1,spur=[(36,166),(36,181),(42,181)])  # Willimapu, south of Melipulli
+place_at('l_rayenlelfun','lof',84,118,1,spur=[(78,137),(78,119),(84,119)])# Puelmapu, out on the steppe
+def wild(key,x,y,sign=1,spur=None,clear=1):
+    """open country: an arch on the ground, a sign, a little room around it"""
+    if spur:road(spur)
+    for a in range(-clear,clear+1):
+        for b in range(-1,1):
+            if get(x+a,y+b) in ('T','i','o','y','#'):put(x+a,y+b,',' if x<56 else 'b')
+    put(x,y,'e');put(x+sign,y,'I');pt(key,x,y);pt(key+'_sign',x+sign,y)
+wild('w_welen',23,28,-1,spur=[(25,29),(23,29)])                           # a hill lookout beside Santiago
+wild('w_tren',40,38,1,spur=[(37,39),(40,39)])                             # an old railway station
+wild('w_trayenko',45,66,-1,spur=[(37,67),(45,67)])                        # a waterfall under the Andes
+wild('w_kollof',9,159,1,spur=[(14,160),(9,160)])                          # a rocky shore where kollof is gathered
+wild('w_areko',42,157,1,spur=[(37,158),(42,158)])                         # hot springs
+wild('w_mallin',70,30,1,spur=[(67,31),(70,31)])                           # a wetland in Cuyo
+wild('w_pewenentu',60,105,-1,spur=[(65,106),(60,106)])                    # a great pewen grove
+wild('w_chadi',82,104,1,spur=[(67,105),(82,105)])                         # a salt flat
+# Chapter 3: the incinerator north of Temuko, its sheds behind the entrance
+rect(37,117,40,118,'7');put(39,119,'e');put(40,119,'I');put(37,119,'=');put(38,119,'=')
+pt('c3_loma',39,119);pt('c3_loma_sign',40,119)
+for i,(fx,fy) in enumerate(((22,42),(42,58),(24,148),(38,170),(74,104),(80,125),(60,33))):pt('foeD%d'%(i+1),fx,fy)
+
 # ================= closed edges
 for x in range(W):
     for y in (0,1):

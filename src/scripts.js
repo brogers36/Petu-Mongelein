@@ -114,6 +114,7 @@ function openChest(x,y,what){
 /* ---------- the boss and the recovery of the shore ---------- */
 function postBoss(o){
   if(M.region==='nagche')return postBoss2(o);
+  if(M.region==='wenteche')return postBoss3(o);
   S.flags.free1=1;healAll();persist();
   say([L('','Fotra ngewelay. Don Ruperto ñi papel müten mapu mew tranaley.','Ya no hay fango. Solo quedan los papeles de Don Ruperto tirados en la tierra.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),
@@ -124,7 +125,7 @@ function postBoss(o){
     landsLeft()],()=>{loadMap('lafken',16,10)});
 }
 function landsLeft(){
-  if(S.flags.free1&&S.flags.free2)return L('','Epu mapu liftungey. Wenteche, Pewenche, Williche ka Puelche mapu petu trawülay.','Dos tierras quedaron limpias. Las tierras wenteche, pewenche, williche y puelche todavía no se reúnen (en construcción).');
+  if(S.flags.free1&&S.flags.free2)return L('','Epu mapu liftungey. Kake mapu petu üngümkeeiñmew.','Dos tierras quedaron limpias. Las otras tierras todavía nos esperan.');
   if(S.flags.free1)return L('','Lafken mapu liftungey. Nagche mapu petu kutranküley.','La tierra del mar quedó limpia. La tierra nagche todavía está enferma: búsquenla en Wallmapu, al norte.');
   return L('','Nagche mapu liftungey. Lafken mapu petu kutranküley.','La tierra nagche quedó limpia. La costa todavía está enferma: vuelvan al lof Kallfülafken por Wallmapu.');
 }

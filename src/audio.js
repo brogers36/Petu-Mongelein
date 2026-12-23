@@ -416,7 +416,8 @@ function playNote(ch,e,t,sd){
       const s=c.createBufferSource();s.buffer=AU.noise;lp.type='lowpass';lp.frequency.value=strong?900:1400;const gn=c.createGain();
       gn.gain.setValueAtTime(ch.v*(strong?.45:.3),t);gn.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(lp);lp.connect(gn);gn.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+.06);return}
     if(e.n==='x'||e.n==='X'){   // kaskawilla: a cluster of small bells, shaken
-      for(let j=0;j<3;j++)bellVoice([1175,1397,1568][j],t+j*.012,ch.v*(e.n==='X'?.35:.2),AU.mus,.3);return}
+      // Dec 2026 (Brandon: far too loud): behind the band, a short ring; their echo is scaled by the music volume, which it used to skip
+      for(let j=0;j<3;j++)bellVoice([1175,1397,1568][j],t+j*.012,ch.v*(e.n==='X'?.13:.06),AU.mus,.3*AU.mus.gain.value,.4);return}
     if(e.n==='k'){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(ch.v,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(AU.mus);o.start(t);o.stop(t+.15)}
     else{const s=c.createBufferSource();s.buffer=AU.noise;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=e.n==='h'?7000:e.n==='c'?4200:1600;const g=c.createGain();const dur=e.n==='h'?.04:e.n==='c'?.9:.12;
       g.gain.setValueAtTime(ch.v*(e.n==='h'?.35:e.n==='c'?.6:.7),t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+dur+.01)}
@@ -464,8 +465,8 @@ function pifiVoice(f,t,dur,v,dest,send){const c=AU.c,g=c.createGain();
   if(send){const sg=c.createGain();sg.gain.value=send;g.connect(sg);sg.connect(auRev())}
   const s=c.createBufferSource();s.buffer=AU.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.05;bp.Q.value=5;const ng=c.createGain();   // the breath across the hole
   ng.gain.setValueAtTime(v*1.4,t);ng.gain.exponentialRampToValueAtTime(v*.25,t+.05);ng.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(bp);bp.connect(ng);ng.connect(dest);s.start(t,Math.random()*.4);s.stop(t+dur)}
-function bellVoice(f,t,v,dest,send){const c=AU.c;
-  for(const [m,a,d] of [[1,1,.9],[2.76,.5,.55],[5.4,.28,.3],[8.93,.14,.18]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
+function bellVoice(f,t,v,dest,send,ring){const c=AU.c;
+  for(const [m,a,d0] of [[1,1,.9],[2.76,.5,.55],[5.4,.28,.3],[8.93,.14,.18]]){const d=d0*(ring||1),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.003);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(dest);
     if(send){const sg=c.createGain();sg.gain.value=send;g.connect(sg);sg.connect(auRev())}o.start(t);o.stop(t+d+.02)}}
 function rattleShake(t,len,v,dest){const c=AU.c,n=Math.round(len*260);

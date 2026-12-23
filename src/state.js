@@ -25,7 +25,10 @@ const MEMBERS={
   liwen:{name:'Liwen',look:'liwen',fem:1,terr:'pewenche',role:'ülkantufe',hp:26,atk:4,def:2,abil:'ulkantun',word:'urkutu',
     es:'Pewenche · ülkantufe (cantora; parece venir de otro tiempo)'},
   ayelen:{name:'Ayelen',look:'ayelen',fem:1,terr:'wenteche',role:'palife',hp:34,atk:6,def:1,abil:'ayekan',word:'ayuw',
-    es:'Wenteche · palife (jugadora de palin)'}};
+    es:'Wenteche · palife (jugadora de palin)'},
+  /* Chapter 3: she joins after the trawün at Rüpükura; her Mapudungun grows over the game (story bible) */
+  kuyen:{name:'Küyen',look:'kuyen',fem:1,terr:'wenteche',role:'chillkatufe',hp:28,atk:6,def:1,abil:'nulan',word:'kumelka',
+    es:'Temuko · estudia ingeniería; sabe abrir y apagar cualquier máquina'}};
 const TERR={lafkenche:'Lafkenche',nagche:'Nagche',wenteche:'Wenteche',pewenche:'Pewenche',williche:'Williche',puelche:'Puelche'};
 
 function mStats(id){const b=MEMBERS[id],l=S.lvl-1;return{max:b.hp+l*5+(S.gear.makun?4:0),atk:b.atk+l+(S.gear.trarilonko?2:0),def:b.def+Math.floor(l/2)+(S.gear.makun?1:0)}}
@@ -62,7 +65,8 @@ const WORDS={
   trawu:{m:'Trawün',say:['Trawüaymi!','Trawüaymu!','Trawüaymün!'],es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'},
   choyu:{m:'Choyün',say:['Choyüaymi!','Choyüaymu!','Choyüaymün!'],es:'brotar: la palabra de Lienkura; del fango vuelve a brotar la tierra',kind:'dirt'},
   urkutu:{m:'Ürkütun',say:['Ürkütuaymi!','Ürkütuaymu!','Ürkütuaymün!'],es:'descansar: la palabra de Liwen; su canto hace descansar a las máquinas',kind:'machine'},
-  ayuw:{m:'Ayüwün',say:['Ayüwaymi!','Ayüwaymu!','Ayüwaymün!'],es:'alegrarse: la palabra de Ayelen; la persona se alegra y vuelve con su gente',kind:'human'}};
+  ayuw:{m:'Ayüwün',say:['Ayüwaymi!','Ayüwaymu!','Ayüwaymün!'],es:'alegrarse: la palabra de Ayelen; la persona se alegra y vuelve con su gente',kind:'human'},
+  kumelka:{m:'Kümelkan',say:['Kümelkayaymi!','Kümelkayaymu!','Kümelkayaymün!'],es:'hacer bien las cosas: la palabra de Küyen; la máquina deja de hacer daño',kind:'machine'}};
 const nIdx=n=>n<=1?0:n===2?1:2;   // what is said to the enemy: future 2s/2d/2p (-a-ymi/-ymu/-ymün), passive -nge- for liftun
 const WORDGL={human:'persona',machine:'máquina',dirt:'fango'};
 function memberWords(id){return['liftu',MEMBERS[id].word]}

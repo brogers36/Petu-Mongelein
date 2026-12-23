@@ -20,7 +20,13 @@ const MCHK=[
   {m:'Pikun · Lleulleu',es:'Al norte, en el lago Lleulleu (con Nawel y Rayen)',lvl:5,at:['wallmapu',13,92],set:['chuchu','trawun','rayen','kamion1']},
   {m:'Willi · Chilwe',es:'Al sur, en Chiloé (con la costa liberada)',lvl:6,at:['wallmapu',14,176],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
   {m:'Puelmapu',es:'En Ruka Choroy, al otro lado de la cordillera, con la costa liberada',lvl:6,at:['wallmapu',63,114],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
-  {m:'Pikunmapu · Santiago',es:'Al norte, frente a Santiago',lvl:8,at:['wallmapu',WORLDPTS.c_santiago[0],WORLDPTS.c_santiago[1]+1],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']}];
+  {m:'Pikunmapu · Santiago',es:'Al norte, frente a Santiago',lvl:8,at:['wallmapu',WORLDPTS.c_santiago[0],WORLDPTS.c_santiago[1]+1],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1']},
+  {m:'Wenteche · inicio',es:'Capítulo 3: en Kurümawida, con el mapa de Doña Taladra',lvl:10,at:['nlof',20,10],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2']},
+  {m:'Wenteche · Rüpükura',es:'Capítulo 3: al llegar al lof Rüpükura',lvl:10,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3']},
+  {m:'Wenteche · trawün',es:'Capítulo 3: ya escucharon a todos',lvl:10,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard']},
+  {m:'Wenteche · planta',es:'Capítulo 3: con Küyen, en el cerro quemado',lvl:11,at:['c3_loma',1,6],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan']},
+  {m:'Wenteche · jefe',es:'Frente al Barón del Humo',lvl:12,at:['c3_horno',19,7],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard']},
+  {m:'Wenteche · trafkintu',es:'Sin humo: la papay y las semillas',lvl:13,at:['l_rupukura',15,18],set:['chuchu','trawun','rayen','kamion1','trari','trutruka','free1','llanka','kosech','pangi','free2','c3','c3heard','c3plan','c3yard','free3']}];
 const MSET={
   chuchu:s=>{s.flags.chuchu1=1;s.obj.push('pifillka');s.pets.push('pudu')},
   trawun:s=>{s.flags.trawun=1;s.party.push('nawel');s.pm.nawel={id:'nawel',hp:1,st:{}};s.obj.push('foye')},
@@ -33,6 +39,8 @@ const MSET={
   kosech:s=>{s.flags.kosech=1},
   pangi:s=>{s.flags.pangi=1;s.pets.push('pangi')},
   free2:s=>{s.flags.free2=1},
+  c3:s=>{s.flags.c3=1},c3heard:s=>{s.flags.c3_lonko=s.flags.c3_work=s.flags.c3_papay=s.flags.c3_kuyen=1},
+  c3plan:s=>{s.flags.c3_plan='a';s.roster=s.party.concat(['kuyen']);s.pm.kuyen={id:'kuyen',hp:1,st:{}}},c3yard:s=>{s.flags.c3_kamion=1;s.flags['gate:c3_patio']=1},free3:s=>{s.flags.free3=1},
   nagpermit:s=>{s.flags.nagpermit=1}};
 function mBuild(c){
   const s=newState();

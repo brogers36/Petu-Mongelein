@@ -64,6 +64,12 @@ STAGES=[
   lines('\n'.join("L('"+w+"','"+m+"','"+e+"')" for w,m,e in re.findall(r"ids:\[([^\]]*)\],m:'([^']*)',es:'([^']*)'",SRC('atb.js').replace("','",' + ').replace("['",'[').replace("']",']')))+'\nL(\'tres juntos\',\'Trawüaiñ!\',\'¡Juntémonos!\')\n'+SRC('sboss.js')+'\n'+'\n'.join("L('','"+m+"','"+e+"')" for m,e in re.findall(r"sb(?:All|Heal)\([em],[^']*'([^']*)','([^']*)'",SRC('sboss.js')+SRC('cashduo.js'))+re.findall(r"duoAlone\(e,ls,'([^']*)','([^']*)'",SRC('cashduo.js'))+[(m,e) for e,m in re.findall(r"gl:'([^']*)',gm:'([^']*)'",SRC('sboss.js'))]))),
  ('14 Dungu','Encargos secundarios (nuevo, sin revisar): objetos perdidos, semillas, mensajes entre lonko, acompañar a alguien, cuevas, tesoros escondidos',lines(SRC('quests.js'))),
  ('13 Lof ka waria','Los lof dispersos de cada fütal mapu y las ciudades (nuevo, sin revisar): lonko, gente del lof, ganchos de cada tierra, ciudades (castellano de Chile y de Argentina), la feria y el micro',lines(SRC('places.js'))),
+ ('16 Paisajes','Lugares abiertos del mapa (nuevo, sin revisar): Welen, la estación, Trayenko, Kollofwe, Are ko, Malliñ, Pewenentu, Chadiwe; tres adivinanzas nuevas',
+  lines(SRC('wilds.js'))+[('(konew · respuesta)',m+(' ✓' if ok else ''),'') for m,ok in re.findall(r"\{m:'([^']+)'(,ok:1)?\}",SRC('wilds.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',es:'([^']+)'",SRC('wilds.js'))]),
+ ('17 Wenteche','Capítulo 3 · el humo sobre Temuco (nuevo, sin revisar): el mapa, Rüpükura, Küyen, el trawün, la planta, el Barón del Humo, el trafkintu y la alianza',
+  lines(SRC('ch3.js'))+[('(opción)',m,e) for m,e in re.findall(r"\{m:'([^']+)',g:gl\('([^']+)'\)",SRC('ch3.js'))]+args(SRC('ch3.js'),'BOSSARG.baron=[','Object.assign(SBA,{baron')
+  +[('(cómo se apaga · trabajador o letrero)',m,e) for m,e in re.findall(r"L\(w,'([^']+)','([^']+)'\)",SRC('ch3.js'))]+[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch3.js'))]
+  +[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch3.js'))]+[('Küyen','Nülay! Kom ñi dungu pen.','¡Se abrió! Veo todo lo que esconde.')]),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()

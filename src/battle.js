@@ -117,7 +117,7 @@ function epos(e){return{x:e.px||128,y:e.py||100}}
 function pop(x,y,txt,col){B.pops.push({x,y,txt,col,t:50})}
 /* which hand-built backdrop a fight on this map uses */
 function battleArea(){const id=CUR;
-  if(id==='salmonera')return 'salmon';if(id==='forestal')return 'yard';if(id==='pinal')return 'pinal';
+  if(id==='salmonera')return 'salmon';if(id==='c3_loma')return S.flags.free3?'forest':'burnt';if(id==='c3_patio'||id==='c3_horno')return 'yard';if(id==='forestal')return 'yard';if(id==='pinal')return 'pinal';
   if(id==='mawida')return S.flags.free2?'forest':'burnt';
   return M.bg==='coast'?'coast':M.bg==='forest'?'forest':'field'}
 function ppos(id){const i=S.party.indexOf(id),n=S.party.length;
@@ -133,7 +133,8 @@ const ABIL={
   ngurekan:{m:'Ngürekan',cost:3,es:'tejido protector: menos daño por dos rondas'},
   kewunnewen:{m:'Kewün newen',cost:3,es:'«la lengua es poder»: un golpe de palabras a todos los enemigos'},
   ulkantun:{m:'Ülkantun',cost:3,es:'su canto protege: dos rondas con la mitad del daño, y +6 de vida a todos'},
-  ayekan:{m:'Ayekan',cost:3,es:'su alegría contagia: +6 de vida a todos y todos pegan más fuerte por dos rondas'}};
+  ayekan:{m:'Ayekan',cost:3,es:'su alegría contagia: +6 de vida a todos y todos pegan más fuerte por dos rondas'},
+  nulan:{m:'Nülan',cost:3,es:'Küyen abre las máquinas: sin blindaje y quietas; a un jefe le quita un papel; todos quedan débiles por dos rondas'}};
 function doAbil(id){
   const ab=ABIL[MEMBERS[id].abil];S.sp-=ab.cost;B.queue.shift();const ls=[];if(S.pm[id])S.pm[id].abilT=36;
   if(MEMBERS[id].abil==='werkun'){B.buff=3;const l=L(mName(id),'Kom kiñe piwke ngeiñ!','¡Todos somos un solo corazón! (todos pegan más fuerte por tres rondas)');l.fx=()=>{sfx('lvl');B.flash=10};ls.push(l)}
@@ -157,6 +158,8 @@ function doAbil(id){
     const l=L(mName(id),'Ülkantuan!','¡Voy a cantar! (dos rondas con la mitad del daño; +6 de vida a todos)');l.fx=()=>{sfx('pifi');spark(200,90,'#a0e0ff',16)};ls.push(l)}
   else if(MEMBERS[id].abil==='ayekan'){B.buff=Math.max(B.buff||0,2);for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+6)}
     const l=L(mName(id),'Ayüwün mew!','¡Con alegría! (+6 de vida a todos; pegan más fuerte por dos rondas)');l.fx=()=>{sfx('kask');B.flash=8};ls.push(l)}
+  else if(MEMBERS[id].abil==='nulan'){for(const e of aliveE()){const T=ET[e.t];e.weak=Math.max(e.weak,2);if(T.machine){e.armor=0;if(!T.boss&&!T.sboss)e.stun=Math.max(e.stun,1)}if(T.boss&&e.shield>0){e.shield--;if(e.seals)e.seals.pop()}}
+    const l=L(mName(id),'Nülay! Kom ñi dungu pen.','¡Se abrió! Veo todo lo que esconde. (máquinas sin blindaje y quietas; un jefe pierde un papel; todos débiles por dos rondas)');l.fx=()=>{sfx('door');B.flash=8;for(const e of aliveE()){const q=epos(e);spark(q.x,q.y,'#80f0e0',12)}};ls.push(l)}
   say(ls,nextActor);
 }
 /* ---------- weupin: oratory against a boss ---------- */
@@ -293,7 +296,7 @@ function bossStage(cb){
     for(const e of grp){e.taken=1;e.dead=false;e.hp=0;e.sink=1}
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
     setTimeout(()=>hold(1800),0);
-    const who=grp.length>1?fb.label+' ka ñi pu '+(ET[grp[1].t].human?(grp[1].t==='operario'?'operario':'guardia'):'makina'):fb.label;
+    const who=grp.length>1?fb.label+' ka ñi pu '+(ET[grp[1].t].human?(grp[1].t==='operario'?'operario':'guardia'):ET[grp[1].t].dirt?'trufken':'makina'):fb.label;
     return say([Object.assign(L('',who+' weda fotra ngey'+(grp.length>1?'ngün':'')+'!',(grp.length>1?fb.label+' y los suyos se convierten':fb.label+' se convierte')+' en desechos tóxicos.'),{fx:()=>{sfx('bad');B.flash=6}}),
       Object.assign(L('','Mapu nengümi... folil tripay!','La tierra tiembla... ¡salen raíces!'),{fx:()=>{B.shake=14;sfx('cast');hold(2600)}}),
       Object.assign(L('','Ñuke Mapu '+who+' nüfi. Mapu mew wiñotuyngün.','Ñuke Mapu toma a '+(grp.length>1?fb.label+' y a los suyos':fb.label)+'. Vuelven a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),

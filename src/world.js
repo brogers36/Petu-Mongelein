@@ -122,6 +122,14 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
    {kind:'enemy',...WAT('foeN5'),party:['guardia2','dron'],lv:[9,4],area:'field'},
    {kind:'enemy',...WAT('foeN6'),party:['dron','guardia2'],lv:[8,4],area:'field'},
    {kind:'enemy',...WAT('foeN7'),party:['operario','dron'],lv:[8,4],area:'field'},
+   /* Dec 2026, second round */
+   {kind:'enemy',...WAT('foeD1'),party:['guardia','dron'],lv:[8,4],area:'field'},
+   {kind:'enemy',...WAT('foeD2'),party:['operario','pichitrufken'],lv:[8,4],area:'field'},
+   {kind:'enemy',...WAT('foeD3'),party:['fotra','guardia'],lv:[7,4],area:'field'},
+   {kind:'enemy',...WAT('foeD4'),party:['fotra','fotra'],lv:[7,4],area:'forest'},
+   {kind:'enemy',...WAT('foeD5'),party:['dron','operario'],lv:[8,4],area:'field'},
+   {kind:'enemy',...WAT('foeD6'),party:['guardia2','guardia'],lv:[9,4],area:'field'},
+   {kind:'enemy',...WAT('foeD7'),party:['dron','dron'],lv:[8,4],area:'field'},
    {kind:'enemy',...WAT('foeN8'),party:['guardia','guardia2'],lv:[9,4],area:'field'}]};
 {const m=MAPS.wallmapu;m.rows=MAPROWS.wallmapu;m.w=m.rows[0].length;m.h=m.rows.length;
   /* the salmonera's sludge: every 'd' without its own entry; it goes when the coast is freed */
@@ -202,7 +210,7 @@ Object.assign(KONEW,{
   chil1:{who:'Williche kuku',q:[L('Williche kuku','Konew! Pun mew pelomtukey, antü mew ellkawkey; wenu mew fentren müley. Chem am?','¡Adivinanza! De noche alumbra, de día se esconde; en el cielo hay muchas. ¿Qué es?')],
     o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimeymi.','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});
 /* entering a lof from the world map */
-function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
+function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;if(E.req&&!S.flags[E.req]){sfx('bad');say(E.reqMsg());return true}if(held.down)ZLOCK='down';sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
 /* the chests out in the world */
 {const old=openChest2;openChest2=function(x,y,what){
   const W={w_log:()=>{S.items.charki+=2;S.items.diwen+=2;return L('','Epu charki ka epu diweñ!','Dos charki y dos diweñ.')},
@@ -237,6 +245,7 @@ function worldGround(){
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(isW(x,y)){let d=9;for(let r=1;r<=3&&d===9;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(!isW(x+a,y+b)&&Math.max(Math.abs(a),Math.abs(b))===r)d=Math.min(d,r);dist[y][x]=d}
   const near=(x,y)=>{const m={};for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=M.w||Y>=M.h)continue;const k=cls(X,Y,1);if(k)m[k]=(m[k]||0)+1}let best=null,bn=0;for(const k in m)if(m[k]>bn){bn=m[k];best=k}return best||'grass'};
   function cls(x,y,noRec){const ch=grid[y][x],east=x>=56;
+    if(ch!=='='&&ZONE[x+','+y]&&ZONEK[ZONE[x+','+y]])return 'yard';                    /* the trodden ground at a lof's or a city's door */
     if(ch==='~'||ch==='6')return sea[y][x]?(dist[y][x]>=3?'sea':'shallow'):'river';
     if(ch==='.')return 'sand';if(ch==='b'||ch==='#'&&east)return 'steppe';if(ch==='=')return 'road';if(ch==='W')return 'wheat';
     if(ch==='a'||ch==='h')return 'ash';if(ch==='"')return east?'steppe':'tall';if(ch==='7')return 'road';if(ch==='u'||ch==='z')return 'rock';
@@ -244,7 +253,7 @@ function worldGround(){
     if(east&&ch===',')return 'grass';
     const v=h2(x>>2,y>>2,31);return v<.08?'flowers':'grass'}
   const C=[];for(let y=0;y<M.h;y++){C.push([]);for(let x=0;x<M.w;x++)C[y].push(cls(x,y))}
-  const TX={};for(const k of ['grass','grass2','flowers','tall','sand','road','sea','shallow','river','wheat','ash','steppe'])TX[k]=wTex(k);TX.rock=TX.steppe;
+  const TX={};for(const k of ['grass','grass2','flowers','tall','sand','road','sea','shallow','river','wheat','ash','steppe'])TX[k]=wTex(k);TX.rock=TX.steppe;TX.yard=TX.road;
   // smooth noise for the edges: a coarse random grid, interpolated
   const NW=Math.ceil(mw/12)+2,NH=Math.ceil(mh/12)+2,nx=new Float32Array(NW*NH),ny=new Float32Array(NW*NH);
   for(let i=0;i<NW*NH;i++){nx[i]=h2(i,7,3)*12-6;ny[i]=h2(i,9,5)*12-6}

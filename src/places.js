@@ -185,7 +185,60 @@ const PLACEDEF={
   mapu:[L('Lamngen','Mari mari! Rukapillan ñi pünon mew müleiñ. Pu turista kimlay taiñ nütram.','¡Hola! Vivimos a los pies del Rukapillan. Los turistas no conocen nuestra historia.')]},
  c_pangipulli:{kind:'city',name:'Pangipulli',es:'Panguipulli, junto al lago',cl:1,trees:'mawida',water:1,
   wingka:[L('Vecino','La represa que querían hacer acá... la paramos entre todos.','(en castellano)')],
-  mapu:[L('Lamngen','Mari mari! Tüfa mew fentren lafken müley: kom petu liftuley.','¡Hola! Aquí hay muchos lagos: todos siguen limpios.')]}};
+  mapu:[L('Lamngen','Mari mari! Tüfa mew fentren lafken müley: kom petu liftuley.','¡Hola! Aquí hay muchos lagos: todos siguen limpios.')]},
+ /* ---------- Dec 2026, second round: lofs (invented names; every line a draft for review) */
+ l_mankekura:{kind:'lof',name:'Lof Mañkekura',es:'Comunidad Mañkekura, en la cordillera de Ñuble · Pewenmapu',trees:'pewen',
+  lonko:{look:'lonko',who:'Lonko',lines:[L('Lonko','Mari mari, pu weche. Tüfa Lof Mañkekura. Iñchiñ pewenche ngeiñ.','Hola, jóvenes. Esta es la comunidad Mañkekura. Somos pewenche.'),
+    L('Lonko','Wenu kura mew mañke anükey. Fey mew femngechi pingey tüfa mapu.','El cóndor se posa en la roca de arriba. Por eso esta tierra se llama así.')]},
+  folk:[{look:'childf',fem:1,konew:'man1',bub:'Konew!'},
+    {look:'elder',who:'Fücha',lines:[L('Fücha','Walüng mew kulliñ yekefiyiñ wente mawida.','En verano llevamos los animales a lo alto de la montaña.')]}]},
+ l_lafkenkura:{kind:'lof',name:'Lof Lafkenkura',es:'Comunidad Lafkenkura, cerca del mar · Lafkenmapu',water:1,trees:'lafken',paliwe:1,
+  lonko:{look:'nanaN',fem:1,who:'Ñaña lonko',lines:[L('Ñaña lonko','Mari mari, pu weche. Tüfa Lof Lafkenkura.','Hola, jóvenes. Esta es la comunidad Lafkenkura.'),
+    L('Ñaña lonko','Lafken ñi dungu allküfiyiñ kom pun.','Toda la noche escuchamos la voz del mar.')]},
+  folk:[{look:'fisherw',fem:1,who:'Challwafe',lines:[L('Challwafe','Kürüf trepele, lafken mew konlayaiñ.','Si se despierta el viento, no entraremos al mar.')]},
+    {look:'child',who:'Pichi wentru',lines:[L('Pichi wentru','Kiñe antü tañi laku engu challwayan.','Un día voy a pescar con mi abuelo.')]}]},
+ l_foyemawida:{kind:'lof',name:'Lof Foyemawida',es:'Comunidad Foyemawida, entre canelos · Lelfünmapu (nagche)',trees:'koyam',garden:1,
+  lonko:{look:'lonko',who:'Lonko',lines:[L('Lonko','Mari mari, pu weche. Tüfa Lof Foyemawida.','Hola, jóvenes. Esta es la comunidad Foyemawida.'),
+    L('Lonko','Foye petu mongeley tüfa mew. Katrükelafiyiñ.','El canelo todavía vive aquí. No lo cortamos.')]},
+  folk:[{look:'kuku',fem:1,who:'Lawentuchefe',lines:[L('Lawentuchefe','Fill lawen müley: wüne ramtungekey, feymew nüngekey.','Hay toda clase de remedios: primero se pide permiso, después se toman.')]},
+    {look:'childf',fem:1,who:'Pichi domo',lines:[L('Pichi domo','Tañi chuchu kom aliwen ñi üy kimi.','Mi abuela sabe los nombres de todos los árboles.')]}]},
+ l_kulonko:{kind:'lof',name:'Lof Külonko',es:'Comunidad Külonko, al sur de Temuco · Lelfünmapu (wenteche)',trees:'koyam',paliwe:1,garden:1,
+  lonko:{look:'nanaN',fem:1,who:'Ñaña lonko',lines:[L('Ñaña lonko','Mari mari, pu weche. Tüfa Lof Külonko. Külon ka ko müley: fey mew femngechi pingey.','Hola, jóvenes. Esta es la comunidad Külonko. Hay maqui y hay agua: por eso se llama así.')]},
+  folk:[{look:'elder',who:'Fücha',konew:'kul1',bub:'Konew!'},
+    {look:'kuku',fem:1,who:'Ngürekafe',loom:1,lines:[L('Ngürekafe','Tüfachi witral mew kiñe makuñ dewmalen tañi fotüm ñi mafün mew.','En este telar estoy haciendo un makuñ para el matrimonio de mi hijo.')]}]},
+ l_wenulewfu:{kind:'lof',name:'Lof Wenulewfü',es:'Comunidad Wenulewfü, al sur de Puerto Montt · Willimapu',water:1,trees:'mawida',
+  lonko:{look:'lonko',who:'Lonko',lines:[L('Lonko','Mari mari, pu weche. Tüfa Lof Wenulewfü. Iñchiñ williche ngeiñ.','Hola, jóvenes. Esta es la comunidad Wenulewfü. Somos williche.'),
+    L('Lonko','Pun mew wenu lelinge: fey tati Wenu Lewfü.','De noche mira el cielo: ese es el Wenu Lewfü (la Vía Láctea).')]},
+  folk:[{look:'fisher',who:'Wampufe',lines:[L('Wampufe','Tüfa mew rüpü afi. Doy willi püle wampu mew müten amungekey.','Aquí se acaba el camino. Más al sur solo se va en bote.')]},
+    {look:'childf',fem:1,konew:'wen1',bub:'Konew!'}]},
+ l_rayenlelfun:{kind:'lof',name:'Lof Rayenlelfün',es:'Comunidad Rayenlelfün, en la estepa · Puelmapu',trees:'chacay',steppe:1,
+  lonko:{look:'nanaN',fem:1,who:'Ñaña lonko',lines:[L('Ñaña lonko','Mari mari, pu weche. Tüfa Lof Rayenlelfün. Iñchiñ puelche ngeiñ.','Hola, jóvenes. Esta es la comunidad Rayenlelfün. Somos puelche.'),
+    L('Ñaña lonko','Pewü mew kom lelfün rayenkey.','En primavera toda la pampa florece.')]},
+  folk:[{look:'vecino',who:'Ufisa kamañ',lines:[L('Ufisa kamañ','Alü kürüfkey tüfa mew. Ufisa kimi chew ñi ellkawam.','Aquí hay mucho viento. Las ovejas saben dónde esconderse.')]},
+    {look:'child',who:'Pichi wentru',lines:[L('Pichi wentru','Tañi kawellu «Kürüf» pingey: rume lefkey!','Mi caballo se llama «Kürüf»: ¡corre muchísimo!')]}]},
+ /* ---------- Dec 2026, second round: cities */
+ c_alimapu:{kind:'city',name:'Alimapu',es:'Valparaíso, sobre el puerto',cl:1,trees:'lafken',water:1,
+  wingka:[L('Porteña','Aquí todo es subida, mijita. El que se cansa, se compra un ascensor.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Tüfachi waria kuyfi «Alimapu» pingekefuy: lüfchi mapu.','¡Hola! A esta ciudad antes la llamaban «Alimapu»: tierra quemada.')]},
+ c_rankawa:{kind:'city',name:'Rankawa',es:'Rancagua',cl:1,trees:'koyam',
+  wingka:[L('Minero','Yo bajo del cerro con cobre hasta en las orejas. Pero el agua de aquí yo no la tomo.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Rankawa mew pichin ngeiñ, welu petu mapudungukeiñ.','¡Hola! En Rancagua somos pocos, pero todavía hablamos mapudungun.')]},
+ c_chillan:{kind:'city',name:'Chillan',es:'Chillán',cl:1,trees:'koyam',
+  wingka:[L('Feriante','¡Longanizas, causeo, mote! ¡Pase al mercado, que aquí nadie se va con hambre!','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Feria mew ka mapuche ngillakakey. Konpamün!','¡Hola! En la feria también venden y compran los mapuche. ¡Entren!')]},
+ c_arawko:{kind:'city',name:'Arawko',es:'Arauco, en la costa',cl:1,trees:'lafken',water:1,
+  wingka:[L('Vecina','Cuando corre viento de la planta, hay que entrar la ropa. El olor no se va ni con cloro.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Tüfa Lafkenmapu ñi wechun: willi püle doy lof müley.','¡Hola! Este es el extremo de Lafkenmapu: hacia el sur hay más comunidades.')]},
+ c_karawe:{kind:'city',name:'Karawe',es:'Carahue, junto al río Imperial',cl:1,trees:'mawida',water:1,
+  wingka:[L('Vecino','¿Vieron las locomóviles a vapor en la costanera? Mi bisabuelo manejaba una.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Karawe: kuyfi waria mülefuy tüfa mew, fey mew femngechi pingey.','¡Hola! Karawe: aquí hubo una ciudad antigua, por eso se llama así.')]},
+ c_lonkoche:{kind:'city',name:'Lonkoche',es:'Loncoche',cl:1,trees:'mawida',
+  wingka:[L('Vecina','Aquí paran todos a comer sopaipillas. ¿Quieren? Son de zapallo de verdad.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Chew püle amuleymün? Willi püle mawünay.','¡Hola! ¿Hacia dónde van? Hacia el sur va a llover.')]},
+ c_sapala:{kind:'city',name:'Sapala',es:'Zapala',ar:1,trees:'chacay',steppe:1,
+  wingka:[L('Vecino','Acá el viento te peina gratis, che. ¿Un mate? Dale, siéntense.','(en castellano)')],
+  mapu:[L('Lamngen','Mari mari! Sapala mew kom Puelmapu ñi pu lof trawükey feria mew.','¡Hola! En Zapala se juntan en la feria comunidades de todo Puelmapu.')]}};
+
 
 /* ---------- making a place's map ---------- */
 function prng(s){let h=2166136261>>>0;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);
@@ -257,7 +310,7 @@ function genPlace(key){
     const lk=d.lonko;
     npc({id:key+'_lonko',look:lk.look,fem:lk.fem,talk:lk.talk||sayAll(lk.lines),bub:['Mari mari!']},pick(fronts[0]?[fronts[0][0]+1,fronts[0][1]]:null));
     d.folk.forEach((f,i)=>{const pref=f.loom?null:fronts[i+1]?[fronts[i+1][0],fronts[i+1][1]+1]:null;const at=pick(pref);
-      if(f.loom&&at){const p=nearFree(at[0]+1,at[1]);if(p)g[p[1]][p[0]]='Z'}
+      if(f.loom&&at){const p=nearFree(at[0]+1,at[1]);if(p&&!taken.has(p[0]+','+p[1]))g[p[1]][p[0]]='Z'}
       npc({id:key+'_f'+i,look:f.look,fem:f.fem,fixed:f.look.startsWith('child')?0:1,talk:f.konew?()=>konew(f.konew):sayAll(f.lines),bub:f.bub?[f.bub]:null},at)});
   }else{
     npc({id:key+'_seller',look:'seller',fem:1,talk:()=>citySeller(key),bub:['Merkeñ!']},pick([20,mid+3]));
