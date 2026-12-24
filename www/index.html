@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='5c267e5-202612241354';
+window.KEWUN_BUILD='c5d365c-202612241407';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -7282,7 +7282,7 @@ Object.assign(ET,{
   fbarril:{name:'fuñapue barril',hp:58,atk:12,xp:19,gold:[9,14],bs:52,machine:1},              /* toxic barrel beetle */
   koynawe:{name:'relave koynawe',hp:66,atk:13,xp:21,gold:[10,15],bs:50,dirt:1},                /* tailings crab */
   papelife:{name:'papel ife',hp:62,atk:13,xp:21,gold:[16,22],bs:46,machine:1},                 /* contract shredder */
-  buldoser:{name:'Fütra Buldoser',hp:250,atk:12,xp:150,gold:[120,120],bs:96,machine:1,mini:1,sboss:1}});
+  buldoser:{name:'Fütra Buldoser',hp:400,atk:15,xp:150,gold:[120,120],bs:96,machine:1,mini:1,sboss:1}});
 
 /* ---------- on the map: four sides ---------- */
 const F360I={};
@@ -7311,10 +7311,10 @@ function drawFoe360(c,e,sx,sy){const t=e.party[0],d=FOE360[t];if(!d||c!==lx)retu
  for(const [k,i,p] of SW){const l=MAPS[k]&&MAPS[k].ents.filter(e=>e.kind==='enemy'&&!e.fixed&&!e.boss);if(!l||!l[i]){if(window.KEWUN_MASTER)console.error('foes18: no group',k,i);continue}l[i].party=p;l[i].human=p.some(t=>ET[t].human)?1:undefined}}
 
 /* ---------- the bulldozer in the pewen forest: a secret boss ---------- */
-{const m=MAPS.w_pewenentu,f=L=>L;m.ents.push({kind:'enemy',x:12,y:6,fixed:1,party:['buldoser'],mini:1,flag:'buldoser',lv:[9,4],area:'forest',
+{const m=MAPS.w_pewenentu;m.ents.push({kind:'enemy',x:12,y:6,fixed:1,party:['buldoser'],mini:1,flag:'buldoser',lv:[9,4],area:'forest',
   pre:[L('','Fütra makina küpaley!','¡Viene una máquina enorme!'),L('Fütra Buldoser','Trrrr! Kom pewen katrüan! Fütra rüpü dewmayan!','¡Trrrr! ¡Voy a cortar todos los pewen! ¡Voy a hacer un camino grande!'),
     L('Rayen','Tüfachi pewen doy fücha ngey tami pu ülmen mew. Femngelayaymi.','Estos pewen son más viejos que todos tus jefes. No lo vas a hacer.')],
-  after:()=>{S.items.ngulliw+=6;S.items.lawen+=2;S.gold+=80;sfx('lvl');persist();say([L('','Makina ürkütuy. Choroy wiñotuy pewen mew.','La máquina descansa. Los choroyes vuelven a los pewen.'),L('','Kayu ngülliw, epu lawen ka pura mari ngülliw!'.replace('pura mari ngülliw','pura mari ran'),'Seis piñones, dos lawen y ochenta de plata.')])}})}
+  after:()=>{S.items.ngulliw+=6;S.items.lawen+=2;S.gold+=80;sfx('lvl');persist();say([L('','Makina ürkütuy. Choroy wiñotuy pewen mew.','La máquina descansa. Los choroyes vuelven a los pewen.'),L('','Kayu ngülliw, epu lawen ka pura mari ran!','Seis piñones, dos lawen y ochenta de plata.')])}})}
 Object.assign(SBA,{buldoser(e,T,ls){const t=B.turn%4;
   if(t===1){e.armor=1;ls.push(Object.assign(L(e.label,'Trrrr...','Baja la pala y se cubre: hasta que la suba, casi nada le entra.'),{fx:()=>sfx('block')}));return true}
   if(t===2){e.armor=0;return sbAll(e,T,.95,'Fütra Buldoser kom rüngküntükufi!','¡Sube la pala y empuja a todos!',ls)}
