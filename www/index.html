@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='22caa34-202612241151';
+window.KEWUN_BUILD='3e6e24d-202612241202';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2274,6 +2274,7 @@ function updateMap(){
   const stop=()=>{held.up=held.down=held.left=held.right=0};
   wrap.addEventListener('touchstart',e=>{
     auInit();
+    if(e.touches.length>=2&&mode==='game'&&GM&&!active&&moved){e.preventDefault();GM.a();return}   /* running with one finger, striking with another */
     if(e.touches.length>=2){two=1;stop();if(lp){clearTimeout(lp);lp=null}return}
     if(onUI(e))return;
     e.preventDefault();
@@ -7013,7 +7014,7 @@ function mainStep8(q){const f=S.flags;
    GAMES AND SIDE QUESTS (Dec 24, 2026; story bible: the Great Palin Tournament, the Traveling Musician and Community Radio,
    Forest Photography, the Lost Place Names).  Also awar kuden, the bean game, to play with the elders.
    A small game runs in mode 'game' (GM: tick, draw, a, quit); arrows move, A acts, B leaves.  On a phone: drag to move, tap to act,
-   two fingers to leave.  Nothing here is a rite: palin is played as a visit between lofs, songs are given with permission, and one is not.
+   two fingers to leave (while running, a second finger acts).  Nothing here is a rite: palin is played as a visit between lofs, songs are given with permission, and one is not.
    Awar kuden, as played here: eight beans, one side dark.  All eight the same = 2, four and four = 1, and you throw again; anything else
    passes the turn.  (It is counted to twenty with sticks, kow; here to six.)
    Every line of Mapudungun is a draft for review (docs/review_all.xlsx, tab 25).
@@ -7095,7 +7096,7 @@ function palinGame(o){const W=PF.x1-PF.x0,H=PF.y1-PF.y0,cx=PF.x0+W/2,cy=PF.y0+H/
   g.reset();return g}
 const PALIN={l_lleulleu:{n:'Lleulleu',sp:.72,v:2.1,er:2.2,cd:52},l_wapi:{n:'Wapiko',sp:.78,v:2.2,er:1.9,cd:46},l_rupukura:{n:'Rüpükura',sp:.84,v:2.3,er:1.7,cd:40},l_rawe:{n:'Rawe',sp:.86,v:2.45,er:1.5,cd:34},l_temukuykuy:{n:'Temukuyen',sp:.9,v:2.6,er:1.3,cd:30}};
 const palinWon=()=>Object.keys(PALIN).filter(k=>k!=='l_temukuykuy'&&gFlag('palin:'+k)).length;
-function palinPlay(k,after){const p=PALIN[k];gameHelp([L('','(Flechas para correr, A para golpear la pali. Lleven la pali hasta la raya del otro lado.)','(Con el dedo: arrastren para correr y toquen para golpear. Gana quien junte dos rayas; en la final, tres. B, o dos dedos, para dejarlo.)')],()=>
+function palinPlay(k,after){const p=PALIN[k];gameHelp([L('','(Flechas para correr, A para golpear la pali. Lleven la pali hasta la raya del otro lado.)','(En el teléfono: arrastren un dedo para correr y toquen con otro para golpear. Gana quien junte dos rayas; en la final, tres. B, o dos dedos, para dejarlo.)')],()=>
   playGame(palinGame({team:p.n,looks:['palinB','t_peni','palinB','t_joven'],sp:p.sp,v:p.v,er:p.er,cd:p.cd,to:k==='l_temukuykuy'?3:2,done:w=>{
     if(w===null)return say([L('Palife','Wüle ka palikantuaiñ.','Otro día seguimos jugando.')]);
     if(!w)return say([L('Palife','Iñchiñ wewiyiñ! Welu küme palife ngeymün. Küpamün, mudai müley.','¡Ganamos nosotros! Pero ustedes juegan bien. Vengan, hay mudai.'),L('','(Pueden volver a jugar cuando quieran.)','(Pueden volver a jugar cuando quieran.)')]);
