@@ -239,7 +239,7 @@ function c7End(){S.flags.c7_done=1;S.gear.challa=1;S.gold+=180;healAll();
     Object.assign(L('','Kiñe challa ka pataka pura mari ngülliw!','La olla de la kuku: +5 de vida y las palabras de poder limpian más. Y ciento ochenta ngülliw.'),{fx:()=>sfx('lvl')})],F4([
     L('Küyen','El mapa está completo. Ahora sí: mawida miñche.','(en castellano y mapudungun) «Debajo de la cordillera.»')]),[
     L('','Mapocho lewfü rüf kutrankületuy, 2026 tripantu mew. Tüfachi nütram fey ñi dungu.','El río Mapocho se enfermó de verdad, a fines de 2026. Este capítulo es por él. (La mina y el villano de este juego son inventados.)'),
-    L('','(Mawida miñche ñi nütram · deumangeay)','(Capítulo 8, debajo de la cordillera: en construcción.)')]),c7Refresh)}
+    L('','Dr. Mercurio ñi laboratorio mew wiñomün. Lig wülngiñ üngümküley.','Vuelvan al laboratorio del Dr. Mercurio, en Puelmapu. La puerta blanca los espera.')]),c7Refresh)}
 function mainStep7(q){const f=S.flags;
   if(!f.c7_lonko)return q('Mapocho lewfü karü ngetuy. Ruka Pudawel mew amumün, Santiago mew.','Capítulo 7: el río Mapocho se puso verde. Vayan a Ruka Pudawel, junto a Santiago.');
   if(!f.c7_plan){const l=[f.c7_kuku?0:'a la kuku (Ruka Pudawel)',f.c7_feria?0:'a la feriante (Santiago)',f.c7_obrero?0:'al trabajador (Kilota)'].filter(x=>x);
@@ -248,7 +248,7 @@ function mainStep7(q){const f=S.flags;
   if(!f.free7)return q('Tranque mew Don Cardenillo kintufimün.','Capítulo 7: busquen a Don Cardenillo en el tranque de relaves.');
   if(!f.c7_rest)return q('Ruka Pudawel mew lonko dunguaeymünmew.','Capítulo 7: hablen con el lonko de Ruka Pudawel.');
   if(!f.c7_done){const l=[c7Mud()<3?'saquen el barro de la orilla ('+(3-c7Mud())+')':0,f.c7_lechuga?0:'vean las lechugas de la feria, en Santiago'].filter(x=>x);return l.length?q('Pele nentumün lewfü inaltu.','Capítulo 7: '+l.join('; ')+'.'):q('Ruka Pudawel mew wiñomün.','Capítulo 7: vuelvan a Ruka Pudawel.')}
-  return q('Mawida miñche ñi nütram deumangeay.','Capítulo 8, debajo de la cordillera: en construcción. Mientras tanto, hay muchos encargos y lugares por conocer.')}
+  return mainStep8(q)}
 /* the world map: while the mine runs, the Mapocho (and the Maipo below it) is green there too */
 {const old=worldGround;let src=null,gr=null;worldGround=function(){const cv=old.apply(this,arguments),f=S.flags;if(!f.c6_done||f.free7)return cv;if(src===cv&&gr)return gr;
   const k=cv.width/(MAPS.wallmapu.w*T),X=Math.round(16*T*k),Y=Math.round(25*T*k),w=Math.round(33*T*k),h=Math.round(13*T*k),[g,c]=mk(cv.width,cv.height);c.drawImage(cv,0,0);const id=c.getImageData(X,Y,w,h),d=id.data,rows=MAPS.wallmapu.rows,ramp=[WGREEN.t[5],WGREEN.t[3],WGREEN.t[1],WGREEN.w,WGREEN.f];

@@ -189,7 +189,7 @@ const OPENG=m=>!m.world&&!m.interior&&!m.dungeon&&!m.under&&!/^cave/.test(m.bg||
   return old.apply(this,arguments)}}
 
 /* ---------- the towns: asphalt, and people in everyday clothes ---------- */
-for(const k of ['t_hombre','t_hombre2','t_peni','t_pescador','t_tren','t_jardin','t_joven','t_joven2','t_mujer','t_mujer2','t_lamngen','t_profe','t_nina','t_nino','t_abuelo','t_abuela','t_feria'])LOOKS[k]=Object.assign({},/^t_(feria|tren|joven2|mujer|lamngen|profe|nina|abuela)/.test(k)?LOOKS.teacher:LOOKS.vecino,/^t_ni/.test(k)?{small:1}:{});
+for(const k of ['t_hombre','t_hombre2','t_peni','t_pescador','t_tren','t_jardin','t_joven','t_joven2','t_mujer','t_mujer2','t_lamngen','t_profe','t_nina','t_nino','t_abuelo','t_abuela','t_feria','t_varela'])LOOKS[k]=Object.assign({},/^t_(feria|tren|joven2|mujer|lamngen|profe|nina|abuela)/.test(k)?LOOKS.teacher:LOOKS.vecino,/^t_ni/.test(k)?{small:1}:{});
 for(const k in PLACEDEF){const m=MAPS[k];if(!m)continue;if(PLACEDEF[k].kind==='city'&&!SPKEYS.includes(k)){m.urb=1;m.pave=1;m.pal=m.pal||'waria';m.amb=m.amb||'city';
     const who=(PLACEDEF[k].wingka[0]||{}).who||'',fem=/a$/.test(who),r=prng(k+'w'),F=['t_mujer','t_mujer2','t_abuela','t_profe'],H=['t_hombre','t_hombre2','t_abuelo','t_joven'];
     for(const e of m.ents){if(e.id===k+'_seller'){e.look='t_feria';e.fem=1}else if(e.id===k+'_chofer')e.look='t_hombre2';else if(e.id===k+'_mapu'){e.look='t_lamngen';e.fem=1}else if(e.id===k+'_wingka'){e.look=(fem?F:H)[Math.floor(r()*4)];e.fem=fem?1:0}}}}

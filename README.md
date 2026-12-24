@@ -12,7 +12,11 @@ The engine is forked from [Kewün ñi Newen](https://github.com/brogers36/Kewun-
 |---|---|
 | 1 · Lafkenche: the salmonera | Playable: 5 maps, three party members, Don Ruperto Lodo (weupin + second form) and the recovery of the shore |
 | 2 · Nagche: the forestal | Playable: bus from the coast, Lof Kurümawida, the pine plantation (harvester mini-boss), the burned native forest (pangi joins), Forestal Pinorama and Doña Taladra Serrucho; the stream returns |
-| 3–6 · Wenteche, Pewenche, Williche, Puelche | Not built yet |
+| 3–7 · Wenteche, Pewenche, Williche, Puelche, Pikunche | Playable |
+| 8 · Under the Andes: Varela's garden | Playable (`src/ch8.js`); drafts awaiting language review |
+| 9 · Ñuke Mapu wakes | Not built yet |
+
+Small games and their quests (palin, songs for the radio, photographs, place names, awar kuden) are in `src/games.js`.
 
 ## Play
 

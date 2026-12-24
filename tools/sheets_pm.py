@@ -13,7 +13,7 @@ CH=('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:
     +''.join(chr(c) for c in range(0x391,0x3a2))+''.join(chr(c) for c in range(0x3a3,0x3ca)))
 PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen','kuyen']
 PEOPLE=['kuku','lonko','nanaN','elder','fisher','fisherw','seller','vecino','teacher','palinA','palinB','childf','child','duo_tall','duo_short',
-        't_hombre','t_hombre2','t_peni','t_pescador','t_tren','t_jardin','t_joven','t_joven2','t_mujer','t_mujer2','t_lamngen','t_profe','t_nina','t_nino','t_abuelo','t_abuela','t_feria']   # townspeople: tools/townsfolk.py
+        't_hombre','t_hombre2','t_peni','t_pescador','t_tren','t_jardin','t_joven','t_joven2','t_mujer','t_mujer2','t_lamngen','t_profe','t_nina','t_nino','t_abuelo','t_abuela','t_feria','t_varela']   # townspeople: tools/townsfolk.py
 ROWS4=set()                                 # people drawn from party sheets (none now)
 TALL={'duo_tall':38,'duo_short':28,'t_hombre':31,'t_tren':32,'t_abuela':27,'t_nina':25,'t_nino':25}          # map height of the cartoon pair
 SMALL={'child','childf','t_nina','t_nino'}

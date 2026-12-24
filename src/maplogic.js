@@ -16,8 +16,8 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{const d=DK[e.key];if(d)held[d]=0});
 addEventListener('pointerdown',()=>auInit(),{capture:true});
-function pressA(){if(active)active.a();else if(mode==='map')interact()}
-function pressB(){if(mode==='cut'){skipCut();return}if(active){active.b&&active.b()}else if(mode==='map')openPause()}
+function pressA(){if(active)active.a();else if(mode==='map')interact();else if(mode==='game'&&GM)GM.a()}
+function pressB(){if(mode==='cut'){skipCut();return}if(active){active.b&&active.b()}else if(mode==='map')openPause();else if(mode==='game'&&GM)GM.quit()}
 document.querySelectorAll('#dpad button').forEach(b=>{const d=b.dataset.d;
   b.addEventListener('pointerdown',e=>{e.preventDefault();held[d]=1;if(active&&active.mv)active.mv(d==='up'||d==='left'?-1:1)});
   for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>held[d]=0)});
@@ -200,6 +200,7 @@ function updateMap(){
   const stop=()=>{held.up=held.down=held.left=held.right=0};
   wrap.addEventListener('touchstart',e=>{
     auInit();
+    if(e.touches.length>=2&&mode==='game'&&GM&&!active&&moved){e.preventDefault();GM.a();return}   /* running with one finger, striking with another */
     if(e.touches.length>=2){two=1;stop();if(lp){clearTimeout(lp);lp=null}return}
     if(onUI(e))return;
     e.preventDefault();
@@ -214,7 +215,7 @@ function updateMap(){
     e.preventDefault();
     const dx=t.clientX-x0,dy=t.clientY-y0,dist=Math.hypot(dx,dy);
     if(dist>DEAD){moved=1;if(lp){clearTimeout(lp);lp=null}
-      if(mode==='map'&&!active){
+      if((mode==='map'||mode==='game')&&!active){
         const ax=Math.abs(dx),ay=Math.abs(dy);
         let d=ax>ay?(dx>0?'right':'left'):(dy>0?'down':'up');
         const cur=heldDir();
@@ -235,6 +236,7 @@ function updateMap(){
         lastA=Date.now();
         if(active){if(active.kind==='say')active.a()}
         else if(mode==='map')interact();
+        else if(mode==='game'&&GM)GM.a();
       }
       tid=null;stop();moved=0;
     }else if(fin){tid=null;stop()}

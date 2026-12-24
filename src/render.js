@@ -641,6 +641,7 @@ function renderBattle(){
     if(e.sink>250&&B.en.some(x=>x.e9))return;
     if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
     if(end9(c,e,cx,base))return;                        // the endings in Brandon's art (src/ends.js)
+    if(e.wild){drawWildEnd(c,e,cvs,cx,base);return}         // Don Perfecto's ending (src/ch8.js)
     if(e.verdin){drawVerdin(c,e,cvs,cx,base,y);return}     // Don Cardenillo's ending (src/ch7.js)
     if(e.bloom){drawBloom(c,e,cvs,cx,base,y);return}       // Dr. Mercurio's ending (src/ch6.js)
     if(e.reef){drawReef(c,e,cvs,cx,base,y);return}         // Capitán Plástico's ending (src/ch5.js)
@@ -826,13 +827,15 @@ function loopBody(ts){
     frame++;
     if(mode==='map'&&M)updateMap();
     else if(mode==='battle'&&B&&B.atb)atbTick();
+    else if(mode==='game'&&GM&&!active)GM.tick();
   }
   if(!steps)return;
   OV=[];
-  setHD(((mode==='map'&&M)||(mode==='battle'&&B))&&HD_ON()?2:1);
+  setHD(((mode==='map'&&M)||(mode==='battle'&&B)||(mode==='game'&&GM))&&HD_ON()?2:1);
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B)renderBattle();
   else if(mode==='cut')renderCut();
+  else if(mode==='game'&&GM)GM.draw(lx);
   else if(mode==='title')paintLand(lx,frame,false);
   if(fade>0&&mode==='map'){lx.fillStyle='rgba(0,0,0,'+(fade/16)+')';lx.fillRect(0,0,LW,LH);fade=Math.max(0,fade-steps)}
   present();

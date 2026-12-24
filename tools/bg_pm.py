@@ -477,7 +477,28 @@ def relave():                                                                   
     cols=np.array([[14,46,36],[34,102,74],[62,150,100],[108,190,128],[214,250,214]]);t=np.clip(l*1.25,0,.999)*4;i=t.astype(int);f=(t-i)[...,None];g=cols[i]*(1-f)+cols[np.minimum(i+1,4)]*f
     s.p[m]=g[m].astype(np.uint8);return r
 
-ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio), ('relave', relave)]
+def jardin():                                                                             # Chapter 8: Varela's garden, a valley under a dome of lamps and glass
+    s=bm.field()[0];p=s.p.astype(float);yy,xx=np.mgrid[0:H,0:W];hz=84
+    l=(p@[.3,.59,.11])/255;R1,G1,B1=p[...,0],p[...,1],p[...,2]
+    dome=bm.P('#2c4a52','#3e646c','#588690','#7caab0','#a8d0d2','#d4eeec');t=np.clip(1-np.hypot((xx-200)/215.,(yy-30)/92.),0,1);sky=(yy<66)&(B1>=G1-6)&(l>.3)|(yy<26)
+    lv=np.clip((t*6+bay(xx,yy) if callable(bay) else t*6),0,5).astype(int)
+    cols=np.array([bm.hx(c) if isinstance(c,str) else c for c in dome]);p[sky]=cols[lv][sky]
+    for k in range(-7,8):                                                                  # the ribs of the dome, and its rings
+        for y in range(0,70):
+            x=int(200+k*30*(.35+.65*math.sin(min(1.,(y+14)/84.)*math.pi/2)))
+            for d in (0,1):
+                if 0<=x+d<W and sky[y,x+d]:p[y,x+d]=(222,240,238) if d==0 else (52,84,92)
+    for ry in (14,32,52):
+        for x in range(W):
+            y=int(ry+((x-200)/200.)**2*18)
+            if y<70 and sky[y,x]:p[y,x]=(222,240,238);p[min(H-1,y+1),x]=(52,84,92)
+    for x0 in (80,140,200,260,320):                                                        # rows of lamps
+        y0=int(20+((x0-200)/200.)**2*18);d=np.hypot(xx-x0,(yy-y0)*1.3);m=d<13;p[m]=p[m]*.35+np.array([255,250,214])*.65;p[d<6]=(255,255,244)
+    g=(yy>=100)&(G1>R1-4)&(G1>B1)                                                          # the lawn: mown in stripes, one even green
+    st=((xx-200)*(60./np.maximum(1,yy-78))//24).astype(int)%2;gr=np.array([[58,120,62],[82,150,76]])[st];p[g]=(gr*(.6+l[...,None]*.95))[g]
+    s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,{'hz':hz}
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio), ('relave', relave), ('jardin', jardin)]
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
