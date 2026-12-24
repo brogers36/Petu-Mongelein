@@ -236,7 +236,7 @@ function updateMap(){
         lastA=Date.now();
         if(active){if(active.kind==='say')active.a()}
         else if(mode==='map')interact();
-        else if(mode==='game'&&GM)GM.a();
+        else if(mode==='game'&&GM){if(GM.tap){const r=cv.getBoundingClientRect();GM.tap((x0-r.left)/r.width*LW,(y0-r.top)/r.height*LH)}else GM.a()}
       }
       tid=null;stop();moved=0;
     }else if(fin){tid=null;stop()}

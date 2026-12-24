@@ -59,3 +59,5 @@ function hdGround(wf){if(HDK<2||!M||M.world||!LAYERS||!LAYERS[wf])return null;
   if(!g)return M.world?old.apply(this,arguments):undefined;
   const sx=Math.max(0,cx),sy=Math.max(0,cy-VY),w=Math.min(LAYERS[wf].width-sx,LW+4),h=Math.min(LAYERS[wf].height-sy,LH+4);
   if(w>0&&h>0)c.drawImage(g,sx*2,sy*2,w*2,h*2,sx-cx,sy-cy+VY,w,h)}}
+/* Chapter 9: cold light underground, green once he is gone */
+{const old=hdGroundOverlay;hdGroundOverlay=function(c){const r=old.apply(this,arguments);if(CUR.startsWith('c9_')){c.save();c.globalCompositeOperation='multiply';c.fillStyle=S.flags.free9?'#a8d8a0':CUR==='c9_corazon'?'#86ccd0':'#9cb8dc';c.fillRect(0,0,LW,LH);c.restore()}return r}}

@@ -120,6 +120,7 @@ function postBoss(o){
   if(CUR==='c6_lab')return postBoss6(o);
   if(CUR==='c7_tranque')return postBoss7(o);
   if(CUR==='c8_mirador')return postBoss8(o);
+  if(CUR==='c9_corazon')return postBoss9(o);
   S.flags.free1=1;healAll();persist();
   say([L('','Fotra ngewelay. Don Ruperto ñi papel müten mapu mew tranaley.','Ya no hay fango. Solo quedan los papeles de Don Ruperto tirados en la tierra.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),

@@ -498,7 +498,24 @@ def jardin():                                                                   
     st=((xx-200)*(60./np.maximum(1,yy-78))//24).astype(int)%2;gr=np.array([[58,120,62],[82,150,76]])[st];p[g]=(gr*(.6+l[...,None]*.95))[g]
     s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,{'hz':hz}
 
-ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio), ('relave', relave), ('jardin', jardin)]
+def corazon():                                                                            # Chapter 9: the hall of the Heart, from the laboratory: teal light, and the great sphere behind
+    s=laboratorio()[0];p=s.p.astype(float);yy,xx=np.mgrid[0:H,0:W];l=(p@[.3,.59,.11])/255
+    cold=np.stack([l*150+8,l*205+14,l*205+22],-1);p=p*.35+cold*.65
+    cx,cy=200,58;d=np.hypot(xx-cx,(yy-cy)*1.02);g=np.clip(1-d/150.,0,1)[...,None]*(yy<112)[...,None];p=p*(1-g*.35)+np.array([170,226,130])*g*.42
+    R0=46;m=(d<R0)&(yy<104);t=np.clip(1-np.hypot(xx-cx+16,yy-cy+18)/62.,0,1);cols=np.array([[24,70,34],[52,112,44],[104,164,58],[176,214,96],[240,248,176]],float);q=np.clip(t*4.6+((xx+yy)%2)*.35,0,4).astype(int);p[m]=cols[q][m]
+    ring=(abs(d-R0)<2.2)&(yy<104);p[ring]=(12,20,24)
+    for a in (-34,-16,0,16,34):
+        e=np.abs(np.abs(xx-cx-0)-abs(a)*np.sqrt(np.clip(1-((yy-cy)/R0)**2,0,1)));k=m&(e<1.1);p[k]=(196,216,216)
+    for y0 in (-24,0,24):k=m&(np.abs(yy-cy-y0-5*(1-((xx-cx)/R0)**2))<1.0);p[k]=(196,216,216)
+    for i,(x0,col) in enumerate(((66,(150,90,76)),(112,(84,130,80)),(288,(70,140,196)),(334,(96,160,136)))):       # the great cables, coming down from all of Wallmapu
+        for y in range(0,100):
+            x=int(x0+(cx-x0)*.42*(y/100.)**2)
+            for k in range(-5,6):
+                if 0<=x+k<W:
+                    v=1.25-abs(k+2)*.16;p[y,x+k]=(14,18,22) if abs(k)==5 else np.array(col)*v
+    s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,{'hz':112}
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio), ('relave', relave), ('jardin', jardin), ('corazon', corazon)]
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))

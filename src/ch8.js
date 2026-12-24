@@ -219,11 +219,11 @@ function c8End(){S.flags.c8_done=1;S.gear.pron=1;S.gold+=200;healAll();
     Object.assign(L('','Kiñe pron füw ka epu pataka ngülliw!','El cordón con nudos: +6 de vida y defensa +1 para todos. Y doscientos ngülliw.'),{fx:()=>sfx('lvl')}),
     L('Lonko','Meli pron niey. Meli pron ngewenole, kom amuaiñ mawida miñche.','Tiene cuatro nudos. Cuando no quede ninguno, iremos todos debajo de la cordillera.')],F4([
     L('Küyen','Cuatro días para entender esa máquina. Me sobra uno.','(en castellano)'),L('Nawel','Fewla kisu no amuaiñ. Kom iñchiñ.','Ahora no iremos solos. Iremos todos.')]),[
-    L('','(Ñuke Mapu trepey · deumangeay)','(Capítulo 9, Ñuke Mapu despierta: en construcción.)')]),()=>{persist();c8LofBub()})}
+    L('','Kiñe pron mülele müten, Temukuyen mew wiñomün.','Cuando quede un solo nudo, vuelvan a hablar con el lonko de Temukuyen.')]),()=>{persist();c8LofBub()})}
 function mainStep8(q){const f=S.flags;
   if(!f.c8_in)return q('Dr. Mercurio ñi laboratorio mew wiñomün: lig wülngiñ nülaymün.','Capítulo 8: vuelvan al laboratorio del Dr. Mercurio, en la mina de Puelmapu (al sur de Ruka Choroy). Küyen ya puede abrir la puerta blanca.');
   if(!c8Open()&&!f.free8){const n=5-c8Miss(),l=[n?'miren las maravillas del jardín y digan qué falta (quedan '+n+')':0,f.c8_napor?0:'busquen el yuyo que brotó entre las baldosas, al sureste'].filter(x=>x);return q('Tukukawe mew pemün: chem am ngelay?','Capítulo 8: '+l.join('; ')+'.')}
   if(!f.c8_trato)return q('Mirador mew Varela üngümeymünmew.','Capítulo 8: Varela los espera en el mirador, al este del jardín.');
   if(!f.free8)return q('Don Perfecto kintufimün mirador mew.','Capítulo 8: enfrenten a Don Perfecto en el mirador.');
   if(!f.c8_done){const l=Object.values(C8LOF).filter(o=>!f[o.f]).map(o=>o.n);return l.length?q('Varela ñi papel yemün meli lof mew.','Capítulo 8: lleven el papel de Varela a '+l.join(', ')+'.'):q('Temukuyen mew trawün müley.','Capítulo 8: vuelvan a Temukuyen para el trawün.')}
-  return q('Ñuke Mapu trepeay.','Capítulo 9, Ñuke Mapu despierta: en construcción. Mientras tanto, hay juegos, encargos y lugares por conocer.')}
+  return mainStep9(q)}
