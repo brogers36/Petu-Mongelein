@@ -5,7 +5,7 @@
    Filu, Trufken Fücha and the cash duo get lines of their own here.
    Mapudungun: drafts for review (docs/review_all.xlsx, tab 23).
    ============================================================ */
-const ENDKEY={ruperto:'ruperto',ruperto2:'ruperto',taladra:'taladra',baron:'baron',sequia:'sequia',capitan:'capitan',mercurio:'mercurio',plastiko:'plastiko',plastiko5:'plastiko',trufkenfucha:'trufkenfucha',katrun:'katrun',trayenko:'trayenko',mollfun:'mollfun',palta:'palta',papel:'papel'},ENDIM={};
+const ENDKEY={ruperto:'ruperto',ruperto2:'ruperto',taladra:'taladra',baron:'baron',sequia:'sequia',capitan:'capitan',mercurio:'mercurio',plastiko:'plastiko',plastiko5:'plastiko',trufkenfucha:'trufkenfucha',katrun:'katrun',trayenko:'trayenko',mollfun:'mollfun',palta:'palta',papel:'papel',cardenillo:'cardenillo',perfecto:'perfecto'},ENDIM={};
 function endIm(k){const d=ENDART[k];if(!d)return null;let i=ENDIM[k];if(!i){i=ENDIM[k]=new Image();i.src=d.s}return i.complete&&i.naturalWidth?i:null}
 {const old=startBattle;startBattle=function(){const r=old.apply(this,arguments);if(B)for(const e of B.en){if(ENDKEY[e.t])endIm(ENDKEY[e.t]);if(isDuo(e))endIm('duo')}return r}}   /* decoded before it is needed */
 const ENDSTEP=34;   /* ticks per frame */
@@ -18,7 +18,10 @@ function drawEnd9(c,k,t,cx,base){const d=ENDART[k],im=endIm(k);if(!im)return fal
 /* called for every enemy the renderer draws: true when this one is ending in Brandon's art */
 function end9(c,e,cx,base){const k=ENDKEY[e.t];if(!k||!(e.e9||e.tree||e.spring||e.reef||e.bloom||(e.sink&&ET[e.t].boss)))return false;
   if(!endIm(k))return false;e.e9=(e.e9||0)+1;return drawEnd9(c,k,e.e9,Math.max(cx,Math.min(112,ENDART[k].w/4)),base)}
+delete ET.cardenillo.verdin;delete ET.perfecto.wildend;                             /* the old code-drawn endings, now replaced */
 const END9={
+  cardenillo:[['Don Cardenillo ñi trawa kom karü ngetuy.','La piel de Don Cardenillo se pone toda verde.'],['Nengümwelay. Ñi namun mew lif ko witruy.','Ya no se mueve. A sus pies corre agua limpia.'],['Pu üñüm ñi lipang mew anüpay. Rangkül choyüy.','Los pájaros se posan en sus brazos. Brotan juncos.'],['Ñuke Mapu Don Cardenillo nüfi: fewla pu üñüm ñi anüwe ngey.','Ñuke Mapu toma a Don Cardenillo: ahora es una estatua vieja, y los pájaros descansan en él.']],
+  perfecto:C8END,
   baron:[['Barón del Humo ñi kütral chongi.','Se apaga el fuego del Barón del Humo.'],['Ñi fitruñ tromü ngetuy. Mawüni!','Su humo se vuelve una nube. ¡Y llueve!'],['Kaldera mew lawen choyüy. Chumpiru mew kiñe üñüm mülepay.','En la caldera brotan plantas. Un pájaro llega a vivir en el sombrero.'],['Ñuke Mapu Barón del Humo nüfi: fewla kiñe tukukawe ngey.','Ñuke Mapu toma al Barón del Humo: ahora es un huerto.']],
   plastiko:[['Plastiko Filu wüdamuy: botella, kahon, lazu müten.','La serpiente se desarma: solo botellas, cajas y cuerdas.'],['Kiñe reu küpay. Lafken ñi inaltu lifngetuy.','Llega una ola. La orilla del mar queda limpia otra vez.']],
   trufkenfucha:[['Mawün küpay. Kütral chongi.','Llega la lluvia. El fuego se apaga.'],['Trufken mew kiñe pichi pewen choyüy.','De la ceniza brota un pequeño pewen.']],

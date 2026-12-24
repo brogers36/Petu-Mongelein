@@ -8,7 +8,7 @@ from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sheets_pm import cut,shrink,trim_rows,outline,sharpen_edges,uncrop,bbox,PARTY,PEOPLE,ROWS4,SMALL,TALL,WALK,SH
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'src','owhd.js')
-def png(im):b=io.BytesIO();im.save(b,'PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+def png(im):b=io.BytesIO();im.save(b,'WEBP',lossless=True,exact=False,method=4);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()   # lossless: the same pixels, much smaller
 def look(name,party):
     rows=cut(os.path.join(SH,name+'.png'),4 if party or name in ROWS4 else 3,4)
     front,back,side=rows[0],rows[1],rows[2]

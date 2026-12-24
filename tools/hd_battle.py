@@ -7,7 +7,7 @@ from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import foes_art as F
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.path.join(ROOT,'src','bthd.js')
-def png(im):b=io.BytesIO();im.save(b,'PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+def png(im):b=io.BytesIO();im.save(b,'WEBP',lossless=True,exact=False,method=4);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()   # lossless: the same pixels, much smaller
 def fit2(f2,f1):
     W,H=f1.width*2,f1.height*2;c=Image.new('RGBA',(W,H),(0,0,0,0))
     x=(W-f2.width)//2;y=H-f2.height;c.paste(f2,(x,y),f2);return c

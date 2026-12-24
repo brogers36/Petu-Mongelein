@@ -5,7 +5,7 @@ import os,sys,io,json,base64
 from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import foes_art as F
-WHO=[('lienkura',90),('nanku',94),('wenuray',92),('nawel',90),('kallfuray',94),('rayen',92),('llankapan',94),('ayelen',88),('liwen',80)]
+WHO=[('lienkura',90),('nanku',94),('wenuray',92),('nawel',90),('kallfuray',94),('rayen',92),('llankapan',94),('ayelen',88),('liwen',80),('kuyen',90)]
 W,H=64,100
 def main():
     S=Image.new('RGBA',(W*4,H*len(WHO)),(0,0,0,0))

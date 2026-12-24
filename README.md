@@ -16,6 +16,8 @@ The engine is forked from [Kewün ñi Newen](https://github.com/brogers36/Kewun-
 | 8 · Under the Andes: Varela's garden | Playable (`src/ch8.js`); drafts awaiting language review |
 | 9 · Ñuke Mapu wakes | Not built yet |
 
+Eighteen enemies drawn from four sides (`art/foes360/`, `tools/foes360.py`) are placed by `src/foes18.js`.
+
 Small games and their quests (palin, songs for the radio, photographs, place names, awar kuden) are in `src/games.js`.
 
 ## Play

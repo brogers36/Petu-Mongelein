@@ -233,7 +233,7 @@ function renderMap(){
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
       ell(c,sx+8,sy+14,sz/3,2,'rgba(0,0,0,.3)');
       if(S.pw.pewen>0&&frame%10<5)c.globalAlpha=.55;
-      drawFoeMap(c,cvs,t,Math.floor(frame/10)%2,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
+      if(!drawFoe360(c,e,sx,sy))drawFoeMap(c,cvs,t,Math.floor(frame/10)%2,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
       if(e.party.length>1)OV.push(()=>txt('×'+e.party.length,sx+13,sy+3,'#ffffff',12))}}});
   // Chrono Trigger-style followers: the party walks in a line behind the leader
   if(!SNAP){const last=TRAIL[TRAIL.length-1];if(!last||Math.abs(last.x-P.fx)+Math.abs(last.y-P.fy)>.01){TRAIL.push({x:P.fx,y:P.fy,dir:P.dir});if(TRAIL.length>80)TRAIL.shift()}
@@ -249,7 +249,7 @@ function renderMap(){
       const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const sx=Math.round(e.fx*T-cx),sy=Math.round(e.fy*T-cy+VY);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
-      c.globalAlpha=.5;drawFoeMap(c,cvs,t,Math.floor(frame/10)%2,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
+      c.globalAlpha=.5;if(!drawFoe360(c,e,sx,sy))drawFoeMap(c,cvs,t,Math.floor(frame/10)%2,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
     }}
   for(const [rx,ry] of RUKAS)for(let k=0;k<5;k++){const ph=((frame+k*28)%140)/140;ell(c,rx-cx+Math.sin(ph*6+k)*3*ph,ry-cy+VY-ph*28,2+ph*5,(2+ph*5)*.8,'rgba(225,225,235,'+(.4*(1-ph))+')')}
   for(let k=0;k<26;k++){const wx=Math.floor(h2(k,frame>>3,91)*LW),wy=Math.floor(h2(k,frame>>3,92)*LH),mx=Math.floor((wx+cx)/T),my=Math.floor((wy-VY+cy)/T);

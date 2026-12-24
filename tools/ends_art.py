@@ -11,7 +11,7 @@ import foes_art as F
 D=os.path.join(F.ROOT,'art','ends')
 #        height of the figure in frame 1 (game px), how much the last scene grows, exponent of the rounded edge per frame range
 SPEC={'ruperto':(66,1.45),'taladra':(68,1.55),'baron':(112,1.0),'sequia':(116,1.0),'capitan':(112,1.0),'mercurio':(112,1.0),'plastiko':(92,1.0),'trufkenfucha':(118,1.0),
-      'katrun':(118,1.0),'trayenko':(100,1.05),'mollfun':(120,1.0),'palta':(108,1.0),'papel':(118,1.0),'duo':(84,1.35)}
+      'katrun':(118,1.0),'trayenko':(100,1.05),'mollfun':(120,1.0),'palta':(108,1.0),'papel':(118,1.0),'duo':(84,1.35),'cardenillo':(118,1.0),'perfecto':(112,1.0)}
 EDGE={'capitan':3.2,'plastiko':2.7,'katrun':4.2,'mollfun':5.5,'palta':3.0}
 def cells(path):
     """like foes_art.cells, but thin lines (lattice, reeds, rain) survive: no opening, no erosion, the pink cast taken out instead"""
