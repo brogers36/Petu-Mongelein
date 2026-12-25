@@ -147,21 +147,21 @@ function c3Refresh(){persist();for(const id of ['l_rupukura_lonko','c3_work','c3
   e.bub=(id==='l_rupukura_lonko'?c3LonkoWants():id==='c3_work'?f.c3_lonko&&!f.c3_work:id==='c3_papay'?(f.c3_lonko&&!f.c3_papay)||(f.free3&&!f.c3_seed)||f.c3_seed===2:id==='c3_kuyen'?!f.c3_kuyen:f.c3_seed===1)?['!']:null}}
 function c3Lonko(){const f=S.flags;
   if(f.c3_seed===3&&!f.c3_done)return c3Alliance();
-  if(f.c3_done)return say([L('Lonko','Allkütuimün, ka dunguimün. Ngoymalayaiñ.','Escucharon y hablaron. No lo olvidaremos.')]);
-  if(f.free3)return say([L('Lonko','Fitruñ ngewelay! Welu mapu petu trufkenküley. Papay eymün mew dunguay.','¡Ya no hay humo! Pero la tierra sigue llena de ceniza. La papay va a hablar con ustedes.')]);
-  if(f.c3_plan)return say([L('Lonko','Lof dulliy ñi dungu. Amumün planta mew: Temuko pikun püle müley.','El lof ya decidió. Vayan a la planta: está al norte de Temuco.')]);
+  if(f.c3_done)return say([L('Longko','Allkütuimün, ka dunguimün. Ngoymalayaiñ.','Escucharon y hablaron. No lo olvidaremos.')]);
+  if(f.free3)return say([L('Longko','Fitruñ ngewelay! Welu mapu petu trufkenküley. Papay eymün mew dunguay.','¡Ya no hay humo! Pero la tierra sigue llena de ceniza. La papay va a hablar con ustedes.')]);
+  if(f.c3_plan)return say([L('Longko','Lof dulliy ñi dungu. Amumün planta mew: Temuko pikun püle müley.','El lof ya decidió. Vayan a la planta: está al norte de Temuco.')]);
   if(!f.c3_lonko){f.c3_lonko=1;return say([
-    L('Lonko','Mari mari, pu weche. Nawel, wiñotuimi!','Hola, jóvenes. ¡Nawel, volviste!'),
+    L('Longko','Mari mari, pu weche. Nawel, wiñotuimi!','Hola, jóvenes. ¡Nawel, volviste!'),
     L('Nawel','May, chaw. Chem fitruñ am tüfa?','Sí, padre. ¿Qué humo es este?'),
-    L('Lonko','«Planta Energía Limpia» pingey. Kiñe wentru küpalfi, «Barón del Humo» pingelu.','La llaman «Planta Energía Limpia». La trajo un hombre al que llaman «Barón del Humo».'),
-    L('Lonko','Temuko ñi basura kütraltukey kom antü, kom pun. Fitruñ tüfa mew nagkey.','Quema la basura de Temuco todo el día y toda la noche. El humo cae aquí.'),
+    L('Longko','«Planta Energía Limpia» pingey. Kiñe wentru küpalfi, «Barón del Humo» pingelu.','La llaman «Planta Energía Limpia». La trajo un hombre al que llaman «Barón del Humo».'),
+    L('Longko','Temuko ñi basura kütraltukey kom antü, kom pun. Fitruñ tüfa mew nagkey.','Quema la basura de Temuco todo el día y toda la noche. El humo cae aquí.'),
     L('Nawel','Fewla nentuafiyiñ!','¡Lo sacamos ahora mismo!'),
-    L('Lonko','Petu no, Nawel. Wüne kom pu che allkütuafimi. Feymew trawüaiñ.','Todavía no, Nawel. Primero vas a escuchar a toda la gente. Después nos reuniremos.'),
+    L('Longko','Petu no, Nawel. Wüne kom pu che allkütuafimi. Feymew trawüaiñ.','Todavía no, Nawel. Primero vas a escuchar a toda la gente. Después nos reuniremos.'),
     L('','Papay, küdawfe, ka Temuko mew kiñe weche domo: Küyen pingey.','Escuchen a la papay del huerto, al trabajador de la planta y, en Temuco, a una joven que se llama Küyen.')],c3Refresh)}
   const n=c3Heard();
   if(n<2){const left=[f.c3_papay?null:['papay','la papay del huerto'],f.c3_work?null:['küdawfe','el trabajador de la planta'],f.c3_kuyen?null:['Küyen, Temuko mew','Küyen, en Temuco']].filter(x=>x);
-    return say([L('Lonko','Petu allkütulaimün kom pu che.','Todavía no han escuchado a toda la gente.'),L('','Petu: '+left.map(x=>x[0]).join(', ')+'.','Falta escuchar a: '+left.map(x=>x[1]).join('; ')+'.')])}
-  if(n<3)return say([L('Lonko','Kiñe che petu dungulay. Fewla trawüaiñ, kam petu üngümaiñ?','Una persona todavía no ha hablado. ¿Nos reunimos ahora, o esperamos?')],
+    return say([L('Longko','Petu allkütulaimün kom pu che.','Todavía no han escuchado a toda la gente.'),L('','Petu: '+left.map(x=>x[0]).join(', ')+'.','Falta escuchar a: '+left.map(x=>x[1]).join('; ')+'.')])}
+  if(n<3)return say([L('Longko','Kiñe che petu dungulay. Fewla trawüaiñ, kam petu üngümaiñ?','Una persona todavía no ha hablado. ¿Nos reunimos ahora, o esperamos?')],
     ()=>choose({m:'Fewla trawüaiñ?',es:'¿Hacemos el trawün ahora? (lo que no escucharon no lo podrán proponer)'},[{m:'Petu üngümaiñ.',g:gl('Esperamos: falta escuchar a alguien'),v:0},{m:'Fewla trawüaiñ.',g:gl('Lo hacemos ahora'),v:1}],v=>{if(v)c3Trawun()},true,true));
   c3Trawun()}
 function c3Work(){const f=S.flags;
@@ -177,24 +177,24 @@ function c3Work(){const f=S.flags;
     L('Küdawfe','Iñche tami peñi, Nawel.','Yo soy tu hermano, Nawel.')],c3Refresh)}
 function c3Papay(){const f=S.flags;
   if(f.c3_done)return say([L('Papay','Lelinge: choyüy dengüll!','¡Mira: brotó el poroto!')]);
-  if(f.c3_seed===3)return say([L('Papay','Kom nganiyiñ. Lonko eymün mew küpa dunguy.','Ya sembramos todo. El lonko quiere hablar con ustedes.')]);
+  if(f.c3_seed===3)return say([L('Papay','Kom nganiyiñ. Longko eymün mew küpa dunguy.','Ya sembramos todo. El longko quiere hablar con ustedes.')]);
   if(f.c3_seed===2){f.c3_seed=3;S.items.lawen+=2;return say([
     L('Papay','Awar, dengüll ka dawe! Kom nganafiyiñ.','¡Haba, poroto y quinoa! Vamos a sembrarlo todo.'),
     L('','Kom lof ngani: küdawfe, pichikeche, fücha che.','Todo el lof siembra: los trabajadores, los niños, los mayores.'),
     Object.assign(L('Papay','Trufken mew choyüay tukukan. Ñochi, welu choyüay.','De la ceniza va a brotar el huerto. Despacio, pero va a brotar.'),{fx:()=>sfx('lvl')}),
-    L('Papay','Tüfa epu lawen yemün. Lonko eymün mew küpa dunguy.','Lleven estos dos lawen. El lonko quiere hablar con ustedes.')],c3Refresh)}
+    L('Papay','Tüfa epu lawen yemün. Longko eymün mew küpa dunguy.','Lleven estos dos lawen. El longko quiere hablar con ustedes.')],c3Refresh)}
   if(f.c3_seed===1)return say([L('Papay','Temuko feria mew trafkintumün tañi fün.','Intercambien mis semillas en la feria de Temuco.')]);
   if(f.free3){f.c3_seed=1;return say([
     L('Papay','Wenu lifi! Tañi pu laku ka allküngetuy: küme neyentukey.','¡Se limpió el cielo! Mis nietos ya respiran bien.'),
     L('Papay','Welu mapu petu trufkenküley. We fün duamiyiñ.','Pero la tierra sigue con ceniza. Necesitamos semillas nuevas.'),
     L('Papay','Temuko feria mew trafkintu müleay. Tüfa tañi fün yemün, ka trafkintumün.','En la feria de Temuco va a haber un trafkintu, un intercambio de semillas. Lleven las mías e intercámbienlas.'),
     L('','(Papay ñi fün)','Reciben las semillas que la papay tenía guardadas.')],c3Refresh)}
-  if(!f.c3_lonko)return say([L('Papay','Mari mari, pu weche. Lonko mew dungumün wüne.','Hola, jóvenes. Primero hablen con el lonko.')]);
+  if(!f.c3_lonko)return say([L('Papay','Mari mari, pu weche. Longko mew dungumün wüne.','Hola, jóvenes. Primero hablen con el longko.')]);
   if(f.c3_plan)return say([L('Papay','Küme amumün. Fün petu elkanien.','Que les vaya bien. Todavía tengo semillas guardadas.')]);
   f.c3_papay=1;
   say([L('Papay','Tañi tukukan kom angküy. Trufken wenu mew nagkey, mawün reke.','Mi huerto se secó entero. La ceniza cae del cielo como lluvia.'),
     L('Papay','Tañi pu laku küme neyentulay. Kom pun chafokeingün.','Mis nietos no respiran bien. Tosen toda la noche.'),
-    L('Rayen','Lawen elufiñ, papay. Welu fitruñ amule, lawen pepilayay.','Les doy lawen, papay. Pero si el humo sigue, el lawen no va a poder.'),
+    L('Rayen','Lawen elufiñ, papay. Welu fitruñ amule, lawen ta pepi mongeltulayafi.','Les doy lawen, papay. Pero si el humo sigue, el lawen no los va a poder sanar.'),
     L('Papay','Fün petu elkanien. Kiñe antü ka choyüay, piken.','Todavía tengo semillas guardadas. Un día van a brotar otra vez, digo yo.')].filter(l=>l.who!=='Rayen'||inRoster('rayen')),c3Refresh)}
 function c3Kuyen(){const f=S.flags;
   if(f.c3_kuyen)return say([L('Küyen','Nos vemos en Rüpükura. Pewkayaiñ, ¿cierto? ¿Lo dije bien?','(en castellano y mapudungun) «Nos vemos.»'),L('Kallfüray','May. Küme pimi.','Sí. Lo dijiste bien.')]);
@@ -212,17 +212,17 @@ function c3Trawun(){const f=S.flags;
   const opts=[{m:'Planta nürüfngepe fewla. Pichikeche küme neyentulay.',g:gl('Que la planta se cierre ahora. Los niños no respiran bien.'),v:'a',dis:!f.c3_papay},
     {m:'Wüne ka küdaw kintuaiñ, pu küdawfe iñchiñ. Feymew nürüfafiyiñ planta.',g:gl('Primero buscaremos otro trabajo, junto con los trabajadores. Después la cerraremos.'),v:'b',dis:!f.c3_work},
     {m:'Kom waria kimpe: Küyen ñi papel pengelafiyiñ.',g:gl('Que toda la ciudad lo sepa: mostremos los planos de Küyen.'),v:'c',dis:!f.c3_kuyen}];
-  say([L('','Kom lof trawüy.','Todo el lof se reúne.'),L('Lonko','Chem piimün, pu weche? Dungumün. Lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. El lof va a decidir.')],
+  say([L('','Kom lof trawüy.','Todo el lof se reúne.'),L('Longko','Chem piimün, pu weche? Dungumün. Lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. El lof va a decidir.')],
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que escucharon)'},opts,v=>{if(!v)return;f.c3_plan=v;
       const R1={a:[L('Papay','Feley. Tañi pu laku üngümlayay.','Así es. Mis nietos no pueden esperar.'),
           L('Küdawfe','Ka tañi pu yall? Chem iyaingün?','¿Y mis hijos? ¿Qué van a comer?'),
-          L('Lonko','Nürüfngeay planta. Welu küdawfe kisu mülewelayaingün: kom kelluafiyiñ.','La planta se cerrará. Pero los trabajadores no van a quedar solos: todos los ayudaremos.'),
+          L('Longko','Nürüfngeay planta. Welu küdawfe kisu mülewelayaingün: kom kelluafiyiñ.','La planta se cerrará. Pero los trabajadores no van a quedar solos: todos los ayudaremos.'),
           Object.assign(L('Papay','Tüfa küla lawen yemün: fitruñ mew duamyeaimün.','Lleven estos tres lawen: los van a necesitar en el humo.'),{fx:()=>{S.items.lawen+=3;sfx('pick')}})],
         b:[L('Küdawfe','Iñchiñ ka küpa tripayiñ fey mew. Tukukan mew küdawafuiñ, kom iñchiñ.','Nosotros también queremos salir de ahí. Podríamos trabajar en los huertos, todos juntos.'),
-          L('Lonko','Kümey. Wüle küdawfe planta mew konwelayaingün. Feymew nürüfngeay.','Bien. Mañana los trabajadores ya no van a entrar a la planta. Entonces se cerrará.'),
+          L('Longko','Kümey. Wüle küdawfe planta mew konwelayaingün. Feymew nürüfngeay.','Bien. Mañana los trabajadores ya no van a entrar a la planta. Entonces se cerrará.'),
           Object.assign(L('Küdawfe','Kom küdawfe tripayaiñ. Makina ñi dungu ka kimeluwayiñ.','Saldremos todos los trabajadores. También les vamos a enseñar cómo funcionan las máquinas.'),{fx:()=>sfx('lvl')})],
         c:[L('Küyen','Ya lo subí todo. Kom waria kimi. O sea... kimay, ¿no? Futuro.','(en castellano y mapudungun) «Toda la ciudad lo sabe... lo sabrá.»'),
-          L('Lonko','Kümey. Dungu amuay waria mew. Feymew Barón kisu mületuay.','Bien. La noticia correrá por la ciudad. Entonces el Barón se va a quedar solo.'),
+          L('Longko','Kümey. Dungu amuay waria mew. Feymew Barón kisu mületuay.','Bien. La noticia correrá por la ciudad. Entonces el Barón se va a quedar solo.'),
           Object.assign(L('','Barón ñi kiñe papel ñamüy!','¡El Barón perdió uno de sus papeles! (empieza la pelea con uno menos)'),{fx:()=>sfx('lvl')})]}[v];
       say(R1.concat([L('Nawel','Iñche kewan ayüfun. Welu tüfa kom taiñ dungu: femaiñ.','Yo quería pelear. Pero esta es la palabra de todos: así lo haremos.'),
         L('Küyen','Voy con ustedes. Alguien tiene que apagar esa cosa sin que explote.','(en castellano)'),
@@ -297,25 +297,25 @@ function c3Feria(){const f=S.flags;
     L('Küyen','¿Y no se paga? ... Ah. Trafkintu. Eluwün. Ya entendí.','(en castellano y mapudungun) «Darse el uno al otro.»'),
     Object.assign(L('','Awar, dengüll ka dawe ñi fün!','Reciben semillas de haba, poroto y quinoa, y dos piñones. Llévenlas a la papay.'),{fx:()=>sfx('pick')})],c3Refresh)}
 function c3Alliance(){S.flags.c3_done=1;S.gear.trarikuwu=1;S.gold+=100;healAll();
-  say([L('Lonko','Allkütuimün, ka dunguimün. Lof dulliy, ka eymün kelluimün.','Escucharon y hablaron. El lof decidió y ustedes ayudaron.'),
-    L('Lonko','Ngoymalayaiñ. Kiñe antü duamle, Rüpükura küpaay.','No lo olvidaremos. Si un día hace falta, Rüpükura vendrá.'),
+  say([L('Longko','Allkütuimün, ka dunguimün. Lof dulliy, ka eymün kelluimün.','Escucharon y hablaron. El lof decidió y ustedes ayudaron.'),
+    L('Longko','Ngoymalayaiñ. Kiñe antü duamle, Rüpükura küpaay.','No lo olvidaremos. Si un día hace falta, Rüpükura vendrá.'),
     Object.assign(L('','Kiñe trariküwü ka pataka ngülliw!','Una pulsera tejida (trariküwü): +4 de vida y defensa +1 para todos. Y cien ngülliw.'),{fx:()=>sfx('lvl')}),
-    L('Lonko','Pewenche peñi ka weñangküley: Biobío lewfü trapelküley, pi.','Los hermanos pewenche también están tristes: dicen que el río Biobío está amarrado.'),
+    L('Longko','Pewenche peñi ka weñangküley: Biobío lewfü trapelküley, pi.','Los hermanos pewenche también están tristes: dicen que el río Biobío está amarrado.'),
     L('Rayen','Tañi mapu... Fey mew amuaiñ.','Mi tierra... Hacia allá iremos.'),
     L('','Ralko lof mew amumün.','Capítulo 4: vayan al lof Ralko, en el Alto Biobío.')].filter(l=>l.who!=='Rayen'||inRoster('rayen')),c3Refresh)}
 
 /* ---------- the main road, always first in the quest log (Dungu) ---------- */
 function mainStep(){const f=S.flags,q=(m,es)=>L('',m,es);
-  if(!f.trawun)return q('Lof Kallfülafken: lonko mew dungunge.','Habla con el lonko en Kallfülafken.');
+  if(!f.trawun)return q('Lof Kallfülafken: longko mew dungunge.','Habla con el longko en Kallfülafken.');
   if(!f.free1)return q('Lafken: salmonera mew amumün.','Capítulo 1: sigan el camino de la costa hasta la salmonera.');
   if(!f.free2)return q('Nagche mapu: Kurümawida lof mew amumün.','Capítulo 2: vayan al lof Kurümawida, al norte, entre los pinos.');
-  if(!f.c3_lonko)return q('Rüpükura lof mew amumün: lonko mew dungumün.','Capítulo 3: vayan al lof Rüpükura, junto a Temuco, y hablen con el lonko.');
+  if(!f.c3_lonko)return q('Rüpükura lof mew amumün: longko mew dungumün.','Capítulo 3: vayan al lof Rüpükura, junto a Temuco, y hablen con el longko.');
   if(!f.c3_plan){const l=[f.c3_papay?0:'a la papay (Rüpükura)',f.c3_work?0:'al trabajador (Rüpükura)',f.c3_kuyen?0:'a Küyen (Temuco)'].filter(x=>x);
-    return l.length?q('Kom pu che allkütumün. Feymew trawün müleay.','Capítulo 3: escuchen '+l.join(', ')+'. Después, el trawün con el lonko.'):q('Rüpükura mew trawün müley.','Capítulo 3: hablen con el lonko de Rüpükura para el trawün.')}
+    return l.length?q('Kom pu che allkütumün. Feymew trawün müleay.','Capítulo 3: escuchen '+l.join(', ')+'. Después, el trawün con el longko.'):q('Rüpükura mew trawün müley.','Capítulo 3: hablen con el longko de Rüpükura para el trawün.')}
   if(!f.free3)return q('Planta mew amumün: Temuko pikun püle.','Capítulo 3: entren a la planta, al norte de Temuco'+(f['gate:c3_patio']?', y busquen al Barón.':'. En el patio, apaguen los tres tableros en orden.'));
   if(!f.c3_seed)return q('Rüpükura mew papay dunguaeymünmew.','Capítulo 3: hablen con la papay en Rüpükura.');
   if(f.c3_seed===1)return q('Temuko feria mew trafkintu müley.','Capítulo 3: lleven las semillas al trafkintu, en la feria de Temuco.');
   if(f.c3_seed===2)return q('Papay mew yemün fün.','Capítulo 3: lleven las semillas nuevas a la papay de Rüpükura.');
-  if(!f.c3_done)return q('Rüpükura lonko mew dungumün.','Capítulo 3: hablen con el lonko de Rüpükura.');
+  if(!f.c3_done)return q('Rüpükura longko mew dungumün.','Capítulo 3: hablen con el longko de Rüpükura.');
   return mainStep4(q)}
 {const old=questLog;questLog=function(){say([mainStep()],()=>old())}}

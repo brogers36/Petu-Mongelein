@@ -151,7 +151,7 @@ BOSSARG.perfecto=[
   {m:'Kom norümküley! Kom trürümküley! Fey küme ngey!',es:'¡Todo derecho! ¡Todo parejo! ¡Eso es bueno!',o:[
     {m:'Lewfü nor ngelay, mawida ka. Welu mongeleingu.',es:'El río no es derecho, y el monte tampoco. Pero los dos están vivos.',ok:1},
     {m:'May, adngey.',es:'Sí, es bonito.',re:'Gracias! Eymün wülngiñ mew üngümün: podawayiñ!',reEs:'¡Gracias! Esperen en la puerta: ¡los voy a podar!'},
-    {m:'Tami lonko nor ngelay.',es:'Su cabeza está chueca.',re:'Chem?! Espejo! Espejo eluen!',reEs:'¡¿Qué?! ¡Un espejo! ¡Denme un espejo!'}]},
+    {m:'Tami longko nor ngelay.',es:'Su cabeza está chueca.',re:'Chem?! Espejo! Espejo elumun!',reEs:'¡¿Qué?! ¡Un espejo! ¡Denme un espejo!'}]},
   {m:'Napor tañi lista mew mülelay! Nentungeay!',es:'¡El yuyo no está en mi lista! ¡Hay que sacarlo!',o:[
     {m:'Tañi üy ka mülelay?',es:'¿Mi nombre tampoco está?',re:'Mülelay! Nentungeaimi ka!',reEs:'¡No está! ¡También hay que sacarlo!'},
     {m:'Napor iyael ngey, lawen ka ngey. Iney wirituy tami lista?',es:'El yuyo es comida, y también es remedio. ¿Quién escribió tu lista?',ok:1},
@@ -192,34 +192,34 @@ function postBoss8(){const f=S.flags,V='Alejandro Varela';f.free8=1;f.c8_napor=1
     Object.assign(L('','Pudawel, Ruka Choroy, Temukuyen, Külonko.','Ruka Pudawel, Ruka Choroy, Temukuyen y Külonko.'),{fx:()=>sfx('lvl')})]),()=>{const a=MAPS.l_temukuykuy.arrive;loadMap('l_temukuykuy',a[0],a[1])})}
 
 /* ---------- 5 · four lofs answer ---------- */
-const C8LOF={l_pudawel:{f:'c8_r1',n:'Ruka Pudawel',t:'ko',ls:()=>[L('Lonko','«Protección total». Papel adngey. Welu lewfü firmakelay.','«Protección total». El papel es bonito. Pero el río no firma.'),
-    L('Lonko','Mapocho petu tremolelay. Kom küyen pemekefiyiñ, pichikeche iñchiñ.','El Mapocho todavía no está sano. Todos los meses vamos a verlo, con los niños.'),L('Lonko','May pilayaiñ. Ko mew kelluaiñ, fey kimiyiñ.','No diremos que sí. Con el agua sí ayudaremos: eso ya lo sabemos hacer.')]},
+const C8LOF={l_pudawel:{f:'c8_r1',n:'Ruka Pudawel',t:'ko',ls:()=>[L('Longko','«Protección total». Papel adngey. Welu lewfü firmakelay.','«Protección total». El papel es bonito. Pero el río no firma.'),
+    L('Longko','Mapocho petu tremolelay. Kom küyen pemekefiyiñ, pichikeche iñchiñ.','El Mapocho todavía no está sano. Todos los meses vamos a verlo, con los niños.'),L('Longko','May pilayaiñ. Ko mew kelluaiñ, fey kimiyiñ.','No diremos que sí. Con el agua sí ayudaremos: eso ya lo sabemos hacer.')]},
   l_rukachoroy:{f:'c8_r2',n:'Ruka Choroy',t:'kulliñ',ls:()=>[L('Werken','Cuarenta especies? Luan mülepey lista mew?','¿Cuarenta especies? ¿Está el guanaco en la lista?')].concat(F4([L('Wenuray','Mülelay. Choike ka mülelay.','No está. El choike tampoco.')]),[
     L('Werken','Feymew may pilayaiñ. Luan papel kimlay, frontera ka kimlay.','Entonces no diremos que sí. El guanaco no sabe de papeles ni de fronteras.'),L('Werken','Iñchiñ kulliñ kamañ ngeiñ. Chew amule kulliñ, fey inayafiyiñ.','Nosotros cuidamos animales. A donde vayan ellos, los seguiremos.')])},
-  l_temukuykuy:{f:'c8_r3',n:'Temukuyen',t:'mawida',ls:()=>[L('Lonko','«Territorio administrado»... Kuyfi ka femngechi feypingerkeiñ.','«Territorio administrado»... Eso mismo nos dijeron antes.'),
-    L('Lonko','Mawida müley kuyfi, feymew pino. Fewla koyam choyütuy.','Antes hubo monte; después, pinos. Ahora vuelven a brotar los robles.'),L('Lonko','May pilayaiñ. Mawida tukuaiñ ka tremümaiñ: tripantu mew, papel mew no.','No diremos que sí. Vamos a plantar monte y a criarlo: con años, no con papeles.')]},
-  l_kulonko:{f:'c8_r4',n:'Külonko',t:'pelom',ls:()=>[L('Lonko','Tüfa mew küdawngelay dungu. Chillkatuwe pelom niey, Varela ñi kable mew.','Aquí la cosa no es tan fácil. La escuela tiene luz, por el cable de Varela.'),
-    L('Lonko','Kable katrüngele, pichikeche dumiñ mew mülewey.','Si se corta el cable, los niños se quedan a oscuras.')].concat(F4([L('Küyen','Por eso no se puede romper nada. Hay que cambiarlo de manos.','(en castellano)')]),[
-    L('Lonko','Fey. Papel mew may pilayaiñ. Pelom mew kelluaiñ: taiñ pu weche panel tukun kimi.','Eso. Al papel no le diremos que sí. Con la luz ayudaremos: nuestros jóvenes saben poner paneles.')])}};
+  l_temukuykuy:{f:'c8_r3',n:'Temukuyen',t:'mawida',ls:()=>[L('Longko','«Territorio administrado»... Kuyfi ka femngechi feypingerkeiñ.','«Territorio administrado»... Eso mismo nos dijeron antes.'),
+    L('Longko','Mawida müley kuyfi, feymew pino. Fewla koyam choyütuy.','Antes hubo monte; después, pinos. Ahora vuelven a brotar los robles.'),L('Longko','May pilayaiñ. Mawida tukuaiñ ka tremümaiñ: tripantu mew, papel mew no.','No diremos que sí. Vamos a plantar monte y a criarlo: con años, no con papeles.')]},
+  l_kulonko:{f:'c8_r4',n:'Külonko',t:'pelom',ls:()=>[L('Longko','Tüfa mew küdawngelay dungu. Chillkatuwe pelom niey, Varela ñi kable mew.','Aquí la cosa no es tan fácil. La escuela tiene luz, por el cable de Varela.'),
+    L('Longko','Kable katrüngele, pichikeche dumiñ mew mülewey.','Si se corta el cable, los niños se quedan a oscuras.')].concat(F4([L('Küyen','Por eso no se puede romper nada. Hay que cambiarlo de manos.','(en castellano)')]),[
+    L('Longko','Fey. Papel mew may pilayaiñ. Pelom mew kelluaiñ: taiñ pu weche panel tukun kimi.','Eso. Al papel no le diremos que sí. Con la luz ayudaremos: nuestros jóvenes saben poner paneles.')])}};
 const c8Said=()=>Object.values(C8LOF).filter(o=>S.flags[o.f]).length;
 function c8Lofs(){const f=S.flags,o=C8LOF[CUR];if(!o||f.c8_done)return;const lk=ents.find(e=>e.id===CUR+'_lonko');if(!lk)return;const old=lk.talk;
   lk.talk=()=>{if(!f[o.f]){f[o.f]=1;sfx('ok');persist();return say(o.ls().concat([L('','('+o.n+': lladkülelay, welu «may» pilay.)','('+o.n+' respondió: '+c8Said()+' de 4.)')]),()=>c8LofBub())}
     if(CUR==='l_temukuykuy'&&c8Said()===4)return c8Trawun();
-    if(CUR==='l_temukuykuy')return say([L('Lonko','Kake lof petu dungulay. Üngümaiñ.','Los otros lofs todavía no han hablado. Vamos a esperarlos.')]);old()};
+    if(CUR==='l_temukuykuy')return say([L('Longko','Kake lof petu dungulay. Üngümaiñ.','Los otros lofs todavía no han hablado. Vamos a esperarlos.')]);old()};
   c8LofBub()}
 function c8LofBub(){const o=C8LOF[CUR],lk=ents.find(e=>e.id===CUR+'_lonko');if(!o||!lk)return;lk.bub=!S.flags[o.f]||(CUR==='l_temukuykuy'&&c8Said()===4&&!S.flags.c8_done)?['!']:null}
 const C8JOB=[['ko','Iney lewfü ñi ko kuydayay?','¿Quién va a cuidar el agua y el río?'],['mawida','Iney mawida kuydayay?','¿Quién va a cuidar el bosque?'],['pelom','Iney pelom kuydayay?','¿Quién se va a hacer cargo de la luz?'],['kulliñ','Iney kulliñ kuydayay?','¿Quién va a cuidar a los animales?']];
-function c8Trawun(){say([L('','Temukuyen mew meli lof trawüy.','Cuatro lofs se reúnen en Temukuyen.'),L('Lonko','Kom «may pilayaiñ» piiñ. Welu «no» pin müten, fey pichi dungu müten.','Todos dijimos que no diremos que sí. Pero decir solamente «no» es poca cosa.'),L('Lonko','Varela ñi makina nüngele, iney chem kuydayay? Eymün allküfimün: feypimün.','Si le quitamos la máquina a Varela, ¿quién va a cuidar qué? Ustedes los escucharon: digan.')],()=>c8Assign(0))}
+function c8Trawun(){say([L('','Temukuyen mew meli lof trawüy.','Cuatro lofs se reúnen en Temukuyen.'),L('Longko','Kom «may pilayaiñ» piiñ. Welu «no» pin müten, fey pichi dungu müten.','Todos dijimos que no diremos que sí. Pero decir solamente «no» es poca cosa.'),L('Longko','Varela ñi makina nüngele, iney chem kuydayay? Eymün allküfimün: feypimün.','Si le quitamos la máquina a Varela, ¿quién va a cuidar qué? Ustedes los escucharon: digan.')],()=>c8Assign(0))}
 function c8Assign(i){if(i>=C8JOB.length)return c8End();const [t,m,es]=C8JOB[i],ks=Object.keys(C8LOF);
   choose({m,es},ks.map(k=>({m:C8LOF[k].n,v:k})),v=>{if(v===null)return c8Assign(i);const o=C8LOF[v];
     if(o.t===t){sfx('ok');return say([L(o.n,'May. Iñchiñ femaiñ.','Sí. Eso lo haremos nosotros.')],()=>c8Assign(i+1))}
     sfx('bad');say([L(o.n,'Iñchiñ ka dungu feypiyiñ. Duamtumün.','Nosotros dijimos otra cosa. Acuérdense.')],()=>c8Assign(i))},false,true)}
 function c8End(){S.flags.c8_done=1;S.gear.pron=1;S.gold+=200;healAll();
-  say([L('Lonko','Ko, mawida, pelom, kulliñ. Meli lof, meli küdaw.','Agua, bosque, luz, animales. Cuatro lofs, cuatro trabajos.')].concat(F4([L('Kallfüray','Kuyfi werken pron füw yekefuy. Kake antü kiñe pron nentukefuy, trawün akule wüla.','Antes el werken llevaba un cordón con nudos. Cada día desataba uno, hasta que llegaba el trawün.')]),[
+  say([L('Longko','Ko, mawida, pelom, kulliñ. Meli lof, meli küdaw.','Agua, bosque, luz, animales. Cuatro lofs, cuatro trabajos.')].concat(F4([L('Kallfüray','Kuyfi werken pron füw yekefuy. Kake antü kiñe pron nentukefuy, trawün akule wüla.','Antes el werken llevaba un cordón con nudos. Cada día desataba uno, hasta que llegaba el trawün.')]),[
     Object.assign(L('','Kiñe pron füw ka epu pataka ngülliw!','El cordón con nudos: +6 de vida y defensa +1 para todos. Y doscientos ngülliw.'),{fx:()=>sfx('lvl')}),
-    L('Lonko','Meli pron niey. Meli pron ngewenole, kom amuaiñ mawida minche.','Tiene cuatro nudos. Cuando no quede ninguno, iremos todos debajo de la cordillera.')],F4([
+    L('Longko','Meli pron niey. Meli pron ngewenole, kom amuaiñ mawida minche.','Tiene cuatro nudos. Cuando no quede ninguno, iremos todos debajo de la cordillera.')],F4([
     L('Küyen','Cuatro días para entender esa máquina. Me sobra uno.','(en castellano)'),L('Nawel','Fewla kisu no amuaiñ. Kom iñchiñ.','Ahora no iremos solos. Iremos todos.')]),[
-    L('','Kiñe pron mülele müten, Temukuyen mew wiñomün.','Cuando quede un solo nudo, vuelvan a hablar con el lonko de Temukuyen.')]),()=>{persist();c8LofBub()})}
+    L('','Kiñe pron mülele müten, Temukuyen mew wiñomün.','Cuando quede un solo nudo, vuelvan a hablar con el longko de Temukuyen.')]),()=>{persist();c8LofBub()})}
 function mainStep8(q){const f=S.flags;
   if(!f.c8_in)return q('Dr. Mercurio ñi laboratorio mew wiñomün: lig wülngiñ nülaimün.','Capítulo 8: vuelvan al laboratorio del Dr. Mercurio, en la mina de Puelmapu (al sur de Ruka Choroy). Küyen ya puede abrir la puerta blanca.');
   if(!c8Open()&&!f.free8){const n=5-c8Miss(),l=[n?'miren las maravillas del jardín y digan qué falta (quedan '+n+')':0,f.c8_napor?0:'busquen el yuyo que brotó entre las baldosas, al sureste'].filter(x=>x);return q('Tukukawe mew pemün: chem am ngelay?','Capítulo 8: '+l.join('; ')+'.')}

@@ -290,7 +290,7 @@ function bossStage(cb){
     const ls=[];
     if(mins.length){setTimeout(()=>hold(1800),0);ls.push(Object.assign(L('',fb.label+' ñi pu operario weda fotra ngeingün! Folil nüfingün.','Los operarios se convierten en desechos tóxicos; las raíces se los llevan.'),{fx:()=>{sfx('bad');B.flash=6;B.shake=8}}))}
     ls.push(Object.assign(L('',fb.label+' ñi namun mew folil tripay. Ñi trawa mamüll ngetuy.','De los pies de '+fb.label+' salen raíces. Su piel se vuelve corteza.'),{fx:()=>{fb.tree=1;B.shake=10;sfx('cast');hold(2600)}}),
-      Object.assign(L('','Ñi lipang row ngetuy; ñi lonko mew tapül choyüy.','Sus brazos se hacen ramas; de su cabeza brotan hojas.'),{fx:()=>{sfx('lvl');hold(2400)}}),
+      Object.assign(L('','Ñi lipang row ngetuy; ñi longko mew tapül choyüy.','Sus brazos se hacen ramas; de su cabeza brotan hojas.'),{fx:()=>{sfx('lvl');hold(2400)}}),
       Object.assign(L('','Rayen choyüy ñi inafül. Pu kulliñ küpaingün; pu üñüm ñi row mew anüingün.','A su alrededor brotan flores. Los animales se acercan; los pájaros se posan en sus ramas.'),{fx:()=>{B.flash=10;sfx('heal');hold(3000)}}),
       L('','Ñuke Mapu '+fb.label+' nüfi: fewla mawida ñi mamüll ngey.','Ñuke Mapu toma a '+fb.label+': ahora es un árbol del bosque.'));
     return say(ls,()=>{for(const e of mins){e.dead=true;e.fadeT=1}fb.dead=true;fb.fadeT=1;victory()})}
@@ -312,7 +312,7 @@ function victory(){
   if(S.pw.gold){gold*=2;S.pw.gold=0}
   S.xp+=xp;S.gold+=gold;
   const after=SONGS.win;after.after=()=>mapSong();playSong('win');
-  const np=S.party.length,ls=[np>2?L('','Wewiyiñ!','¡Ganamos!'):np===2?L('','Wewiyu!','¡Ganamos los dos!'):L('','Wewün!','¡Gané!'),L('','+'+numW(gold)+' ngülliw · +'+xp+' kimün','Ganan '+numP(gold)+' ngülliw y '+xp+' de kimün.')];
+  const np=S.party.length,ls=[np>2?L('','Wewiñ!','¡Ganamos!'):np===2?L('','Wewiyu!','¡Ganamos los dos!'):L('','Wewün!','¡Gané!'),L('','+'+numW(gold)+' ngülliw · +'+xp+' kimün','Ganan '+numP(gold)+' ngülliw y '+xp+' de kimün.')];
   while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;for(const x of S.party)S.pm[x].hp=Math.min(maxHP(x),S.pm[x].hp+6);
     const l=L('','Doy kimün!','¡Más conocimiento! Todos llegan a kimün '+S.lvl+': más newen y más fuerza.');l.fx=()=>sfx('lvl');ls.push(l)}
   for(const x of S.party)if(S.pm[x].hp<=0)S.pm[x].hp=1;
@@ -349,9 +349,9 @@ const BOSSARG={
       {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaimi! Jajaja!',reEs:'¡Entonces no hables! ¡Jajaja!'},
       {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaimi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'}]}],
   taladra:[
-    {m:'Jajaja! Pino doy küme ngey! Pürüm tremkey, pürüm katrüngekey, pürüm ngülliw!',es:'¡Jajaja! ¡El pino es mejor! Crece rápido, se corta rápido, ¡plata rápida!',o:[
+    {m:'Jajaja! Pino doy küme ngey! Pürüm tremkey, pürüm katrüngekey, pürüm ran!',es:'¡Jajaja! ¡El pino es mejor! Crece rápido, se corta rápido, ¡plata rápida!',o:[
       {m:'Pino kom ko pütokokey. Witrunko angküy, lof ko ngewelay.',es:'El pino se bebe toda el agua. El estero se secó y la comunidad no tiene agua.',ok:1},
-      {m:'Pino ayülan.',es:'No me gusta el pino.',re:'Jajaja! Eymi ayülaimi, welu ngülliw ayükey!',reEs:'¡Jajaja! A ti no te gusta, ¡pero a la plata sí!'},
+      {m:'Pino ayülan.',es:'No me gusta el pino.',re:'Jajaja! Eymi ayülaimi, welu ran ayükey!',reEs:'¡Jajaja! A ti no te gusta, ¡pero a la plata sí!'},
       {m:'Koyam doy küme ngey.',es:'El roble es mejor.',re:'Koyam? Ha! Koyam pataka tripantu tremkey. Iñche üngümlayan.',reEs:'¿Roble? ¡Ja! El roble tarda cien años. Yo no voy a esperar.'}]},
     {m:'Mawida? Chem mawida? Iñche pelan mawida. Trufken müten pen!',es:'¿Bosque? ¿Qué bosque? Yo no veo bosque. ¡Solo veo ceniza!',o:[
       {m:'Eymi kütraltufimi. Fücha pefi: koyam, foye, lemu mülefuy. Trufken tami küdaw.',es:'Tú lo quemaste. El abuelo lo vio: había roble, canelo, lingue. La ceniza es tu obra.',ok:1},

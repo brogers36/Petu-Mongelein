@@ -80,7 +80,7 @@ function tRise(){const f=S.flags,V='Alejandro Varela';
   {t:96,fx:()=>{noiseBurst(1.4,.45,240);tone('sawtooth',40,52,1.6,.35)},draw:(c,q,F)=>tWake(c,{hd:5,z:1+.10*tEase(q),sh:F%48<14?1:0,dust:1})},                                      /* the head wakes: dust falls off it */
   {t:84,fx:()=>[0,150,420].forEach((d,i)=>setTimeout(()=>{if(GM){sfx('ok');tone('square',i<2?220:440,i<2?180:460,.12,.25)}},d)),draw:(c,q,F)=>tWake(c,{hd:F<5||F>9&&F<14||F>25?1:5,z:1.10+.55*tEase(Math.min(1,F/50)),dust:.4,glow:F>25?Math.min(1,(F-25)/20):0})},     /* its eyes: a flicker, another, and light */
   {t:44,fx:()=>{sfx('drag');tone('sawtooth',58,44,.8,.4)},draw:(c,q)=>tWake(c,{hd:0,z:1.65-.35*tEase(q),glow:1,dust:.6})},
-  {t:96,fx:tRoar,draw:(c,q,F)=>tWake(c,{hd:2,z:1.30-.30*tEase(Math.min(1,F/40)),sh:F<70?2:0,glow:1,ring:F,dust:1}),say:[L('Mongelechi ruka','BIENVENIDOS. SU VIDA ES IMPORTANTE PARA NOSOTROS.',TSP)].concat(F4([L('Nawel','Rume fütra! Chumngechi pürayaiñ?','Es altísima. ¿Cómo vamos a subir?'),L('Kallfüray','Ñochikechi. Kiñe trokiñ, ka kiñe trokiñ. Wente mew müley Varela.','De a poco. Un piso, y otro piso. Varela está arriba.')]),[L('Kuku','Iñchiñ Piuke kuydayaiñ. Eymün püramün!','Nosotros cuidamos el Corazón. ¡Ustedes suban!')])}],
+  {t:96,fx:tRoar,draw:(c,q,F)=>tWake(c,{hd:2,z:1.30-.30*tEase(Math.min(1,F/40)),sh:F<70?2:0,glow:1,ring:F,dust:1}),say:[L('Mongelechi ruka','BIENVENIDOS. SU VIDA ES IMPORTANTE PARA NOSOTROS.',TSP)].concat(F4([L('Nawel','Rume fütra! Chumngechi pürayaiñ?','Es altísima. ¿Cómo vamos a subir?'),L('Kallfüray','Ñochikechi. Kiñe trokiñ, ka kiñe trokiñ. Wente mew müley Varela.','De a poco. Un piso, y otro piso. Varela está arriba.')]),[L('Kuku','Iñchiñ Piwke kuydayaiñ. Eymün püramün!','Nosotros cuidamos el Corazón. ¡Ustedes suban!')])}],
   ()=>{f.t_rise=1;persist();tEnter('t_wun')},'torre')}
 
 /* the vats of the factory and of the Heart: full of poison, and clean with water plants once the place is free */
@@ -209,7 +209,7 @@ const TPC={};function tPic(k){const i=TO[k];if(TPC[k])return TPC[k];if(!tOk(i))r
 const TALLY={t_wun:{look:'kuku',fem:1,who:'Kuku',x:14,y:24,ls:['Kansaimün? Pichi mate müley.','¿Se cansaron? Hay un matecito.'],h:['Umawküleingün. Kisu ñi üy ngoymaingün. Feypinge chem piley.','Están dormidos. Olvidaron su propio nombre. Díganles qué quiere decir.']},
  t_ponon:{look:'t_peni',who:'Werken',x:14,y:23,ls:['Kürüf mew pürapan. Anümuwmün.','Subí con el viento. Siéntense un rato.'],h:['Pimule ruka, ellkawmün. Neyüle, lefmün!','Cuando la torre sople, escóndanse detrás de un pilar. Cuando tome aire, ¡corran!']},
  t_nge:{look:'t_profe',fem:1,who:'Kimeltufe',x:15,y:23,ls:['Kofke küpalün. Imün.','Traje pan. Coman.'],h:['Nge mew número ramtukey. Eymün üy nieimün, tuwün, küpan.','Esos ojos preguntan números. Ustedes tienen nombre, tuwün y küpan.']},
- t_longko:{look:'lonko',who:'Lonko',x:12,y:13,ls:['Tüfa mew kom Wallmapu pengey. Neyümün.','Desde aquí se ve todo Wallmapu. Respiren.'],h:['Varela kisuley. Fütra wenu mew, iney no rume allkülaeyew.','Varela está solo. Tan arriba, nadie lo escucha, y él no escucha a nadie.']}};
+ t_longko:{look:'lonko',who:'Longko',x:12,y:13,ls:['Tüfa mew kom Wallmapu pengey. Neyümün.','Desde aquí se ve todo Wallmapu. Respiren.'],h:['Varela kisuley. Fütra wenu mew, iney no rume allkülaeyew.','Varela está solo. Tan arriba, nadie lo escucha, y él no escucha a nadie.']}};
 function tRest(){healAll();S.sp=SPMAX;S.save={map:CUR,x:MAPS[CUR].arrive[0],y:MAPS[CUR].arrive[1]};persist()}
 function tEnter(k){sfx('door');const a=MAPS[k].arrive;loadMap(k,a[0],a[1]);tRest()}
 {const old=loadMap;loadMap=function(...a){const r=old.apply(this,a),A=TALLY[CUR];if(!A)return r;const f=S.flags;ents=ents.filter(e=>e.kind!=='enemy');
@@ -232,8 +232,8 @@ function tTouch(o){const f=S.flags;
    say([L('Kürüf','Feley! Amutuan!','¡Ese soy! ¡Me voy a mi casa!'),L('','('+c+'/4)','Se abre la válvula y el viento sale por la ventana. ('+c+' de 4)')])},L('Kürüf','Iñche no...','Ese no soy yo...')))}
  if(o.e!==undefined){const q=TEYE[o.e];if(f['t_e'+o.e])return say([L('','Umawküley.','Está dormido.')]);
   return say([L('Nge',q.q[0],q.q[1])],()=>tAsk('Nge',q.q[0],q.q[1],q.o,()=>{f['t_e'+o.e]=1;sfx('heal');buildLayers();persist();const c=tN('t_e',3);say([L('Nge',q.r[0],q.r[1]),L('','Nge nürüfi. ('+c+'/3)','El ojo se cierra. ('+c+' de 3)')])},L('Nge','RESPUESTA NO VÁLIDA.',TSP)))}
- if(o.p)return say([o.p==='pillar'?L('','Foro reke. Piuke trekawküley ponwi.','Parece hueso. Adentro late algo.'):L('','Ellkawün mew küme.','Bueno para esconderse.')])}
-function tLift(){const f=S.flags,o=[['Mapu ñi piuke','abajo: el Corazón','c9_corazon'],['Wün','la boca','t_wun']];if(f.t_c1)o.push(['Ponon','los pulmones','t_ponon']);if(f.t_c2)o.push(['Nge','los ojos','t_nge']);if(f.t_c3)o.push(['Longko','el techo','t_longko']);
+ if(o.p)return say([o.p==='pillar'?L('','Foro reke. Piwke trekawküley ponwi.','Parece hueso. Adentro late algo.'):L('','Ellkawün mew küme.','Bueno para esconderse.')])}
+function tLift(){const f=S.flags,o=[['Mapu ñi piwke','abajo: el Corazón','c9_corazon'],['Wün','la boca','t_wun']];if(f.t_c1)o.push(['Ponon','los pulmones','t_ponon']);if(f.t_c2)o.push(['Nge','los ojos','t_nge']);if(f.t_c3)o.push(['Longko','el techo','t_longko']);
  choose({m:'Chew amuaiñ?',es:'¿A dónde vamos? (el ascensor los traga)'},o.filter(q=>q[2]!==CUR).map(q=>({m:q[0],g:gl(q[1]),v:q[2]})),v=>{if(!v)return;if(v==='c9_corazon'){sfx('door');return loadMap(v,15,12)}tEnter(v)},true,true)}
 /* the great doors */
 const TBT={t_wun:{t:'twun',n:1,fl:'t_wun',ok:()=>tN('t_w',5)===5,no:()=>[L('Mongelechi ruka','TODOS NUESTROS EJECUTIVOS ESTÁN OCUPADOS. ESPERE EN LÍNEA.',TSP),L('','Pu küdawfe petu umawküley. ('+tN('t_w',5)+'/5)','Todavía hay gente dormida. ('+tN('t_w',5)+' de 5)')],
@@ -259,7 +259,7 @@ function tVarela(){const V='Alejandro Varela';say([
   ()=>startBattle(['tlongko'],{boss:1,tower:'tlongko',lv:[22,4],after:()=>tSit()}))}
 MAPS.c9_corazon.ents=MAPS.c9_corazon.ents.filter(e=>!(e.party&&e.party[0]==='varela'));
 {const old=c9Console;c9Console=function(){const f=S.flags;if(f.c9_ready&&!f.free9){if(!f.t_rise)return tRise();return say([L('','Mongelechi ruka! Ascensor nülaley.','La torre viva. El ascensor está abierto.')],tLift)}
-  if(f.free9)return say([L('','Piuke ñochi trekay. Mollfüñ reke, ko reke.','El Corazón late despacio. Como la sangre, como el agua.')],()=>choose({m:'Wente püle amuaiñ?',es:'¿Subimos a la torre, que ahora es un cerro?'},[{m:'May.',g:gl('Sí'),v:1},{m:'No.',g:gl('No'),v:0}],v=>{if(v){f.t_c1=f.t_c2=f.t_c3=1;tLift()}},true,true));
+  if(f.free9)return say([L('','Piwke ñochi trekay. Mollfüñ reke, ko reke.','El Corazón late despacio. Como la sangre, como el agua.')],()=>choose({m:'Wente püle amuaiñ?',es:'¿Subimos a la torre, que ahora es un cerro?'},[{m:'May.',g:gl('Sí'),v:1},{m:'No.',g:gl('No'),v:0}],v=>{if(v){f.t_c1=f.t_c2=f.t_c3=1;tLift()}},true,true));
   return old.apply(this,arguments)}}
 {const old=openChest2;openChest2=function(x,y,what){const T9={t_ch1:()=>{S.items.lawen+=5;S.items.mudai+=3;return L('','Kechu lawen ka küla mudai!','Cinco lawen y tres mudai.')},t_ch2:()=>{S.items.merken+=5;S.items.kofke+=5;return L('','Kechu merkeñ ka kechu kofke!','Cinco merkeñ y cinco panes.')},t_ch3:()=>{S.items.lawen+=5;S.items.charki+=5;return L('','Kechu lawen ka kechu charki!','Cinco lawen y cinco charki.')}};
   if(T9[what]){sfx('lvl');return say([T9[what]()])}return old(x,y,what)}}

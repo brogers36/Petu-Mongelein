@@ -24,7 +24,7 @@ Object.assign(MAPS,{
 c9_bajada:{lv:[21,4],name:'Nagpan rüpü',g:{es:'La bajada: aquí se juntan los cables de todo Wallmapu'},floor:',',bg:'cave',song:'cave',pal:'ash',pave:1,trees:'koyam',region:'corazon9',rows:c9Down(),arrive:[2,6],
  edges:{left:{to:'c8_mirador',x:24,y:7},right:{to:'c9_corazon',x:1,y:10}},chests:{'31,10':'c9_c1'},signs:{},
  ents:[{kind:'enemy',x:12,y:8,party:['papelife','podador','papelife']},{kind:'enemy',x:21,y:8,party:['fbarril','koynawe']},{kind:'enemy',x:17,y:3,party:['plastikoche','barrilfotra']}]},
-c9_corazon:{lv:[22,4],name:'Mapu ñi piuke',g:{es:'El Corazón del Nuevo Mundo, debajo de la cordillera'},floor:',',bg:'cave',song:'cave',pal:'ash',pave:1,trees:'koyam',region:'corazon9',rows:c9Heart(),arrive:[2,10],
+c9_corazon:{lv:[22,4],name:'Mapu ñi piwke',g:{es:'El Corazón del Nuevo Mundo, debajo de la cordillera'},floor:',',bg:'cave',song:'cave',pal:'ash',pave:1,trees:'koyam',region:'corazon9',rows:c9Heart(),arrive:[2,10],
  edges:{left:{to:'c9_bajada',x:32,y:6}},chests:{'33,10':'c9_c2'},signs:{},
  ents:[{kind:'enemy',x:18,y:12,fixed:1,party:['varela'],boss:1,flag:'free9',req:'c9_ready',pre:[
    L('Alejandro Varela','Treinta años. Treinta años me costó. No se la voy a entregar a gente que ni siquiera la quiere encendida.','(en castellano)'),
@@ -38,9 +38,9 @@ for(const k of ['c9_bajada','c9_corazon']){const m=MAPS[k];m.w=m.rows[0].length;
 /* ---------- the Great Silence ---------- */
 const c9Silent=()=>!!(S&&S.flags.c9_sil&&!S.flags.c9_woke);
 const C9LOF={
- l_pudawel:{f:'c9_w1',st:'ko',pre:'Kom küyen lewfü ...',es:'«Todos los meses, al río...»',o:[['pemekefiyiñ','lo vamos a ver',1],['pemekeeiñmew','él nos viene a ver'],['pemelafiyiñ','no lo fuimos a ver']],full:L('Lonko','Kom küyen lewfü pemekefiyiñ! ... Dungun! Ka dungun!','¡Todos los meses vamos a ver el río! ... ¡Hablé! ¡Hablé otra vez!')},
- l_temukuykuy:{f:'c9_w2',st:'mawida',pre:'Mawida tukuaiñ ka ...',es:'«Vamos a plantar monte y...»',o:[['tremaiñ','a crecer'],['tremümaiñ','a criarlo',1],['katrüaiñ','a cortarlo']],full:L('Lonko','Mawida tukuaiñ ka tremümaiñ. May. Fey pifun.','Vamos a plantar monte y a criarlo. Sí. Eso era lo que yo decía.')},
- l_kulonko:{f:'c9_w3',st:'pelom',pre:'Taiñ pu weche panel ... kimi.',es:'«Nuestros jóvenes saben ... los paneles.»',o:[['nentun','sacar'],['tukungen','ser puestos'],['tukun','poner',1]],full:L('Lonko','Taiñ pu weche panel tukun kimi! Allküimün, pichikeche?','¡Nuestros jóvenes saben poner paneles! ¿Oyeron, niños?')},
+ l_pudawel:{f:'c9_w1',st:'ko',pre:'Kom küyen lewfü ...',es:'«Todos los meses, al río...»',o:[['pemekefiyiñ','lo vamos a ver',1],['pemekeeiñmew','él nos viene a ver'],['pemelafiyiñ','no lo fuimos a ver']],full:L('Longko','Kom küyen lewfü pemekefiyiñ! ... Dungun! Ka dungun!','¡Todos los meses vamos a ver el río! ... ¡Hablé! ¡Hablé otra vez!')},
+ l_temukuykuy:{f:'c9_w2',st:'mawida',pre:'Mawida tukuaiñ ka ...',es:'«Vamos a plantar monte y...»',o:[['tremaiñ','a crecer'],['tremümaiñ','a criarlo',1],['katrüaiñ','a cortarlo']],full:L('Longko','Mawida tukuaiñ ka tremümaiñ. May. Fey pifun.','Vamos a plantar monte y a criarlo. Sí. Eso era lo que yo decía.')},
+ l_kulonko:{f:'c9_w3',st:'pelom',pre:'Taiñ pu weche panel ... kimi.',es:'«Nuestros jóvenes saben ... los paneles.»',o:[['nentun','sacar'],['tukungen','ser puestos'],['tukun','poner',1]],full:L('Longko','Taiñ pu weche panel tukun kimi! Allküimün, pichikeche?','¡Nuestros jóvenes saben poner paneles! ¿Oyeron, niños?')},
  l_rukachoroy:{f:'c9_w4',st:'kullin',pre:'Chew amule kulliñ, fey ...',es:'«A donde vayan los animales...»',o:[['inayafiyiñ','los seguiremos',1],['inayaeiñmew','ellos nos seguirán'],['ñamümafiyiñ','los perderemos']],full:L('Werken','Chew amule kulliñ, fey inayafiyiñ. Tañi nemül wiñotuy!','A donde vayan los animales, los seguiremos. ¡Volvieron mis palabras!')}};
 const c9Words=()=>Object.values(C9LOF).filter(o=>S.flags[o.f]).length;
 function c9Look(){cv.style.filter=c9Silent()&&!(C9LOF[CUR]&&S.flags[C9LOF[CUR].f])?'saturate(.18) brightness(.82) contrast(1.05)':''}
@@ -61,12 +61,12 @@ function c9Look(){cv.style.filter=c9Silent()&&!(C9LOF[CUR]&&S.flags[C9LOF[CUR].f
   return r}}
 
 /* ---------- 1 · the last knot, and the silence ---------- */
-function c9Start(){say(F4([L('Kallfüray','Kiñe pron müten mülewey.','Queda un solo nudo.')]).concat([L('Lonko','Fewla kom amuaiñ mawida minche. Wüne feypian kiñe...','Ahora iremos todos debajo de la cordillera. Primero voy a decir una...'),
-    Object.assign(L('Lonko','...','...'),{fx:()=>{S.flags.c9_sil=1;c9Look();AU.name=null;playSong('ñüküf');B2shake();persist()}}),
+function c9Start(){say(F4([L('Kallfüray','Kiñe pron müten mülewey.','Queda un solo nudo.')]).concat([L('Longko','Fewla kom amuaiñ mawida minche. Wüne feypian kiñe...','Ahora iremos todos debajo de la cordillera. Primero voy a decir una...'),
+    Object.assign(L('Longko','...','...'),{fx:()=>{S.flags.c9_sil=1;c9Look();AU.name=null;playSong('ñüküf');B2shake();persist()}}),
     L('','Ñüküf. Üñüm dungulay. Kürüf dungulay. Che dungulay.','Silencio. No canta un pájaro. No suena el viento. Nadie habla.')],F4([
     L('Nawel','... Chem rupay? Iñche pepi dungun. Eymün kay?','... ¿Qué pasó? Yo puedo hablar. ¿Y ustedes?'),
     L('Küyen','Varela ñi makina trekay. Kom ko, kom pelom, ka kom dungun yeniey.','La máquina de Varela arrancó. Se está llevando toda el agua, toda la luz, y también las palabras.'),
-    L('Rayen','Welu iñchiñ kom allkütufiyiñ, tüfachi meli lof. Taiñ piuke mew mülewey ñi dungun.','Pero nosotros los escuchamos a todos, a estos cuatro lofs. Lo que dijeron sigue en nuestro corazón.'),
+    L('Rayen','Welu iñchiñ kom allkütufiyiñ, tüfachi meli lof. Taiñ piwke mew mülewey ñi dungun.','Pero nosotros los escuchamos a todos, a estos cuatro lofs. Lo que dijeron sigue en nuestro corazón.'),
     L('Kallfüray','Fey wiñoleltuafiyiñ. Werken ngeiñ.','Entonces se lo vamos a devolver. Para eso somos werken.')])),()=>{const lk=ents.find(e=>e.id===CUR+'_lonko');if(lk){const o=C9LOF[CUR];lk.talk=()=>c9Word(o)}})}
 function B2shake(){sfx('hurt');fade=16}
 function c9Word(o){say([L('','...','(Mueve los labios. Falta una palabra.)')],()=>choose({m:o.pre,es:o.es},o.o.map(([m,g,ok])=>({m,g:gl(g),v:ok?1:0})),v=>{if(v===null)return;
@@ -74,9 +74,9 @@ function c9Word(o){say([L('','...','(Mueve los labios. Falta una palabra.)')],()
   S.flags[o.f]=1;sfx('lvl');c9Look();AU.name=null;playSong(mapSong());const n=c9Words();
   const lk=ents.find(e=>e.id===CUR+'_lonko');if(lk)lk.bub=null;
   say([o.full,L('','Kom lof ka dunguy!','¡Todo el lof vuelve a hablar! ('+n+' de 4)')].concat(n<4?[]:[
-    L('Lonko','Chew iney rume allkütule, ñüküf pepi konlay.','Donde alguien escucha, el silencio no puede entrar.')].concat(F4([L('Küyen','Kom Wallmapu mew ka dungungey. Fewla mawida minche!','En todo Wallmapu se vuelve a hablar. ¡Ahora, debajo de la cordillera!')])).concat([
+    L('Longko','Chew iney rume allkütule, ñüküf pepi konlay.','Donde alguien escucha, el silencio no puede entrar.')].concat(F4([L('Küyen','Kom Wallmapu mew ka dungungey. Fewla mawida minche!','En todo Wallmapu se vuelve a hablar. ¡Ahora, debajo de la cordillera!')])).concat([
     L('','Varela ñi mirador mew kiñe wülngiñ nülay. Meli lof küpaley.','En el mirador de Varela se abrió una puerta. Los cuatro lofs vienen en camino.')])),()=>{if(n===4){S.flags.c9_woke=1;c9Look();AU.name=null;playSong(mapSong())}persist();
-      if(lk)lk.talk=()=>say([L(lk.who||'Lonko','Amupemün. Iñchiñ inaleaiñ.','Vayan. Nosotros vamos detrás de ustedes.')])})},true,true))}
+      if(lk)lk.talk=()=>say([L(lk.who||'Longko','Amupemün. Iñchiñ inaleaiñ.','Vayan. Nosotros vamos detrás de ustedes.')])})},true,true))}
 
 /* ---------- 2 · the way down ---------- */
 const C9CABT=[['Salmonera ñi kable. «Lodomar»','El cable de la salmonera: «Lodomar».','Lafkenche mapu wiñotuy. Kable angküley.','La tierra lafkenche volvió. Este cable está seco.'],['Pino ñi kable. «Pinorama»','El cable de los pinos: «Pinorama».','Koyam choyütuy tüfa ñi wente.','Encima de este ya brotan robles.'],['Fitruñ ñi kable.','El cable del humo.','Barón del Humo ñi kütral chongi.','El fuego del Barón ya se apagó.'],['Ko ñi kable. Doy fütra.','El cable del agua. Es el más grueso.','Sequía, Plástico... kom tüfa mew konkefuy.','La Sequía, el Plástico... todo entraba por aquí.'],['Pañilwe ñi kable. Karü.','El cable del metal. Está verde.','Mercurio ka Cardenillo ñi küdaw.','Obra de Mercurio y de Cardenillo.']];
@@ -88,11 +88,11 @@ function c9Guard(){const f=S.flags,K='Guardia';if(f.c9_guard)return say([L(K,'Pa
 
 /* ---------- 3 · the four sides of the Heart ---------- */
 const c9Done=()=>Object.values(C9ST).filter(k=>S.flags['c9_'+k]).length;
-const C9A={ko:{who:'Kuku',m:'Pudawel mew küpan. Ko tañi rüpü kimniey: iñche feypiafiñ, eymün nülamün.',es:'Vengo de Pudawel. El agua conoce su camino: yo se lo digo, ustedes abran.'},mawida:{who:'Lonko',m:'Mawida ñochi tremkey. Wüne pichikelu, fey wüla füchakelu.',es:'El monte crece despacio. Primero los chicos, después los grandes.'},
+const C9A={ko:{who:'Kuku',m:'Pudawel mew küpan. Ko tañi rüpü kimniey: iñche feypiafiñ, eymün nülamün.',es:'Vengo de Pudawel. El agua conoce su camino: yo se lo digo, ustedes abran.'},mawida:{who:'Longko',m:'Mawida ñochi tremkey. Wüne pichikelu, fey wüla füchakelu.',es:'El monte crece despacio. Primero los chicos, después los grandes.'},
   pelom:{who:'Kimeltufe',m:'Külonko tuwün. Kom chillkatuwe pelom nieay, tüfa chongnole.',es:'Vengo de Külonko. Que todas las escuelas tengan luz, sin apagar esto.'},kullin:{who:'Werken',m:'Tüfa mew epu warangka corral müley. Kom kulliñ ñi dungun allkütunge, fey nülange.',es:'Aquí hay dos mil corrales. Escucha la voz de cada animal, y ábrele.'}};
 function c9Ally(k){const a=C9A[k];say([L(a.who,a.m,a.es)].concat(S.flags['c9_'+k]?[L(a.who,'Dewi. Küme küdawiyiñ.','Ya está. Trabajamos bien.')]:[]))}
 function c9Mark(k,ls){S.flags['c9_'+k]=1;sfx('lvl');buildLayers();persist();const e=ents.find(e=>e.id==='c9_'+k+'P');if(e)e.bub=null;
-  say(ls.concat(c9Done()===4?F4([L('Küyen','Meli kellun dewi. Fewla iñche: Piuke mew küdawan.','Las cuatro partes están listas. Ahora yo: voy a trabajar en el Corazón.')]):[L('','('+c9Done()+'/4)','Van '+c9Done()+' de 4.')]))}
+  say(ls.concat(c9Done()===4?F4([L('Küyen','Meli kellun dewi. Fewla iñche: Piwke mew küdawan.','Las cuatro partes están listas. Ahora yo: voy a trabajar en el Corazón.')]):[L('','('+c9Done()+'/4)','Van '+c9Done()+' de 4.')]))}
 /* put four things in order; one mistake and it closes again */
 function c9Order(k,q,es,seq,ok){const n=seq.length,pick=i=>{if(i>=n)return ok();const o=seq.map((s,j)=>({m:s[0],g:gl(s[1]),v:j,dis:j<i}));o.sort((a,b)=>h2(a.v,k.length,311)-h2(b.v,k.length,311));
     choose({m:i?'Fey wüla?':q,es:i?'¿Y después?':es},o,v=>{if(v===null)return;if(v===i){sfx('ok');return pick(i+1)}sfx('bad');say([L(C9A[k].who,seq[i][2],seq[i][3])])},true,true)};pick(0)}
@@ -100,7 +100,7 @@ function c9Station(k){const f=S.flags,a=C9A[k];if(f['c9_'+k])return say([L('','K
   if(k==='ko')return say([L(a.who,a.m,a.es)],()=>c9Order('ko','Ko chew wüne tripakey?','¿De dónde sale primero el agua?',[['Wüfko','el ojo de agua','Wüne wüfko. Mapu mew tripakey ko.','Primero el ojo de agua. El agua sale de la tierra.'],['Trayen','la cascada','Mawida mew nagkey: trayen.','Baja del cerro: la cascada.'],['Lewfü','el río','Trayen rupan mew, lewfü.','Después de la cascada, el río.'],['Lafken','el mar','Afpun mew lafken müley.','Al final está el mar.']],
     ()=>c9Mark('ko',[L('','Kom nor lewfü ka wallotuy. Dungutuy!','Todos los ríos derechos vuelven a dar vueltas. ¡Suenan otra vez!'),L('Kuku','Mari mari, ko. Wiñotuimi.','Mari mari, agua. Volviste.')])));
   if(k==='mawida')return say([L(a.who,a.m,a.es),L(a.who,'Kopiwe kake aliwen mew pürakey. Chukaw dumiñ mawida mew müten mongekey.','El copihue trepa en otros árboles. El chucao solo vive en el monte oscuro.')],()=>c9Order('mawida','Pütren mapu mew, chem wüne tremkey?','En la tierra quemada, ¿qué crece primero?',[['Külon','el maqui','Wüne külon: fey pichi llawfeñ elukey kakelu.','Primero el maqui: les da un poco de sombra a los demás.'],['Koyam','el roble','Külon ñi llawfeñ mew koyam tremkey.','A la sombra del maqui crece el roble.'],['Kopiwe','el copihue','Fey wüla kopiwe püray.','Después trepa el copihue.'],['Chukaw','el chucao','Dumiñngele, chukaw akuy.','Cuando ya está oscuro, llega el chucao.']],
-    ()=>c9Mark('mawida',[L('','Cuarenta especies? Kom fün tripay fewla!','¿Cuarenta especies? ¡Ahora salen todas las semillas!'),L('Lonko','Iñche pelayan ñi fütra mawida ngen. Tañi pichikeche peay.','Yo no voy a ver el bosque grande. Lo van a ver mis nietos.')])));
+    ()=>c9Mark('mawida',[L('','Cuarenta especies? Kom fün tripay fewla!','¿Cuarenta especies? ¡Ahora salen todas las semillas!'),L('Longko','Iñche pelayan ñi fütra mawida ngen. Tañi pichikeche peay.','Yo no voy a ver el bosque grande. Lo van a ver mis nietos.')])));
   if(k==='kullin')return say([L(a.who,a.m,a.es)],()=>c9Voice(0));
   say([L(a.who,a.m,a.es),L('','(Kom ruka pelomtukunge.)','(Enciendan todas las casas. Al tocar una, cambian también las de al lado. En el teléfono: toquen la casa.)')],()=>playGame(lightsGame(r=>{if(!r)return;c9Mark('pelom',[L('','Kom ruka pelom niey. Varela ñi kable mew no: antü mew.','Todas las casas tienen luz. No por el cable de Varela: por el sol.'),L('Kimeltufe','Chillkatuwe mew petu pelom müley! Iney no rume dumiñ mew mülewelay.','¡En la escuela sigue la luz! Nadie quedó a oscuras.')])})))}
 const C9V=[['«Tregül! Tregül!»','«¡Tregül! ¡Tregül!»','Tregül','queltehue'],['«Kongkong... kongkong...»','«Kongkong... kongkong...»','Kongkong','búho'],['«Chukaw! Chukaw!»','«¡Chukaw! ¡Chukaw!»','Chukaw','chucao'],['Dungulay. Welu trufür mew ñi namun pengey.','No dice nada. Pero en el polvo se ven sus huellas.','Pangi','puma']];
@@ -124,7 +124,7 @@ function lightsGame(done){const n=3,on=Array(9).fill(1),press=i=>{const x=i%n,y=
 
 /* ---------- 4 · who holds the key ---------- */
 function c9Console(){const f=S.flags;
-  if(f.free9)return say([L('','Piuke ñochi trekay. Mollfüñ reke, ko reke.','El Corazón late despacio. Como la sangre, como el agua.')]);
+  if(f.free9)return say([L('','Piwke ñochi trekay. Mollfüñ reke, ko reke.','El Corazón late despacio. Como la sangre, como el agua.')]);
   if(f.c9_ready)return say([L('','Varela!','¡Varela!')]);
   if(c9Done()<4)return say(F4([L('Küyen','Trafolayafiyiñ! Tüfa chongle, meli lawentuwe ka küla chillkatuwe dumiñ mew mülewey.','¡No la vamos a romper! Si esto se apaga, cuatro postas y tres escuelas quedan a oscuras.'),L('Küyen','Wüne meli kellun: ko, mawida, pelom, kulliñ.','Primero las cuatro partes: el agua, el bosque, la luz y los animales.')]));
   say(F4([L('Küyen','Pemün. Fentren tripantu nüy müten. Fewla... wülay.','Miren. Tantos años solamente tomó. Ahora... va a dar.'),L('Nawel','Chumngechi kimürkeimi kom tüfa mapudungun mew?','¿Y desde cuándo sabes decir todo esto en mapudungun?'),L('Küyen','Eymün mew. Allkütukefun.','Por ustedes. Yo iba escuchando.'),L('Küyen','Kiñe dungu müten müley: iney llafe nieay?','Queda una sola cosa: ¿quién va a tener la llave?')]),()=>c9Key([]))}
@@ -133,7 +133,7 @@ function c9Key(done){const f=S.flags;choose({m:'Iney llafe nieay?',es:'¿Quién 
   {m:'Ñochi chongümafiyiñ, kom mapu kisu ñi pelom nieay wüla.',g:gl('La apagamos de a poco, hasta que cada lugar tenga su propia luz.'),v:'b'},
   {m:'Küyen nieay: fey doy kimi.',g:gl('Que la tenga Küyen: ella es la que más sabe.'),v:'c',dis:done.includes('c')}],v=>{if(v===null)return;
   if(v==='c')return say(F4([L('Küyen','Iñche no. «Iñche doy kimün», fey pikefuy Varela ka.','Yo no. «Yo sé más»: eso mismo decía Varela.')]),()=>c9Key(['c']));
-  f.c9_key=v;f.c9_ready=1;sfx('lvl');persist();say((v==='a'?[L('Lonko','Trawün mew küme dunguaiñ. Küdawngeay, welu küme küdaw ngeay.','Vamos a tener que ponernos de acuerdo. Será trabajo, pero buen trabajo.')]:[L('Lonko','Küla tripantu, kechu tripantu... Ñochi, welu norkechi.','Tres años, cinco años... Despacio, pero bien hecho.')]).concat([
+  f.c9_key=v;f.c9_ready=1;sfx('lvl');persist();say((v==='a'?[L('Longko','Trawün mew küme dunguaiñ. Küdawngeay, welu küme küdaw ngeay.','Vamos a tener que ponernos de acuerdo. Será trabajo, pero buen trabajo.')]:[L('Longko','Küla tripantu, kechu tripantu... Ñochi, welu norkechi.','Tres años, cinco años... Despacio, pero bien hecho.')]).concat([
     Object.assign(L('','Mapu nengümüy!','¡Tiembla la tierra!'),{fx:()=>{sfx('hurt');fade=16}}),L('Alejandro Varela','¡Aléjense de ella!','(por los altoparlantes, en castellano)')]),()=>tRise())},true,true)}
 {const old=openChest2;openChest2=function(x,y,what){const T9={c9_c1:()=>{S.items.lawen+=5;S.items.mudai+=5;return L('','Kechu lawen ka kechu mudai!','Cinco lawen y cinco mudai.')},c9_c2:()=>{S.items.merken+=6;S.items.charki+=6;return L('','Kayu merkeñ ka kayu charki!','Seis merkeñ y seis charki.')}};
   if(T9[what]){sfx('lvl');return say([T9[what]()])}return old(x,y,what)}}
@@ -168,7 +168,7 @@ BOSSARG.varela=[
 const C9HELP=[
   ['Kuku: «Ko, küpange!»','La kuku de Pudawel suelta el agua limpia: todos se recuperan (+22).',()=>{for(const id of S.party){const m=S.pm[id];if(m.hp>0)m.hp=Math.min(maxHP(id),m.hp+22)}sfx('heal')}],
   ['Kimeltufe: «Pelom!»','La profesora de Külonko enciende todas las luces: Varela queda deslumbrado y débil.',e=>{e.weak=Math.max(e.weak,2);B.flash=8;sfx('lvl')}],
-  ['Lonko: «Mawida tremüy!»','Las raíces de Temukuyen suben por el traje: +2 de newen.',()=>{S.sp=Math.min(SPMAX,(S.sp||0)+2);sfx('cast')}],
+  ['Longko: «Mawida tremüy!»','Las raíces de Temukuyen suben por el traje: +2 de newen.',()=>{S.sp=Math.min(SPMAX,(S.sp||0)+2);sfx('cast')}],
   ['Werken: «Kulliñ rupape!»','Pasa una tropilla de guanacos: el traje pierde contaminación (-45).',e=>{e.hp=Math.max(1,e.hp-45);e.hit=14;B.shake=12;sfx('hurt')}]];
 Object.assign(SBA,{varela(e,T,ls){
   if(B.turn%2===0){B.c9h=(B.c9h||0);const h=C9HELP[B.c9h++%4];ls.push(Object.assign(L('',h[0],h[1]),{fx:()=>h[2](e)}))}                      /* the lofs answer every other round */
@@ -195,7 +195,7 @@ const c9Q=id=>S.flags['q:'+id]===2,c9Helped=()=>Object.keys(QUESTS).filter(c9Q).
 function c9Finale(){const f=S.flags,go=(k,ls,cb)=>{const a=(MAPS[k].arrive)||[Math.floor(MAPS[k].w/2),Math.floor(MAPS[k].h/2)];loadMap(k,a[0],a[1],true);say(ls,cb)};
   go('l_pudawel',[L('','Kayu küyen rupay.','Pasan seis meses.'),L('','Mapocho petu pichi karüley. Welu kiñe challwa pengey.','El Mapocho todavía está un poco verde. Pero ya vieron un pez.')],()=>
   go('l_temukuykuy',[L('','Kiñe tripantu rupay. Koyam kiñe metro ngey: pichikeche ñi trür.','Pasa un año. Los robles miden un metro: lo mismo que los niños.')].concat(c9Q('palin')?[L('','Kechu lof ka palikantuy. Tüfachi rupa Temukuyen wewi.','Los cinco lofs vuelven a jugar palin. Esta vez gana Temukuyen.')]:[]),()=>
-  go('l_kulonko',[L('',f.c9_key==='a'?'Meli llafe müley. Küla rupa «may» piingün; kiñe rupa «no».':'Piuke doy ñochi trekay. Kom küyen ka kiñe lof kisu ñi pelom niey.',f.c9_key==='a'?'Hay cuatro llaves. Tres veces dijeron que sí, y una vez que no.':'El Corazón late cada vez más lento. Cada mes, otro lof tiene su propia luz.')]
+  go('l_kulonko',[L('',f.c9_key==='a'?'Meli llafe müley. Küla rupa «may» piingün; kiñe rupa «no».':'Piwke doy ñochi trekay. Kom küyen ka kiñe lof kisu ñi pelom niey.',f.c9_key==='a'?'Hay cuatro llaves. Tres veces dijeron que sí, y una vez que no.':'El Corazón late cada vez más lento. Cada mes, otro lof tiene su propia luz.')]
     .concat(c9Q('ul')?[L('','Pun mew radio dunguy: «Petu mongeleiñ».','De noche habla la radio: «Todavía estamos vivos».')]:[]).concat(c9Q('uy')?[L('','Lote ngewelay: Koyamentu, Lamekura, Ligmapu, Luanko, Fitruñko.','Ya no hay lotes: Koyamentu, Lamekura, Ligmapu, Luanko, Fitruñko.')]:[]),()=>
   go('l_rukachoroy',[L('','Luan rupay, frontera ramtulay.','Pasan los guanacos, sin preguntar por la frontera.')].concat(c9Q('foto')?[L('','Chillkatuwe mew kiñe album: we foto müley, epu pichi pangi.','En la escuela hay un álbum con una foto nueva: dos cachorros de puma.')]:[])
     .concat([c9Helped()>=8?L('','Kom Wallmapu mew che kelluwi. Fentren küdaw petu müley, welu kom küdawingün.','En todo Wallmapu la gente se ayuda. Queda mucho por hacer, pero lo hacen entre todos.'):L('','Fentren küdaw petu müley. Kiñeke lof petu üngümküley.','Queda muchísimo por hacer. Algunos lofs todavía esperan.')]),()=>
@@ -210,9 +210,9 @@ function creditsGame(done){const l=[['Petu Mongeleiñ',22,'#ffe890'],['Mapu ñi 
      const al=Object.keys(MEMBERS).filter(inRoster);al.forEach((id,i)=>{const x=((frame*.35+i*30)%(LW+60+Math.max(0,al.length*30-LW)))-30;drawChar(c,MEMBERS[id].look,Math.round(x),LH-26+(i%2)*4,'right',Math.floor(frame/8+i)%4)});
      l.forEach((r,i)=>{if(!r)return;const y=LH-20+i*17-off;if(y>14&&y<LH-34)gTxt(r[0],LW/2,y,r[2],r[1])})}}}
 function mainStep9(q){const f=S.flags;
-  if(!f.c9_sil)return q('Temukuyen mew lonko dungunge.','Capítulo 9: queda un solo nudo en el pron füw. Hablen con el lonko de Temukuyen.');
+  if(!f.c9_sil)return q('Temukuyen mew longko dungunge.','Capítulo 9: queda un solo nudo en el pron füw. Hablen con el longko de Temukuyen.');
   if(!f.c9_woke){const N={l_pudawel:'Ruka Pudawel',l_temukuykuy:'Temukuyen',l_kulonko:'Külonko',l_rukachoroy:'Ruka Choroy'};return q('Meli lof ñi nemül wiñoltumün.','Capítulo 9: el Gran Silencio. Devuélvanles sus palabras a los cuatro lofs: '+Object.keys(C9LOF).filter(k=>!f[C9LOF[k].f]).map(k=>N[k]).join(', ')+'.')}
   if(!f.c9_guard)return q('Varela ñi mirador mew nagmün.','Capítulo 9: bajen desde el mirador de Varela (en el jardín, detrás de la puerta blanca de la mina).');
-  if(!f.c9_ready)return q('Piuke ñi meli kellun küdawmün.',c9Done()<4?'Capítulo 9: trabajen con los cuatro lofs en el Corazón: agua, bosque, luz y animales ('+c9Done()+' de 4).':'Capítulo 9: Küyen está lista. Vayan al Corazón, en el centro.');
+  if(!f.c9_ready)return q('Piwke ñi meli kellun küdawmün.',c9Done()<4?'Capítulo 9: trabajen con los cuatro lofs en el Corazón: agua, bosque, luz y animales ('+c9Done()+' de 4).':'Capítulo 9: Küyen está lista. Vayan al Corazón, en el centro.');
   if(!f.free9)return q('Mongelechi ruka püramün.','Capítulo 9: suban la torre viva desde el Corazón. '+(!f.t_wun?'La boca: despierten a los cinco dormidos.':!f.t_c1?'Trepen por afuera.':!f.t_ponon?'Los pulmones: suelten los cuatro vientos.':!f.t_c2?'Sigan trepando.':!f.t_nge?'Los ojos: duerman a los tres ojos chicos.':!f.t_c3?'El último tramo, hasta el techo.':'Varela está en el techo.'));
   return q('Petu mongeleiñ.','La historia terminó, pero Wallmapu sigue abierto: hay encargos, juegos y lugares por conocer.')}

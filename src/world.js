@@ -54,18 +54,18 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
     no:[L('','Doy mawida.','Matorral espeso. Quizás algo cerca dice cómo pasar.')]},
   [WP('g_pudu')]:{kind:'pudu',need:{member:'rayen'},flag:'g_pudu',
     no:[L('','Kiñe püdü kutranküley rüpü mew. Nengümlay.','Un püdü enfermo está tendido en el sendero. No se mueve.')],
-    ok:[L('Rayen','Pichi püdü, lawen eluayu.','Pequeño püdü, te voy a dar lawen.'),L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
+    ok:[L('Rayen','Pichi püdü, lawen eluaeyu.','Pequeño püdü, te voy a dar lawen.'),L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
   [WP('g_pudu2')]:{kind:'pudu',need:{member:'rayen'},flag:'g_pudu2',
     no:[L('','Kiñe püdü kutranküley rüpü mew. Nengümlay.','Un püdü enfermo está tendido en el sendero. No se mueve.')],
-    ok:[L('Rayen','Pichi püdü, lawen eluayu.','Pequeño püdü, te voy a dar lawen.'),L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
+    ok:[L('Rayen','Pichi püdü, lawen eluaeyu.','Pequeño püdü, te voy a dar lawen.'),L('','Püdü witrapüray, ka pewen mew amutuy.','El püdü se levanta y se va entre los pewenes.')]},
   [WP('g_machine')]:{kind:'machine',need:{member:'nawel'},flag:'g_machine',
     no:[L('','Kiñe makina lewfü ñi kura entukey.','Una máquina saca piedras del río.')],
     ok:[L('Nawel','«Ñüküfkülen»!','«¡Quédate quieta!»'),L('','Makina ñüküfküley. Rüpü ka nülay.','La máquina se queda quieta. El camino se abre.')]},
   [WP('g_thicket')]:{kind:'thicket',need:{pet:'pangi'},flag:'g_thicket',
-    no:[L('','Retamo ka chepiw. Rüpüngelay.','Retamo y espinas. No hay paso.')],
+    no:[L('','Retamo ka wayun. Rüpüngelay.','Retamo y espinas. No hay paso.')],
     ok:[L('','Pangi wirarüy ka retamo katrüy.','El pangi ruge y abre el retamo a zarpazos.')]},
   [WP('g_thicket2')]:{kind:'thicket',need:{pet:'pangi'},flag:'g_thicket2',
-    no:[L('','Retamo ka chepiw. Rüpüngelay.','Retamo y espinas. No hay paso.')],
+    no:[L('','Retamo ka wayun. Rüpüngelay.','Retamo y espinas. No hay paso.')],
     ok:[L('','Pangi wirarüy ka retamo katrüy.','El pangi ruge y abre el retamo a zarpazos.')]},
   [WP('g_nest')]:{kind:'nest',need:{pet:'namku'},flag:'g_nest',stay:1,
     no:[L('','Wenu kura mew kiñe ñamku ñi dañe müley.','Arriba, en la roca, hay un nido de ñamku. No se puede subir.')],
@@ -95,7 +95,7 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
    {id:'ralko',kind:'npc',look:'nanaN',fem:1,...WAT('ralko_elder'),dir:'down',fixed:1,talk:()=>ralkoTalk(),bub:['Biobío...']},
    {id:'lleukid',kind:'npc',look:'childf',fem:1,...WAT('lleu_kid'),dir:'down',fixed:1,talk:()=>konew('lleu1'),bub:['Konew!']},
    {id:'lleufisher',kind:'npc',look:'fisherw',fem:1,...WAT('lleu_fisher'),dir:'left',fixed:1,talk:()=>say([L('Lafkenche challwafe','Lleulleu lafken petu liftuley. Salmonera tüfa mew konlay.','El lago Lleulleu todavía está limpio. La salmonera no ha entrado aquí.'),L('Lafkenche challwafe','Iñchiñ adkintukeiñ taiñ lafken.','Nosotros cuidamos nuestro lago.')])},
-   {id:'temelder',kind:'npc',look:'elder',...WAT('temukuykuy_elder'),dir:'down',fixed:1,talk:()=>{say([L('Nagche fücha','Tüfa Temukuyen, Nagche mapu ñi piuke.','Esto es Temukuyen, el corazón de la tierra nagche.')],()=>konew('tem1'))},bub:['Konew!']},
+   {id:'temelder',kind:'npc',look:'elder',...WAT('temukuykuy_elder'),dir:'down',fixed:1,talk:()=>{say([L('Nagche fücha','Tüfa Temukuyen, Nagche mapu ñi piwke.','Esto es Temukuyen, el corazón de la tierra nagche.')],()=>konew('tem1'))},bub:['Konew!']},
    {id:'chilelder',kind:'npc',look:'kuku',fem:1,...WAT('chilwe_elder'),dir:'down',fixed:1,talk:()=>konew('chil1'),bub:['Konew!']},
    {id:'boatn',kind:'npc',look:'fisher',...WAT('boat_n',0,0),dir:'down',fixed:1,talk:()=>ferry('s'),bub:['Wampo!']},
    {id:'boats',kind:'npc',look:'fisher',...WAT('boat_s',1,0),dir:'up',fixed:1,talk:()=>ferry('n'),bub:['Wampo!']},
@@ -169,7 +169,7 @@ function nagWerken(){
       if(!v){sfx('bad');return say([L('Nagche werken','Kimlan chem pimi. Ka feypinge.','No entiendo lo que dices. Dilo otra vez.')])}
       S.flags.nagpermit=1;persist();sfx('lvl');
       say([L(K,good,'Me llamo '+K+'. Soy lafkenche, soy werken.'),
-        L('Nagche werken','Küme dungu. Konpamün taiñ lof mew; ñaña lonko eymün mew dunguay.','Bien dicho. Entren a nuestro lof; la ñaña lonko va a hablar con ustedes.')],
+        L('Nagche werken','Küme dungu. Konpamün taiñ lof mew; ñaña longko eymün mew dunguay.','Bien dicho. Entren a nuestro lof; la ñaña longko va a hablar con ustedes.')],
         ()=>{ents=ents.filter(e=>e.id!=='nwerken')})},true,true));
 }
 /* the four territories whose stories are still to come */
@@ -205,7 +205,7 @@ function ferry(to){
 Object.assign(KONEW,{
   lleu1:{who:'Pichi domo',q:[L('Pichi domo','Konew! Kom antü amukey, welu wiñokelay. Chem am?','¡Adivinanza! Va todos los días, pero nunca vuelve. ¿Qué es?')],
     o:[{m:'Lewfü',ok:1},{m:'Mawida'},{m:'Kura'}],win:[L('Pichi domo','Lewfü! Feley!','¡El río! ¡Así es!')],gift:()=>{S.items.kofke+=2;return L('','Epu kofke elueymew.','Te regala dos kofke.')}},
-  tem1:{who:'Nagche fücha',q:[L('Nagche fücha','Konew! Lonko niey, namun nielay; ko mew mongekey. Chem am?','¡Adivinanza! Tiene cabeza, no tiene pies; vive en el agua. ¿Qué es?')],
+  tem1:{who:'Nagche fücha',q:[L('Nagche fücha','Konew! Longko niey, namun nielay; ko mew mongekey. Chem am?','¡Adivinanza! Tiene cabeza, no tiene pies; vive en el agua. ¿Qué es?')],
     o:[{m:'Challwa',ok:1},{m:'Achawall'},{m:'Pangi'}],win:[L('Nagche fücha','Challwa! Küme rakiduamimi.','¡El pez! Pensaste bien.')],gift:()=>{S.items.merken+=2;S.gold+=20;return L('','Epu merkeñ ka epu mari ngülliw!','Dos merkeñ y veinte ngülliw.')}},
   chil1:{who:'Williche kuku',q:[L('Williche kuku','Konew! Pun mew pelomtukey, antü mew ellkawkey; wenu mew fentren müley. Chem am?','¡Adivinanza! De noche alumbra, de día se esconde; en el cielo hay muchas. ¿Qué es?')],
     o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimnieimi!','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});

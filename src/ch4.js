@@ -248,7 +248,7 @@ function c4Trawun(){const f=S.flags;
     {m:'Represa ñochi nülaiñ. Fücha lewfü ñi rüpü kimniey.',g:gl('Abramos la represa despacio. El fücha conoce el camino del río.'),v:'c',dis:!f.c4_fucha}];
   say([L('','Pewenmapu ñi pu lof trawüingün.','Se reúnen los lof de Pewenmapu.'),L('Ñaña','Chem piimün, pu weche? Dungumün. Pu lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. Los lof van a decidir.')],
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que escucharon)'},opts,v=>{if(!v)return;f.c4_plan=v;
-      const R1={a:[L('Lonko Pewenko','Feley. Kom pu lof papel yeaiñ represa mew.','Así es. Todos los lof llevaremos los papeles a la represa.'),
+      const R1={a:[L('Longko Pewenko','Feley. Kom pu lof papel yeaiñ represa mew.','Así es. Todos los lof llevaremos los papeles a la represa.'),
           L('Fücha','Welu ñochi, pu weche. Lewfü inaltu che müley.','Pero despacio, jóvenes. En la orilla del río vive gente.'),
           L('Ñaña','Femaiñ. Nülngeay, welu ñochi.','Así lo haremos. Se abrirá, pero despacio.'),
           Object.assign(L('','Doña Sequía ñi kiñe papel ñamüy!','¡Doña Sequía perdió uno de sus papeles! (empieza la pelea con uno menos)'),{fx:()=>sfx('lvl')})],
@@ -349,12 +349,12 @@ function postBoss4(){const f=S.flags;
     Object.assign(L('','Pewenmapu ka mongetuy.','Pewenmapu vuelve a vivir.'),{fx:()=>sfx('lvl')})]),()=>{const a=MAPS.l_ralko.arrive;loadMap('l_ralko',a[0],a[1])})}
 
 /* ---------- 6 · restoration: the bank, the water roster, the alliance ---------- */
-function c4RestLeft(){const f=S.flags,n=3-c4Planted(),l=[n?'sembrar en la orilla, al pie de la represa ('+numP(n)+')':0,f.c4_r1?0:'llevar la carta al lonko de Pewenko',f.c4_r2?0:'llevar la carta al pescador de Boca Sur'].filter(x=>x);
+function c4RestLeft(){const f=S.flags,n=3-c4Planted(),l=[n?'sembrar en la orilla, al pie de la represa ('+numP(n)+')':0,f.c4_r1?0:'llevar la carta al longko de Pewenko',f.c4_r2?0:'llevar la carta al pescador de Boca Sur'].filter(x=>x);
   say([L('Ñaña','Petu müley küdaw, pu weche.','Todavía hay trabajo, jóvenes.'),L('',[n?'lewfü inaltu: '+numW(n)+' lawen':0,f.c4_r1?0:'Pewenko',f.c4_r2?0:'Boca Sur'].filter(x=>x).join(', ')+'.','Falta: '+l.join('; ')+'.')])}
 function c4Roster1(){S.flags.c4_r1=1;S.items.ngulliw+=3;
-  say(F4([L('Rayen','Mari mari, lonko. Tüfachi chillka Ralko mew küpaley.','Hola, lonko. Esta carta viene de Ralko.'),
-    L('Lonko','Regle antü, regle lof. Kümey: kom che ko nieay.','Siete días, siete lof. Está bien: toda la gente va a tener agua.'),
-    L('Lonko','Doña Sequía ñi tubo mew achawall ñi ruka dewmayiñ!','¡Con los tubos de Doña Sequía hicimos una casa para las gallinas!'),
+  say(F4([L('Rayen','Mari mari, longko. Tüfachi chillka Ralko mew küpaley.','Hola, longko. Esta carta viene de Ralko.'),
+    L('Longko','Regle antü, regle lof. Kümey: kom che ko nieay.','Siete días, siete lof. Está bien: toda la gente va a tener agua.'),
+    L('Longko','Doña Sequía ñi tubo mew achawall ñi ruka dewmayiñ!','¡Con los tubos de Doña Sequía hicimos una casa para las gallinas!'),
     Object.assign(L('','Küla ngülliw!','Les regala tres piñones.'),{fx:()=>sfx('pick')})]),c4Refresh)}
 function c4Alliance(){S.flags.c4_done=1;S.gear.metawe=1;S.gold+=120;healAll();
   say(F4([L('Ñaña','Rayen, lawentuchefe ngetuimi rüf.','Rayen, ahora eres lawentuchefe de verdad.'),
@@ -374,6 +374,6 @@ function mainStep4(q){const f=S.flags;
   if(!f.c4_kamion)return q('Represa mew amumün: angkün lewfü rüpü ngey.','Capítulo 4: la represa está al norte de Ralko. La reja está cerrada; el lecho seco del río sirve de camino.');
   if(!f.free4)return q('Witrunko rupamün, Doña Sequía kintufimün.','Capítulo 4: crucen los cuatro canales con las ruedas y busquen a Doña Sequía en la sala de la válvula.');
   if(!f.c4_rest)return q('Ralko mew ñaña dunguaeymünmew.','Capítulo 4: hablen con la ñaña en Ralko.');
-  if(!f.c4_done){const n=3-c4Planted(),l=[n?'siembren en la orilla, al pie de la represa ('+numP(n)+')':0,f.c4_r1?0:'lleven la carta al lonko de Pewenko',f.c4_r2?0:'lleven la carta al pescador de Boca Sur'].filter(x=>x);
+  if(!f.c4_done){const n=3-c4Planted(),l=[n?'siembren en la orilla, al pie de la represa ('+numP(n)+')':0,f.c4_r1?0:'lleven la carta al longko de Pewenko',f.c4_r2?0:'lleven la carta al pescador de Boca Sur'].filter(x=>x);
     return l.length?q('Lewfü inaltu nganmün, ka chillka yemün.','Capítulo 4: '+l.join('; ')+'.'):q('Ralko mew wiñomün.','Capítulo 4: vuelvan donde la ñaña de Ralko.')}
   return mainStep5(q)}

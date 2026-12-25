@@ -16,7 +16,7 @@ const PRAISE=[{m:'Kümey!',es:'¡Bien!',en:'Good!'},{m:'Tuteley!',es:'¡Muy bien
 let praiseI=0;const praise=()=>{const p=PRAISE[praiseI++%2];return L('',p.m,p.es,p.en)};
 const dlg=$('dlg'),menu=$('menu'),hud=$('hud'),banner=$('banner');
 let TALKER=null;
-const WHOLOOK={Lonko:'lonko',Chuchu:'kuku',Kuku:'kuku'};
+const WHOLOOK={Longko:'lonko',Chuchu:'kuku',Kuku:'kuku'};
 const PORT={};
 /* a framed portrait of whoever is talking: a party member by name, the NPC you spoke to, or a named elder */
 function portraitFor(l){

@@ -51,7 +51,7 @@ const heroLook=()=>MEMBERS[S.party[0]].look;
 const lead=()=>MEMBERS[S.party[0]].name;
 
 /* ---------- words of power (newen dungu) ----------
-   The lonko gives each member a word according to their role. Nobody hits anyone:
+   The longko gives each member a word according to their role. Nobody hits anyone:
    a word cleanses (liftu-) the contamination an enemy carries, and balance returns.
    Every member also has the shared word "Liftunge!". A role word works twice as well
    on the kind of enemy it is meant for (human / machine / dirt) and weakly elsewhere. */
@@ -120,7 +120,7 @@ const PETS={
   namku:{m:'ñamku',cost:3,es:'el ñamku baja del cielo: hace bajar a los que vuelan y los limpia'}};
 const GEAR={
   makun:{m:'makuñ',es:'poncho: +4 newen máximo y defensa +1 para todos',p:40},
-  trarilonko:{m:'trarilonko',es:'cintillo: las palabras de poder limpian más (+2)',p:60}};
+  trarilonko:{m:'trarilongko',es:'cintillo: las palabras de poder limpian más (+2)',p:60}};
 function itemOpts(){return Object.keys(ITEMS).map(k=>({m:ITEMS[k].m+' ×'+S.items[k],g:gl(ITEMS[k].es),v:k,dis:!S.items[k]}))}
 function useItem(k,id){const it=ITEMS[k],m=S.pm[id];if(!S.items[k])return null;
   if(m.hp<=0&&!it.rev)return null;if(it.spice&&!(typeof B!=='undefined'&&B))return null;S.items[k]--;

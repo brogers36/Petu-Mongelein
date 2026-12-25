@@ -40,7 +40,7 @@ const WILDS={
  w_areko:{name:'Are ko',es:'Aguas calientes: aquí se descansa',floor:',',bg:'forest',trees:'mawida',song:'lof',rows:wildRows('T',',',[
    '####,,,,,,,,,,,,,,,,####','#,,,,~~~~,,,,,,~~~~,,,C#',',,,,~~~~~~,,,,~~~~~~,,,,',',,,,~~~~~~,,,,~~~~~~,,,,','T,,,,####,,,,,,####,,,,T',',,,,,,,,,,,,,,,,,,,,,,,,',',,"",,,,,,F,,,,,,,"",,,,',',,,,,,,,,,,,,,,,,,,,,,,,',',,T,,,,,,,,,,,,,,,,T,,,,',',,,,,,,,,,,,=,,,,,,,,,,,']),
   chest:()=>{S.items.mudai+=3;return L('','Küla mudai!','Tres mudai.')},
-  folk:[{look:'kuku',fem:1,at:[9,8],who:'Kuku',talk:()=>say([L('Kuku','Are ko mew ürkütupamün. Fütra mawida ñi piuke ka are ngey.','Vengan a descansar en el agua caliente. El corazón de la gran montaña también es caliente.')],
+  folk:[{look:'kuku',fem:1,at:[9,8],who:'Kuku',talk:()=>say([L('Kuku','Are ko mew ürkütupamün. Fütra mawida ñi piwke ka are ngey.','Vengan a descansar en el agua caliente. El corazón de la gran montaña también es caliente.')],
       ()=>{healAll();S.sp=SPMAX;persist();sfx('heal');say([L('','Kom tamün newen wiñotuy.','Todos recuperan sus fuerzas.')])})}],foes:[]},
  w_mallin:{name:'Malliñ',es:'Un humedal en medio de la tierra seca',floor:'"',bg:'field',trees:'chacay',song:'epew',pal:'puelmapu',rows:wildRows('#',',',[
    ',,,,,,,,,,,,,,,,,,#,C,#,',',,"",,~~~~~,,,,,,,#,,,#,',',,,,~~~~~~~~,,"",,##G##,',',"",~~~""~~~~,,,,,,,,,,,',',,,,~~~~~~~~~,,,,,,O,,,,',',,,,,~~~~~~~,,,,,,,,,,,,',',,"",,,~~~,,,,,,,B,,,"",',',,,,,,,,,,,,,,,,,,,,,,,,',',"",,,,,,,,,"",,,,,,,,,,',',,,,,,,,,,,,=,,,,"",,,,,']),

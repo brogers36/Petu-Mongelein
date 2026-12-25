@@ -44,7 +44,7 @@ c6_lab:{lv:[18,4],name:'Laboratorio',g:{es:'El laboratorio del Dr. Mercurio'},fl
  ents:[{kind:'enemy',x:9,y:6,party:['azogue','dron','azogue']},
    {kind:'enemy',x:21,y:6,fixed:1,party:['mercurio','azogue'],boss:1,flag:'free6',pre:[
      L('Dr. Mercurio','Milla! Milla! Mari mari! Iney am eymün? Milla küpalimün?','¡Oro! ¡Oro! ¡Hola! ¿Quiénes son? ¿Me trajeron oro?'),
-     L('Wenuray','Tañi weku ñi ufisa küpalfiñ, piuke mew. Kayu mari lay.','Traigo a las ovejas de mi tío, en el corazón. Murieron sesenta.'),
+     L('Wenuray','Tañi weku ñi ufisa küpalfiñ, piwke mew. Kayu mari lay.','Traigo a las ovejas de mi tío, en el corazón. Murieron sesenta.'),
      L('Dr. Mercurio','Ufisa milla ngelay! Don Alejandro milla müten duami, «Corazón» mew!','¡Las ovejas no son oro! ¡Don Alejandro solo necesita oro, para el «Corazón»!'),
      L('Küyen','«Corazón»? Chem corazón am?','¿«Corazón»? ¿Qué corazón?'),
      L('Dr. Mercurio','Feypilayan! Secreto tati! ... Mawida minche müley! Ay!','¡No lo voy a decir! ¡Es secreto! ... ¡Está debajo de la cordillera! ¡Ay!'),
@@ -172,7 +172,7 @@ function c6Decide(good){const f=S.flags;
           Object.assign(L('','Rüpü katrüngey. Kamion ka guardia wiñoy!','El camino está cortado. ¡Los camiones y los guardias se devuelven! (la entrada queda libre)'),{fx:()=>{f.c6_kamion=1;sfx('lvl')}})],
         b:[L('Palu','Kiñe vaso mina ñi ko elufiñ alcalde. Pütokolay!','Le ofreceré al alcalde un vaso de agua de la mina. ¡No lo va a tomar!'),L('Weku','Feymew kimay kom waria.','Entonces toda la ciudad lo sabrá.'),
           Object.assign(L('','Dr. Mercurio ñi kiñe papel ñamüy!','¡El Dr. Mercurio perdió uno de sus papeles! (empieza la pelea con uno menos)'),{fx:()=>sfx('lvl')})],
-        c:[L('Chuchu','Wülngiñ kura furi mew müley. Tamün lonko küme kuydamün: pichi rüpü.','La puerta está detrás de las rocas. Cuiden la cabeza: el paso es bajito.'),L('Weku','Iñche ayekan mina wülngiñ mew. Lelilayaeymünmew!','Yo me pondré a tocar música en la puerta de la mina. ¡Así no los van a ver!'),
+        c:[L('Chuchu','Wülngiñ kura furi mew müley. Tamün longko küme kuydamün: pichi rüpü.','La puerta está detrás de las rocas. Cuiden la cabeza: el paso es bajito.'),L('Weku','Iñche ayekan mina wülngiñ mew. Lelilayaeymünmew!','Yo me pondré a tocar música en la puerta de la mina. ¡Así no los van a ver!'),
           Object.assign(L('','Chuchu ñi rüpü pengelngey!','¡El camino de la chuchu! (un paso secreto al norte de la estepa lleva directo a la mina)'),{fx:()=>sfx('lvl')})]}[v];
       say(R1.concat(F4([L('Wenuray','Iñche rumel kisu miawken. Fewla kimnien: kisu ngelan.','Yo siempre ando de viaje, sola. Ahora lo sé: no estoy sola.')]),[L('','Mina mew amumün, willi püle, Rayenlelfün lof inafül.','Vayan a la mina: está al sur, cerca del lof Rayenlelfün.')]),c6Refresh)},true))}
 
@@ -253,7 +253,7 @@ function postBoss6(){const f=S.flags,V='Alejandro Varela';
 function c6Give(k){const f=S.flags,who=KIN[k].who;f[{weku:'c6_lana',palu:'c6_tinte',chuchu:'c6_ngumin'}[k]]=1;
   say(({weku:[L(who,'Kal? Fentren nien. Ufisa üyüw trekaley, kürüf mew.','¿Lana? Tengo mucha. Las ovejas andan por allá, en el viento.'),L(who,'Lig kal ka kurü kal. Kurü ufisa rume illkutukey!','Lana blanca y lana negra. ¡La oveja negra se enoja mucho!'),Object.assign(L('','Kal!','Reciben la lana.'),{fx:()=>sfx('pick')})],
     palu:[L(who,'Kelü? Relfün folil mew kelütukey kal.','¿Rojo? La lana se tiñe de rojo con raíz de relbún.'),L(who,'Tami chaw ka kimfuy. Llownge, Wenuray.','Tu papá también sabía. Toma, Wenuray.'),Object.assign(L('','Relfün!','Reciben raíz de relbún, para teñir de rojo.'),{fx:()=>sfx('pick')})],
-    chuchu:[L(who,'Taiñ ngümin duamtufimi, Wenuray?','¿Te acuerdas de nuestro dibujo, Wenuray?'),L(who,'Tañi chuchu kimeltuenew, ka fewla eymi kimeltuwayu.','Mi abuela me lo enseñó, y ahora yo te lo enseño a ti.'),Object.assign(L('','Ngümin!','Wenuray aprende el dibujo de su familia.'),{fx:()=>sfx('pick')})]})[k],c6Refresh)}
+    chuchu:[L(who,'Taiñ ngümin duamtufimi, Wenuray?','¿Te acuerdas de nuestro dibujo, Wenuray?'),L(who,'Tañi chuchu kimeltuenew, ka fewla eymi kimeltuaeyu.','Mi abuela me lo enseñó, y ahora yo te lo enseño a ti.'),Object.assign(L('','Ngümin!','Wenuray aprende el dibujo de su familia.'),{fx:()=>sfx('pick')})]})[k],c6Refresh)}
 function c6RestLeft(){const f=S.flags,l=[f.c6_lana?0:['kal, weku mew','la lana, con el weku (Pichi Lewfü)'],f.c6_tinte?0:['kelü, palu mew','el color, con la palu (Limay)'],f.c6_ngumin?0:['ngümin, chuchu mew','el dibujo, con la chuchu (Pewenko)']].filter(x=>x);
   say([L('Werken','Lama petu dewngelay.','La lama todavía no está lista.'),L('','Petu: '+l.map(x=>x[0]).join('; ')+'.','Falta: '+l.map(x=>x[1]).join('; ')+'.')])}
 function c6Alliance(){S.flags.c6_done=1;S.gear.lama=1;S.gold+=160;healAll();buildLayers();

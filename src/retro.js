@@ -45,14 +45,14 @@ const LOOKS={
   palinB:{t:'M',p:'#2a64c8',P:'#1a4088',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8',s:'#e8a878',S:'#c07850',i:'#7a6a28',h:'#2a1a14',H:'#5a3a2a'},
   walker:{t:'M',p:'#7a6a4a',P:'#5a4a30',b:'#c0a020',r:'#c0a020',s:'#c07c4c',S:'#8e5630',i:'#201018',h:'#201820',H:'#584860'},
   kona:{t:'M',p:'#2a5a3a',P:'#1a3a26',b:'#f0f0f0',r:'#e0b040',s:'#f0c8a0',S:'#c89870',i:'#3a68b0',h:'#5a2a18',H:'#8a4a30'},
-  lonko2:{t:'M',p:'#3a3a6a',P:'#24244a',w:'#e8d8a0',r:'#c82828',b:'#c82828',s:'#d49060',S:'#a86840',i:'#5a3418'},
-  lonko4:{t:'M',p:'#2a4a6a',P:'#1a3048',w:'#e8e0c8',r:'#c82828',b:'#c82828',s:'#c07c4c',S:'#8e5630',i:'#201018'},
-  lonko3:{t:'M',p:'#6a4a2a',P:'#4a3018',w:'#f0e0b0',r:'#2a64c8',b:'#2a64c8',s:'#e8a878',S:'#c07850',i:'#3a7a4a'},
-  lonko5:{t:'M',p:'#6a2a2a',P:'#481a1a',w:'#f0ead0',r:'#e0b040',b:'#e0b040',s:'#a0663a',S:'#704424',i:'#201018'},
+  longko2:{t:'M',p:'#3a3a6a',P:'#24244a',w:'#e8d8a0',r:'#c82828',b:'#c82828',s:'#d49060',S:'#a86840',i:'#5a3418'},
+  longko4:{t:'M',p:'#2a4a6a',P:'#1a3048',w:'#e8e0c8',r:'#c82828',b:'#c82828',s:'#c07c4c',S:'#8e5630',i:'#201018'},
+  longko3:{t:'M',p:'#6a4a2a',P:'#4a3018',w:'#f0e0b0',r:'#2a64c8',b:'#2a64c8',s:'#e8a878',S:'#c07850',i:'#3a7a4a'},
+  longko5:{t:'M',p:'#6a2a2a',P:'#481a1a',w:'#f0ead0',r:'#e0b040',b:'#e0b040',s:'#a0663a',S:'#704424',i:'#201018'},
   chumpall:{t:'F',h:'#2aa8b8',H:'#7ae0e8',c:'#145a74',C:'#0a3a50',r:'#7ae0c0',b:'#7ae0c0',s:'#9accc8',S:'#5e9a96'},
   chumpallm:{t:'M',p:'#145a74',P:'#0a3a50',w:'#7ae0e8',r:'#7ae0c0',b:'#2aa8b8',s:'#9accc8',S:'#5e9a96'},
   elder2:{t:'F',h:'#c8c8d0',H:'#f0f0f8',c:'#3a5a8a',C:'#24406a',r:'#e0b040',s:'#d49060',S:'#a86840',i:'#6080a0'},
-  /* Petu Mongeleiñ: party (contemporary clothes; trarilonko / headband kept) */
+  /* Petu Mongeleiñ: party (contemporary clothes; trarilongko / headband kept) */
   kallfuray:{t:'F',h:'#1a1418',H:'#463a48',c:'#2a64c8',C:'#1a4078',r:'#e8e0c8',b:'#c82828',x:'#e0e0f0',s:'#e8b088',S:'#c08058',i:'#3a7a4a'},
   nawel:{t:'M',p:'#2e4a2a',P:'#1e321c',w:'#e8d8a0',r:'#c82828',b:'#c82828',l:'#2a3858',L:'#1c2640',f:'#3a2a1a',s:'#a0663a',S:'#704424',i:'#201018',h:'#201820',H:'#584860'},
   rayen:{t:'F',c:'#6a3a1a',C:'#48240e',r:'#2f8d4a',b:'#2f8d4a',s:'#d49060',S:'#a86840',i:'#5a3418',h:'#6a3a1e',H:'#a06a40'},
@@ -130,7 +130,7 @@ function ctCharSpriteRaw(look,dir,fr,seated){
     Rr(3,8,2,5,'h');Rr(13,8,2,5,'h');
   }
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(g[y][x]==='.')g[y][x]=null;
-  // headband (trarilonko) for men, band for women
+  // headband (trarilongko) for men, band for women
   if(!small){if(!F){if(R)Rr(hx-6,5,13,1,'b');else if(!U)Rr(2,5,14,1,'b');else Rr(2,6,14,1,'b');for(let x=(R?hx-5:3);x<(R?hx+6:15);x+=3)P(x,U?6:5,'B')}
     else if(!U)Rr(R?hx-4:3,4,R?9:12,1,'b')}
   // ---- face ----

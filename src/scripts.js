@@ -15,12 +15,12 @@ function introScript(){say([L('','Chuchu mew dungunge. Konpafinge ka pantalla me
 /* ---------- ruka ---------- */
 function chuchuTalk(){
   if(S.flags.chuchu1)return say(S.flags.free1?[L('Chuchu','Petu mongeleiñ, '+K+'. Küme küdaw.','Todavía estamos vivos, Buen trabajo.'+K+'. Buen trabajo.')]:
-    [L('Chuchu','Amuyiawnge lof mew. Lonko eymi mütrümeymew.','Ve al lof. El lonko te mandó llamar.')]);
+    [L('Chuchu','Amuyiawnge lof mew. Longko eymi mütrümeymew.','Ve al lof. El longko te mandó llamar.')]);
   say([L('Chuchu','Mari mari, '+K+'.','Hola, Kallfüray.'+K+'.'),
     L(K,'Mari mari, chuchu. Chumleimi?','Hola, chuchu. ¿Cómo estás?'),
     L('Chuchu','Kümelelan. Lafken kutranküley.','No estoy bien. El mar está enfermo.'),
     L('Chuchu','Salmonera pingechi empüresa ñi pu podnechi dungu lafken mew konürkey. Pu challwa langümniefi.','la suciedad de la empresa salmonera ha entrado al mar. Está matando los peces.'),
-    L('Chuchu','Fewla trawüay pu mülechi che lof mew. Lonko eymi mütrümeymew.','Ahora la gente del lof hará un trawün. El lonko te mandó llamar.'),
+    L('Chuchu','Fewla trawüay pu mülechi che lof mew. Longko eymi mütrümeymew.','Ahora la gente del lof hará un trawün. El longko te mandó llamar.'),
     L('Chuchu','Eymi werkenngeimi: amupunge, dungupunge.','Tú eres werken: ve, habla.'),
     L('Chuchu','Tüfachi pifillka yenge. Pifillkatuaimi, ka püdü küpayay.','Lleva esta pifillka. La vas a tocar y vendrá el püdü.'),
     Object.assign(L('','Llowfimi ta pifillka. Kewan mew, pifillkatuyüm eymi, küpayay kulliñ kompañ. Feyti püdu mongelkeafi kom mi wenüy (feli newen ✦)','Recibes la pifillka. En batalla, su silbido llama a un animal compañero; el püdü cura a todos tus amigos (cuesta newen ✦).'),{fx:()=>sfx('lvl')})],
@@ -28,21 +28,21 @@ function chuchuTalk(){
 }
 /* ---------- lof ---------- */
 function lonkoTalk(){
-  if(S.flags.free1)return say([L('Lonko','Taiñ lafken wiñotuy. Petu mongeleiñ!','Nuestro mar volvió. ¡Todavía estamos vivos!')]);
-  if(S.flags.trawun)return say([L('Lonko',(S.party.length===2?'Amumu':'Amumün')+'! Turpu ñamfallayay taiñ lafken.','¡Vayan! Nuestro mar nunca deberá perderse.')]);
-  if(!S.flags.chuchu1)return say([L('Lonko','Mari mari, '+K+'. Tami chuchu eymi kintunieeymew.','Hola, '+K+'. Tu chuchu te busca.')]);
-  say([L('Lonko','Küme mi küpan, '+K+'.','Qué bueno que viniste, '+K+'.'),
-    L('Lonko','Tüfa Nawel. Wenteche ngey; Temuko mew küpay.','Este es Nawel. Es wenteche; vino de Temuco.'),
+  if(S.flags.free1)return say([L('Longko','Taiñ lafken wiñotuy. Petu mongeleiñ!','Nuestro mar volvió. ¡Todavía estamos vivos!')]);
+  if(S.flags.trawun)return say([L('Longko',(S.party.length===2?'Amumu':'Amumün')+'! Turpu ñamfallayay taiñ lafken.','¡Vayan! Nuestro mar nunca deberá perderse.')]);
+  if(!S.flags.chuchu1)return say([L('Longko','Mari mari, '+K+'. Tami chuchu eymi kintunieeymew.','Hola, '+K+'. Tu chuchu te busca.')]);
+  say([L('Longko','Küme mi küpan, '+K+'.','Qué bueno que viniste, '+K+'.'),
+    L('Longko','Tüfa Nawel. Wenteche ngey; Temuko mew küpay.','Este es Nawel. Es wenteche; vino de Temuco.'),
     L('Nawel','Mari mari, lamngen. Iñche weychafe ngen.','Hola, hermana. Soy weychafe.'),
     L('Nawel','Taiñ mapu mew ka kom püle konpay empresa.','En nuestras tierras también entraron empresas por todas partes.'),
-    L('Lonko','Don Ruperto Lodo ñi salmonera ti lafken müntunenturkefi.','La salmonera de Don Ruperto Lodo robó el mar.'),
-    L('Lonko','Amumu, wekeche! Petu mongeleiñ: turpu ñamfallayay ti lafken.','¡Vayan, jóvenes! Todavía estamos vivos: el mar nunca se deberá perder.'),
+    L('Longko','Don Ruperto Lodo ñi salmonera ti lafken müntunenturkefi.','La salmonera de Don Ruperto Lodo robó el mar.'),
+    L('Longko','Amumu, wekeche! Petu mongeleiñ: turpu ñamfallayay ti lafken.','¡Vayan, jóvenes! Todavía estamos vivos: el mar nunca se deberá perder.'),
     Object.assign(L('','Nawel ka eymi weichatuaimu.','Ahora Nawel peleará a tu lado.'),{fx:()=>sfx('lvl')}),
-    L('Lonko','Kewalayaimu. Newen dungu mew liftuaimu kom weda dungu.','No van a pelear. Con palabras de poder van a limpiar todo lo malo.'),
-    L('Lonko','Kallfüray, eymi werken: tami dungu «Wiñotun». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotun». Las personas volverán con su gente.'),
-    L('Lonko','Nawel, eymi weychafe: tami dungu «Ñüküfkülen». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülen». Las máquinas se quedarán quietas.'),
-    L('Lonko','Kom eymu: «Liftun». Ka tüfa foye yemu.','Y para los dos: «Liftun». Lleven también esta rama de foye.'),
-    L('Lonko','Wallmapu mew kom püle müley weda dungu. Wüne taiñ lafken liftumu; feymew kake mapu.','En todo Wallmapu hay daño. Primero limpien nuestro mar; después, las otras tierras.'),
+    L('Longko','Kewalayaimu. Newen dungu mew liftuaimu kom weda dungu.','No van a pelear. Con palabras de poder van a limpiar todo lo malo.'),
+    L('Longko','Kallfüray, eymi werken: tami dungu «Wiñotun». Pu che wiñotuay ñi pu che mew.','Kallfüray, tú eres werken: tu palabra es «Wiñotun». Las personas volverán con su gente.'),
+    L('Longko','Nawel, eymi weychafe: tami dungu «Ñüküfkülen». Makina ñüküfküleay.','Nawel, tú eres weychafe: tu palabra es «Ñüküfkülen». Las máquinas se quedarán quietas.'),
+    L('Longko','Kom eymu: «Liftun». Ka tüfa foye yemu.','Y para los dos: «Liftun». Lleven también esta rama de foye.'),
+    L('Longko','Wallmapu mew kom püle müley weda dungu. Wüne taiñ lafken liftumu; feymew kake mapu.','En todo Wallmapu hay daño. Primero limpien nuestro mar; después, las otras tierras.'),
     L('','Lof ñi ngulu püle Wallmapu rüpü müley; puel püle, lafken rüpü.','Por el oeste del lof salen a los caminos de Wallmapu; por el este, al camino de la costa y la salmonera.'),
     Object.assign(L('','Newen dungu · foye','Reciben las palabras de poder y una rama de foye (en Chemkün: limpia a todos los enemigos, una vez por encuentro). En un encuentro, elige «?» si tienes dudas.'),{fx:()=>sfx('lvl')}),
     Object.assign(L('','Nawel weichatuay eymu mew.','Ahora Nawel peleará a su lado.'),{fx:()=>sfx('lvl')})],
@@ -125,7 +125,7 @@ function postBoss(o){
   S.flags.free1=1;healAll();persist();
   say([L('','Fotra ngewelay. Don Ruperto ñi papel müten mapu mew tranaley.','Ya no hay fango. Solo quedan los papeles de Don Ruperto tirados en la tierra.'),
     L('','Kom pu che lof mew küpaingün.','Llega toda la gente del lof.'),
-    L('Lonko','Taiñ lafken wiñotuy!','¡Nuestro mar volvió!'),
+    L('Longko','Taiñ lafken wiñotuy!','¡Nuestro mar volvió!'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
     L('Rayen','Fewla liftuafiyiñ kom lafken.','Ahora vamos a limpiar todo el mar.'),
     Object.assign(L('','Lafken ka kümeleay.','Las jaulas se desarman y la comunidad recupera la orilla. El mar estará bien otra vez.'),{fx:()=>sfx('lvl')}),
@@ -158,14 +158,14 @@ function choferTalk(to,x,y){
     if(!v)return;say([L('Chofer','Pürange! Amuiñ!','¡Súbete! ¡Vamos!')],()=>{AU.name=null;loadMap(to,x,y);showBanner(M.name,G(M.g))})},true,true);
 }
 function nlonkoTalk(){
-  if(S.flags.free2)return say([L('Ñaña lonko','Witrunko wiñotuy. Mawida ka choyüay. Chaltu may, pu weche.','El estero volvió. El bosque también va a brotar. Gracias, jóvenes.')]);
-  if(S.flags.llanka)return say([L('Ñaña lonko','Pinal rume rupamün, mawida püle. Forestal ñi campamento fey mew müley.','Crucen el pinar hasta el bosque. El campamento de la forestal está ahí.')]);
-  if(!S.flags.free1)return say([L('Ñaña lonko','Mari mari, pu weche. Lafken püle küpaimün, pingey.','Hola, jóvenes. Dicen que vienen de la costa.'),
-    L('Ñaña lonko','Wüne taiñ lafkenche lamngen kellumün; feymew tüfa mew wiñomün.','Primero ayuden a nuestros hermanos lafkenche; después vuelvan aquí.')]);
-  say([L('Ñaña lonko','Mari mari, pu weche. Lafken püle küpaimün, pingey.','Hola, jóvenes. Dicen que vienen de la costa.'),
-    L('Ñaña lonko','Fachi lof mew ko ngewelay. Witrunko angküy.','En esta comunidad ya no hay agua. El estero se secó.'),
-    L('Ñaña lonko','Pino kom ko pütokoy. Forestal Pinorama mawida katrüy, ka kütraltuy.','El pino se bebe toda el agua. La Forestal Pinorama cortó el bosque y lo quemó.'),
-    L('Ñaña lonko','Chillkatuwe mew müley Llankapan, kimeltuchefe. Fey eymün kelluaimün.','En la escuela está Llankapan, el profesor. Él los va a ayudar.')]);
+  if(S.flags.free2)return say([L('Ñaña longko','Witrunko wiñotuy. Mawida ka choyüay. Chaltu may, pu weche.','El estero volvió. El bosque también va a brotar. Gracias, jóvenes.')]);
+  if(S.flags.llanka)return say([L('Ñaña longko','Pinal rume rupamün, mawida püle. Forestal ñi campamento fey mew müley.','Crucen el pinar hasta el bosque. El campamento de la forestal está ahí.')]);
+  if(!S.flags.free1)return say([L('Ñaña longko','Mari mari, pu weche. Lafken püle küpaimün, pingey.','Hola, jóvenes. Dicen que vienen de la costa.'),
+    L('Ñaña longko','Wüne taiñ lafkenche lamngen kellumün; feymew tüfa mew wiñomün.','Primero ayuden a nuestros hermanos lafkenche; después vuelvan aquí.')]);
+  say([L('Ñaña longko','Mari mari, pu weche. Lafken püle küpaimün, pingey.','Hola, jóvenes. Dicen que vienen de la costa.'),
+    L('Ñaña longko','Fachi lof mew ko ngewelay. Witrunko angküy.','En esta comunidad ya no hay agua. El estero se secó.'),
+    L('Ñaña longko','Pino kom ko pütokoy. Forestal Pinorama mawida katrüy, ka kütraltuy.','El pino se bebe toda el agua. La Forestal Pinorama cortó el bosque y lo quemó.'),
+    L('Ñaña longko','Chillkatuwe mew müley Llankapan, kimeltuchefe. Fey eymün kelluaimün.','En la escuela está Llankapan, el profesor. Él los va a ayudar.')]);
 }
 function llankaTalk(){
   if(!S.flags.llanka&&!S.flags.free1)return say([L('Llankapan','Mari mari! Iñche Llankapan, kimeltuchefe ngen.','¡Hola! Soy Llankapan, profesor.'),
@@ -210,7 +210,7 @@ function openChest2(x,y,what){
   if(what==='pinalgift2'){S.gold+=30;return say([L('','Küla mari ngülliw!','Treinta ngülliw.')])}
   if(what==='mawidagift'){S.items.diwen+=2;S.items.lawen++;return say([L('','Epu diweñ ka kiñe lawen!','Dos diweñ y un lawen.')])}
   if(what==='pinalsecret'){S.items.merken+=3;S.items.charki+=2;S.items.mudai+=2;sfx('lvl');return say([L('','Küla merkeñ, epu charki, epu mudai!','Tres merkeñ, dos charki y dos mudai.')])}
-  if(what==='forgift'){S.gear.trarilonko=1;sfx('lvl');return say([L('','Trarilonko!','Un trarilonko. Las palabras de poder de todos limpian más.')])}
+  if(what==='forgift'){S.gear.trarilonko=1;sfx('lvl');return say([L('','Trarilongko!','Un trarilongko. Las palabras de poder de todos limpian más.')])}
   return false;
 }
 function postBoss2(o){
