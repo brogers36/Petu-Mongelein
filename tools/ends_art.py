@@ -11,8 +11,9 @@ import foes_art as F
 D=os.path.join(F.ROOT,'art','ends')
 #        height of the figure in frame 1 (game px), how much the last scene grows, exponent of the rounded edge per frame range
 SPEC={'ruperto':(66,1.45),'taladra':(68,1.55),'baron':(112,1.0),'sequia':(116,1.0),'capitan':(112,1.0),'mercurio':(112,1.0),'plastiko':(92,1.0),'trufkenfucha':(118,1.0),
-      'katrun':(118,1.0),'trayenko':(100,1.05),'mollfun':(120,1.0),'palta':(108,1.0),'papel':(118,1.0),'duo':(84,1.35),'cardenillo':(118,1.0),'perfecto':(112,1.0)}
-EDGE={'capitan':3.2,'plastiko':2.7,'katrun':4.2,'mollfun':5.5,'palta':3.0}
+      'katrun':(118,1.0),'trayenko':(100,1.05),'mollfun':(120,1.0),'palta':(108,1.0),'papel':(118,1.0),'duo':(84,1.35),'cardenillo':(118,1.0),'perfecto':(112,1.0),
+      'fnewen':(116,1.12),'kuyulm':(118,1.12),'chadikoy':(104,1.12),'tromu':(124,1.05)}
+EDGE={'capitan':3.2,'plastiko':2.7,'katrun':4.2,'mollfun':5.5,'palta':3.0,'fnewen':5.0}
 def cells(path):
     """like foes_art.cells, but thin lines (lattice, reeds, rain) survive: no opening, no erosion, the pink cast taken out instead"""
     a=np.asarray(Image.open(path).convert('RGB')).astype(int);H,W=a.shape[:2];r,g,b=a[...,0],a[...,1],a[...,2];mag=np.minimum(r,b)-g
@@ -51,6 +52,15 @@ def fixes(n,c):
     if n=='palta':
         for a in c:
             r,g,b=[a[...,i].astype(int) for i in range(3)];t=(a[...,3]>0)&(np.minimum(r,b)-g>5);a[t,1]=np.minimum(r,b)[t]
+    if n in('kuyulm','tromu','chadikoy'):                                                # smoke, rain and grass tips that took the magenta: grey, blue, green
+        for a in c:
+            r,g,b=[a[...,i].astype(int) for i in range(3)];t=(a[...,3]>0)&(np.minimum(r,b)-g>5)
+            if n=='kuyulm':v=(np.minimum(r,b)[t]*.6+g[t]*.4).astype(int);a[t,0]=v+4;a[t,1]=v+2;a[t,2]=v   # smoke: grey
+            else:
+                w=t&(b>=r-18);a[w,0]=(g[w]*.92).clip(0,255);a[w,1]=np.minimum(255,g[w]+14);w=t&(b<r-18);a[w,2]=(g[w]*.8).clip(0,255)
+            lab,k=nd.label(nd.binary_dilation(a[...,3]>0,iterations=1));W2=a.shape[1]     # crumbs of the neighbouring frame
+            for i,sl in enumerate(nd.find_objects(lab)):
+                if (sl[1].start<3 or sl[1].stop>W2-3) and (sl[1].stop-sl[1].start)<26:a[sl][lab[sl]==i+1]=0
     for a in c:                                                                          # hairlines left on the border between cells
         lab,k=nd.label(a[...,3]>0)
         for i,sl in enumerate(nd.find_objects(lab)):

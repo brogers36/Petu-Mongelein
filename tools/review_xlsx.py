@@ -128,6 +128,7 @@ STAGES=[
   +[('(pregunta)',m,e) for m,e in re.findall(r"choose\(\{m:'([^']+)',es:'([^']+)'",SRC('secrets.js'))]+[('(opción)',m,e) for m,e in re.findall(r"\{m:'([^']+)',g:gl\('([^']+)'\)",SRC('secrets.js'))]
   +[('(partes del cuerpo)',m,e) for m,e in (('pel','el cuello'),('müpü','el ala'),('külen','la cola'),('namun','la pata'),('Lame','lobo marino'),('Kaukaw','gaviota'),('Yeku','cormorán'),('Fütra challwa','pez grande'))]
   +args(SRC('secrets.js'),'BOSSARG.tromu=[','WEND.tromu=')+[('(final) Fütra Tromü',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('secrets.js').split('WEND.tromu=')[1].split(';\n')[0])]
+  +[('(final) '+k,m,e) for k in('fnewen','kuyulm','chadikoy') for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('ends.js').split('\n  '+k+':')[1].split(']],')[0]+']')]
   +[('(ataque)',m,e) for m,e in re.findall(r"'([^']+)','(¡[^']+)',ls",SRC('secrets.js'))]+[('(ataque)',"Ñeweñ mew trarüley Kallfüray!","¡Kallfüray queda enredada!"),('(contraseña)','Petu mongeley taiñ kewün.','Nuestra lengua todavía vive.')]
   +[('(equipo)',m,e) for m,e in re.findall(r"\{m:'([^']+)',es:'([^']+)',p:0",SRC('secrets.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('secrets.js'))]
   +[('(nombre de jefe)',m,e) for m,e in (('Fütra Ñeweñ','La gran red (red fantasma)'),('Kuyul Makina','La máquina de carbón'),('Chadi Koynawe','El cangrejo de sal (y de litio)'),('Fütra Tromü','La gran nube (NubeAustral)'))]),
