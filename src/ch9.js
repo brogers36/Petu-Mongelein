@@ -177,7 +177,7 @@ Object.assign(SBA,{varela(e,T,ls){
   if(B.turn%6===5)return sbHeal(e,26,'Varela ñi makina ko pütokoy.','El traje bebe del Corazón (recupera 26).',ls,'#90f8d8')}});
 {const old=battleArea;battleArea=function(){return CUR.startsWith('c9_')?'corazon':old()}}
 /* he is not taken: the suit stays behind and becomes a tree-covered thing; the man walks out */
-const C9END=[['Varela ñi makina chongi. Nülay.','El traje de Varela se apaga. Se abre.'],['Napor, kopiwe, külon püray fey mew.','Le suben el yuyo, el copihue y el maqui.'],['Üñüm konpay. Ka ülkantuy!','Entran los pájaros. ¡Y vuelven a cantar!'],['Ñuke Mapu makina müten nüfi. Wentru tripay, namuntu.','Ñuke Mapu toma solamente la máquina. El hombre sale caminando.']];
+const C9END=[['Varela ñi makina chongi. Nülay.','El traje de Varela se apaga. Se abre.'],['Ñuke Mapu makina müten nüfi. Wentru tripay, namuntu.','Ñuke Mapu toma solamente la máquina. El hombre sale caminando.'],['Napor, kopiwe, külon püray fey mew.','Le suben el yuyo, el copihue y el maqui.'],['Üñüm konpay. Ka ülkantuy!','Entran los pájaros. ¡Y vuelven a cantar!']];
 const WEND={varela:{on:e=>{e.wild=1},l:C9END}};
 {const old=bossStage;bossStage=function(cb){const fb=B.en.find(e=>ET[e.t].suitend&&e.dead&&!e.taken);if(!fb||ENDKEY[fb.t])return old.apply(this,arguments);
   fb.taken=1;fb.dead=false;fb.hp=0;const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};

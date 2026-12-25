@@ -14,7 +14,7 @@ The engine is forked from [Kewün ñi Newen](https://github.com/brogers36/Kewun-
 | 2 · Nagche: the forestal | Playable: bus from the coast, Lof Kurümawida, the pine plantation (harvester mini-boss), the burned native forest (pangi joins), Forestal Pinorama and Doña Taladra Serrucho; the stream returns |
 | 3–7 · Wenteche, Pewenche, Williche, Puelche, Pikunche | Playable |
 | 8 · Under the Andes: Varela's garden | Playable (`src/ch8.js`); drafts awaiting language review |
-| 9 · Ñuke Mapu wakes | Playable to the credits (`src/ch9.js`; the finale is a climb up the living tower, `src/tower.js`, Brandon's art, `art/tower/sheets`, cut by `tools/tower_art.py`); drafts awaiting language review; Varela's suit is a stand-in (`tools/ch9_standin.py`) |
+| 9 · Ñuke Mapu wakes | Playable to the credits (`src/ch9.js`; the finale is a climb up the living tower, `src/tower.js`, Brandon's art, `art/tower/sheets`, cut by `tools/tower_art.py`); drafts awaiting language review |
 
 Eighteen enemies drawn from four sides (`art/foes360/`, `tools/foes360.py`) are placed by `src/foes18.js`.
 

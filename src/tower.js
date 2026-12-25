@@ -277,7 +277,7 @@ const TEND={
  twun:[['Fütra Wün nülay, ka nürüfwelay.','La boca se abre, y ya no se cierra.'],['Kopiwe püray foro mew. Kom che tripay!','El copihue sube por los dientes. ¡Salen todos!']],
  tponon:[['Fütra Ponon ñochi pimuy. Kom kürüf tripay.','Los pulmones soplan despacio. Sale todo el viento.'],['Küna ka foki tremi foro püle. Üñüm dañetuy fey mew.','Crecen pastos y enredaderas por las costillas. Los pájaros hacen nido ahí.']],
  tnge:[['Fütra Nge kiñe külleñu nieyey... ka nürüfi.','Al ojo grande se le cae una lágrima... y se cierra.'],['Kiñe kongkong fey mew dañetuy, ñi pichike kongkong engu.','Un búho hace nido ahí, con sus crías.']]};
-setTimeout(()=>{for(const k in TEND){ENDKEY[k]=k;END9[k]=TEND[k]}ENDKEY.tlongko='tlongko'},0);
+setTimeout(()=>{for(const k in TEND){ENDKEY[k]=k;END9[k]=TEND[k]}ENDKEY.tlongko='tlongko';ENDKEY.varela='varela';END9.varela=C9END},0);
 const TLONG=[['Fütra Longko ñüküfi. Kom ventana chongi.','La cabeza se calla. Se apagan todas las ventanas.'],['Welu wente mew kiñe wentru petu witraley.','Pero arriba todavía hay un hombre de pie.']];
 /* the head falls silent, the view climbs over it, and Varela is waiting: no pause, no victory yet */
 {const old=bossStage;bossStage=function(cb){const fb=B.en.find(e=>e.t==='tlongko'&&e.dead&&!e.taken);if(!fb)return old.apply(this,arguments);
