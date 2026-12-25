@@ -44,14 +44,14 @@ c4_lecho:{lv:[12,4],name:'Angkün lewfü',g:{es:'El lecho seco del Biobío, al p
  rows:c4Bed(),gateMsg:[L('','Kiñe malal. «Propiedad privada», pi. Angkün lewfü mew rupayafuiñ.','Una reja: «Propiedad privada». Se podría pasar por el lecho seco del río.')],
  edges:{down:{to:'wallmapu',x:0,y:0},up:{to:'c4_canal',x:1,y:6,req:'c4_kamion',reqMsg:[L('','Rüpü petu nürüfküley.','El camino todavía está cerrado.')]}},
  signs:{'20,25':[L('','REPRESA NUEVO AMANECER · EL AGUA ES PROGRESO','(El cartel está en castellano.) Detrás, el río es un camino de piedras.')],
-   '20,6':[L('','AGUA A LA VENTA · CONSULTE POR CUOTAS','(El cartel está en castellano.)'),L('Rayen','Ko fendekeyngün. Lewfü mew entufingün.','Venden el agua. La sacaron del río.')]},
+   '20,6':[L('','AGUA A LA VENTA · CONSULTE POR CUOTAS','(El cartel está en castellano.)'),L('Rayen','Ko fendekeingün. Lewfü mew entufingün.','Venden el agua. La sacaron del río.')]},
  chests:{'3,12':'c4_c1','26,24':'c4_c2'},
  ents:[{kind:'enemy',x:12,y:22,party:['fotra','pichifotra','pichifotra'],bed:1},
    {kind:'enemy',x:8,y:16,party:['tubo','pichifotra'],bed:1},
    {kind:'enemy',x:13,y:13,party:['dron','tubo'],bed:1},
    {kind:'enemy',x:9,y:9,party:['fotra','tubo'],bed:1},
    {kind:'enemy',x:22,y:3,fixed:1,party:['guardia2','kamion','guardia'],mini:1,flag:'c4_kamion',big:1,
-     pre:[L('Guardia','Tubo yeniefiñ! Ngillayaymün?','¡Traigo tubos! ¿Van a comprar?'),L('Küyen','Trae ochenta tubos y ni una gota. Ko ngelay!','(en castellano y mapudungun) «¡No hay agua!»'),L('Rayen','Lewfü müten duamiñ. Rupayaiñ!','Solo necesitamos el río. ¡Vamos a pasar!')]}]},
+     pre:[L('Guardia','Tubo yeniefiñ! Ngillayaimün?','¡Traigo tubos! ¿Van a comprar?'),L('Küyen','Trae ochenta tubos y ni una gota. Ko ngelay!','(en castellano y mapudungun) «¡No hay agua!»'),L('Rayen','Lewfü müten duamiñ. Rupayaiñ!','Solo necesitamos el río. ¡Vamos a pasar!')]}]},
 c4_canal:{lv:[13,4],name:'Represa',g:{es:'El canal sobre el muro: cuatro canales y sus ruedas'},floor:',',bg:'field',song:'ngoy',pal:'ash',pave:1,region:'pewenche',
  rows:c4Canal(),edges:{left:{to:'c4_lecho',x:22,y:2},right:{to:'c4_valvula',x:1,y:7}},
  chests:{'21,10':'c4_c3','29,2':'c4_c4','34,10':'c4_c5'},
@@ -76,11 +76,11 @@ c4_valvula:{lv:[14,4],name:'Fütra válvula',g:{es:'La sala de la válvula: aqu�
  ents:[{kind:'enemy',x:9,y:6,party:['tubo','dron','tubo']},
    {kind:'enemy',x:15,y:9,party:['guardia2','operario','dron'],human:1},
    {kind:'enemy',x:21,y:7,fixed:1,party:['sequia','tubo'],boss:1,flag:'free4',pre:[
-     L('Doña Sequía','Mari mari, mari mari! Ko küpa pütokoymün? Kiñe vaso, pataka ngülliw! Jijiji!','¡Hola, hola! ¿Quieren tomar agua? ¡Un vaso, cien ngülliw! ¡Jijiji!'),
+     L('Doña Sequía','Mari mari, mari mari! Ko küpa pütokoimün? Kiñe vaso, pataka ngülliw! Jijiji!','¡Hola, hola! ¿Quieren tomar agua? ¡Un vaso, cien ngülliw! ¡Jijiji!'),
      L('Rayen','Tüfachi ko lewfü ngefuy. Lawen mongelkefuy, challwa mongelkefuy.','Esta agua era un río. Daba vida al lawen, daba vida a los peces.'),
      L('Doña Sequía','Lewfü? «Infraestructura» pingey tüfa! Kom ko tañi papel mew müley!','¿Río? ¡Esto se llama «infraestructura»! ¡Toda el agua está en mi papel!'),
      L('Küyen','Revisé sus cuentas: küla rupa fendey la misma agua.','(en castellano y mapudungun) «Tres veces vendió la misma agua.»'),
-     L('Rayen','Kewalayafiyiñ. Pu lof dulliyngün ñi dungu: lewfü amutuay.','No vamos a pelear con usted. Los lof ya decidieron: el río va a correr otra vez.')]}]}});
+     L('Rayen','Kewalayafiyiñ. Pu lof dulliingün ñi dungu: lewfü amutuay.','No vamos a pelear con usted. Los lof ya decidieron: el río va a correr otra vez.')]}]}});
 for(const k of ['c4_lecho','c4_canal','c4_valvula']){const m=MAPS[k];m.w=m.rows[0].length;m.h=m.rows.length;MAPROWS[k]=m.rows;for(const e of m.ents)if(e.pre)e.pre0=e.pre}
 MAPS.wallmapu.enter[WP('c4_lecho')]={to:'c4_lecho',x:22,y:26,dir:'up',req:'c4_plan',reqMsg:()=>F4([
   L('','REPRESA NUEVO AMANECER · PROHIBIDO EL PASO','(El cartel está en castellano.) Un muro enorme corta el Biobío.'),
@@ -191,9 +191,9 @@ ralkoTalk=function(){const f=S.flags;
     L('Rayen','Iñche nganayan. Kimnien chew mongekey kake lawen.','Yo voy a sembrar. Sé dónde vive cada lawen.'),
     L('Ñaña','Ka trawün mew wirintukuyiñ chem antü ko nüay kiñeke lof. Tüfachi chillka yemün Pewenko mew ka Boca Sur mew.','Y en el trawün anotamos qué día toma agua cada lof. Lleven esta carta a Pewenko y a Boca Sur.'),
     L('','Küla lawen lewfü inaltu, ka epu chillka.','Siembren en los tres lugares de la orilla (al pie de la represa) y lleven la carta a Pewenko y a Boca Sur.')]),c4Refresh)}
-  if(f.c4_plan)return say([L('Ñaña','Pu lof dulliyngün ñi dungu. Represa mew amumün, Ralko pikun püle.','Los lof ya decidieron. Vayan a la represa, al norte de Ralko.')]);
+  if(f.c4_plan)return say([L('Ñaña','Pu lof dulliingün ñi dungu. Represa mew amumün, Ralko pikun püle.','Los lof ya decidieron. Vayan a la represa, al norte de Ralko.')]);
   if(!f.c4_nana){f.c4_nana=1;return say(F4([
-    L('Ñaña','Mari mari, pu weche. Rayen, wiñotuymi!','Hola, jóvenes. ¡Rayen, volviste!'),
+    L('Ñaña','Mari mari, pu weche. Rayen, wiñotuimi!','Hola, jóvenes. ¡Rayen, volviste!'),
     L('Rayen','May, ñaña. Chem rupay lewfü mew?','Sí, ñaña. ¿Qué pasó en el río?'),
     L('Ñaña','Fütra kura trapelkey lewfü. Kiñe domo küpay, «Doña Sequía» pingey. «Ko iñche tañi», pi.','Un gran muro amarra el río. Vino una mujer, le dicen «Doña Sequía». «El agua es mía», dice.'),
     L('Ñaña','Lewfü angküy. Fewla Doña Sequía ko fendekey: tubo ka papel eluaeiñmew, pi.','El río se secó. Ahora Doña Sequía vende el agua: dice que nos va a dar tubos y un papel.'),
@@ -202,7 +202,7 @@ ralkoTalk=function(){const f=S.flags;
     L('Ñaña','Tüfa mew fücha allkütumün; Pewenko mew, kiñe kuku; lewfü ñi afpun mew, Boca Sur, kiñe challwafe.','Escuchen al fücha, aquí; en Pewenko, a una kuku; y donde termina el río, en Boca Sur, a un pescador.')]),c4Refresh)}
   const n=c4Heard();
   if(n<2){const left=[f.c4_fucha?null:['fücha','el fücha, aquí en Ralko'],f.c4_kuku?null:['kuku, Pewenko mew','la kuku, en Pewenko'],f.c4_mar?null:['challwafe, Boca Sur mew','el pescador, en Boca Sur (San Pedro de la Paz)']].filter(x=>x);
-    return say([L('Ñaña','Petu allkütulaymün kom pu che.','Todavía no han escuchado a toda la gente.'),L('','Petu: '+left.map(x=>x[0]).join(', ')+'.','Falta escuchar a: '+left.map(x=>x[1]).join('; ')+'.')])}
+    return say([L('Ñaña','Petu allkütulaimün kom pu che.','Todavía no han escuchado a toda la gente.'),L('','Petu: '+left.map(x=>x[0]).join(', ')+'.','Falta escuchar a: '+left.map(x=>x[1]).join('; ')+'.')])}
   if(n<3)return say([L('Ñaña','Kiñe che petu dungulay. Fewla trawüaiñ, kam petu üngümaiñ?','Una persona todavía no ha hablado. ¿Nos reunimos ahora, o esperamos?')],
     ()=>choose({m:'Fewla trawüaiñ?',es:'¿Hacemos el trawün ahora? (lo que no escucharon no lo podrán proponer)'},[{m:'Petu üngümaiñ.',g:gl('Esperamos: falta escuchar a alguien'),v:0},{m:'Fewla trawüaiñ.',g:gl('Lo hacemos ahora'),v:1}],v=>{if(v)c4Trawun()},true,true));
   c4Trawun()};
@@ -213,7 +213,7 @@ function c4Fucha(){const f=S.flags;
   f.c4_fucha=1;
   say(F4([L('Fücha','Iñche kuyfi lewfü inaltu mülefun. Represa küpay, ka ko püray.','Antes yo vivía a la orilla del río. Llegó la represa, y el agua subió.'),
     L('Fücha','Tañi ruka fewla ko mew müley. Wingkul mew amutuiñ, tüfa mew fentren pire nagkey.','Mi casa ahora está bajo el agua. Nos tuvimos que ir al cerro; aquí cae mucha nieve.'),
-    L('Rayen','Iñche pichi zomo ngefun. Rume ngümaymün.','Yo era niña. Ustedes lloraron mucho.'),
+    L('Rayen','Iñche pichi zomo ngefun. Rume ngümaimün.','Yo era niña. Ustedes lloraron mucho.'),
     L('Fücha','Feley. Welu allkütumün: ko matu tripale, lewfü inaltu pu ruka yeay.','Así fue. Pero escuchen: si el agua sale de golpe, se va a llevar las casas de la orilla.'),
     L('Fücha','Lewfü ñi rüpü kimnien. Ñochi nülangeay.','Yo conozco el camino del río. Hay que abrirlo despacio.')]),c4Refresh)}
 function c4Kuku(){const f=S.flags;
@@ -222,12 +222,12 @@ function c4Kuku(){const f=S.flags;
   if(f.c4_plan)return say([L('Kuku',f.c4_plan==='b'?'Tubo mew ko küpaley. Papel firmalaiñ!':'Üngümkülen. Pichikeche ka üngümküley.',f.c4_plan==='b'?'Ya viene agua por los tubos. ¡No firmamos ningún papel!':'Estoy esperando. Los niños también esperan.')]);
   f.c4_kuku=1;
   say(F4([L('Kuku','Ngülliw müley, welu ko ngelay. Kom antü ka mapu mew ko yemeken.','Hay piñones, pero no hay agua. Todos los días voy lejos a buscar agua.'),
-    L('Kuku','Walüng mew pichikeche ko duamniey. Üngümlayayngün.','En verano los niños necesitan agua. No pueden esperar.'),
+    L('Kuku','Walüng mew pichikeche ko duamniey. Üngümlayaingün.','En verano los niños necesitan agua. No pueden esperar.'),
     L('Kuku','Doña Sequía tubo eluaeiñmew, pi. Welu papel firmaliiñ, kom küyen kulliafiyiñ.','Doña Sequía dice que nos va a dar tubos. Pero si firmamos el papel, vamos a pagarle todos los meses.'),
     L('Rayen','Lawen ka ko duamkey. Lewfü inaltu pangke mülefuy; fewla kura müten.','El lawen también necesita agua. A la orilla del río había nalca; ahora solo hay piedras.')]),c4Refresh)}
 function c4Mar(){const f=S.flags;
   if(f.c4_rest&&!f.c4_r2){f.c4_r2=1;S.items.charki+=3;return say(F4([
-    L('Challwafe','Challwa wiñotuy! Lewfü ka lafken ka trawütuyngu.','¡Volvieron los peces! El río y el mar se juntaron otra vez.'),
+    L('Challwafe','Challwa wiñotuy! Lewfü ka lafken ka trawütuingu.','¡Volvieron los peces! El río y el mar se juntaron otra vez.'),
     L('Rayen','Tüfachi chillka mew wirintukuley chem antü ko nüay kiñeke lof.','En esta carta está anotado qué día toma agua cada lof.'),
     L('Challwafe','Iñchiñ inangechi nüaiñ: tüfa mew lewfü afkey. Feley.','Nosotros tomaremos al final: aquí termina el río. Está bien.'),
     Object.assign(L('','Küla charki!','Les regala tres charki.'),{fx:()=>sfx('pick')})]),c4Refresh)}
@@ -246,7 +246,7 @@ function c4Trawun(){const f=S.flags;
   const opts=[{m:'Lewfü amutupe fewla! Kom pu lof papel niey.',g:gl('¡Que el río corra ahora! Todos los lof tienen su papel.'),v:'a',dis:!f.c4_mar},
     {m:'Tüfachi walüng tubo llowaiñ, welu chem papel no rume firmalayaiñ.',g:gl('Este verano recibiremos los tubos, pero no firmaremos ningún papel.'),v:'b',dis:!f.c4_kuku},
     {m:'Represa ñochi nülaiñ. Fücha lewfü ñi rüpü kimniey.',g:gl('Abramos la represa despacio. El fücha conoce el camino del río.'),v:'c',dis:!f.c4_fucha}];
-  say([L('','Pewenmapu ñi pu lof trawüyngün.','Se reúnen los lof de Pewenmapu.'),L('Ñaña','Chem pieymün, pu weche? Dungumün. Pu lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. Los lof van a decidir.')],
+  say([L('','Pewenmapu ñi pu lof trawüingün.','Se reúnen los lof de Pewenmapu.'),L('Ñaña','Chem pieimün, pu weche? Dungumün. Pu lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. Los lof van a decidir.')],
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que escucharon)'},opts,v=>{if(!v)return;f.c4_plan=v;
       const R1={a:[L('Lonko Pewenko','Feley. Kom pu lof papel yeaiñ represa mew.','Así es. Todos los lof llevaremos los papeles a la represa.'),
           L('Fücha','Welu ñochi, pu weche. Lewfü inaltu che müley.','Pero despacio, jóvenes. En la orilla del río vive gente.'),
@@ -254,7 +254,7 @@ function c4Trawun(){const f=S.flags;
           Object.assign(L('','Doña Sequía ñi kiñe papel ñamüy!','¡Doña Sequía perdió uno de sus papeles! (empieza la pelea con uno menos)'),{fx:()=>sfx('lvl')})],
         b:[L('Kuku','Kümey. Wüne pichikeche pütokoay.','Bien. Primero van a beber los niños.'),
           L('Fücha','Ka lewfü? Tubo lewfü ngelay.','¿Y el río? Un tubo no es un río.'),
-          L('Ñaña','Tubo tüfachi walüng müten. Lewfü ka wiñotuay: represa mew amuaymün.','Los tubos, solo este verano. El río también va a volver: ustedes irán a la represa.'),
+          L('Ñaña','Tubo tüfachi walüng müten. Lewfü ka wiñotuay: represa mew amuaimün.','Los tubos, solo este verano. El río también va a volver: ustedes irán a la represa.'),
           Object.assign(L('','Guardia tubo yeniey. Represa mew pichin che müley.','Los guardias andan repartiendo tubos: en la represa queda poca gente. (menos enemigos)'),{fx:()=>sfx('lvl')})],
         c:[L('Fücha','Iñche kimeluwayiñ. Kiñe witrunko, ka kiñe, ka kiñe. Kom no.','Yo les voy a enseñar. Un canal, después otro, después otro. No todos a la vez.'),
           L('Kuku','Üngümaiñ pichin. Lewfü küme wiñotuay.','Esperaremos un poco. El río volverá bien.'),
@@ -357,7 +357,7 @@ function c4Roster1(){S.flags.c4_r1=1;S.items.ngulliw+=3;
     L('Lonko','Doña Sequía ñi tubo mew achawall ñi ruka dewmayiñ!','¡Con los tubos de Doña Sequía hicimos una casa para las gallinas!'),
     Object.assign(L('','Küla ngülliw!','Les regala tres piñones.'),{fx:()=>sfx('pick')})]),c4Refresh)}
 function c4Alliance(){S.flags.c4_done=1;S.gear.metawe=1;S.gold+=120;healAll();
-  say(F4([L('Ñaña','Rayen, lawentuchefe ngetuymi rüf.','Rayen, ahora eres lawentuchefe de verdad.'),
+  say(F4([L('Ñaña','Rayen, lawentuchefe ngetuimi rüf.','Rayen, ahora eres lawentuchefe de verdad.'),
     L('Rayen','Lewfü ka eymün kimelenew, ñaña.','El río y ustedes me enseñaron, ñaña.'),
     L('Ñaña','Pewenche ngoymakelay. Kiñe antü duamle, küpayaiñ.','El pewenche no olvida. Si un día hace falta, iremos.'),
     Object.assign(L('','Kiñe metawe ka pataka epu mari ngülliw!','Un metawe, jarro de greda: +8 de vida a todos después de cada encuentro. Y ciento veinte ngülliw.'),{fx:()=>sfx('lvl')}),

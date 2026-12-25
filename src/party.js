@@ -13,12 +13,12 @@ joinParty=function(id){rost();if(!S.roster.includes(id))S.roster.push(id);if(!S.
 healAll=function(){for(const id of rost()){if(!S.pm[id])S.pm[id]={id,hp:0,st:{}};S.pm[id].hp=maxHP(id);S.pm[id].st={}}};
 fireSave=function(){
   healAll();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
-  const n=nIdx(S.party.length),v=['ürkütuymi','ürkütuymu','ürkütuymün'][n],pos=['tami','tamu','tamün'][n];
+  const n=nIdx(S.party.length),v=['ürkütuimi','ürkütuimu','ürkütuimün'][n],pos=['tami','tamu','tamün'][n];
   say([L('','Inaltu kütral mew '+v+'. Wiñotuay kom '+pos+' newen ka guardangekey '+pos+' femün.',(n?'Descansan':'Descansas')+' alrededor del kütral. Todo '+(n?'su':'tu')+' newen y fuerza vuelve y se guarda '+(n?'su':'tu')+' progreso.')],
     ()=>{if(rost().length>PARTYMAX)partyMenu()});
 };
 function partyMenu(){
-  choose({m:'Kake kompañ dulliaymi?',es:'¿Eliges a otros compañeros para el camino?'},
+  choose({m:'Kake kompañ dulliaimi?',es:'¿Eliges a otros compañeros para el camino?'},
     [{m:'May, dullian.',g:gl('Sí, elijo'),v:1},{m:'Femngechi.',g:gl('Así está bien'),v:0}],v=>{if(v)pickRound([])},true,true);
 }
 function pickRound(sel){

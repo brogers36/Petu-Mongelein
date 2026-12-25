@@ -18,7 +18,7 @@ def clean(m):
         if lit!='' or code=='':out+=lit
         else:out+='{'+code+'}'
     return out.replace("\\'","'")
-FIX={'{e.label} −{d}{w}nukuf{k}machine{T.boss}{e.hp} · ñüküfküley':'dron −7 · ñüküfküley  (tras Ñüküfkülenge! a una máquina)','{e.label} {vb} {mName(v)} (−{d}){m.hp}. {mName(v)} tranay..':'guardia wirarfi Kallfüray (−4). Kallfüray tranay.  (verbos: wirarfi = persona; fotrantükufi = fango o máquina)','{e.label} −{d}':'kurü fotra −12','{numW(n)} ngeymün: {n}-fiyu-fiyiñ.':'Epu ngeymün: -fiyu. / Küla ngeymün: -fiyiñ.','Müley {numW(n)} {nm0}!':'Müley kiñe/epu/küla kayñe!  (o el nombre del enemigo)','{names} {conj3(r,n)}!':'Kallfüray engu Nawel kewafingu!  (3ª persona: -fi / -fingu / -fingün)','Kom {numW(n)} {nm0}!':''}
+FIX={'{e.label} −{d}{w}nukuf{k}machine{T.boss}{e.hp} · ñüküfküley':'dron −7 · ñüküfküley  (tras Ñüküfkülenge! a una máquina)','{e.label} {vb} {mName(v)} (−{d}){m.hp}. {mName(v)} tranay..':'guardia wirarfi Kallfüray (−4). Kallfüray tranay.  (verbos: wirarfi = persona; fotrantükufi = fango o máquina)','{e.label} −{d}':'kurü fotra −12','{numW(n)} ngeimün: {n}-fiyu-fiyiñ.':'Epu ngeimün: -fiyu. / Küla ngeimün: -fiyiñ.','Müley {numW(n)} {nm0}!':'Müley kiñe/epu/küla kayñe!  (o el nombre del enemigo)','{names} {conj3(r,n)}!':'Kallfüray engu Nawel kewafingu!  (3ª persona: -fi / -fingu / -fingün)','Kom {numW(n)} {nm0}!':''}
 FIXES={'¡Hay ':'¡Hay N enemigos!','Son ':'Son dos: -fiyu / son tres: -fiyiñ.'}
 def lines(src,start=None,end=None):
     a=src.index(start) if start else 0
@@ -71,7 +71,7 @@ STAGES=[
   +[('(cómo se apaga · trabajador o letrero)',m,e) for m,e in re.findall(r"L\(w,'([^']+)','([^']+)'\)",SRC('ch3.js'))]+[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch3.js'))]
   +[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch3.js'))]+[('Küyen','Nülay! Kom ñi dungu pen.','¡Se abrió! Veo todo lo que esconde.')]),
  ('18 San Pedro','Concepción y San Pedro de la Paz (nuevo, sin revisar): letreros y gente de los diez barrios, el puente, el encargo del trawün, los cofres',
-  lines(SRC('biobio.js'))+lines(SRC('townart.js'))+[('(nombre del lugar)',m,e) for m,e in re.findall(r"b\.done\('([^']+)','([^']+)'",SRC('biobio.js'))]+[('(menú del tren)','Chew amuaymün?','Biotrén: ¿a qué estación van?')]),
+  lines(SRC('biobio.js'))+lines(SRC('townart.js'))+[('(nombre del lugar)',m,e) for m,e in re.findall(r"b\.done\('([^']+)','([^']+)'",SRC('biobio.js'))]+[('(menú del tren)','Chew amuaimün?','Biotrén: ¿a qué estación van?')]),
  ('19 Pewenmapu','Capítulo 4 · el río vendido (nuevo, sin revisar): Ralko, Pewenko, Boca Sur, el trawün, el lecho seco, las ruedas del canal, Doña Sequía, la siembra en la orilla y la alianza',
   [r for r in lines(SRC('ch4.js')) if not r[1].startswith('{')]+[('(opción)',m,e) for m,e in re.findall(r"\{m:'([^']+)',g:gl\('([^']+)'\)",SRC('ch4.js'))]+[('(menú)',m,e) for m,e in re.findall(r"choose\(\{m:'([^']+)',es:'([^']+)'\}",SRC('ch4.js'))]+args(SRC('ch4.js'),'BOSSARG.sequia=[','Object.assign(SBA,{sequia')
   +[('(rueda)','Tüfachi rueda: witrunko kiñe, küla ka meli.','Mueve esos canales: el que lleva agua se vacía y el vacío se llena. ¿La giran?'),('(rueda)','Angküley: kiñe, epu.','Canales sin agua. Por ahí se puede pasar.'),('Doña Sequía','Fütra ko tripay manguera mew!','¡De la manguera sale una ola que cae sobre todos!'),('Doña Sequía','Doña Sequía kom ko pütokoy!','¡Se bebe toda el agua!')]
@@ -118,7 +118,7 @@ STAGES=[
   +args(SRC('ch9.js'),'BOSSARG.varela=[','const C9HELP=')+[('(ayuda de los lofs)',m,e) for m,e in re.findall(r"\['(\w+: «[^']+)','([^']+)'",SRC('ch9.js'))]+[('Varela',m,e) for m,e in re.findall(r"'(Varela ñi makina[^']+)','([^']+)',ls",SRC('ch9.js'))]
   +[('(final) Varela',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('ch9.js').split('const C9END=[')[1].split(';')[0])]
   +[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch9.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch9.js'))]
-  +[('(Dungu · camino principal)','Piuke ñi meli kellun küdawmün.','Trabajen con los cuatro lofs en el Corazón.'),('Lonko','Amupemün. Iñchiñ inaleaiñ.','Vayan. Nosotros vamos detrás de ustedes.'),('(final · cuatro llaves)','Meli llafe müley. Küla rupa «may» piyngün; kiñe rupa «no».','Hay cuatro llaves. Tres veces dijeron que sí, y una vez que no.'),
+  +[('(Dungu · camino principal)','Piuke ñi meli kellun küdawmün.','Trabajen con los cuatro lofs en el Corazón.'),('Lonko','Amupemün. Iñchiñ inaleaiñ.','Vayan. Nosotros vamos detrás de ustedes.'),('(final · cuatro llaves)','Meli llafe müley. Küla rupa «may» piingün; kiñe rupa «no».','Hay cuatro llaves. Tres veces dijeron que sí, y una vez que no.'),
    ('(final · apagar de a poco)','Piuke doy ñochi trekay. Kom küyen ka kiñe lof kisu ñi pelom niey.','El Corazón late cada vez más lento. Cada mes, otro lof tiene su propia luz.'),('(orden)','Ko chew wüne tripakey?','¿De dónde sale primero el agua?'),('(orden)','Pütren mapu mew, chem wüne tremkey?','En la tierra quemada, ¿qué crece primero?'),('(orden)','Fey wüla?','¿Y después?'),('(animales)','Iney am?','¿Quién es?'),('(luz)','Kom ruka pelomi!','¡Todas las casas están encendidas!'),('(créditos)','Dewmafe / Mapuche ñi pin / Chaltu may, pu mapudungufe','Autor / Dichos mapuche / Gracias, hablantes')]),
  ('28 Lugares secretos','cinco lugares escondidos, sus jefes secretos y las voces guardadas (borradores)',
   [r for r in lines(re.sub(r'L\((A|e\.label),',lambda m:"L('"+{'A':'Archivera'}.get(m[1],'(jefe)')+"',",SRC('secrets.js'))) if '{' not in r[1]]
@@ -166,6 +166,7 @@ for m in _re.finditer(r"(\w+):\{m:'([^']+)',say:\[([^\]]*)\],es:'([^']+)',kind",
 STAGES[6]=(STAGES[6][0],STAGES[6][1],STAGES[6][2]+gen)
 # carry over Brandon's finished review: rows whose text already carries his correction are marked OK
 import sys
+from endings_i import conv   # a workbook from before Dec 25 writes -ymi, -yngu...; the game writes -imi, -ingu: marks are matched in the new spelling
 CARRY={}
 if len(sys.argv)>1:
     from openpyxl import load_workbook as _lw
@@ -176,7 +177,7 @@ if len(sys.argv)>1:
             idx,who,m,es,ctx,est,corr,nota=(list(r)+[None]*8)[:8]
             if not m or not est:continue
             key=(corr or m).strip() if est=='Corregir' else m.strip()
-            CARRY[key]=(est if est!='Corregir' else 'OK',nota);CARRY[key.rstrip('.!')]=CARRY[key]
+            key=conv(key);CARRY[key]=(est if est!='Corregir' else 'OK',nota);CARRY[key.rstrip('.!')]=CARRY[key]
             if 'ürkütuymi/mu/mün' in key:CARRY['Inaltu kütral mew ürkütuymi/ürkütuymu/ürkütuymün. Wiñotuay kom tami/tamu/tamün newen ka guardangekey tami/tamu/tamün femün.']=CARRY[key]
 HDR=['#','Hablante','Mapudungun','Glosa (castellano)','Contexto','Estado','Corrección','Nota']
 thin=Side(style='thin',color='BBBBBB');BD=Border(left=thin,right=thin,top=thin,bottom=thin)

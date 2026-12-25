@@ -106,7 +106,7 @@ function c7People(){const f=S.flags;if(!f.c6_done)return;
   if(f.c7_lonko){if(CUR==='c_santiago')c3add('c7_feriaP',{look:'t_feria',fem:1,talk:()=>c7Feria()},M.arrive[0]+3,M.arrive[1]-5);if(CUR==='c_kilota')c3add('c7_obreroP',{look:'t_hombre',talk:()=>c7Obrero()},M.arrive[0]+3,M.arrive[1]-5)}
   c7Refresh()}
 function c7Lonko(){const f=S.flags,K='Lonko';
-  if(!f.c7_lonko){f.c7_lonko=1;return say([L(K,'Akuymün! Mapocho lewfü kutrankületuy.','¡Llegaron! El río Mapocho está enfermo.'),L(K,'Kiñe kumpañilwe mina wente mawida müley. Ko tripay, ka lewfü karü ngetuy.','Arriba, en la cordillera, hay una mina de cobre. Se salió el agua, y el río se puso verde.')].concat(F4([
+  if(!f.c7_lonko){f.c7_lonko=1;return say([L(K,'Akuimün! Mapocho lewfü kutrankületuy.','¡Llegaron! El río Mapocho está enfermo.'),L(K,'Kiñe kumpañilwe mina wente mawida müley. Ko tripay, ka lewfü karü ngetuy.','Arriba, en la cordillera, hay una mina de cobre. Se salió el agua, y el río se puso verde.')].concat(F4([
       L('Nawel','Santiago mew ka?','¿En Santiago también?')]),[L(K,'Tüfa mew ka mapu müley, pavimento miñche.','Aquí también hay tierra, debajo del pavimento.'),L(K,'Lewfü ñi üy mapudungun ngey. Petu dungukey.','El nombre del río es mapudungun. Todavía habla.'),
       L(K,'Wüne allkütumün: kuku tüfa mew, Santiago ñi feria mew, ka kiñe küdawfe Kilota mew.','Primero escuchen: a la kuku, aquí; a la gente de la feria, en Santiago; y a un trabajador, en Kilota.')]),()=>c7People())}
   if(f.c7_done)return say([L(K,(S.c7vis||0)>=4?'Rangkül wiñotuy. Üñüm ka.':'Lewfü petu tremolelay. Welu mongeley.',(S.c7vis||0)>=4?'Volvieron los juncos. Los pájaros también.':'El río todavía no está sano. Pero está vivo.')]);
@@ -124,7 +124,7 @@ function c7Lonko(){const f=S.flags,K='Lonko';
 function c7Kuku(){const f=S.flags,K='Kuku';
   if(f.c7_done)return say([L(K,'Challa eluwfiñ, may? Dunguñmaafimi lewfü.','Te di la olla, ¿no? Hazla hablar por el río.')]);
   if(f.free7)return say([L(K,'Tañi pu laku küpa müñetuy lewfü mew. «Petu no», pifiñ.','Mis nietos quieren bañarse en el río. Les dije: «todavía no».')]);
-  if(f.c7_plan)return say([L(K,'Amumün. Challa allkütuaymün.','Vayan. Van a oír las ollas.')]);
+  if(f.c7_plan)return say([L(K,'Amumün. Challa allkütuaimün.','Vayan. Van a oír las ollas.')]);
   f.c7_kuku=1;say([L(K,'Temuko püle tuwün. Santiago mew küdawmeken, pülle lewfü.','Vengo de por Temuco. Vine a trabajar a Santiago, cerca del río.'),
     L(K,'Pichi domo ngelu iñche, kiñe kuku feypienew: «Lewfü chaliafimi».','Cuando era niña, una abuela me dijo: «Al río se lo saluda».'),
     L(K,'Kom wün chalikefiñ. Tüfachi karü wün, llowlaenew.','Lo saludo cada mañana. Esa mañana verde, no me contestó.'),
@@ -151,7 +151,7 @@ function c7Obrero(){const f=S.flags,K='Küdawfe';
 /* ---------- 2 · the trawün in the city ---------- */
 function c7Trawun(){const f=S.flags;
   const opts=[{m:'Kanal nürüfaiñ; lif ko yeaiñ feria mew.',g:gl('Cerremos bien los canales y llevemos agua limpia a los huertos.'),v:'a',dis:!f.c7_feria},{m:'Küdawfe ñi chillka pengelaiñ.',g:gl('Mostremos el cuaderno del trabajador.'),v:'b',dis:!f.c7_obrero},{m:'Challa mew wakeñaiñ, mina ñi wülngiñ mew.',g:gl('Hagamos sonar las ollas, en la puerta de la mina.'),v:'c',dis:!f.c7_kuku}];
-  say([L('','Ruka Pudawel mew kom küpay: mapuche, winka, fücha che, pichikeche.','A Ruka Pudawel llegan todos: mapuche, chilenos, ancianos, niños.'),L('Lonko','Santiago mew ka trawün müley. Chem piaymün?','En Santiago también hay trawün. ¿Qué van a decir?')],
+  say([L('','Ruka Pudawel mew kom küpay: mapuche, winka, fücha che, pichikeche.','A Ruka Pudawel llegan todos: mapuche, chilenos, ancianos, niños.'),L('Lonko','Santiago mew ka trawün müley. Chem piaimün?','En Santiago también hay trawün. ¿Qué van a decir?')],
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que escucharon)'},opts,v=>{if(!v)return;f.c7_plan=v;
       const R1={a:[L('Feriante','¿De verdad? Con unos camiones de agua salvamos los almácigos.','(en castellano)'),L('Lonko','Kilota, Rankawa, Talka: kom kelluay.','Quillota, Rancagua, Talca: todos van a ayudar.'),
           Object.assign(L('','Lif ko akuy. Feria küla lawen ka kechu kofke wüli.','Llega el agua limpia. La feria agradece: tres lawen y cinco panes. (y habrá menos relave en la orilla)'),{fx:()=>{S.items.lawen+=3;S.items.kofke+=5;sfx('lvl')}})],
@@ -179,7 +179,7 @@ function c7Station(k){const s=C7ST[k],f=S.flags;if(!s)return false;const st=S.c7
   if(CUR==='c7_planta'){if(c7Station(k))return;if(grid[y]&&grid[y][x]==='7')return say([[L('','Karü ko konküley.','Entra agua verde, sin parar.')],[L('','Karü ko, küyümküley.','Agua verde, quieta.')],[L('','Lig ko, pichi pele miyawi.','Agua blanca, llena de copitos de barro.')],[L('','Wente lif, miñche pele.','Arriba, clara. En el fondo, barro.')],[L('','Pele ngewelay. Petu pichi chodküley.','Ya no hay barro. Todavía está un poco amarilla.')],[L('','Lif ko.','Agua limpia.')]][f.c7_ok?5:S.c7st||0])}
   if(CUR==='c7_ribera'){const n=C7MUD[k];if(n&&grid[y][x]==='V'&&!f['c7_b'+n]){f['c7_b'+n]=1;grid[y][x]=',';const c=c7Mud();if(c===3)S.c7vis=1;S.gold+=15;sfx('pick');persist();buildLayers();
       return say([[L('','Karü pele, pañilwe reke faney.','Barro verde, pesado como el fierro.')],F4([L('Rayen','Guante mew nüaiñ, kuwü mew no.','Con guantes, con la mano no.')]).concat([L('','Epu trawün dewma.','Ya van dos montones.')]),F4([L('Nawel','Tüfa wewün fey: pala mew.','Esto sí es ganar: con una pala.')]).concat([L('','Kom pele nentungey. Rangkül choyüay tüfa mew.','Sacaron todo el barro. Aquí van a brotar juncos.')])][c-1],c7Refresh),undefined}
-    if(grid[y]&&grid[y][x]==='~')return say([!f.free7?L('','Karü ko. Pütokolaaymün, ka tükülaaymün.','Agua verde. No la beban, y no la toquen.'):(S.c7vis||0)<2?L('','Ko trufürküley. Pele petu müley.','El agua está turbia. Todavía hay barro.'):(S.c7vis||0)<4?L('','Ko lifngekey. Petu pütokongekelay.','El agua se va aclarando. Todavía no se bebe.'):L('','Pichi challwa pengey!','¡Se ve un pececito!')])}
+    if(grid[y]&&grid[y][x]==='~')return say([!f.free7?L('','Karü ko. Pütokolaaimün, ka tükülaaimün.','Agua verde. No la beban, y no la toquen.'):(S.c7vis||0)<2?L('','Ko trufürküley. Pele petu müley.','El agua está turbia. Todavía hay barro.'):(S.c7vis||0)<4?L('','Ko lifngekey. Petu pütokongekelay.','El agua se va aclarando. Todavía no se bebe.'):L('','Pichi challwa pengey!','¡Se ve un pececito!')])}
   if(CUR==='c7_tranque'&&grid[y]&&grid[y][x]==='~')return say([L('','Mina ñi pele. Rume alüley, rume fanelu.','El barro de la mina. Es muchísimo, y muy pesado.')]);
   return old.apply(this,arguments)}}
 {const old=openChest2;openChest2=function(x,y,what){
@@ -198,7 +198,7 @@ BOSSARG.cardenillo=[
     {m:'Kimlan.',es:'No sé.',re:'Iñche ka! Tañi contador kimi!',reEs:'¡Yo tampoco! ¡Mi contador sabe!'}]},
   {m:'Kom che kumpañilwe duamniey! Eymün ñi teléfono ka!',es:'¡Todos necesitan cobre! ¡Sus teléfonos también!',o:[
     {m:'Feley. Welu ko wüne: ko ngenole, iney rume dungulayay.',es:'Es verdad. Pero el agua va primero: sin agua, no va a haber nadie que llame.',ok:1},
-    {m:'Teléfono nielan.',es:'No tengo teléfono.',re:'Chumngechi mongeleymi?!',reEs:'¡¿Y cómo vives?!'},
+    {m:'Teléfono nielan.',es:'No tengo teléfono.',re:'Chumngechi mongeleimi?!',reEs:'¡¿Y cómo vives?!'},
     {m:'Tañi teléfono batería ngewelay.',es:'A mi teléfono se le acabó la batería.',re:'Iñche ñi trawa mew enchufange!',reEs:'¡Enchúfalo en mí!'}]}];
 Object.assign(SBA,{cardenillo(e,T,ls){
   if(B.turn%3===1&&liveN()<3){const ne=mkEnemy('relave');B.en.push(ne);relabel();ls.push(L(e.label,'Relave! Fütra pele, küpange!','¡Relave! ¡Barro grande, ven! (aparece '+ne.label+')'));return true}

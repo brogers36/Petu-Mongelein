@@ -242,10 +242,10 @@ function enemyPhase(){
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
     if(e.stun>0){e.stun--;ls.push(L('',e.label+' ñüküfküley.',e.label+' se queda quieto.'));continue}
     if(e.t==='ruperto'){
-      if(B.turn%3===1&&liveN()<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia! Guardia! Chew müleymi?! Küpange!','¡Guardia! ¡Guardia! ¿¡Dónde estás!? ¡Ven! (aparece '+ne.label+')'));continue}
+      if(B.turn%3===1&&liveN()<4){const ne=mkEnemy('guardia');B.en.push(ne);relabel();ls.push(L(e.label,'Guardia! Guardia! Chew müleimi?! Küpange!','¡Guardia! ¡Guardia! ¿¡Dónde estás!? ¡Ven! (aparece '+ne.label+')'));continue}
       if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado doy nien! Ley kelluenew!','¡Jajaja! ¡Tengo más abogados! ¡La ley me ayuda! (saca otro papel: +1 protección)'));continue}
       if(B.turn%5===4){e.hp=Math.min(e.max,e.hp+12);ls.push(Object.assign(L(e.label,'Jajaja! Ngülliw, ngülliw, ngülliw! Rakian...','¡Jajaja! ¡Plata, plata, plata! Voy a contar... (se distrae contando billetes y recupera 12)'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#4ad070',12)}}));continue}
-      if(Math.random()<.25){ls.push(L(e.label,'Rüf weda ngeymün! Tañi cigarro ñamüy!','¡Son unos malvados! ¡Se me cayó el puro! (pierde el turno)'));continue}
+      if(Math.random()<.25){ls.push(L(e.label,'Rüf weda ngeimün! Tañi cigarro ñamüy!','¡Son unos malvados! ¡Se me cayó el puro! (pierde el turno)'));continue}
       hit(e,1,'wirarfi');continue}
     if(false){
       if(B.turn%3===0&&liveN()<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
@@ -286,10 +286,10 @@ function bossStage(cb){
     fb.taken=1;fb.dead=false;fb.hp=0;
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
     const ls=[];
-    if(mins.length){setTimeout(()=>hold(1800),0);ls.push(Object.assign(L('',fb.label+' ñi pu operario weda fotra ngeyngün! Folil nüfi engün.','Los operarios se convierten en desechos tóxicos; las raíces se los llevan.'),{fx:()=>{sfx('bad');B.flash=6;B.shake=8}}))}
+    if(mins.length){setTimeout(()=>hold(1800),0);ls.push(Object.assign(L('',fb.label+' ñi pu operario weda fotra ngeingün! Folil nüfi engün.','Los operarios se convierten en desechos tóxicos; las raíces se los llevan.'),{fx:()=>{sfx('bad');B.flash=6;B.shake=8}}))}
     ls.push(Object.assign(L('',fb.label+' ñi namun mew folil tripay. Ñi trawa mamüll ngetuy.','De los pies de '+fb.label+' salen raíces. Su piel se vuelve corteza.'),{fx:()=>{fb.tree=1;B.shake=10;sfx('cast');hold(2600)}}),
       Object.assign(L('','Ñi lipang row ngetuy; ñi lonko mew tapül choyüy.','Sus brazos se hacen ramas; de su cabeza brotan hojas.'),{fx:()=>{sfx('lvl');hold(2400)}}),
-      Object.assign(L('','Rayen choyüy ñi inafül. Pu kulliñ küpayngün; pu üñüm ñi row mew anüyngün.','A su alrededor brotan flores. Los animales se acercan; los pájaros se posan en sus ramas.'),{fx:()=>{B.flash=10;sfx('heal');hold(3000)}}),
+      Object.assign(L('','Rayen choyüy ñi inafül. Pu kulliñ küpaingün; pu üñüm ñi row mew anüingün.','A su alrededor brotan flores. Los animales se acercan; los pájaros se posan en sus ramas.'),{fx:()=>{B.flash=10;sfx('heal');hold(3000)}}),
       L('','Ñuke Mapu '+fb.label+' nüfi: fewla mawida ñi mamüll ngey.','Ñuke Mapu toma a '+fb.label+': ahora es un árbol del bosque.'));
     return say(ls,()=>{for(const e of mins){e.dead=true;e.fadeT=1}fb.dead=true;fb.fadeT=1;victory()})}
   if(fb){const grp=[fb].concat(B.en.filter(e=>e!==fb&&!e.dead));
@@ -299,7 +299,7 @@ function bossStage(cb){
     const who=grp.length>1?fb.label+' ka ñi pu '+(ET[grp[1].t].human?(grp[1].t==='operario'?'operario':'guardia'):ET[grp[1].t].dirt?'trufken':'makina'):fb.label;
     return say([Object.assign(L('',who+' weda fotra ngey'+(grp.length>1?'ngün':'')+'!',(grp.length>1?fb.label+' y los suyos se convierten':fb.label+' se convierte')+' en desechos tóxicos.'),{fx:()=>{sfx('bad');B.flash=6}}),
       Object.assign(L('','Mapu nengümi... folil tripay!','La tierra tiembla... ¡salen raíces!'),{fx:()=>{B.shake=14;sfx('cast');hold(2600)}}),
-      Object.assign(L('','Ñuke Mapu '+who+' nüfi. Mapu mew wiñotuyngün.','Ñuke Mapu toma a '+(grp.length>1?fb.label+' y a los suyos':fb.label)+'. Vuelven a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),
+      Object.assign(L('','Ñuke Mapu '+who+' nüfi. Mapu mew wiñotuingün.','Ñuke Mapu toma a '+(grp.length>1?fb.label+' y a los suyos':fb.label)+'. Vuelven a la tierra.'),{fx:()=>{B.flash=12;sfx('lvl');hold(1500)}}),
       L('','Lif wingkul choyüy: kachu, rayen.','Donde estaban, crece un montículo limpio: pasto y flores.')],()=>{for(const e of grp){e.dead=true;e.fadeT=1}victory()})}
   if(!aliveE().length)return victory();
   cb();
@@ -337,30 +337,30 @@ const BOSSARG={
     {m:'Jajaja! Tüfa mapu iñche ñi mapu! Ngillan! Kom ngillan! Lafken ka ngillan!',es:'¡Jajaja! ¡Esta tierra es mía! ¡La compré! ¡Compré todo! ¡Hasta el mar compré!',o:[
       {m:'Mapu ngillangekelay. Iñchiñ mapuche ngeiñ: mapu ñi che.',es:'La tierra no se compra. Somos mapuche: gente de la tierra.',ok:1},
       {m:'Kümey, ngillafimi.',es:'Bueno, la compraste.',re:'Feley! Eymi ka feypimi! Jajaja!',reEs:'¡Así es! ¡Tú misma lo dices! ¡Jajaja!'},
-      {m:'Eymi weda che ngeymi.',es:'Eres mala persona.',re:'Jajaja! Fey ta küme dungu ngelay. Ka: kimnien.',reEs:'¡Jajaja! Eso no es un argumento. Además: ya lo sé.'}]},
+      {m:'Eymi weda che ngeimi.',es:'Eres mala persona.',re:'Jajaja! Fey ta küme dungu ngelay. Ka: kimnien.',reEs:'¡Jajaja! Eso no es un argumento. Además: ya lo sé.'}]},
     {m:'Salmonera küdaw elukey kom che mew! Iñche küme wentru ngen! Ayüenew kom che!',es:'¡La salmonera le da trabajo a toda la gente! ¡Yo soy un hombre bueno! ¡Todos me quieren!',o:[
-      {m:'Lafken lladküy: challwa layngün, ko kurüngey. Tami küdaw lafken langümi.',es:'El mar está triste: los peces murieron, el agua se volvió negra. Tu trabajo mató el mar.',ok:1},
-      {m:'Küdaw ayüken.',es:'Me gusta el trabajo.',re:'Feley! Wüle küdawaymi iñche mew! Jajaja!',reEs:'¡Claro! ¡Mañana trabajas para mí! ¡Jajaja!'},
+      {m:'Lafken lladküy: challwa laingün, ko kurüngey. Tami küdaw lafken langümi.',es:'El mar está triste: los peces murieron, el agua se volvió negra. Tu trabajo mató el mar.',ok:1},
+      {m:'Küdaw ayüken.',es:'Me gusta el trabajo.',re:'Feley! Wüle küdawaimi iñche mew! Jajaja!',reEs:'¡Claro! ¡Mañana trabajas para mí! ¡Jajaja!'},
       {m:'Salmon ayüfiñ.',es:'Me gusta el salmón.',re:'Iñche ka! Welu iñche ñi salmon ngey.',reEs:'¡A mí también! Pero el salmón es mío.'}]},
     {m:'Ley kelluenew! Kom papel nien! Mari abogado nien! Kiñe helicóptero ka nien!',es:'¡La ley me ayuda! ¡Tengo todos los papeles! ¡Tengo diez abogados! ¡Y un helicóptero!',o:[
-      {m:'Ad mapu doy fütra ley ngey. Taiñ pu kuyfikeche tüfa mapu nieyngün. Tami papel chem pilay.',es:'El ad mapu es una ley más grande. Nuestros antepasados tenían esta tierra. Tus papeles no dicen nada.',ok:1},
-      {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaymi! Jajaja!',reEs:'¡Entonces no hables! ¡Jajaja!'},
-      {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaymi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'}]}],
+      {m:'Ad mapu doy fütra ley ngey. Taiñ pu kuyfikeche tüfa mapu nieingün. Tami papel chem pilay.',es:'El ad mapu es una ley más grande. Nuestros antepasados tenían esta tierra. Tus papeles no dicen nada.',ok:1},
+      {m:'Ley kimlan.',es:'No conozco la ley.',re:'Fey mew dungulaimi! Jajaja!',reEs:'¡Entonces no hables! ¡Jajaja!'},
+      {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaimi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'}]}],
   taladra:[
     {m:'Jajaja! Pino doy küme ngey! Pürüm tremkey, pürüm katrüngekey, pürüm ngülliw!',es:'¡Jajaja! ¡El pino es mejor! Crece rápido, se corta rápido, ¡plata rápida!',o:[
       {m:'Pino kom ko pütokokey. Witrunko angküy, lof ko ngewelay.',es:'El pino se bebe toda el agua. El estero se secó y la comunidad no tiene agua.',ok:1},
-      {m:'Pino ayülan.',es:'No me gusta el pino.',re:'Jajaja! Eymi ayülaymi, welu ngülliw ayükey!',reEs:'¡Jajaja! A ti no te gusta, ¡pero a la plata sí!'},
+      {m:'Pino ayülan.',es:'No me gusta el pino.',re:'Jajaja! Eymi ayülaimi, welu ngülliw ayükey!',reEs:'¡Jajaja! A ti no te gusta, ¡pero a la plata sí!'},
       {m:'Koyam doy küme ngey.',es:'El roble es mejor.',re:'Koyam? Ha! Koyam pataka tripantu tremkey. Iñche üngümlayan.',reEs:'¿Roble? ¡Ja! El roble tarda cien años. Yo no voy a esperar.'}]},
     {m:'Mawida? Chem mawida? Iñche pelan mawida. Trufken müten pen!',es:'¿Bosque? ¿Qué bosque? Yo no veo bosque. ¡Solo veo ceniza!',o:[
       {m:'Eymi kütraltufimi. Fücha pefi: koyam, foye, lemu mülefuy. Trufken tami küdaw.',es:'Tú lo quemaste. El abuelo lo vio: había roble, canelo, lingue. La ceniza es tu obra.',ok:1},
       {m:'Trufken weda ngey.',es:'La ceniza es mala.',re:'Feley! Fey mew pino anümaiñ. Jajaja!',reEs:'¡Claro! Por eso plantamos pino. ¡Jajaja!'},
-      {m:'Kimlan.',es:'No sé.',re:'Fey mew dungulaymi. Operario!',reEs:'Entonces no hables. ¡Operario!'}]},
+      {m:'Kimlan.',es:'No sé.',re:'Fey mew dungulaimi. Operario!',reEs:'Entonces no hables. ¡Operario!'}]},
     {m:'Papel nien! Ley nien! Mari abogado nien, epu helicóptero ka!',es:'¡Tengo papeles! ¡Tengo la ley! ¡Tengo diez abogados y dos helicópteros!',o:[
       {m:'Ad mapu doy fütra ley ngey. Tüfa mapu lof ñi mapu, kuyfi mew. Tami papel chem pilay.',es:'El ad mapu es una ley más grande. Esta tierra es de la comunidad desde siempre. Tus papeles no dicen nada.',ok:1},
-      {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaymi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'},
+      {m:'Helicóptero ayüfiñ.',es:'Me gusta el helicóptero.',re:'Iñche ka! Welu eymi pürapelayaimi. Jajaja!',reEs:'¡A mí también! Pero tú no te vas a subir. ¡Jajaja!'},
       {m:'Ley kimlan.',es:'No conozco la ley.',re:'Jajaja! Iñche kimnien: iñche ñi ley.',reEs:'¡Jajaja! Yo sí la conozco: es mi ley.'}]}],
   ruperto2:[
     {m:'Fotra ta kom püle müleay! Fotra mew kom ngülliw ngey!',es:'¡El fango estará en todas partes! ¡El fango es puro dinero!',o:[
       {m:'Liftuafiyiñ tami fotra: lafken ka kümeleay.',es:'Vamos a limpiar tu fango: el mar volverá a estar bien.',ok:1},
-      {m:'Fotra ayülan.',es:'No me gusta el fango.',re:'Jajaja! Ayülaymi, welu müleay.',reEs:'¡Jajaja! No te gusta, pero estará.'},
+      {m:'Fotra ayülan.',es:'No me gusta el fango.',re:'Jajaja! Ayülaimi, welu müleay.',reEs:'¡Jajaja! No te gusta, pero estará.'},
       {m:'Lefaiñ.',es:'Vamos a huir.',re:'Feley, lefnge! Jajaja!',reEs:'¡Eso, huye! ¡Jajaja!'}]}]};

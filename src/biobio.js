@@ -151,14 +151,14 @@ QUESTS.sptrawun={t:'collect',title:L('','San Pedro mew trawün','Un trawün en S
   L('','Kom San Pedro mew ka Concepción mew.','Hay una persona a quien invitar en cada barrio de San Pedro, y una en Concepción.')],
  wait:[L('Papay','Petu mütrümlafimün kom taiñ pu lamngen.','Todavía no han invitado a todos nuestros hermanos y hermanas.')],
  parts:{concepcion:1,candelaria:1,bocasur:1,costa:1,huertos:1,grande:1,michaihue:1,idahue:1,andalue:1,lomas:1},
- done:[L('Papay','Kom küpayngün! Chaltu may, pu weche.','¡Vienen todos! Gracias, jóvenes.'),
+ done:[L('Papay','Kom küpaingün! Chaltu may, pu weche.','¡Vienen todos! Gracias, jóvenes.'),
   L('Papay','Fewla San Pedro mew ka allküngeay mapudungun.','Ahora en San Pedro también se va a escuchar el mapudungun.')],
  gift:()=>{S.flags.sp_trawun=1;S.gold+=150;S.items.ngulliw+=4;S.items.mudai+=3;return L('','Pataka kechu mari ngülliw, meli ngülliw ka küla mudai.','Ciento cincuenta ngülliw, cuatro piñones y tres mudai. El trawün los espera en el anfiteatro de la Laguna Grande.')}};
 const SPN=()=>Object.keys(QUESTS.sptrawun.parts).filter(p=>S.flags['qp:sptrawun:'+p]).length;
 /* one guest per neighbourhood: what they say before, when invited, and afterwards */
 const guest=(p,hello,yes)=>()=>{const k='qp:sptrawun:'+p,q=qs('sptrawun');if(q!==1||S.flags[k])return say(S.flags[k]?[yes[yes.length-1]]:hello);
   S.flags[k]=1;persist();sfx('pick');const n=SPN(),t=Object.keys(QUESTS.sptrawun.parts).length;
-  say([L('Kallfüray','Kiñe trawün müleay Laguna Grande inaltu. Küpayaymi?','Va a haber un trawün junto a la Laguna Grande. ¿Vendrás?')].concat(yes,[L('','('+n+'/'+t+')',n<t?'Invitados: '+n+' de '+t+'.':'Ya están todos invitados. Vuelvan donde la papay, en San Pedro Histórico.')]))};
+  say([L('Kallfüray','Kiñe trawün müleay Laguna Grande inaltu. Küpayaimi?','Va a haber un trawün junto a la Laguna Grande. ¿Vendrás?')].concat(yes,[L('','('+n+'/'+t+')',n<t?'Invitados: '+n+' de '+t+'.':'Ya están todos invitados. Vuelvan donde la papay, en San Pedro Histórico.')]))};
 {const old=questLog;questLog=function(){const q=QUESTS.sptrawun,n=SPN(),t=Object.keys(q.parts).length;
   q.title.es='Un trawün en San Pedro'+(qs('sptrawun')===1?' ('+n+' de '+t+' invitados)':'');return old()}}
 
@@ -166,7 +166,7 @@ const guest=(p,hello,yes)=>()=>{const k='qp:sptrawun:'+p,q=qs('sptrawun');if(q!=
 const BIOTREN={c_concepcion:['Concepción',[17,44]],sp_candelaria:['Juan Pablo II',[41,30]],sp_huertos:['Diagonal Biobío',[41,20]],c_lomas:['Lomas Coloradas',[41,20]]};
 function biotren(key){const o=Object.keys(BIOTREN).filter(k=>k!==key&&S.flags['v:'+k]);
   if(!o.length)return say([L('Asistente','El tren para en las estaciones que ya conocen. Den una vuelta por los barrios y vuelvan.',CAST)]);
-  choose({m:'Chew amuaymün?',es:'Biotrén: ¿a qué estación van?'},o.map(k=>({m:BIOTREN[k][0],g:gl(MAPS[k].name),v:k})).concat([{m:'◀',g:gl('Ahora no'),v:'x'}]),v=>{if(!v||v==='x')return;const p=BIOTREN[v][1];sfx('door');AU.name=null;loadMap(v,p[0],p[1]);P.dir='down'},true,true)}
+  choose({m:'Chew amuaimün?',es:'Biotrén: ¿a qué estación van?'},o.map(k=>({m:BIOTREN[k][0],g:gl(MAPS[k].name),v:k})).concat([{m:'◀',g:gl('Ahora no'),v:'x'}]),v=>{if(!v||v==='x')return;const p=BIOTREN[v][1];sfx('door');AU.name=null;loadMap(v,p[0],p[1]);P.dir='down'},true,true)}
 const trainman=(b,x,y)=>b.npc('tren','vecino',x,y,{talk:()=>biotren(b.key),bub:['¡Al tren!']});
 
 /* ============================================================ CONCEPCIÓN */
@@ -197,7 +197,7 @@ const trainman=(b,x,y)=>b.npc('tren','vecino',x,y,{talk:()=>biotren(b.key),bub:[
  b.npc('seller','seller',18,17,{fem:1,talk:()=>citySeller('c_concepcion'),bub:['Merkeñ!']});
  b.npc('w1','teacher',30,27,{fem:1,fixed:0,talk:sayL(L('Vecina','Esta ciudad la fundaron en Penco, en 1550, y en el siglo dieciocho la trajeron para acá. Por eso nos dicen penquistas.',CAST))});
  b.npc('w2','vecino',46,29,{fixed:0,talk:sayL(L('Músico','Aquí nacieron un montón de bandas. En Conce, el que no toca guitarra toca el timbre.',CAST))});
- b.npc('foro','childf',63,25,{fem:1,talk:guest('concepcion',[L('Weche chillkatufe','Mari mari! Universidad mew mapudungun chillkatuken.','¡Hola! Estudio mapudungun en la universidad.')],[L('Weche chillkatufe','Trawün? May! Fentren chillkatufe mapudungun kimürkeyngün. Kom amuaiñ.','¿Un trawün? ¡Sí! Resulta que muchos estudiantes saben mapudungun. Iremos todos.')]),bub:['Mari mari!']});
+ b.npc('foro','childf',63,25,{fem:1,talk:guest('concepcion',[L('Weche chillkatufe','Mari mari! Universidad mew mapudungun chillkatuken.','¡Hola! Estudio mapudungun en la universidad.')],[L('Weche chillkatufe','Trawün? May! Fentren chillkatufe mapudungun kimürkeingün. Kom amuaiñ.','¿Un trawün? ¡Sí! Resulta que muchos estudiantes saben mapudungun. Iremos todos.')]),bub:['Mari mari!']});
  b.npc('rio','elder',40,45,{talk:sayL(L('Fücha','Kuyfi Bío-Bío lewfü wampu mew nopangekefuy. Fewla fütrake kuykuy müley.','Antiguamente el río Biobío se cruzaba en bote. Ahora hay grandes puentes.'))});
  b.done('Concepción','La ciudad de Concepción, en la orilla norte del Biobío',{pal:'waria',pave:1,amb:'city',arrive:[35,1],bus:[38,17],edges:{up:{to:'wallmapu',x:0,y:0},down:{to:'bb_puente',x:11,y:1}}})}
 
@@ -214,7 +214,7 @@ const SPW=56,SPH=40;
 /* 1. San Pedro Histórico: the fort, the old streets, the Laguna Chica */
 {const b=BB('c_sanpedro',SPW,SPH);
  b.box(0,0,55,3,'~');b.box(0,4,55,4,'.');b.box(30,0,31,5,'=');b.hr(6,2,53);b.hr(18,0,40);b.hr(28,14,55);b.vr(14,18,39);b.vr(30,5,29);b.vr(4,6,37);b.hr(36,4,22);b.vr(22,28,37);
- b.b('fuerte',36,9,8,1);b.b('fuerte',36,14,3,1);b.b('fuerte',41,14,3,1);b.box(37,10,42,13,',');b.sign(40,16,L('','Fuerte San Pedro de la Paz','El fuerte español que vigilaba el río, de comienzos del siglo XVII'),L('Kallfüray','Lewfü trokiñmafi epu mapu. Pu wingka tüfa mew malal dewmayngün, llükanngün may!','El río separaba dos tierras. Los wingka hicieron aquí un fuerte: ¡tenían miedo!'));b.box(39,15,41,17,',');b.put(40,16,'I');
+ b.b('fuerte',36,9,8,1);b.b('fuerte',36,14,3,1);b.b('fuerte',41,14,3,1);b.box(37,10,42,13,',');b.sign(40,16,L('','Fuerte San Pedro de la Paz','El fuerte español que vigilaba el río, de comienzos del siglo XVII'),L('Kallfüray','Lewfü trokiñmafi epu mapu. Pu wingka tüfa mew malal dewmaingün, llükanngün may!','El río separaba dos tierras. Los wingka hicieron aquí un fuerte: ¡tenían miedo!'));b.box(39,15,41,17,',');b.put(40,16,'I');
  b.b('iglesia',18,9,4,3,{col:'#e4dcc8'});b.box(16,13,27,16,'=');for(const [x,y] of [[17,14],[26,14],[17,16],[26,16]])b.put(x,y,'T');b.b('pileta',21,14,2,1);
  b.lots(7,8,13,17);b.lots(24,8,29,11);b.lots(6,21,12,34);b.lots(17,21,28,26);b.lots(17,31,21,34);b.lots(33,21,38,26);b.lots(25,31,30,37);
  b.lake(43.5,34.5,8,3.2);b.box(34,34,35,35,'.');b.path([[34,30],[34,38]],1);b.b('bote',36,32,2,1,{s:1});b.sign(35,37,L('','Laguna Chica','La laguna pequeña de San Pedro'),L('Rayen','Pichi lafken, welu lif ko niey.','Es una laguna pequeña, pero tiene agua limpia.'));
@@ -237,7 +237,7 @@ const SPW=56,SPH=40;
  b.sign(8,7,L('','Villa San Pedro','Una de las villas más antiguas del barrio'));b.sign(22,7,L('','Villa Pehuén','Una villa con nombre de árbol'),L('Rayen','Pewen: tüfachi villa pewen ñi üy niey. Welu chew müley pewen?','Pewen: esta villa tiene nombre de araucaria. ¿Pero dónde están las araucarias?'));
  b.box(40,21,43,33,'=');b.box(36,21,39,33,',');b.b('anden',41,23,2,1);b.b('anden',41,31,2,1);b.box(44,22,45,28,'¤');b.bld.push({k:'tren',x:44,y:22,w:2,h:7,s:1});b.sign(39,28,L('','Biotrén · Juan Pablo II','Estación Juan Pablo II'));trainman(b,41,28);
  b.lamps([[19,20],[33,20],[8,25],[36,20],[47,20],[22,33],[5,33]]);b.trees(1,4,54,38,.07);b.chest(53,37);b.rim();b.box(20,39,21,39,'=');b.box(0,18,0,19,'=');b.box(55,18,55,19,'=');b.box(0,22,0,23,'=');b.box(0,22,6,23,'=');b.box(0,18,0,19,'T');b.box(1,18,1,19,'=');b.box(44,4,45,4,'-');b.box(44,39,45,39,'-');
- b.npc('m','teacher',29,25,{fem:1,talk:guest('candelaria',[L('Kimelfe','Mari mari. Chillkatuwe mew mapudungun kimeltuken.','Hola. Enseño mapudungun en la escuela.')],[L('Kimelfe','Trawün? Tañi pu chillkatufe engün amuan. Ayüwayngün!','¿Un trawün? Voy a ir con mis estudiantes. ¡Se van a alegrar!')]),bub:['Mari mari!']});
+ b.npc('m','teacher',29,25,{fem:1,talk:guest('candelaria',[L('Kimelfe','Mari mari. Chillkatuwe mew mapudungun kimeltuken.','Hola. Enseño mapudungun en la escuela.')],[L('Kimelfe','Trawün? Tañi pu chillkatufe engün amuan. Ayüwaingün!','¿Un trawün? Voy a ir con mis estudiantes. ¡Se van a alegrar!')]),bub:['Mari mari!']});
  b.npc('w1','vecino',17,27,{fixed:0,talk:sayL(L('Vecino','A las siete de la mañana aquí no cabe un alfiler. Los puentes son un solo taco hasta Conce.',CAST))});
  b.npc('kid','child',27,31,{talk:sayL(L('Pichi wentru','Pelota mew aukantuiñ. Ka palin ayüken!','Jugamos a la pelota. ¡El palin también me gusta!'))});
  b.npc('seller','seller',38,19,{fem:1,talk:()=>citySeller('sp_candelaria'),bub:['Kofke!']});
@@ -254,7 +254,7 @@ const SPW=56,SPH=40;
  b.b('bote',10,11,2,1,{s:0});b.b('bote',11,15,2,1,{s:1});b.b('bote',10,20,2,1,{s:2});b.b('bote',12,26,2,1,{s:3});
  b.ov.push({k:'cancha',x:33,y:31,w:9,h:4,hard:1});b.ell(12,33,2.4,3,'"',['.']);
  b.lamps([[18,10],[29,24],[42,24],[18,24],[45,21],[32,17],[29,31]]);b.trees(17,9,54,38,.05);b.chest(11,37);b.rim('T');b.box(55,22,55,23,'=');b.box(30,39,31,39,'=');b.box(55,3,55,5,'.');b.box(55,4,55,5,'T');
- b.npc('m','fisherw',13,18,{fem:1,talk:guest('bocasur',[L('Challwafe','Mari mari. Lewfü ka lafken trawüyngu tüfa mew.','Hola. Aquí se juntan el río y el mar.')],[L('Challwafe','Trawün? May, amuan. Challwa yean taiñ iyael.','¿Un trawün? Sí, iré. Llevaré pescado para que comamos.')]),bub:['Mari mari!']});
+ b.npc('m','fisherw',13,18,{fem:1,talk:guest('bocasur',[L('Challwafe','Mari mari. Lewfü ka lafken trawüingu tüfa mew.','Hola. Aquí se juntan el río y el mar.')],[L('Challwafe','Trawün? May, amuan. Challwa yean taiñ iyael.','¿Un trawün? Sí, iré. Llevaré pescado para que comamos.')]),bub:['Mari mari!']});
  b.npc('w1','elder',38,21,{talk:sayL(L('Vecino','Nos trajeron en los años ochenta, de distintas tomas de Concepción. Nadie nos preguntó.',CAST),L('Vecino','Pero el barrio lo levantamos nosotros: las calles, las sedes, este museo. Eso se cuenta aquí adentro.',CAST))});
  b.npc('w2','kuku',25,7,{fem:1,talk:sayL(L('Feriante','¡Lleve cochayuyo, lleve piure fresquito! A usted le hago precio, mijita.',CAST)),bub:['¡Casera!']});
  b.npc('kid','childf',37,28,{fem:1,fixed:0,talk:sayL(L('Pichi domo','Tüfa mural iñchiñ dewmafiyiñ. Tüfey iñche ñi üñüm!','Este mural lo hicimos nosotros. ¡Ese pájaro es mío!'))});
@@ -274,7 +274,7 @@ const SPW=56,SPH=40;
  b.foe(14,12,['pichifotra','pichifotra']);b.foe(15,31,['fotra','pichifotra']);
  b.npc('m','childf',26,16,{fem:1,talk:guest('costa',[L('Weche domo','Mari mari. Iñche tüfa mew llegün, welu tañi chuchu Tirua tuwi.','Hola. Yo nací aquí, pero mi abuela viene de Tirúa.')],[L('Weche domo','Trawün? Tañi chuchu engu amuan. Rume ayüway!','¿Un trawün? Iré con mi abuela. ¡Se va a poner muy contenta!')]),bub:['Mari mari!']});
  b.npc('w1','teacher',36,25,{fem:1,fixed:0,talk:sayL(L('Vecina','Por fin tenemos casa propia. Ahora falta que nos pongan consultorio y micro, ¿no?',CAST))});
- b.npc('w2','fisher',12,21,{dir:'left',talk:sayL(L('Challwafe','Lafken illkule, tüfa mew mülelayaymün: wente wingkul amuaymün.','Si el mar se enoja, no se queden aquí: suban al cerro.'),L('','(Tsunami)','El cartel dice: vía de evacuación, hacia los cerros.'))});
+ b.npc('w2','fisher',12,21,{dir:'left',talk:sayL(L('Challwafe','Lafken illkule, tüfa mew mülelayaimün: wente wingkul amuaimün.','Si el mar se enoja, no se queden aquí: suban al cerro.'),L('','(Tsunami)','El cartel dice: vía de evacuación, hacia los cerros.'))});
  b.npc('kid','child',29,23,{talk:sayL(L('Pichi wentru','Wüle kürüf küpalu volantin üpümkayan!','¡Mañana, cuando venga el viento, voy a hacer volar un volantín!'))});
  b.done('San Pedro de la Costa','San Pedro de la Costa: la playa, las dunas y los edificios nuevos',{bg:'coast',song:'coast',pal:'waria',pave:1,amb:'waves',trees:'lafken',arrive:[54,14],edges:{up:{to:'sp_bocasur',x:30,y:38},right:{to:'sp_huertos',x:1,y:14},down:{to:'sp_michaihue',x:24,y:1}}})}
 
@@ -318,7 +318,7 @@ const SPW=56,SPH=40;
  b.npc('kid','childf',38,23,{fem:1,dir:'up',talk:sayL(L('Pichi domo','Küla wala ka kiñe pichi wala! Rakifiñ.','¡Tres hualas y una hualita! Las conté.'))});
  /* once everyone has been invited, the trawün itself */
  const T3=(id,look,x,y,o)=>b.npc(id,look,x,y,Object.assign({req:'sp_trawun'},o));
- T3('t1','kuku',21,36,{fem:1,talk:sayL(L('Papay','Lelimün! Kom trokiñ mew küpayngün. Waria mew ka lof ngeyiñ.','¡Miren! Vinieron de todas partes. En la ciudad también somos un lof.')),bub:['Mapudungun!']});
+ T3('t1','kuku',21,36,{fem:1,talk:sayL(L('Papay','Lelimün! Kom trokiñ mew küpaingün. Waria mew ka lof ngeyiñ.','¡Miren! Vinieron de todas partes. En la ciudad también somos un lof.')),bub:['Mapudungun!']});
  T3('t2','teacher',24,36,{fem:1,talk:sayL(L('Kimelfe','Tañi pu chillkatufe wüne ñi dungun mew nütramkangün tüfachi antü.','Hoy mis estudiantes conversaron por primera vez en su lengua.'))});
  T3('t3','fisherw',26,35,{fem:1,talk:sayL(L('Challwafe','Challwa müley, poñü müley, mültrün müley. Imün!','Hay pescado, hay papas, hay catuto. ¡Coman!'))});
  T3('t4','elder',19,35,{talk:sayL(L('Ngankafe','Ka küyen ka trawüaiñ. Feypiyiñ kom.','El otro mes nos vamos a juntar de nuevo. Lo dijimos todos.'))});
@@ -385,7 +385,7 @@ const SPW=56,SPH=40;
  b.box(40,17,43,27,'=');b.b('anden',41,18,2,1);b.b('anden',41,25,2,1);b.box(44,17,45,24,'¤');b.bld.push({k:'tren',x:44,y:17,w:2,h:8,s:1});b.sign(40,16,L('','Biotrén · Lomas Coloradas','Estación Lomas Coloradas'));trainman(b,41,22);
  b.b('juegos',29,12,4,1);b.b('iglesia',8,20-3,0+3,2,{col:'#e8e0cc'});b.trees(1,1,54,38,.06);b.lamps([[17,16],[27,16],[37,16],[17,30],[30,30],[37,30],[7,23],[50,16]]);b.chest(53,25);b.put(53,24,',');
  b.rim();b.box(18,0,19,0,'=');b.box(0,14,0,15,'=');b.box(28,39,29,39,'=');b.box(44,0,45,0,'-');b.box(44,39,45,39,'-');
- b.npc('m','elder',25,22,{talk:guest('lomas',[L('Ayekafe','Mari mari. Pun mew trutrukatuken; tañi pu karukatu ayükeyngün... kiñeke mew.','Hola. De noche toco la trutruka; a mis vecinos les gusta... a veces.')],[L('Ayekafe','Trawün? Trutruka yean! Laguna mew kom che allkütuaeyew.','¿Un trawün? ¡Llevaré la trutruka! En la laguna la va a escuchar toda la gente.')]),bub:['Mari mari!']});
+ b.npc('m','elder',25,22,{talk:guest('lomas',[L('Ayekafe','Mari mari. Pun mew trutrukatuken; tañi pu karukatu ayükeingün... kiñeke mew.','Hola. De noche toco la trutruka; a mis vecinos les gusta... a veces.')],[L('Ayekafe','Trawün? Trutruka yean! Laguna mew kom che allkütuaeyew.','¿Un trawün? ¡Llevaré la trutruka! En la laguna la va a escuchar toda la gente.')]),bub:['Mari mari!']});
  b.npc('w1','teacher',35,22,{fem:1,fixed:0,talk:sayL(L('Vecina','Con el tren llego a Conce en un ratito. Con la micro me alcanzo a leer el Quijote.',CAST))});
  b.npc('kid','childf',33,27,{fem:1,talk:sayL(L('Pichi domo','Biblioteca mew kiñe mapudungun chillka müley. Epu rupa chillkatufiñ!','En la biblioteca hay un libro en mapudungun. ¡Lo leí dos veces!'))});
  b.npc('w2','vecino',10,22,{talk:sayL(L('Vecino','Le dicen Lomas Coloradas por la tierra, que es roja. Lave usted la ropa blanca aquí y me cuenta.',CAST))});

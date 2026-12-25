@@ -4,6 +4,7 @@ Rows with Estado = Corregir: the Mapudungun text is replaced by Corrección; if 
 Rows with Estado = OK and a Nota: the gloss is replaced by the Nota (Brandon's wording). Reports every row it could not find."""
 import sys,os,re,glob
 from openpyxl import load_workbook
+from endings_i import conv   # rows from a workbook older than Dec 25 (-ymi, -yngu) are looked up in the new spelling too
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 FILES=glob.glob(os.path.join(ROOT,'src','*.js'))
 SRC={f:open(f,encoding='utf-8').read() for f in FILES}
@@ -23,6 +24,7 @@ for n in tabs:
         nota=(nota or '').strip()
         if est=='Corregir' and not corr:log.append(f'{n} #{idx}: Corregir sin corrección');continue
         if est=='OK' and not nota:continue
+        if conv(m)!=m and not any(v in s for v in variants(m) for s in SRC.values()):m=conv(m)
         hit=False
         for f in FILES:
             s=SRC[f]

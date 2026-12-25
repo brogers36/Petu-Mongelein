@@ -79,7 +79,7 @@ function c8Pic(k){if(C8PIC[k])return C8PIC[k];const O='#14161c',WH='#e8f0ee',SH2
       L('Nawel','Trafoaiñ wülngiñ?','¿Rompemos la puerta?'),L('Küyen','No. Le pido permiso, en su idioma.','(en castellano)')]).concat([
       Object.assign(L('','Lig wülngiñ nülay, ñüküfkechi.','La puerta blanca se abre, sin ruido.'),{fx:()=>sfx('door')}),
       L('Alejandro Varela','Bienvenidos. Bajen, por favor. Nadie los va a detener.','(por un altoparlante, en castellano)')]),
-      ()=>{f.c8_in=1;loadMap('c8_jardin',1,14,true);say([L('','Mawida miñche antü müley! Lewfü, aliwen, ketran...','¡Debajo de la cordillera hay sol! Un río, árboles, sembrados...')].concat(F4([L('Küyen','No puede ser. Funciona.','(en castellano)'),L('Rayen','Feley, azngey. Welu... allküymün?','Sí, es bonito. Pero... ¿oyen?'),L('Kallfüray','Chem no rume allkülan.','No oigo nada.')])))})}
+      ()=>{f.c8_in=1;loadMap('c8_jardin',1,14,true);say([L('','Mawida miñche antü müley! Lewfü, aliwen, ketran...','¡Debajo de la cordillera hay sol! Un río, árboles, sembrados...')].concat(F4([L('Küyen','No puede ser. Funciona.','(en castellano)'),L('Rayen','Feley, azngey. Welu... allküimün?','Sí, es bonito. Pero... ¿oyen?'),L('Kallfüray','Chem no rume allkülan.','No oigo nada.')])))})}
   if(CUR==='c8_jardin'&&grid[y]){if(C8ST[k])return c8Look(C8ST[k]);
     if(k===C8NAP)return say(F4([L('Rayen','Napor. Iney no rume tukulafi: kisu küpay.','Yuyo. Nadie lo plantó: vino solo.')]).concat([L('','Pichi kürüf mew fün akuy, wülngiñ nülalu.','La semilla llegó con el viento, cuando se abrió la puerta.')]));
     if(grid[y][x]==='~')return say([L('','Nor lewfü. Dungulay.','Un río derecho. No suena.')])}
@@ -126,7 +126,7 @@ function c8Jar(){const f=S.flags,K='Jardinero';
 /* ---------- 3 · Varela ---------- */
 function c8Varela(){const f=S.flags,V='Alejandro Varela';
   if(f.c8_trato)return say([L(V,'Él obedece su lista. Yo la escribí. Discúlpenme: a veces es demasiado perfecto.','(en castellano)')]);
-  say([L(V,'Mari mari kom pu che. ¿Lo dije bien? Llevo dos años estudiando.','(en castellano y mapudungun)')].concat(F4([L('Kallfüray','Küme piymi. Mari mari.','Lo dijo bien. Mari mari.')]),[
+  say([L(V,'Mari mari kom pu che. ¿Lo dije bien? Llevo dos años estudiando.','(en castellano y mapudungun)')].concat(F4([L('Kallfüray','Küme piimi. Mari mari.','Lo dijo bien. Mari mari.')]),[
     L(V,'Allá arriba los ríos se secan y el bosque se quema. Yo no puedo esperar a que la Tierra se arregle sola.','(en castellano)'),
     L(V,'Así que construí una madre mejor. Sin hambre, sin sed, sin incendios. Ya la vieron: funciona.','(en castellano)')],F4([
     L('Küyen','Sí, funciona. Eso es lo que me da rabia.','(en castellano)'),L('Rayen','Kiñe üñüm no rume pelan tüfa mew.','Aquí no he visto ni un solo pájaro.'),L('Nawel','Kisu lewfü angkümi, feymew ko fendekey!','¡Él mismo seca los ríos, y después vende el agua!')]),[
@@ -150,15 +150,15 @@ function c8Ask(done){const V='Alejandro Varela',f=S.flags;
 BOSSARG.perfecto=[
   {m:'Kom norümküley! Kom trürümküley! Fey küme ngey!',es:'¡Todo derecho! ¡Todo parejo! ¡Eso es bueno!',o:[
     {m:'Lewfü nor ngelay, mawida ka. Welu mongeley engu.',es:'El río no es derecho, y el monte tampoco. Pero los dos están vivos.',ok:1},
-    {m:'May, azngey.',es:'Sí, es bonito.',re:'Gracias! Eymün wülngin mew üngümün: podayaeymün!',reEs:'¡Gracias! Esperen en la puerta: ¡los voy a podar!'},
+    {m:'May, azngey.',es:'Sí, es bonito.',re:'Gracias! Eymün wülngin mew üngümün: podayaeimün!',reEs:'¡Gracias! Esperen en la puerta: ¡los voy a podar!'},
     {m:'Tami lonko nor ngelay.',es:'Su cabeza está chueca.',re:'Chem?! Espejo! Espejo eluen!',reEs:'¡¿Qué?! ¡Un espejo! ¡Denme un espejo!'}]},
   {m:'Napor tañi lista mew mülelay! Nentungeay!',es:'¡El yuyo no está en mi lista! ¡Hay que sacarlo!',o:[
-    {m:'Tañi üy ka mülelay?',es:'¿Mi nombre tampoco está?',re:'Mülelay! Nentungeaymi ka!',reEs:'¡No está! ¡También hay que sacarlo!'},
+    {m:'Tañi üy ka mülelay?',es:'¿Mi nombre tampoco está?',re:'Mülelay! Nentungeaimi ka!',reEs:'¡No está! ¡También hay que sacarlo!'},
     {m:'Napor iyael ngey, lawen ka ngey. Iney wirituy tami lista?',es:'El yuyo es comida, y también es remedio. ¿Quién escribió tu lista?',ok:1},
-    {m:'Iñche nentuafiñ.',es:'Yo lo saco.',re:'Küme küdawfe! ... Reglawe nieymi?',reEs:'¡Buen trabajador! ... ¿Tienes regla?'}]},
+    {m:'Iñche nentuafiñ.',es:'Yo lo saco.',re:'Küme küdawfe! ... Reglawe nieimi?',reEs:'¡Buen trabajador! ... ¿Tienes regla?'}]},
   {m:'Üñüm wakeñkey! Üñüm pofrekey tañi baldosa!',es:'¡Los pájaros hacen ruido! ¡Me ensucian las baldosas!',o:[
     {m:'Tapaboca tukulelfinge.',es:'Ponles un tapabocas.',re:'Pataka tapaboca! Anotan!',reEs:'¡Cien tapabocas! ¡Anotado!'},
-    {m:'Feley, rume wakeñkey.',es:'Es verdad, son muy ruidosos.',re:'Fey! Ka eymi rume dungukeymi!',reEs:'¡Eso! ¡Y tú también hablas mucho!'},
+    {m:'Feley, rume wakeñkey.',es:'Es verdad, son muy ruidosos.',re:'Fey! Ka eymi rume dungukeimi!',reEs:'¡Eso! ¡Y tú también hablas mucho!'},
     {m:'Üñüm fün miyawülkey. Üñüm ngenole, mawida ngelayay.',es:'Los pájaros llevan las semillas. Sin pájaros no habrá monte.',ok:1}]}];
 Object.assign(SBA,{perfecto(e,T,ls){
   if(B.turn%3===1&&liveN()<3){const ne=mkEnemy('podador');B.en.push(ne);relabel();ls.push(L(e.label,'Podador! Norümpafinge tüfa engün!','¡Podador! ¡Ven a enderezar a estos! (aparece '+ne.label+')'));return true}
@@ -221,7 +221,7 @@ function c8End(){S.flags.c8_done=1;S.gear.pron=1;S.gold+=200;healAll();
     L('Küyen','Cuatro días para entender esa máquina. Me sobra uno.','(en castellano)'),L('Nawel','Fewla kisu no amuaiñ. Kom iñchiñ.','Ahora no iremos solos. Iremos todos.')]),[
     L('','Kiñe pron mülele müten, Temukuyen mew wiñomün.','Cuando quede un solo nudo, vuelvan a hablar con el lonko de Temukuyen.')]),()=>{persist();c8LofBub()})}
 function mainStep8(q){const f=S.flags;
-  if(!f.c8_in)return q('Dr. Mercurio ñi laboratorio mew wiñomün: lig wülngiñ nülaymün.','Capítulo 8: vuelvan al laboratorio del Dr. Mercurio, en la mina de Puelmapu (al sur de Ruka Choroy). Küyen ya puede abrir la puerta blanca.');
+  if(!f.c8_in)return q('Dr. Mercurio ñi laboratorio mew wiñomün: lig wülngiñ nülaimün.','Capítulo 8: vuelvan al laboratorio del Dr. Mercurio, en la mina de Puelmapu (al sur de Ruka Choroy). Küyen ya puede abrir la puerta blanca.');
   if(!c8Open()&&!f.free8){const n=5-c8Miss(),l=[n?'miren las maravillas del jardín y digan qué falta (quedan '+n+')':0,f.c8_napor?0:'busquen el yuyo que brotó entre las baldosas, al sureste'].filter(x=>x);return q('Tukukawe mew pemün: chem am ngelay?','Capítulo 8: '+l.join('; ')+'.')}
   if(!f.c8_trato)return q('Mirador mew Varela üngümeymünmew.','Capítulo 8: Varela los espera en el mirador, al este del jardín.');
   if(!f.free8)return q('Don Perfecto kintufimün mirador mew.','Capítulo 8: enfrenten a Don Perfecto en el mirador.');

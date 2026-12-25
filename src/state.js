@@ -56,18 +56,18 @@ const lead=()=>MEMBERS[S.party[0]].name;
    Every member also has the shared word "Liftunge!". A role word works twice as well
    on the kind of enemy it is meant for (human / machine / dirt) and weakly elsewhere. */
 const WORDS={
-  liftu:{m:'Liftun',say:['Liftungeaymi!','Liftungeaymu!','Liftungeaymün!'],es:'limpiar: limpia a cualquier enemigo',kind:null},
-  winotu:{m:'Wiñotun',say:['Wiñotuaymi!','Wiñotuaymu!','Wiñotuaymün!'],es:'volver: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
-  nukuf:{m:'Ñüküfkülen',say:['Ñüküfküleaymi!','Ñüküfküleaymu!','Ñüküfküleaymün!'],es:'quedarse quieto: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
-  monge:{m:'Mongen',say:['Mongeaymi!','Mongeaymu!','Mongeaymün!'],es:'vivir: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
-  kim:{m:'Kimün',say:['Kimaymi!','Kimaymu!','Kimaymün!'],es:'entender: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
-  allkutu:{m:'Allkütun',say:['Allkütuaymi!','Allkütuaymu!','Allkütuaymün!'],es:'escuchar: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
-  trawu:{m:'Trawün',say:['Trawüaymi!','Trawüaymu!','Trawüaymün!'],es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'},
-  choyu:{m:'Choyün',say:['Choyüaymi!','Choyüaymu!','Choyüaymün!'],es:'brotar: la palabra de Lienkura; del fango vuelve a brotar la tierra',kind:'dirt'},
-  urkutu:{m:'Ürkütun',say:['Ürkütuaymi!','Ürkütuaymu!','Ürkütuaymün!'],es:'descansar: la palabra de Liwen; su canto hace descansar a las máquinas',kind:'machine'},
-  ayuw:{m:'Ayüwün',say:['Ayüwaymi!','Ayüwaymu!','Ayüwaymün!'],es:'alegrarse: la palabra de Ayelen; la persona se alegra y vuelve con su gente',kind:'human'},
-  kumelka:{m:'Kümelkan',say:['Kümelkayaymi!','Kümelkayaymu!','Kümelkayaymün!'],es:'hacer bien las cosas: la palabra de Küyen; la máquina deja de hacer daño',kind:'machine'}};
-const nIdx=n=>n<=1?0:n===2?1:2;   // what is said to the enemy: future 2s/2d/2p (-a-ymi/-ymu/-ymün), passive -nge- for liftun
+  liftu:{m:'Liftun',say:['Liftungeaimi!','Liftungeaimu!','Liftungeaimün!'],es:'limpiar: limpia a cualquier enemigo',kind:null},
+  winotu:{m:'Wiñotun',say:['Wiñotuaimi!','Wiñotuaimu!','Wiñotuaimün!'],es:'volver: la palabra de la werken; a una persona la manda de vuelta con su gente (si ya está débil, se va de inmediato)',kind:'human'},
+  nukuf:{m:'Ñüküfkülen',say:['Ñüküfküleaimi!','Ñüküfküleaimu!','Ñüküfküleaimün!'],es:'quedarse quieto: la palabra del weychafe; detiene a las máquinas (pierden un turno)',kind:'machine'},
+  monge:{m:'Mongen',say:['Mongeaimi!','Mongeaimu!','Mongeaimün!'],es:'vivir: la palabra de la lawentuchefe; devuelve la vida al fango',kind:'dirt'},
+  kim:{m:'Kimün',say:['Kimaimi!','Kimaimu!','Kimaimün!'],es:'entender: la palabra del kimeltuchefe; abre los ojos a las personas',kind:'human'},
+  allkutu:{m:'Allkütun',say:['Allkütuaimi!','Allkütuaimu!','Allkütuaimün!'],es:'escuchar: la palabra del ngütramkafe; las máquinas se callan',kind:'machine'},
+  trawu:{m:'Trawün',say:['Trawüaimi!','Trawüaimu!','Trawüaimün!'],es:'juntarse: la palabra de la ngürekafe; teje el fango de vuelta a la tierra',kind:'dirt'},
+  choyu:{m:'Choyün',say:['Choyüaimi!','Choyüaimu!','Choyüaimün!'],es:'brotar: la palabra de Lienkura; del fango vuelve a brotar la tierra',kind:'dirt'},
+  urkutu:{m:'Ürkütun',say:['Ürkütuaimi!','Ürkütuaimu!','Ürkütuaimün!'],es:'descansar: la palabra de Liwen; su canto hace descansar a las máquinas',kind:'machine'},
+  ayuw:{m:'Ayüwün',say:['Ayüwaimi!','Ayüwaimu!','Ayüwaimün!'],es:'alegrarse: la palabra de Ayelen; la persona se alegra y vuelve con su gente',kind:'human'},
+  kumelka:{m:'Kümelkan',say:['Kümelkayaimi!','Kümelkayaimu!','Kümelkayaimün!'],es:'hacer bien las cosas: la palabra de Küyen; la máquina deja de hacer daño',kind:'machine'}};
+const nIdx=n=>n<=1?0:n===2?1:2;   // what is said to the enemy: future 2s/2d/2p (-a-ymi/-ymu/-imün), passive -nge- for liftun
 const WORDGL={human:'persona',machine:'máquina',dirt:'fango'};
 function memberWords(id){return['liftu',MEMBERS[id].word]}
 const enemyKind=T=>T.human?'human':T.machine?'machine':T.dirt?'dirt':null;

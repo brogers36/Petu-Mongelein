@@ -54,7 +54,7 @@ function drawFoe360(c,e,sx,sy){const t=e.party[0],d=FOE360[t];if(!d||c!==lx)retu
 /* ---------- the bulldozer in the pewen forest: a secret boss ---------- */
 {const m=MAPS.w_pewenentu;m.ents.push({kind:'enemy',x:12,y:6,fixed:1,party:['buldoser'],mini:1,flag:'buldoser',lv:[9,4],area:'forest',
   pre:[L('','Fütra makina küpaley!','¡Viene una máquina enorme!'),L('Fütra Buldoser','Trrrr! Kom pewen katrüan! Fütra rüpü dewmayan!','¡Trrrr! ¡Voy a cortar todos los pewen! ¡Voy a hacer un camino grande!'),
-    L('Rayen','Tüfachi pewen doy fücha ngey tami pu ülmen mew. Femngelayaymi.','Estos pewen son más viejos que todos tus jefes. No lo vas a hacer.')],
+    L('Rayen','Tüfachi pewen doy fücha ngey tami pu ülmen mew. Femngelayaimi.','Estos pewen son más viejos que todos tus jefes. No lo vas a hacer.')],
   after:()=>{S.items.ngulliw+=6;S.items.lawen+=2;S.gold+=80;sfx('lvl');persist();say([L('','Makina ürkütuy. Choroy wiñotuy pewen mew.','La máquina descansa. Los choroyes vuelven a los pewen.'),L('','Kayu ngülliw, epu lawen ka pura mari ran!','Seis piñones, dos lawen y ochenta de plata.')])}})}
 Object.assign(SBA,{buldoser(e,T,ls){const t=B.turn%4;
   if(t===1){e.armor=1;ls.push(Object.assign(L(e.label,'Trrrr...','Baja la pala y se cubre: hasta que la suba, casi nada le entra.'),{fx:()=>sfx('block')}));return true}

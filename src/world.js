@@ -161,10 +161,10 @@ function gateTalk(x,y){
 function nagWerken(){
   if(S.flags.nagpermit)return;
   const good='Iñche '+K+' pingen. Lafkenche ngen, werken ngen.';
-  const opts=[{m:good,v:1},{m:'Eymi '+K+' pingeymi. Lafkenche ngeymi.',v:0},{m:K+' pingey iñche, werken ngeymi.',v:0}];
+  const opts=[{m:good,v:1},{m:'Eymi '+K+' pingeimi. Lafkenche ngeimi.',v:0},{m:K+' pingey iñche, werken ngeimi.',v:0}];
   for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
-  say([L('Nagche werken','Mari mari. Iney am eymi? Chew küpaymi?','Hola. ¿Quién eres? ¿De dónde vienes?'),
-    L('Nagche werken','Taiñ lof mew konpaymi, chumngechi ta mi feypial.','Para entrar a nuestro lof, preséntate como corresponde.')],
+  say([L('Nagche werken','Mari mari. Iney am eymi? Chew küpaimi?','Hola. ¿Quién eres? ¿De dónde vienes?'),
+    L('Nagche werken','Taiñ lof mew konpaimi, chumngechi ta mi feypial.','Para entrar a nuestro lof, preséntate como corresponde.')],
     ()=>choose({m:'Chem pian?',es:'¿Qué digo?'},opts,v=>{if(v===null)return;
       if(!v){sfx('bad');return say([L('Nagche werken','Kimlan chem pimi. Ka feypinge.','No entiendo lo que dices. Dilo otra vez.')])}
       S.flags.nagpermit=1;persist();sfx('lvl');
@@ -195,10 +195,10 @@ function ralkoTalk(){
 }
 /* the ferry over the Chacao channel to Chilwe */
 function ferry(to){
-  const ask=to==='s'?L('Wampuchefe','Mari mari. Chilwe püle amuaymün? Wampu mew yeaeymün.','Hola. ¿Van hacia Chiloé? Los llevo en mi wampu (canoa).')
-                    :L('Wampuchefe','Mari mari. Puerto Montt püle amuaymün? Wampu mew yeaeymün.','Hola. ¿Van hacia Puerto Montt? Los llevo en mi wampu (canoa).');
-  const went=to==='s'?L('','Wampu mew Chilwe püle rupaymün.','Cruzan en wampu hacia Chiloé.'):L('','Wampu mew Puerto Montt püle rupaymün.','Cruzan en wampu hacia Puerto Montt.');
-  say([ask],()=>choose({m:'Amuaymün?',es:'¿Van?'},[{m:'May, amuaiñ.',v:1},{m:'Mu, petu.',v:0}],v=>{if(!v)return;
+  const ask=to==='s'?L('Wampuchefe','Mari mari. Chilwe püle amuaimün? Wampu mew yeaeimün.','Hola. ¿Van hacia Chiloé? Los llevo en mi wampu (canoa).')
+                    :L('Wampuchefe','Mari mari. Puerto Montt püle amuaimün? Wampu mew yeaeimün.','Hola. ¿Van hacia Puerto Montt? Los llevo en mi wampu (canoa).');
+  const went=to==='s'?L('','Wampu mew Chilwe püle rupaimün.','Cruzan en wampu hacia Chiloé.'):L('','Wampu mew Puerto Montt püle rupaimün.','Cruzan en wampu hacia Puerto Montt.');
+  say([ask],()=>choose({m:'Amuaimün?',es:'¿Van?'},[{m:'May, amuaiñ.',v:1},{m:'Mu, petu.',v:0}],v=>{if(!v)return;
       sfx('door');const p=to==='s'?WORLDPTS.boat_s:WORLDPTS.boat_n;loadMap('wallmapu',p[0],p[1]+(to==='s'?1:-1),true);P.dir=to==='s'?'down':'up';say([went])},true,true));
 }
 /* riddles out in the world */
@@ -208,7 +208,7 @@ Object.assign(KONEW,{
   tem1:{who:'Nagche fücha',q:[L('Nagche fücha','Konew! Lonko niey, namun nielay; ko mew mongekey. Chem am?','¡Adivinanza! Tiene cabeza, no tiene pies; vive en el agua. ¿Qué es?')],
     o:[{m:'Challwa',ok:1},{m:'Achawall'},{m:'Pangi'}],win:[L('Nagche fücha','Challwa! Küme rakiduamimi.','¡El pez! Pensaste bien.')],gift:()=>{S.items.merken+=2;S.gold+=20;return L('','Epu merkeñ ka epu mari ngülliw!','Dos merkeñ y veinte ngülliw.')}},
   chil1:{who:'Williche kuku',q:[L('Williche kuku','Konew! Pun mew pelomtukey, antü mew ellkawkey; wenu mew fentren müley. Chem am?','¡Adivinanza! De noche alumbra, de día se esconde; en el cielo hay muchas. ¿Qué es?')],
-    o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimeymi.','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});
+    o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimeimi.','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});
 /* entering a lof from the world map */
 function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;if(E.req&&!S.flags[E.req]){sfx('bad');say(E.reqMsg());return true}const hd=heldDir(),X2=hd&&MAPS[E.to].edges&&MAPS[E.to].edges[hd];if(held.down||X2&&X2.to==='wallmapu')ZLOCK=held.down?'down':hd;sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
 /* the chests out in the world */

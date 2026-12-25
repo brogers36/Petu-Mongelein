@@ -6,9 +6,9 @@ Object.assign(KONEW,{
   man1:{who:'Pichi domo',q:[L('Pichi domo','Konew! Lipang niey, welu kuwü nielay; wenu amukey, welu namun mew ka trekakey. Chem am?','¡Adivinanza! Tiene alas (brazos), pero no manos; anda por el cielo, pero también camina. ¿Qué es?')],
     o:[{m:'Mañke',ok:1},{m:'Küyen'},{m:'Tromü'}],win:[L('Pichi domo','Mañke! Feley!','¡El cóndor! ¡Así es!')],gift:()=>{S.items.ngulliw+=3;return L('','Küla ngülliw elueymew.','Te regala tres piñones.')}},
   kul1:{who:'Fücha',q:[L('Fücha','Konew! Wün nielay, welu dungukey; namun nielay, welu lefkey. Chem am?','¡Adivinanza! No tiene boca, pero habla; no tiene pies, pero corre. ¿Qué es?')],
-    o:[{m:'Lewfü',ok:1},{m:'Kura'},{m:'Ruka'}],win:[L('Fücha','Lewfü! Küme allküymi.','¡El río! Escuchaste bien.')],gift:()=>{S.items.mudai+=2;return L('','Epu mudai elueymew.','Te regala dos mudai.')}},
+    o:[{m:'Lewfü',ok:1},{m:'Kura'},{m:'Ruka'}],win:[L('Fücha','Lewfü! Küme allküimi.','¡El río! Escuchaste bien.')],gift:()=>{S.items.mudai+=2;return L('','Epu mudai elueymew.','Te regala dos mudai.')}},
   wen1:{who:'Pichi domo',q:[L('Pichi domo','Konew! Kom pun amukey, kom antü umawkey; epu fütrake nge niey. Chem am?','¡Adivinanza! Anda toda la noche, duerme todo el día; tiene dos ojos grandes. ¿Qué es?')],
-    o:[{m:'Kongkong',ok:1},{m:'Achawall'},{m:'Challwa'}],win:[L('Pichi domo','Kongkong! Kimnieymi!','¡El tucúquere (búho)! ¡Sabes!')],gift:()=>{S.gold+=40;return L('','Meli mari ngülliw!','Cuarenta ngülliw.')}}});
+    o:[{m:'Kongkong',ok:1},{m:'Achawall'},{m:'Challwa'}],win:[L('Pichi domo','Kongkong! Kimnieimi!','¡El tucúquere (búho)! ¡Sabes!')],gift:()=>{S.gold+=40;return L('','Meli mari ngülliw!','Cuarenta ngülliw.')}}});
 
 /* rows are written without their borders: 24 wide, padded with the floor; the way out is in the middle of the south side */
 const WILDW=26;
@@ -51,7 +51,7 @@ const WILDS={
    ',,,y,,,,,y,,,,y,,,,,y,C,',',,,,,,y,,,,,,,,,y,,,,,,,','y,,,y,,,,,,y,,,,,,,,y,,,',',,,,,,,,y,,,,,y,,,,,,,,y',',,y,,,,,,,,,,,,,,,y,,,,,',',,,,,y,,,,y,,,,,y,,,,y,,','y,,,,,,,,,,,,y,,,,,,,,,,',',,,y,,,y,,,,,,,,,,y,,,,,',',,,,,,,,,,,,,,,y,,,,,y,,',',,y,,,y,,,,,=,,,,,,,,,,,']),
   chest:()=>{S.items.ngulliw+=8;return L('','Pura ngülliw!','Ocho piñones.')},
   folk:[{look:'kuku',fem:1,at:[13,8],who:'Kuku',talk:()=>{if(S.flags.pewgift)return say([L('Kuku','Ka tripantu ka küpatumün.','Vuelvan el otro año también.')]);S.flags.pewgift=1;S.items.ngulliw+=4;persist();
-      say([L('Kuku','Ngülliw nagi. Pichin nüiñ, pichin elkeiñ: choroy, kulliñ, che, kom iyngün.','Cayó el piñón. Tomamos un poco y dejamos un poco: los choroyes, los animales y la gente, todos comen.'),L('','Meli ngülliw elueymünmew.','Les regala cuatro piñones.')])}},
+      say([L('Kuku','Ngülliw nagi. Pichin nüiñ, pichin elkeiñ: choroy, kulliñ, che, kom iingün.','Cayó el piñón. Tomamos un poco y dejamos un poco: los choroyes, los animales y la gente, todos comen.'),L('','Meli ngülliw elueymünmew.','Les regala cuatro piñones.')])}},
     {look:'childf',fem:1,at:[7,5],who:'Pichi domo',lines:[L('Pichi domo','Tüfachi pewen doy fücha ngey tañi laku ñi laku mew!','¡Este pewen es más viejo que el abuelo de mi abuelo!')]}],
   foes:[{x:18,y:4,party:['operario','dron'],lv:[8,4]}]},
  w_chadi:{name:'Chadiwe',es:'La salina: tierra blanca de sal',floor:'.',bg:'field',trees:'chacay',song:'epew',pal:'salar',rows:wildRows('#','.',[
