@@ -67,13 +67,20 @@ function tNight(c,q){const e=tEase(Math.min(1,q/.86)),z=1+.05*q,f=Math.max(0,(q-
 function tHill(c,q){const d=Math.min(1,q/.3),s=tEase(Math.max(0,Math.min(1,(q-.16)/.6))),h=Math.max(0,Math.min(1,(q-.5)/.4));c.save();if(q>.14&&q<.8)c.translate(frame%4<2?.8:-.8,0);tScene(c,'night',1.05);if(d>0){R(c,0,0,LW,LH,'rgba(36,36,68,'+d+')');tScene(c,'plate',1.05,d);R(c,0,0,LW,LH,'rgba(255,196,140,'+.22*d+')');c.save();c.beginPath();c.rect(0,0,LW,199);c.clip();tScene(c,'tower',1.05,1,s*128);c.restore()}tScene(c,'hill',1.05,h);if(q>.12&&q<.9)tDust(c,Math.round(30*Math.min(1,(.9-q)*5)),196);c.restore();
  if(h>.6)for(let k=0;k<9;k++){const x=((frame*.5+k*31)%(LW+40))-20,y=34+(k%4)*13+Math.sin(frame/20+k)*4,w=Math.floor(frame/7+k)%2?2:-1;R(c,x,y,2,1,'#28303c');R(c,x-3,y-w,3,1,'#28303c');R(c,x+2,y-w,3,1,'#28303c')}}
 function tClose(c,top,o,alt,dawn,sh){c.save();if(sh)c.translate(frame%2?1.5:-1.5,0);tSky(c,alt,dawn,!dawn);tBody(c,top,128,o);if(top+LH>TH-6){R(c,0,TH-top-6,LW,LH,dawn?'#3a6a34':'#1c222c');R(c,0,TH-top-6,LW,2,dawn?'#7ab850':'#4a5668')}c.restore()}
+/* the head by itself, big: o: hd (picture), z (how near), sh (shaking), dust, glow (light in the eyes), ring (frames since it roared) */
+function tDebris(c,x,y,w,a){for(let k=0;k<26*a;k++){const u=((frame*(1.1+k%3*.5)+k*31)%120)/120,X=x+((k*47)%100/100-.5)*w+Math.sin(k+u*5)*3,Y=y-70+u*u*170;if(k%3)R(c,X,Y,1+k%2,1+k%2,k%2?'#b8b0a0':'#7a7468');else ell(c,X,Y,3+u*7,2+u*4,'rgba(178,170,156,'+.4*(1-u)+')')}}
+function tRings(c,x,y,F){for(let k=0;k<3;k++){const u=(F-k*11)/46;if(u<=0||u>=1)continue;c.strokeStyle='rgba(214,240,255,'+.75*(1-u)+')';c.lineWidth=5*(1-u)+.6;c.beginPath();c.ellipse(x,y,12+u*190,9+u*140,0,0,6.283);c.stroke()}}
+function tGlare(c,x,y,dx,a){if(a<=0)return;c.save();c.globalCompositeOperation='lighter';for(const s of [-1,1]){const p=a*(.8+.2*Math.sin(frame/5));ell(c,x+s*dx,y,17,8,'rgba(60,220,210,'+.16*p+')');ell(c,x+s*dx,y,9,4.5,'rgba(120,255,240,'+.26*p+')');R(c,x+s*dx-34,y-.5,68,1,'rgba(170,255,245,'+.32*p+')')}c.restore()}
+function tWake(c,o){const top=88,ey=282-top-104;c.save();if(o.sh)c.translate((frame%2?1:-1)*o.sh,(frame%3-1)*o.sh*.7);tSky(c,1,0,o.ring!==undefined);c.save();c.translate(128,ey+14);c.scale(o.z,o.z);c.translate(-128,-ey-14);tBody(c,top,128,{pose:{tlongko:o.hd}});if(o.hd<2)tGlare(c,128+tSway(282,1),ey,35,o.glow||0);if(o.dust)tDebris(c,128,ey+20,150,o.dust);c.restore();if(o.ring!==undefined){tRings(c,128,ey+44,o.ring);if(o.ring<7)R(c,-4,-4,LW+8,LH+8,'rgba(235,248,255,'+.6*(1-o.ring/7)+')')}c.restore()}
 const tRoar=()=>{sfx('hurt');noiseBurst(.9,.7,420);tone('sawtooth',74,38,1.1,.5)};
 function tRise(){const f=S.flags,V='Alejandro Varela';
  tFilm([
   {t:300,fx:()=>{sfx('drag');noiseBurst(1.6,.5,300)},draw:(c,q)=>tNight(c,q),say:[L('','Mawida trafoy! Wingkul mew kiñe fütra ruka tripay!','¡Se abre la cordillera! ¡Del cerro sale un edificio enorme!'),L(V,'Sesenta pisos. Treinta años bebiendo agua, viento, luz y palabras. ¿Creían que era solo un edificio?',TSP)]},
-  {t:330,fx:()=>tone('sawtooth',52,60,2.4,.4),draw:(c,q,F)=>tClose(c,2196-1990*tEase(q)-110,{pose:{twun:F%50<25?0:2,tponon:F%64<32?0:1,tnge:F%90<8?1:0,tlongko:1}},tEase(q),0,0),say:F4([L('Rayen','Neyüley! Ruka neyüley!','¡Respira! ¡El edificio respira!'),L('Küyen','Kom weñeel ponwi mongeley. Ngen no tüfa: makina müten, kom kakelu ñi mongen mew.','Todo lo robado vive adentro. Esto no es un ngen: es solo una máquina, llena de la vida de los demás.')])},
-  {t:50,draw:c=>tClose(c,88,{pose:{tlongko:1}},1,0,0)},{t:80,fx:()=>{sfx('cast')},draw:c=>tClose(c,88,{pose:{tlongko:0}},1,0,0)},
-  {t:80,fx:tRoar,draw:c=>tClose(c,88,{pose:{tlongko:2}},1,0,1),say:[L('Mongelechi ruka','BIENVENIDOS. SU VIDA ES IMPORTANTE PARA NOSOTROS.',TSP)].concat(F4([L('Nawel','Rume fütra! Chumngechi pürayaiñ?','Es altísima. ¿Cómo vamos a subir?'),L('Kallfüray','Ñochikechi. Kiñe trokiñ, ka kiñe trokiñ. Wente mew müley Varela.','De a poco. Un piso, y otro piso. Varela está arriba.')]),[L('Kuku','Iñchiñ Piuke kuydayaiñ. Eymün püramün!','Nosotros cuidamos el Corazón. ¡Ustedes suban!')])}],
+  {t:330,fx:()=>tone('sawtooth',52,60,2.4,.4),draw:(c,q,F)=>tClose(c,2196-1990*tEase(q)-110,{pose:{twun:F%50<25?0:2,tponon:F%64<32?0:1,tnge:F%90<8?1:0,tlongko:5}},tEase(q),0,0),say:F4([L('Rayen','Neyüley! Ruka neyüley!','¡Respira! ¡El edificio respira!'),L('Küyen','Kom weñeel ponwi mongeley. Ngen no tüfa: makina müten, kom kakelu ñi mongen mew.','Todo lo robado vive adentro. Esto no es un ngen: es solo una máquina, llena de la vida de los demás.')])},
+  {t:96,fx:()=>{noiseBurst(1.4,.45,240);tone('sawtooth',40,52,1.6,.35)},draw:(c,q,F)=>tWake(c,{hd:5,z:1+.10*tEase(q),sh:F%48<14?1:0,dust:1})},                                      /* the head wakes: dust falls off it */
+  {t:84,fx:()=>[0,150,420].forEach((d,i)=>setTimeout(()=>{if(GM){sfx('ok');tone('square',i<2?220:440,i<2?180:460,.12,.25)}},d)),draw:(c,q,F)=>tWake(c,{hd:F<5||F>9&&F<14||F>25?1:5,z:1.10+.55*tEase(Math.min(1,F/50)),dust:.4,glow:F>25?Math.min(1,(F-25)/20):0})},     /* its eyes: a flicker, another, and light */
+  {t:44,fx:()=>{sfx('drag');tone('sawtooth',58,44,.8,.4)},draw:(c,q)=>tWake(c,{hd:0,z:1.65-.35*tEase(q),glow:1,dust:.6})},
+  {t:96,fx:tRoar,draw:(c,q,F)=>tWake(c,{hd:2,z:1.30-.30*tEase(Math.min(1,F/40)),sh:F<70?2:0,glow:1,ring:F,dust:1}),say:[L('Mongelechi ruka','BIENVENIDOS. SU VIDA ES IMPORTANTE PARA NOSOTROS.',TSP)].concat(F4([L('Nawel','Rume fütra! Chumngechi pürayaiñ?','Es altísima. ¿Cómo vamos a subir?'),L('Kallfüray','Ñochikechi. Kiñe trokiñ, ka kiñe trokiñ. Wente mew müley Varela.','De a poco. Un piso, y otro piso. Varela está arriba.')]),[L('Kuku','Iñchiñ Piuke kuydayaiñ. Eymün püramün!','Nosotros cuidamos el Corazón. ¡Ustedes suban!')])}],
   ()=>{f.t_rise=1;persist();tEnter('t_wun')},'torre')}
 
 /* the vats of the factory and of the Heart: full of poison, and clean with water plants once the place is free */
@@ -274,9 +281,22 @@ function tEye(c){const roof=B.tk==='roof',e=B.en[0],hp=e&&e.max?Math.max(0,e.hp)
  const sl=TO.slab,by=Math.sin(frame/44)*1.6;if(tOk(sl)){const h=sl.naturalHeight/2;c.drawImage(sl,B.sx-(160-42*Math.max(0,Math.min(1,(B.sx-128)/134))),Math.round((TSLY+by)*2)/2,320,h)}
  if(a<.8)for(let i=0;i<34;i++)R(c,(i*53+frame*4)%LW,(i*37+frame*8)%178,1,6,'rgba(190,214,255,'+.34*(1-a)+')')}
 const TSLY=98;
+/* the head comes up out of the clouds (Brandon, Dec 24: "the head needs its own animation for when it appears"): the storm lights up from below, it rises in three
+   heaves with its eyes dark, they flicker on, the jaw opens, it roars and the party slides back.  Any button skips it.  The battle's first words wait until it is over. */
+const TENT=372;
+function tHeadIn(c){const F=++B.ent,E1=F<56?0:F<100?.34*tEase((F-56)/44):F<116?.34:F<158?.34+.33*tEase((F-116)/42):F<172?.67:F<214?.67+.33*tEase((F-172)/42):1,off=172*(1-E1),mv=F>56&&F<214&&!(F>100&&F<116)&&!(F>158&&F<172);
+ if(F===1){noiseBurst(1.8,.5,180);tone('sawtooth',34,48,2.2,.4)}if(F===56||F===116||F===172){sfx('drag');noiseBurst(.7,.6,260);tone('sawtooth',46,38,.8,.45)}if(F===226||F===234)tone('square',230,190,.1,.25);if(F===248){sfx('lvl');tone('square',440,470,.25,.25)}if(F===268){sfx('drag');tone('sawtooth',60,44,.7,.45)}if(F===286){tRoar();playSong('longko');for(const id of S.party)S.pm[id].hitT=26}
+ B.shake=mv?2:F>286&&F<340?3:0;const lit=F>=226&&F<231||F>=234&&F<240||F>=248,fr=F<268?1:F<286?0:F<346?2:1,z=1+(F>248&&F<286?.14*tEase((F-248)/38):F>=286?.14*(1-tEase(Math.min(1,(F-286)/60))):0),g=Math.min(1,F/50)*(F<230?1:Math.max(0,1-(F-230)/30));
+ if(g>0){c.save();c.globalCompositeOperation='lighter';for(const [rr,al] of [[120,.10],[80,.14],[46,.2]])ell(c,112,158,rr,rr*.5,'rgba(90,210,220,'+al*g*(.8+.2*Math.sin(frame/6))+')');c.restore()}
+ const cv=enemyCanvas('tlongko',98,fr),dk=TO.sleep,im=!lit&&tOk(dk)?dk:cv,w=cv.width,h=cv.height,Y=152+off;if(cv){c.save();c.beginPath();c.rect(-6,-6,LW+12,184);c.clip();c.translate(112,Y-60);c.scale(z,z);c.drawImage(im,-w/2,60-h,w,h);if(lit&&fr<2)tGlare(c,0,60-h*.57,27,Math.min(1,(F-246)/20));c.restore();if(mv||F>214&&F<250)tDebris(c,112,Y-70,120,mv?1:.4)}
+ if(mv)for(let k=0;k<16;k++){const u=((frame*1.3+k*9)%40)/40,s=k%2?1:-1;ell(c,112+s*(30+u*70+k*2),152-Math.sin(u*3)*16,9+u*12,5+u*5,'rgba(196,212,228,'+.42*(1-u)+')')}
+ if(F>=286){tRings(c,112,112,F-286);if(F<294)R(c,-4,-4,LW+8,LH+8,'rgba(235,248,255,'+.7*(1-(F-286)/8)+')')}
+ if(F>300){const a=Math.min(1,(F-300)/14)*Math.min(1,Math.max(0,(TENT-F)/14));c.globalAlpha=a;R(c,0,26,LW,30,'rgba(6,8,24,.72)');R(c,0,26,LW,1,'#c8a050');R(c,0,55,LW,1,'#c8a050');c.globalAlpha=1;if(a>.6)gTxt('Fütra Longko',LW/2,47,'#ffe890',22)}
+ if(F>=TENT)tEntEnd()}
+function tEntEnd(){if(!B||!B.ent)return;B.ent=0;B.shake=0;AU.name!=='longko'&&playSong('longko');const a=B.entA;B.entA=null;if(active&&active.kind==='film'){active=a;if(a)dlg.style.display='block'}}
 /* in front of the head: the sea of clouds it rises from */
 function towerBattleFX(c){if(B.o.tower!=='tlongko')return;const a=Math.max(0,Math.min(1,((B.dw||0)-.12)/.7)),d=B.tk==='roof'?Math.min(70,(B.fd=(B.fd||0)+1)):0;if(d<70){tPan('mist_night',126+d,76,1,96)(c);tPan('mist_dawn',126+d,76,a,96)(c)}}
-function towerBattleBG(c){tInPlace()?tHere(c):tEye(c)}
+function towerBattleBG(c){if(tInPlace())return tHere(c);tEye(c);if(B.ent)tHeadIn(c)}
 /* somebody is in its mouth, or caught in its gaze */
 {const old=nextActor;nextActor=function(){const h=B&&B.hold;if(h){const e=B.en.find(e=>e.t===h.by);if(!e||e.dead||e.hp<=0||e.shield<h.sh||!S.pm[h.id]||S.pm[h.id].hp<=0){B.hold=null}else if(B.queue)B.queue=B.queue.filter(x=>x!==h.id)}return old.apply(this,arguments)}}
 {const old=ppos;ppos=function(id){const p=old.apply(this,arguments);if(B&&B.hold&&B.hold.id===id&&B.hold.by==='twun'){return {x:104,y:128}}if(tInPlace()){p.y+=13;if(B.mt<1&&B.p0&&B.p0[id]){const q=tEase(B.mt),o=B.p0[id];return {x:Math.round(o.x+(p.x-o.x)*q),y:Math.round(o.y+(p.y-o.y)*q)}}}else if(B&&B.o.tower)p.y+=9;return p}}
@@ -317,7 +337,7 @@ const TLONG=[['Fütra Longko ñüküfi. Kom ventana chongi.','La cabeza se calla
   say(TLONG.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{sfx(i?'lvl':'cast');hold(2400)}})),()=>{fb.dead=true;fb.fadeT=0;B.en=[fb];B.tk='roof';playSong('varela9');
    say([Object.assign(L('Kuku','Pu lamngen! Iñchiñ ka pürayiñ! Kom lof tüfa mew müley!','¡Lamngen! ¡Nosotros también subimos! ¡Todos los lofs están aquí!'),{fx:()=>{for(const id of S.party){const m=S.pm[id];m.hp=Math.max(m.hp,Math.round(maxHP(id)*.8))}S.sp=Math.min(SPMAX,(S.sp||0)+2);sfx('heal');B.flash=8}}),L('Alejandro Varela','Entonces lo haré yo mismo. Como siempre.','(en castellano)')],()=>{
      const v=mkEnemy('varela');B.en=[v];relabel();B.argI=0;B.turn=0;B.shHint=0;B.c9h=0;B.intro=24;sfx('enc');B.shake=10;newRound()})})}}
-{const old=startBattle;startBattle=function(p,o){const r=old.apply(this,arguments);if(o&&o.tower)playSong(o.tower==='tlongko'?'longko':'organo');return r}}
+{const old=startBattle;startBattle=function(p,o){const r=old.apply(this,arguments);if(o&&o.tower){if(o.tower==='tlongko'){playSong('wind9');B.ent=1;B.entA=active;dlg.style.display='none';active={kind:'film',a(){tEntEnd()},b(){tEntEnd()}}}else playSong('organo')};return r}}
 
 /* ============================================================ it sits down ============================================================ */
 function tSit(){const f=S.flags;loadMap('t_longko',10,12,true);
@@ -354,6 +374,8 @@ const TPOR=tImg(TOWERART.por);let TPV=null;function tPort(){if(TPV)return TPV;if
    {d:1,v:.55,t:o.d},{d:1,v:.30,t:D.hat},{d:1,v:.46,t:o.k}]});
  SONGS.torre=mkSong({bpm:250,loop:1,ch:[{w:'sawtooth',v:.045,dist:2,chug:1,t:each(PR,r=>`${r} . ${r} . ${r} . ${r} ${r} ${r} . ${r} . ${r} . ${r} ${r}`)},{w:'triangle',v:.44,t:each(PR,r=>`${r} - - . ${r} - - . ${r} - - . ${r} - ${r} -`)},{w:'square',v:.026,t:ARP},
    {w:'sawtooth',v:.034,t:each(['E4','G4','E4','F#4','B4','G4','C5','D#5'],LONG)},{inst:'trutruka',w:'sawtooth',v:.055,t:TRU},{d:1,v:.46,t:D.kul},{d:1,v:.4,t:bar('k . . . . . k . k . . . . . . .','k . . . . . k . k . k . s . s .')},{d:1,v:.22,t:D.hat}]});
+ /* before the head shows itself: a held low note, the kultrun like a heart, the trutruka far away */
+ SONGS.wind9=mkSong({bpm:168,loop:1,ch:[{w:'sawtooth',v:.05,dist:2,t:bar('E2 - - - - - - - - - - - - - - -','F2 - - - - - - - - - - - - - - -')},{w:'triangle',v:.4,t:'E2 - - - - - - - - - - - - - - -'},{inst:'trutruka',w:'sawtooth',v:.05,t:bar('. '.repeat(15)+'.','B3 - - - E4 - - - - - - - - - - -')},{d:1,v:.7,t:'K . . u . . . . K . . u . . . .'}]});
  SONGS.pura1=pura(272,0,{r:GAL,p:LONG,d:D.rock,k:D.kul});
  SONGS.pura2=pura(296,2,{r:SYN,p:HOLD,lead:1,d:D.rock,k:D.kul2});
  SONGS.pura3=pura(326,4,{r:G16,p:HOLD,lead:1,harm:1,arp:1,d:D.dbl,k:D.kul2});

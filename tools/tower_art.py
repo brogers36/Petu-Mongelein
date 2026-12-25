@@ -3,7 +3,8 @@
               its outline, its lit windows and its pipes (for the light that runs up them) are measured from the picture
   the rest    hand, window eyes, platform and contracts; twelve objects; floors and walls; the two story pictures, and the sky behind the tower without it
 The code-drawn stand-ins and their tool are in art/held/standins_tower.   Run: python3 tools/tower_art.py, then foes_art.py, hd_battle.py, ends_art.py"""
-import os,io,json,base64
+import os,sys,io,json,base64
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from scipy import ndimage as nd
@@ -27,6 +28,9 @@ def foes():
         a[t,2]=(g[t]+.3*(b[t]-g[t])).astype(int)                                          # red eyes and carpets that lean to purple: red, or they would be keyed out
         Image.fromarray(a.astype(np.uint8)).save(os.path.join(ROOT,'art','foes',n+'.png'));op('end_'+n).save(os.path.join(ROOT,'art','ends',n+'.png'))
 K=380/240
+def asleep(im):                                                                        # the head before it wakes: the same drawing with the light out of its eyes
+    a=np.asarray(im).astype(float).copy();h,w=a.shape[:2];Y,X=np.mgrid[0:h,0:w];r,g,b=a[...,0],a[...,1],a[...,2];m=(a[...,3]>0)&(Y>h*.34)&(Y<h*.56)&(abs(X/w-.5)<.32)&(g>r+18)&(b>r+12);m=nd.binary_dilation(m,iterations=1)&(a[...,3]>0)&(Y<h*.56)&(g>r+4)
+    l=(g/255)[...,None];a[...,:3]=np.where(m[...,None],np.array([14,24,34])+l*np.array([22,34,44]),a[...,:3]);return Image.fromarray(a.clip(0,255).astype(np.uint8),'RGBA')
 HW=372                                                                                    # the head's shoulders, as wide as the building
 def head():
     '''the head as the top of the building (Dec 24, 2026: "it needs to blend naturally into the rest"): shoulders cut along their own rim, the facade rises to that line'''
@@ -135,7 +139,7 @@ def portrait():                                                                 
     else:im=Image.open(os.path.join(ROOT,'art','cut','pantalla.png')).convert('RGB').crop((574,98,772,278))
     return im.resize((132,120),L).convert('RGBA')
 if __name__=='__main__':
-    foes();HEAD=head();S,G,led,half,win=wall();ob=objects();ob.update({'head%d'%i:h[0] for i,h in enumerate(HEAD)});gr=ground();sc=scenes();storm(sc);ob.update(vats());sl=trim(key(op('roof_slab')));print('slab',sl.size);ob['slab']=rs(sl,w=640)
+    foes();HEAD=head();S,G,led,half,win=wall();ob=objects();ob.update({'head%d'%i:h[0] for i,h in enumerate(HEAD)});HEAD.append((asleep(HEAD[1][0]),HEAD[1][1]));ob['head5']=HEAD[5][0];gr=ground();sc=scenes();storm(sc);ob.update(vats());import foes_art as F,hd_battle as HB;c=F.cells(os.path.join(ROOT,'art','foes','tlongko.png'),2,2);bb,_=F.CREAT['tlongko'];k=F.fitscale(c[0][0],bb);fr=[c[0][0],c[0][1],c[1][0],c[1][1]];ob['sleep']=asleep(HB.fit2(F.frameset(fr,k*2,pad=2)[1],F.frameset(fr,k)[1]));sl=trim(key(op('roof_slab')));print('slab',sl.size);ob['slab']=rs(sl,w=640)
     o={'strip':b64(S,88),'glow':b64(G,60),'por':b64(portrait()),'led':led,'half':half,'win':win,'obj':{k:b64(v,90 if k[:4]=='head' else None) for k,v in ob.items()},'headx':[round((h[1]+HW/2-h[0].width/2)/2,1) for h in HEAD],'gr':{k:b64(v,90) for k,v in gr.items()},'sc':{k:b64(v,86) for k,v in sc.items()}}
     t='/* the living tower, from Brandon\'s art, by tools/tower_art.py (do not edit by hand) */\nconst TOWERART='+json.dumps(o,separators=(',',':'))+';\n';open(os.path.join(ROOT,'src','towerart.js'),'w').write(t);print('towerart.js',len(t)//1024,'KB')
     s=S;V=Image.new('RGB',(1900,1330),(90,110,150))

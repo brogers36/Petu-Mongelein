@@ -645,7 +645,7 @@ function renderBattle(){
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0&&!Tt.wall)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
-    if(B.mt<1)return;                                   // the organ is still part of the map (src/tower.js)
+    if(B.ent)return;if(B.mt<1)return;                                   // the organ is still part of the map (src/tower.js)
     if(duoHides(e))return;   // drawn together (src/cashduo.js)
     if(e.sink>250&&B.en.some(x=>x.e9))return;
     if(Tt.wall);else if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
