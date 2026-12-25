@@ -21,6 +21,7 @@ const PORT={};
 /* a framed portrait of whoever is talking: a party member by name, the NPC you spoke to, or a named elder */
 function portraitFor(l){
   if(!l.who||typeof ctCharSpriteRaw!=='function'||!S||mode==='battle')return null;
+  if(/Varela$/.test(l.who)&&typeof tPort==='function'&&tPort())return tPort();                 // his picture (src/tower.js)
   let look=null;
   for(const id in MEMBERS)if(MEMBERS[id].name===l.who)look=MEMBERS[id].look;
   if(!look&&TALKER&&TALKER.kind==='npc'&&typeof LOOKS!=='undefined'&&LOOKS[TALKER.look])look=TALKER.look;

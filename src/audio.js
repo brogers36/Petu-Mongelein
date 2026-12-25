@@ -9,6 +9,7 @@ function auInit(){
       AU.m=AU.c.createGain();AU.m.connect(AU.c.destination);
       AU.mus=AU.c.createGain();AU.mus.gain.value=.2;AU.mus.connect(AU.m);
       AU.dist=AU.c.createWaveShaper();{const n=1024,cv=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;cv[i]=Math.tanh(x*6)*.8}AU.dist.curve=cv}
+      mkAmp(AU.c);
       AU.distG=AU.c.createGain();AU.distG.gain.value=.55;AU.dist.connect(AU.distG);AU.distG.connect(AU.mus);
       AU.sfx=AU.c.createGain();AU.sfx.gain.value=.3;AU.sfx.connect(AU.m);
       const b=AU.c.createBuffer(1,AU.c.sampleRate,AU.c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.noise=b;
@@ -394,6 +395,9 @@ function playSong(name){
   if(AU.name===name)return;AU.name=name;AU.song=SONGS[name]||null;AU.step=0;
   if(AU.c)AU.next=AU.c.currentTime+.06;
 }
+/* the heavy amp of Kuyfi Mapu, for the tower: a hard, slightly uneven clip and a speaker cabinet (low cut, a push in the middle, a steep high cut) */
+function mkAmp(c){const pre=c.createGain();pre.gain.value=2.6;const ws=c.createWaveShaper();{const n=2048,cv=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;cv[i]=Math.tanh(x*18+.18)*.85-Math.tanh(.18)*.85}ws.curve=cv;ws.oversample='2x'}
+  const f=(t,q,Q,g)=>{const b=c.createBiquadFilter();b.type=t;b.frequency.value=q;if(Q)b.Q.value=Q;if(g)b.gain.value=g;return b},ch=[pre,ws,f('highpass',90),f('peaking',850,.9,5),f('lowpass',4200,.8),f('lowpass',6500)],out=c.createGain();out.gain.value=.26;for(let i=1;i<ch.length;i++)ch[i-1].connect(ch[i]);ch[ch.length-1].connect(out);out.connect(AU.mus);AU.amp=pre}
 function tick(){
   const so=AU.song;if(!so||!AU.c)return;const sd=60/so.bpm/2;
   if(AU.next<AU.c.currentTime-.3)AU.next=AU.c.currentTime+.02;
@@ -427,10 +431,10 @@ function playNote(ch,e,t,sd){
   const o=c.createOscillator(),g=c.createGain();o.type=ch.w;o.frequency.value=nf(e.n);
   let dur=e.len*sd;
   if(ch.chug){const o2=c.createOscillator();o2.type=ch.w;o2.frequency.value=nf(e.n)*1.006;o2.connect(g);o2.start(t);o2.stop(t+dur);
-    if(e.len===1){dur=sd*.55;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AU.dist);o.start(t);o.stop(t+dur);return}}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.008);g.gain.linearRampToValueAtTime(ch.v*.65,t+Math.min(.12,dur*.5));
+    if(e.len===1){dur=sd*.55;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(ch.dist===2&&AU.amp?AU.amp:AU.dist);o.start(t);o.stop(t+dur);return}}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ch.v,t+.008);g.gain.linearRampToValueAtTime(ch.v*.65,t+Math.min(.12,dur*.5));
   g.gain.setValueAtTime(ch.v*.65,t+dur*.85);g.gain.linearRampToValueAtTime(0,t+dur*.98);
   if(e.len>=3&&ch.w==='square'){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=nf(e.n)*.008;l.connect(lg);lg.connect(o.frequency);l.start(t+.15);l.stop(t+dur)}
-  o.connect(g);g.connect(ch.dist&&AU.dist?AU.dist:AU.mus);o.start(t);o.stop(t+dur);
+  o.connect(g);g.connect(ch.dist===2&&AU.amp?AU.amp:ch.dist&&AU.dist?AU.dist:AU.mus);o.start(t);o.stop(t+dur);
 }
 function tone(type,f0,f1,dur,vol,delay){
   if(!AU.c||AU.muted)return;const c=AU.c,t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type=type;

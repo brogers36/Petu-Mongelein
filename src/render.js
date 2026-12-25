@@ -180,7 +180,7 @@ function renderMap(){
   const c=lx;R(c,0,0,LW,LH,'#000');
   const mw=M.w*T,mh=M.h*T;
   let cx=Math.round(P.fx*T+8-LW/2),cy=Math.round(P.fy*T+8-VH/2);
-  cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
+  cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(-(M.pad||0),Math.min(mh-VH,M.pad?cy-Math.round(48*Math.max(0,Math.min(1,(13-P.fy)/6))):cy));if(M.pad&&mode==='battle'&&B&&B.cam)[cx,cy]=B.cam;
   CAM.x=cx;CAM.y=cy;
   const wf=Math.floor(frame/18)%3,f4=Math.floor(frame/8)%4;
   c.drawImage(LAYERS[wf],-cx,VY-cy);if(HDK>1)hdGroundOverlay(c,wf,cx,cy);
@@ -208,7 +208,7 @@ function renderMap(){
     else{if('CIK'.includes(ch))ell(c,X+8,Y+15,7,2,'rgba(0,0,0,.28)');drawProp(c,dynCanvas(ch,anim?f4:0),X,Y)}
     if(ch==='F')glows.push([X+8,Y+8])}
   const list=[];
-  for(const p of PROPS){const sx=p.dx-cx,sy=p.dy-cy+VY;if(sx>LW+40||sy>LH+40||sx<-80-(p.wide||0)||sy<-80-(p.tall||0))continue;
+  for(const p of PROPS){const sx=p.dx-cx,sy=p.dy-cy+VY;if(M.pad&&mode==='battle'&&p.y<10&&sx>120)continue;if(sx>LW+40||sy>LH+40||sx<-80-(p.wide||0)||sy<-80-(p.tall||0))continue;
     list.push({y:p.y,d:()=>{if(!p.sh);else if(CT){ell(c,p.sh[0]-cx+4,p.sh[1]-cy+VY+1,p.sh[2]*1.7,p.sh[3]*2.4,'rgba(0,10,20,.2)');ell(c,p.sh[0]-cx+2,p.sh[1]-cy+VY,p.sh[2]*1.1,p.sh[3]*1.4,'rgba(0,10,20,.22)')}else ell(c,p.sh[0]-cx+1,p.sh[1]-cy+VY,p.sh[2],p.sh[3],'rgba(0,0,0,.28)');
       if(p.loom)c.drawImage(loomCanvas((frame/50)%15),sx,sy);
       else if(p.door){c.drawImage(doorwayCanvas(frame%44<6?1:0),sx,sy);ell(c,sx+5,sy+13,7,3,'rgba(255,200,110,'+(.10+.05*Math.sin(frame/9))+')')}
@@ -645,6 +645,7 @@ function renderBattle(){
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
     if(B.intro>0&&!Tt.wall)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
+    if(B.mt<1)return;                                   // the organ is still part of the map (src/tower.js)
     if(duoHides(e))return;   // drawn together (src/cashduo.js)
     if(e.sink>250&&B.en.some(x=>x.e9))return;
     if(Tt.wall);else if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
@@ -746,7 +747,7 @@ function renderBattle(){
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e)||(B.mark&&B.mark.includes(e));
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });
-  drawDuo(c);
+  drawDuo(c);if(B.o.tower)towerBattleFX(c);
   if(!B.o.tower&&!paintedBG(B.area)){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);

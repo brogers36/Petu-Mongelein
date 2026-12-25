@@ -1,5 +1,5 @@
 """The living tower of Chapter 9, from Brandon's art (art/tower/sheets, Dec 24, 2026) -> src/towerart.js, art/foes/t*.png, art/ends/t*.png.
-  the wall    pieces 4, 3 and 1 of tower_facade.png joined into one strip (380 x 4840, twice the game's size), with small ledges added between the balconies;
+  the wall    pieces 2, 3 and 1 of tower_facade.png joined into one strip (380 x 4840, twice the game's size), with small ledges added between the balconies;
               its outline, its lit windows and its pipes (for the light that runs up them) are measured from the picture
   the rest    hand, window eyes, platform and contracts; twelve objects; floors and walls; the two story pictures, and the sky behind the tower without it
 The code-drawn stand-ins and their tool are in art/held/standins_tower.   Run: python3 tools/tower_art.py, then foes_art.py, hd_battle.py, ends_art.py"""
@@ -27,9 +27,45 @@ def foes():
         a[t,2]=(g[t]+.3*(b[t]-g[t])).astype(int)                                          # red eyes and carpets that lean to purple: red, or they would be keyed out
         Image.fromarray(a.astype(np.uint8)).save(os.path.join(ROOT,'art','foes',n+'.png'));op('end_'+n).save(os.path.join(ROOT,'art','ends',n+'.png'))
 K=380/240
+HW=372                                                                                    # the head's shoulders, as wide as the building
+def head():
+    '''the head as the top of the building (Dec 24, 2026: "it needs to blend naturally into the rest"): shoulders cut along their own rim, the facade rises to that line'''
+    fr=[];rng=np.random.default_rng(3)
+    for n,c,i in(('tlongko',2,0),('tlongko',2,1),('tlongko',2,2),('tlongko',2,3),('end_tlongko',3,8)):
+        s=key(op(n),cast=True);w=s.width/c;q=s.crop((round(i%c*w),round(i//c*w),round((i%c+1)*w),round((i//c+1)*w)))
+        a=np.asarray(q).copy()
+        if not fr:M0=a[...,3]
+        if n=='tlongko' and i==2:                                                         # lightning past the cell: a ragged end
+            H,W=a.shape[:2];r=nd.gaussian_filter1d(rng.random(H),2);r=(r-r.min())/np.ptp(r);X=np.arange(W)[None];a[...,3][(X>W-6-r[:,None]*40)&(np.arange(H)[:,None]<H*.9)&~nd.binary_dilation(np.asarray(M0)[:H,:W]>0,iterations=2)]=0
+        q=Image.fromarray(a)
+        lo=np.nonzero(np.asarray(q)[int(w*.965):,:,3].max(0)>0)[0];x0,x1=lo[0],lo[-1]+1;q=q.crop((max(0,x0-40),0,min(q.width,x1+40),q.height));k=HW/(x1-x0);z=rs(q,w=q.width*k);fr.append((z,round((x0-max(0,x0-40))*k)));print('head',n,i,z.size,x0,x1)
+    return fr
 def wall():
     s=key(op('tower_facade'),cast=True);P=lambda i:s.crop((i*256+8,0,i*256+248,1024));W,H=380,4840;S=Image.new('RGBA',(W,H),(0,0,0,0));led=[]
-    y4=564-round(94*K);p=rs(P(3),w=W);S.paste(p,(0,y4),p);y3=y4+p.height;led+=[y4+v*K for v in(276,505,780)]
+    y4=564-round(94*K);p=rs(P(1),w=W);y3=y4+p.height;led+=[y4+v*K for v in(233,506,780)]
+    a=np.asarray(p).copy();b=np.zeros_like(a);Y0,Y1=524-y4,740-y4                          # the last floors open out to the width of the shoulders
+    for y in range(p.height):
+        t=np.clip((Y1-y)/(Y1-Y0),0,1);f=1+(HW/326-1)*t*t*(3-2*t);X=np.round((np.arange(W)-W/2+.5)/f+W/2-.5).astype(int);ok=(X>=0)&(X<W);b[y,ok]=a[y,X[ok]]
+    H0=HEAD[0][0];ha=np.asarray(H0);rim=np.full(W,564.)                                    # the rim of the shoulders, measured on the picture
+    for x in range(W):
+        hx=x-(W-HW)//2+HEAD[0][1]
+        if 0<=hx<H0.width:
+            col=ha[:,hx,3]>0;yy=H0.height-1
+            while yy>0 and col[yy]:yy-=1
+            rim[x]=564-(H0.height-1-yy)
+    nk=np.abs(np.arange(W)-W/2);edge=np.median([rim[q] for q in range(W) if 116<abs(q-W/2)<124]);top=np.where(nk<120,edge+8+7*(1-(nk/120)**2),np.minimum(rim+7,563));top=nd.gaussian_filter1d(top,3);top[:4]=top[4];top[-4:]=top[-5]
+    for i,(h,off) in enumerate(HEAD):                                                      # and every head is cut along that same line, so the wall closes over the neck
+        a2=np.asarray(h).copy()
+        for x in range(W):
+            hx=x-(W-HW)//2+off
+            if 0<=hx<h.width:a2[max(0,h.height-1-int(564-top[x])+3):,hx,3]=0
+        a2[-34:,:max(0,off+2),3]=0;a2[-34:,off+HW-2:,3]=0;HEAD[i]=(Image.fromarray(a2),off)
+    for x in range(W):
+        t=int(round(top[x]))-y4;b[:max(0,t),x,3]=0
+        if b[t+14,x,3]:
+            for i,c in enumerate([(24,22,20),(226,220,202),(212,205,186),(196,189,170),(186,178,160),(176,168,150),(168,160,142),(160,152,134),(148,140,124),(120,113,100),(84,79,70),(30,28,26)]):b[t+i,x]=(*c,255)
+            for i in range(12,34):b[t+i,x,:3]=(b[t+i,x,:3]*(.55+.45*(i-12)/22)).astype(np.uint8)
+    p=Image.fromarray(b);S.paste(p,(0,y4),p)
     p=rs(P(2),w=W);S.paste(p,(0,y3),p);y1=y3+p.height;led+=[y3+v*K for v in(233,506,780)]
     c=1024-(H-y1)/K;p=rs(s.crop((0,int(c),256,1024)),w=round(256*K));S.paste(p,(round((W-256*K)/2),H-p.height),p);led.append(H-p.height+(322-c)*K)
     slab=rs(P(1).crop((0,237,240,264)),w=round(W*.96));rl=Image.new('RGBA',(slab.width,slab.height+26),(0,0,0,0));rl.paste(slab,(0,26),slab);d=ImageDraw.Draw(rl)
@@ -83,14 +119,21 @@ def scenes():
     D=Image.fromarray(plate('tower_hill').clip(0,255).astype(np.uint8))
     def soft(im):im=im.resize(sz,L).convert('RGBA');im.putalpha(Image.fromarray(np.repeat((np.clip(np.arange(450)/110,0,1)*255).astype(np.uint8)[:,None],800,1)));return im
     return {'night':op('tower_wakes').resize(sz,L),'plate':soft(P),'tower':T.resize(sz,L),'hill':op('tower_hill').resize(sz,L),'day':soft(D)}
+def portrait():                                                                            # Varela's face in the dialogue box: his own portrait when there is one, or the one on his giant screen
+    q=os.path.join(SH,'varela_portrait.png')
+    if os.path.exists(q):im=op('varela_portrait');w=min(im.width,round(im.height*1.1));im=im.crop(((im.width-w)//2,0,(im.width+w)//2,round(w/1.1)))
+    else:im=Image.open(os.path.join(ROOT,'art','cut','pantalla.png')).convert('RGB').crop((574,98,772,278))
+    return im.resize((132,120),L).convert('RGBA')
 if __name__=='__main__':
-    foes();S,G,led,half,win=wall();ob=objects();gr=ground();sc=scenes()
-    o={'strip':b64(S,88),'glow':b64(G,60),'led':led,'half':half,'win':win,'obj':{k:b64(v) for k,v in ob.items()},'gr':{k:b64(v,90) for k,v in gr.items()},'sc':{k:b64(v,86) for k,v in sc.items()}}
+    foes();HEAD=head();S,G,led,half,win=wall();ob=objects();ob.update({'head%d'%i:h[0] for i,h in enumerate(HEAD)});gr=ground();sc=scenes()
+    o={'strip':b64(S,88),'glow':b64(G,60),'por':b64(portrait()),'led':led,'half':half,'win':win,'obj':{k:b64(v,90 if k[:4]=='head' else None) for k,v in ob.items()},'headx':[round((h[1]+HW/2-h[0].width/2)/2,1) for h in HEAD],'gr':{k:b64(v,90) for k,v in gr.items()},'sc':{k:b64(v,86) for k,v in sc.items()}}
     t='/* the living tower, from Brandon\'s art, by tools/tower_art.py (do not edit by hand) */\nconst TOWERART='+json.dumps(o,separators=(',',':'))+';\n';open(os.path.join(ROOT,'src','towerart.js'),'w').write(t);print('towerart.js',len(t)//1024,'KB')
     s=S;V=Image.new('RGB',(1900,1330),(90,110,150))
     for i in range(4):p=s.crop((0,i*1210,380,i*1210+1210));V.paste(p,(i*390,5),p)
     p=G.crop((0,1200,190,1840)).resize((330,1110));V.paste(p,(1565,5),p);V.save('/tmp/t/ws.png')
-    V=Image.new('RGB',(1600,1500),(90,110,150));x=y=4;mh=0
+    V=Image.new('RGB',(960,1000),(70,84,120))
+    for j,i in enumerate((0,4)):h,x=HEAD[i];V.paste(S.crop((0,200,380,1100)),(50+j*480,100),S.crop((0,200,380,1100)));V.paste(h,(50+j*480+4-x,100+364-h.height),h)
+    V.save('/tmp/t/crown.png');V=Image.new('RGB',(1600,1500),(90,110,150));x=y=4;mh=0
     for k,p in list(ob.items())+list(gr.items()):
         if x+p.width>1590:x=4;y+=mh+4;mh=0
         V.paste(p,(x,y),p);x+=p.width+6;mh=max(mh,p.height)

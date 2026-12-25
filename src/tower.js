@@ -3,12 +3,13 @@
    Brandon: "the final battle needs to be much more epic. It needs to be a tower climb but through a corporate skyscraper, but that's alive".
    When the party decides who holds the key, Varela runs up into his tower and wakes it.  For thirty years it has drunk water, wind, light and
    words, and now it is alive: a mouth for a lobby, lungs for air conditioning, eyes for cameras, a head for a board room.  It is a machine full
-   of stolen life; never a ngen, a wekufü or a person.  Each floor is a living organ with its own rule, each organ is a boss fought from a
-   hanging platform, and between them the party climbs the outside while the tower shakes itself and somebody shouts which side is safe.
+   of stolen life; never a ngen, a wekufü or a person.  Each floor is a living organ with its own rule, each organ is a boss fought where it
+   stands, on that same floor, and between them the party climbs the outside while the tower shakes itself and somebody shouts which side is safe.
      t_wun     Wün, the mouth     teeth that open and close; five workers asleep, woken by what their surnames mean     boss twun
      t_ponon   Ponon, the lungs   the tower breathes: hide when it blows, run when it draws in; four stolen winds       boss tponon
      t_nge     Nge, the eyes      do not be seen; three eyes that ask for a number and get a name, a place, a family     boss tnge
      t_longko  Longko, the roof   Varela; then the head, and he after it, with no pause                                 bosses tlongko, varela
+                    fought in the eye of the storm, over the clouds
    At the end it does not fall on anybody: it sits down and becomes a hill.
    Flags: t_rise, t_w0..4 / t_wun, t_c1, t_v0..3 / t_ponon, t_c2, t_e0..2 / t_nge, t_c3; free9 as before.
    Every line of Mapudungun is a draft for review (docs/review_all.xlsx, tab 29).  Art: Brandon's, art/tower/sheets, cut by tools/tower_art.py.
@@ -25,7 +26,7 @@ const tImg=u=>{const i=new Image();i.src=u;return i},tSet=o=>{const r={};for(con
 const tOk=i=>i&&i.complete&&i.naturalWidth;
 function tObj(c,k,x,y,s){const i=TO[k];if(!tOk(i))return;const w=i.naturalWidth/2*(s||1),h=i.naturalHeight/2*(s||1);c.drawImage(i,Math.round((x-w/2)*2)/2,y-h,w,h)}
 const TH=2420,TORG={tlongko:282,tnge:1158,tponon:1838,twun:2406},TFL={tlongko:'free9',tnge:'t_nge',tponon:'t_ponon',twun:'t_wun'};     /* where each organ stands (its lower edge) */
-function tHalf(y){const h=TOWERART.half,q=Math.max(0,Math.min(h.length-1.001,y/20)),i=Math.floor(q);return y<235?48:h[i]+(h[i+1]-h[i])*(q-i)}
+function tHalf(y){const h=TOWERART.half,q=Math.max(0,Math.min(h.length-1.001,y/20)),i=Math.floor(q);return y<272?72:h[i]+(h[i+1]-h[i])*(q-i)}
 const tSway=(y,a)=>Math.sin(y/95+frame/46)*1.7*a+Math.sin(y/37-frame/29)*.5*a;
 /* the sky at a height: 0 = the foot of the mountains, 1 = the roof; dawn 0..1 */
 const TPX=-Math.round((400-LW)/2);
@@ -45,7 +46,9 @@ function tBody(c,top,cx,o){o=o||{};const s=o.s||1,sl=s<.5?20:8;if(!tOk(TIM))retu
  for(let y=y0;y<Math.min(TH,top+LH/s+sl);y+=sl){const w=95*(1+.012*Math.sin(y/150-frame/34)),h=Math.min(sl,TH-y);c.drawImage(TIM,0,y*2,380,h*2,cx+(tSway(y,1)-w)*s,(y-top)*s,w*2*s,h*s+(s<1?.4:0))}
  if(!o.dead){if(tOk(TGLW)){c.save();c.globalCompositeOperation='lighter';for(let y=y0;y<Math.min(TH,top+LH+sl);y+=4){let p=0;for(let k=0;k<3;k++){const d=((y+frame*1.7+k*97)%291)-145;p=Math.max(p,Math.exp(-d*d/420))}if(p<.06)continue;const w=95*(1+.012*Math.sin(Math.floor(y/sl)*sl/150-frame/34));c.globalAlpha=p*.85;c.drawImage(TGLW,0,y,190,4,cx+tSway(Math.floor(y/sl)*sl,1)-w,y-top,w*2,4)}c.restore()}      /* light runs up the pipes */
   for(let i=0;i<TOWERART.win.length;i++){const [x,y,w,h]=TOWERART.win[i];if(y<top-20||y>top+LH||h2(i,(frame+i*37)>>6,521)>.3)continue;R(c,cx-95+x+tSway(y,1),y-top,w,h,'rgba(8,18,30,.82)')}}     /* and the windows blink */
- for(const t in TORG){if(o.skip===t)continue;const b=TORG[t],Y=(b-top)*s;if(Y<-10||Y>LH+150*s)continue;const done=S.flags[TFL[t]]||o.dead,X=cx+tSway(b,1)*s,ei=done&&!(o.pose&&o.pose[t]===3)&&endIm(t);
+ for(const t in TORG){if(o.skip===t)continue;const b=TORG[t],Y=(b-top)*s;if(Y<-10||Y>LH+190*s)continue;const done=S.flags[TFL[t]]||o.dead,X=cx+tSway(b,1)*s;
+   if(t==='tlongko'){const hf=done&&!(o.pose&&o.pose[t]===3)?4:o.pose&&o.pose[t]!==undefined?o.pose[t]:Math.floor(frame/40+b)%5?0:1,hi=TO['head'+hf];if(tOk(hi)){const w=hi.naturalWidth/2*s,h=hi.naturalHeight/2*s;c.drawImage(hi,X-(TOWERART.headx[hf]+hi.naturalWidth/4)*s,Y-h,w,h)}continue}
+   const ei=done&&!(o.pose&&o.pose[t]===3)&&endIm(t);
    if(ei){const d=ENDART[t],z=s/2;c.drawImage(ei,2*d.w,2*d.h,d.w,d.h,Math.round((X-d.w*z/2)*2)/2,Y-d.h*z+1,d.w*z,d.h*z);continue}
    const fr=o.pose&&o.pose[t]!==undefined?o.pose[t]:Math.floor(frame/40+b)%5?0:1,cv=enemyCanvas(t,98,fr);if(cv)c.drawImage(cv,Math.round((X-cv.width*s/2)*2)/2,Y-cv.height*s,cv.width*s,cv.height*s)}
  if(o.green)tGreen(c,top,cx,o.green[0],o.green[1],s,o.green[2]);
@@ -73,18 +76,25 @@ function tRise(){const f=S.flags,V='Alejandro Varela';
   {t:80,fx:tRoar,draw:c=>tClose(c,88,{pose:{tlongko:2}},1,0,1),say:[L('Mongelechi ruka','BIENVENIDOS. SU VIDA ES IMPORTANTE PARA NOSOTROS.',TSP)].concat(F4([L('Nawel','Rume fütra! Chumngechi pürayaiñ?','Es altísima. ¿Cómo vamos a subir?'),L('Kallfüray','Ñochikechi. Kiñe trokiñ, ka kiñe trokiñ. Wente mew müley Varela.','De a poco. Un piso, y otro piso. Varela está arriba.')]),[L('Kuku','Iñchiñ Piuke kuydayaiñ. Eymün püramün!','Nosotros cuidamos el Corazón. ¡Ustedes suban!')])}],
   ()=>{f.t_rise=1;persist();tEnter('t_wun')},'torre')}
 
+/* ============================================================ the climbers: twelve pictures each, from the sheets of Kuyfi Mapu (tools/climb_art.py)
+   0-3 up · 4-7 sideways to the left · 8 holding on · 9 looking back · 10 struck · 11 slipping ============================================================ */
+const TCI={};for(const k in CLIMBART)TCI[k]=tImg(CLIMBART[k].s);
+function tClimber(c,id,x,y,o){const a=CLIMBART[id],i=TCI[id];if(!a||!tOk(i))return drawChar(c,MEMBERS[id].look,Math.round(x-9),Math.round(y-16),'up',o.mv?Math.floor(frame/7)%4:0);
+ const s=Math.floor(o.st/7)%4,f=o.fall?11:o.hit?10:o.brace?8:o.d==='left'||o.d==='right'?4+s:o.d==='down'?3-s:o.d==='up'?s:(frame+o.i*70)%260>205?9:8,w=a.w/2,h=a.h/2,X=Math.round(x*2)/2,Y=Math.round((y+(f===8&&!o.brace?Math.sin(frame/24+o.i)*.6:0))*2)/2,flip=o.d==='right'&&!o.fall&&!o.hit;
+ c.save();if(flip){c.translate(X,0);c.scale(-1,1);c.translate(-X,0)}c.globalAlpha=.3;ell(c,X+3,Y-13,11,14,'#0a0c18');c.globalAlpha=1;c.drawImage(i,f*a.w,0,a.w,a.h,X-w/2,Y-h,w,h);c.restore()}
+
 /* ============================================================ the climb ============================================================ */
 const TCL=[null,{y0:2212,y1:1856,ev:170,k:['shake','side'],alt:[.10,.34]},{y0:1640,y1:1172,ev:150,k:['side','shake','side'],alt:[.38,.62],eyes:5},{y0:1010,y1:334,ev:132,k:['side','shake','side','side'],alt:[.66,1],eyes:9,storm:1,mid:1}];
 const TSH={'-1':['Wele püle!','¡A la izquierda!'],1:['Man püle!','¡A la derecha!'],0:['Rangiñ püle!','¡Al medio!'],g:['Nüfinge! Nengümükilnge!','¡Agárrate! ¡No te muevas!']};
 function tClimb(n,done){const K=TCL[n],led=TOWERART.led.filter(y=>y<K.y0+8&&y>K.y1-8).sort((a,b)=>b-a),X0=y=>tHalf(y)-13;
  const eyes=[];for(let i=0;i<(K.eyes||0);i++)eyes.push([(h2(i,n,541)*2-1)*46,K.y0-46-(K.y0-K.y1-90)*(i+.5)/K.eyes]);
- const g={song:'torre',x:0,y:K.y0,grip:100,ev:null,cd:150,en:0,last:K.y0,falls:0,inv:0,slip:0,leap:0,tr:[],win:0,help:1,
+ const g={song:'pura'+n,x:0,y:K.y0,grip:100,ev:null,cd:150,en:0,last:K.y0,falls:0,inv:0,slip:0,leap:0,tr:[],win:0,help:1,
   fall(){g.falls++;g.y=g.last;g.x*=.5;g.grip=100;g.inv=70;g.ev=null;g.cd=120;g.tr.length=0;sfx('bad');fade=0;B2shake&&sfx('hurt')},
   hit(d,q){if(g.inv>0)return;g.slip=Math.round(d/3);g.grip-=q;g.inv=60;sfx('hurt')},
   a(){if(g.win||g.leap||g.grip<14||g.slip)return;const d=heldDir()||'up';g.leap=12;g.ld=d;g.grip-=15;sfx('move')},
   quit(){endGame(()=>done(false))},
   tick(){g.t++;if(g.win){g.y-=.6;if(--g.win===0)endGame(()=>done(true));return}
-   if(g.inv>0)g.inv--;const e=g.ev,shk=e&&e.k==='shake'&&e.t>=70;let dx=0,dy=0;const ease=g.falls>2?.55:1;
+   g.x1=g.x;g.y1=g.y;if(g.inv>0)g.inv--;const e=g.ev,shk=e&&e.k==='shake'&&e.t>=70;let dx=0,dy=0;const ease=g.falls>2?.55:1;
    if(g.slip>0){g.slip--;g.y=Math.min(K.y0,g.y+3)}
    else{const v=g.leap?2.3:.44;if(g.leap){g.leap--;const q=DV[g.ld];dx=q[0]*v;dy=q[1]*v}else{dx=((held.right?1:0)-(held.left?1:0))*1.05;dy=((held.down?1:0)-(held.up?1:0))*v}
      if(shk&&(dx||dy)){g.hit(66,34)}else{g.x+=dx;g.y+=dy}}
@@ -102,7 +112,7 @@ function tClimb(n,done){const K=TCL[n],led=TOWERART.led.filter(y=>y<K.y0+8&&y>K.
    eyes.forEach(([x,y],i)=>{const Y=y-cam;if(Y<-14||Y>LH+14)return;const t=(frame+i*61)%220,o=t<110?Math.min(1,t/16):t<120?1-(t-110)/10:0,X=128+x+tSway(y,1);tObj(c,o>.45?'eye1':'eye0',X,Y+14.5)});
    const al=S.party,P0=(i)=>{const k=g.tr.length-1-i*13;return g.tr[Math.max(0,k)]||[g.x,g.y]};
    c.strokeStyle='#2a1608';c.lineWidth=2;c.beginPath();c.moveTo(128+g.x+tSway(g.y,1),g.y-cam-10);for(let i=1;i<al.length;i++){const p=P0(i);c.lineTo(128+p[0]+tSway(p[1],1),p[1]-cam-10+i)}c.stroke();c.strokeStyle='#e0b468';c.lineWidth=1;c.stroke();
-   for(let i=al.length-1;i>=0;i--){const p=i?P0(i):[g.x,g.y],mv=held.up||held.down||held.left||held.right||g.slip;if(i===0&&g.inv%6>3)continue;drawChar(c,MEMBERS[al[i]].look,Math.round(128+p[0]+tSway(p[1],1)-9),Math.round(p[1]-cam-16+(i===0&&g.slip?rnd(2):0)),'up',mv?Math.floor(frame/7+i)%4:0)}
+   for(let i=al.length-1;i>=0;i--){const p=i?P0(i):[g.x,g.y],mv=held.up||held.down||held.left||held.right||g.slip;if(i===0&&g.inv%6>3)continue;const st=(g.st||0)+i*9,dd=g.win?'up':g.leap?g.ld:held.left?'left':held.right?'right':held.up?'up':held.down?'down':null;tClimber(c,al[i],128+p[0]+tSway(p[1],1),p[1]-cam+3+(i===0&&g.slip?rnd(2):0),{i,st,mv,d:mv||g.win||g.leap?dd:null,fall:g.slip>0&&g.inv<44||g.inv>60&&!g.slip,hit:i===0&&g.slip>0,brace:shk||e&&e.k==='shake'&&e.t>40})}
    if(e&&e.k==='side'){const Y=(e.t-e.w)/42;if(e.t>e.w-34&&Y<0)for(const z of tZones(e.s)){c.fillStyle='rgba(10,10,20,'+(.12+.12*Math.sin(frame/3))+')';c.fillRect(z-41,0,82,LH)}                 /* the shadow comes late: the shout comes first */
      if(Y>=0)for(const z of tZones(e.s)){const hk=Math.abs((LH+60)*Y-20-(g.y-cam))<46?'hand1':'hand0',hi=TO[hk],hh=tOk(hi)?hi.naturalHeight/2:140,y0=(LH+60)*Y-98;R(c,z-14,0,28,Math.max(0,y0+2),'#0a0c14');R(c,z-12.5,0,25,Math.max(0,y0+2),'#d09430');for(let k=y0-12;k>-14;k-=14){c.fillStyle='#181e2c';c.beginPath();c.moveTo(z-9,k+9);c.lineTo(z+9,k);c.lineTo(z+9,k+6);c.lineTo(z-9,k+15);c.fill()}tObj(c,hk,z,y0+hh)}
      if(Y>=0)for(let k=0;k<12;k++)for(const z of tZones(e.s))tObj(c,'paper'+k%6,z-40+(k*23)%80,((k*37+e.t*5)%(LH+40))-10)}
@@ -112,6 +122,7 @@ function tClimb(n,done){const K=TCL[n],led=TOWERART.led.filter(y=>y<K.y0+8&&y>K.
    gBar(c,14,LH-16,84,g.grip/100,g.grip>50?'#60d060':g.grip>25?'#f0c040':'#f05030');gTxt('newen',14,LH-20,'#e8ecff',9,'left');
    const tx=LW-13;R(c,tx-3,28,7,152,'#0a0c14');R(c,tx-2,29,5,150,'#38445a');for(const t in TORG)R(c,tx-3,29+150*TORG[t]/TH-4,7,4,S.flags[TFL[t]]?'#52a23a':'#dc3830');const py=29+150*g.y/TH;R(c,tx-6,py-2,13,4,'#0a0c14');R(c,tx-5,py-1,11,2,'#ffe860');gTxt(String(Math.max(1,Math.round(60*(1-(g.y-280)/(TH-280))))),tx,24,'#ffffff',10);
    if(g.win)gTxt('Püruaiñ!',LW/2,110,'#ffe890',26)}};
+ {const ot=g.tick;g.tick=function(){const x=g.x,y=g.y;ot.call(g);g.st=(g.st||0)+Math.min(3,Math.hypot(g.x-x,g.y-y)*2.2)}}
  const go=()=>playGame(g);g.cam=K.y0-134;
  if(S.flags['t_h'+n])return go();S.flags['t_h'+n]=1;
  say(n===1?F4([L('Rayen','Ponwitu rüpü ngelay. Wekun püle pürayaiñ.','Por adentro no hay camino. Subiremos por afuera.'),L('Llankapan','Iñche wente mew lelian. Wirarümoli, allkütumün!','Yo miraré hacia arriba. Si grito, ¡escuchen!')]).concat([L('','Pürange. Balkon mew kansatunge.','Suban con las flechas (o arrastrando el dedo). Aferrarse cansa: descansen en los balcones. A: un salto. Escuchen los gritos: dicen qué lado es seguro, o que se queden quietos.')]):n===2?F4([L('Nawel','Ventana mew nge müley! Leliekeiñmew!','¡Hay ojos en las ventanas! ¡Nos miran!')]).concat([L('','Nülale nge, rumekilmün.','Cuando un ojo esté abierto, no pasen por encima.')]):F4([L('Küyen','Afpun trokiñ. Kürüf, mawün, tralka... kom küpaley.','El último tramo. Viento, lluvia, truenos... viene todo.'),L('Kallfüray','Kom mür. Iney no rume llangkülayay.','Todos juntos. Nadie se va a caer.')]),go)}
@@ -127,16 +138,16 @@ const TEYE=[{q:['¿NÚMERO DE USUARIO?',TSP],o:[['Número nielan. Kallfüray pin
  {q:['¿QUIÉN ES SU JEFE?',TSP],o:[['Longko nielan. Reñma nien: fey tañi küpan.','No tengo jefe. Tengo familia: ese es mi küpan.',1],['Varela.','Varela.'],['Iñche müten.','Yo sola.']],r:['Reñma... Umawtuan. Küme umawtuan.','Una familia... Voy a dormir. Voy a dormir bien.']}];
 const tRow17=x=>frame%170,TROW=[20,14,8],tTooth=(x,y)=>{const t=y===20?frame%170:y===14?(frame+(x%2)*85)%170:(frame+x*24)%170;return t<74?1:t>150?(t-150)/20*.35:t<86?(86-t)/12:0};                         /* 1 = shut */
 const tShut=(x,y)=>CUR==='t_wun'&&TROW.includes(y)&&x>8&&x<16&&tTooth(x,y)===1;
-const tGateCells=(k,x0,y)=>{for(let x=x0;x<x0+5;x++)TV[k][x+','+y]={gate:1}};
-{let g=sGrid(25,24,',');for(const y of [17,11,5])for(let x=1;x<24;x++)if(x<9||x>15)g[y][x]='#';[[5,20],[4,14],[20,14],[4,8],[20,8]].forEach(([x,y],i)=>{g[y][x]=g[y][x+1]='V';TV.t_wun[x+','+y]={w:i,p:'desk'};TV.t_wun[(x+1)+','+y]={w:i}});tGateCells('t_wun',10,2);for(let x=10;x<15;x++)g[2][x]='V';g[21][20]='V';TV.t_wun['20,21']={lift:1};g[3][21]='C';
+const tGateCells=(k,x0,y)=>{for(let x=x0-2;x<x0+7;x++)for(const q of [y,y+1])TV[k][x+','+q]={gate:1}};
+{let g=sGrid(25,24,',');for(const y of [17,11,5])for(let x=1;x<24;x++)if(x<9||x>15)g[y][x]='#';[[5,20],[4,14],[20,14],[4,8],[20,8]].forEach(([x,y],i)=>{g[y][x]=g[y][x+1]='V';TV.t_wun[x+','+y]={w:i,p:'desk'};TV.t_wun[(x+1)+','+y]={w:i}});tGateCells('t_wun',10,2);for(let x=0;x<g[0].length;x++)g[1][x]='#';for(let x=8;x<17;x++)g[2][x]=g[3][x]='V';g[21][20]='V';TV.t_wun['20,21']={lift:1};g[3][21]='C';
  sMap('t_wun',{name:'Wün',g:{es:'La boca: el vestíbulo de la torre viva'},lv:[22,4],bg:'torre',song:'torre',region:'corazon9',rows:g.map(r=>r.join('')),arrive:[12,21],chests:{'21,3':'t_ch1'}});
- g=sGrid(25,22,',');for(const [x,y] of [[6,17],[12,17],[18,17],[3,14],[9,14],[15,14],[21,14],[6,11],[12,11],[18,11],[3,8],[9,8],[15,8],[21,8],[7,5],[17,5]]){g[y][x]='V';TV.t_ponon[x+','+y]={p:'pillar'}}[[3,16],[21,11],[4,5],[20,5]].forEach(([x,y],i)=>{g[y][x]='V';TV.t_ponon[x+','+y]={v:i,p:'valve'}});tGateCells('t_ponon',10,2);for(let x=10;x<15;x++)g[2][x]='V';g[19][20]='V';TV.t_ponon['20,19']={lift:1};g[19][3]='C';
+ g=sGrid(25,22,',');for(const [x,y] of [[6,17],[12,17],[18,17],[3,14],[9,14],[15,14],[21,14],[6,11],[12,11],[18,11],[3,8],[9,8],[15,8],[21,8],[7,5],[17,5]]){g[y][x]='V';TV.t_ponon[x+','+y]={p:'pillar'}}[[3,16],[21,11],[4,5],[20,5]].forEach(([x,y],i)=>{g[y][x]='V';TV.t_ponon[x+','+y]={v:i,p:'valve'}});tGateCells('t_ponon',10,2);for(let x=0;x<g[0].length;x++)g[1][x]='#';for(let x=8;x<17;x++)g[2][x]=g[3][x]='V';g[19][20]='V';TV.t_ponon['20,19']={lift:1};g[19][3]='C';
  sMap('t_ponon',{name:'Ponon',g:{es:'Los pulmones: el aire de la torre es viento robado'},lv:[22,4],bg:'torre',song:'torre',region:'corazon9',rows:g.map(r=>r.join('')),arrive:[12,20],chests:{'3,19':'t_ch2'}});
- g=sGrid(27,22,',');for(const [x,y] of [[8,17],[14,16],[20,17],[5,13],[11,14],[17,13],[23,14],[8,10],[13,11],[19,10],[5,7],[11,8],[16,7],[22,8],[9,5],[18,5]]){g[y][x]='V';TV.t_nge[x+','+y]={p:'part'}}[[3,11],[24,11],[4,4]].forEach(([x,y],i)=>{g[y][x]='V';TV.t_nge[x+','+y]={e:i,p:'post'}});tGateCells('t_nge',11,2);for(let x=11;x<16;x++)g[2][x]='V';g[19][22]='V';TV.t_nge['22,19']={lift:1};g[4][24]='C';
+ g=sGrid(27,22,',');for(const [x,y] of [[8,17],[14,16],[20,17],[5,13],[11,14],[17,13],[23,14],[8,10],[13,11],[19,10],[5,7],[11,8],[16,7],[22,8],[9,5],[18,5]]){g[y][x]='V';TV.t_nge[x+','+y]={p:'part'}}[[3,11],[24,11],[4,4]].forEach(([x,y],i)=>{g[y][x]='V';TV.t_nge[x+','+y]={e:i,p:'post'}});tGateCells('t_nge',11,2);for(let x=0;x<g[0].length;x++)g[1][x]='#';for(let x=9;x<18;x++)g[2][x]=g[3][x]='V';g[19][22]='V';TV.t_nge['22,19']={lift:1};g[4][24]='C';
  sMap('t_nge',{name:'Nge',g:{es:'Los ojos: el piso de las cámaras'},lv:[22,4],bg:'torre',song:'torre',region:'corazon9',rows:g.map(r=>r.join('')),arrive:[13,20],chests:{'24,4':'t_ch3'}});
  g=sGrid(21,16,',','~');for(let y=0;y<16;y++)for(let x=0;x<21;x++)if(Math.hypot((x-10)/9.4,(y-8)/6.9)>1)g[y][x]='~';TV.t_longko['16,12']={lift:1};g[12][16]='V';
  sMap('t_longko',{name:'Longko',g:{es:'La cabeza: el techo de la torre, arriba de las nubes'},lv:[22,4],bg:'torre',song:'torre',region:'corazon9',rows:g.map(r=>r.join('')),arrive:[10,13]})}
-for(const k of ['t_wun','t_ponon','t_nge']){const m=MAPS[k],up=o=>{const r={};for(const q in o){const [x,y]=q.split(',').map(Number);r[x+','+(y+3)]=o[q]}return r};m.rows=Array(3).fill('#'.repeat(m.w)).concat(m.rows);m.h+=3;MAPROWS[k]=m.rows;m.arrive=[m.arrive[0],m.arrive[1]+3];m.chests=up(m.chests);TV[k]=up(TV[k])}
+for(const k of ['t_wun','t_ponon','t_nge']){const m=MAPS[k],up=o=>{const r={};for(const q in o){const [x,y]=q.split(',').map(Number);r[x+','+(y+3)]=o[q]}return r};m.rows=Array(3).fill('#'.repeat(m.w)).concat(m.rows);m.h+=3;MAPROWS[k]=m.rows;m.pad=40;m.arrive=[m.arrive[0],m.arrive[1]+3];m.chests=up(m.chests);TV[k]=up(TV[k])}
 /* lanes of light: from a wall, along a row, until something stops them */
 const TBEAM=[[0,20,1],[26,18,-1],[0,15,1],[26,12,-1],[0,11,1],[26,9,-1]],tBeamOn=i=>{const t=(frame+i*74)%230;return t<118?1:t>206?(t-206)/24*.4:0};
 function tLane(i){const [x0,y,d]=TBEAM[i];let x=x0+d;while(x>0&&x<26&&grid[y]&&grid[y][x]!=='V'&&grid[y][x]!=='#')x+=d;return [Math.min(x0,x),Math.max(x0,x)]}
@@ -161,20 +172,24 @@ function tGround(k){if(TGR[k])return TGR[k];const m=MAPS[k],[cv,c]=mk(m.w*32,m.h
  if(k==='t_longko'){c.save();c.globalCompositeOperation='source-atop';const cx=10.5*32,cy=8*32;for(const [r,col,w] of [[128,'#e0b448',9],[112,'#f4f8f4',3]]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(cx,cy,r,r*.72,0,0,7);c.stroke()}D(cx-44,cy-42,16,84,'#f4f8f4');D(cx+28,cy-42,16,84,'#f4f8f4');D(cx-30,cy-8,60,16,'#e8e6da');c.restore();
   for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(x,y)!=='~'){if(at(x,y+1)==='~'){D(x*32,y*32+26,32,20,'#0a0c14');D(x*32,y*32+26,32,8,'#e8eae0');D(x*32,y*32+34,32,10,'#66707c');D(x*32+13,y*32+26,6,18,'#96a0a6')}if(at(x,y-1)==='~'){D(x*32,y*32,32,3,'#0a0c14');D(x*32,y*32+3,32,4,'#e8eae0')}if(at(x-1,y)==='~')D(x*32,y*32,4,32,'#e8eae0');if(at(x+1,y)==='~')D(x*32+28,y*32,4,32,'#66707c')}}
  return TGR[k]=cv}
+const THERE={t_wun:['twun',200],t_ponon:['tponon',200],t_nge:['tnge',216]};                 /* each floor's organ: who, and where its middle is; it stands on y=112 */
+function tOrgan(c,cx,cy){const o=THERE[CUR];if(!o||mode==='battle'&&B&&B.mt>=1)return;const [t,x]=o,X=x-cx,Y=112-cy;ell(c,X,Y-1,66,7,'rgba(0,0,10,.4)');
+ if((S.flags[TFL[t]]||S.flags.free9)&&mode!=='battle'){const ei=endIm(t),d=ENDART[t];if(ei){c.drawImage(ei,2*d.w,2*d.h,d.w,d.h,X-d.w/4,Y-d.h/2+1,d.w/2,d.h/2);return}}
+ const cv=enemyCanvas(t,98,Math.floor(frame/34)%6===5?1:0);if(cv)c.drawImage(cv,Math.round((X-cv.width/2)*2)/2,Y-cv.height+1)}
 function tFloor(c,cx,cy){const k=CUR,f=S.flags,free=f.free9;R(c,0,0,LW,LH,'#0a0d16');if(k==='t_longko')tSky(c,1,free?1:0,!free);
- const g=tGround(k),ox=-cx,oy=VY-cy;c.drawImage(g,ox,oy,g.width/2,g.height/2);
+ const g=tGround(k),ox=-cx,oy=VY-cy;c.drawImage(g,ox,oy,g.width/2,g.height/2);if(k!=='t_longko')for(let y=16;y<=Math.max(0,oy)+16;y+=16)c.drawImage(g,0,(y/16%2)*32,g.width,32,ox,oy-y,g.width/2,16);
  const beat=Math.max(0,Math.sin(frame/17))*Math.max(0,Math.sin(frame/17-.6));if(k!=='t_longko'&&!free){c.fillStyle='rgba(255,60,50,'+(.10*beat)+')';c.fillRect(0,0,LW,LH)}
  if(k==='t_wun')for(const y of TROW)for(let x=9;x<16;x++){const q=free?0:tTooth(x,y),X=x*T+ox,Y=y*T+oy;R(c,X,Y,T,T,'#4a0c14');R(c,X,Y,T,2,'#9c2830');const h=2+q*7;for(const [u,v,s] of [[0,0,1],[0,T,-1]]){c.fillStyle='#0a0c14';c.beginPath();c.moveTo(X+.5,Y+v);c.lineTo(X+15.5,Y+v);c.lineTo(X+11,Y+v+s*(h+1));c.lineTo(X+5,Y+v+s*(h+1));c.fill();c.fillStyle=q===1?'#ffffff':'#dce4e4';c.beginPath();c.moveTo(X+1.5,Y+v);c.lineTo(X+14.5,Y+v);c.lineTo(X+10.4,Y+v+s*h);c.lineTo(X+5.6,Y+v+s*h);c.fill()}}
  if(k==='t_ponon'){const a=tAir();if(a)for(let i=0;i<34;i++){const v=a===1?5:a===-1?-3.4:-.8,x=(i*47)%LW,y=(((i*31+frame*v)%(LH+30))+LH+30)%(LH+30)-15,l=a===1?16:9;R(c,x,y,1,l,'rgba(214,240,248,'+(a===.3?.25:.55)+')');R(c,x+1,y+2,1,l-5,'rgba(255,255,255,.3)')}}
- if(k==='t_nge'&&!f.t_nge&&!free)for(let i=0;i<TBEAM.length;i++){const q=tBeamOn(i),[x0,y,d]=TBEAM[i],[a,b]=tLane(i),X=x0*T+ox+8,Y=y*T+oy+8;if(q===1){for(const [h,al] of [[8,.16],[5.5,.22],[2.5,.35]]){c.fillStyle='rgba(255,70,50,'+(al+.05*Math.sin(frame/4))+')';c.fillRect((a+(d>0?1:0))*T+ox,Y-h,(b-a-(d>0?1:0)+(d>0?0:0))*T,h*2)}}
+ if(k==='t_nge'&&!f.t_nge&&!free&&mode!=='battle')for(let i=0;i<TBEAM.length;i++){const q=tBeamOn(i),[x0,y,d]=TBEAM[i],[a,b]=tLane(i),X=x0*T+ox+8,Y=y*T+oy+8;if(q===1){for(const [h,al] of [[8,.16],[5.5,.22],[2.5,.35]]){c.fillStyle='rgba(255,70,50,'+(al+.05*Math.sin(frame/4))+')';c.fillRect((a+(d>0?1:0))*T+ox,Y-h,(b-a-(d>0?1:0)+(d>0?0:0))*T,h*2)}}
    ell(c,X,Y,8.5,8.5,'#0a0c14');ell(c,X,Y,7.4,7.4,'#70849a');ell(c,X,Y,6.4,6.4*Math.max(.1,q),q?'#f4f4ec':'#1a222e');if(q)ell(c,X+d*2.4,Y,3.4,3.4*q,'#dc3830'),ell(c,X+d*3,Y,1.6,1.8*q,'#0a0c14')}
+ tOrgan(c,cx,cy);
  if(free&&k!=='t_longko'){c.fillStyle='rgba(70,160,60,.12)';c.fillRect(0,0,LW,LH)}
  if(free){const m=M;for(let i=0;i<m.w*m.h*.9;i++){const x=h2(i,1,561)*m.w*T,y=h2(i,2,561)*m.h*T,X=x+ox,Y=y+oy;if(X<0||X>LW||Y<0||Y>LH||grid[y/T|0][x/T|0]==='~')continue;ell(c,X,Y,3.4,2.4,'#1c3a14');ell(c,X,Y,2.6,1.7,['#3a7a30','#5a9a40','#7ab850'][i%3]);if(i%7===0)ell(c,X,Y-1.6,1.4,1.4,'#f8d83a')}}}
 for(const k in TV)GROUNDFX[k]=tFloor;
 const TPC={};function tPic(k){const i=TO[k];if(TPC[k])return TPC[k];if(!tOk(i))return hiC(2,2,()=>{});const w=Math.ceil(i.naturalWidth/2),h=Math.ceil(i.naturalHeight/2);return TPC[k]=hiC(w,h,c=>c.drawImage(i,0,h*2-i.naturalHeight))}
 {const old=buildLayers;buildLayers=function(){old.apply(this,arguments);if(!M||!PROPS||!TV[CUR])return;PROPS.length=0;const f=S.flags,add=(x,y,k)=>{const cv=tPic(k);PROPS.push({y:y+.9,cvs:cv,dx:Math.round(x*T-cv.width/2),dy:(y+1)*T-cv.height,tall:70,wide:70})};
-  for(const q in TV[CUR]){const [x,y]=q.split(',').map(Number),o=TV[CUR][q];if(o.lift)add(x+.5,y,'lift');if(!o.p)continue;if(o.p==='desk')add(x+1,y,'desk'+(f['t_w'+o.w]?1:0));else if(o.p==='valve')add(x+.5,y,'valve'+(f['t_v'+o.v]?1:0));else if(o.p==='post')add(x+.5,y,'post'+(f['t_e'+o.e]?1:0));else add(x+.5,y,o.p)}
-  const G3={t_wun:[12.5,'gate0'],t_ponon:[12.5,'gate1'],t_nge:[13.5,'gate2']}[CUR];if(G3)add(G3[0],5,G3[1])}}
+  for(const q in TV[CUR]){const [x,y]=q.split(',').map(Number),o=TV[CUR][q];if(o.lift)add(x+.5,y,'lift');if(!o.p)continue;if(o.p==='desk')add(x+1,y,'desk'+(f['t_w'+o.w]?1:0));else if(o.p==='valve')add(x+.5,y,'valve'+(f['t_v'+o.v]?1:0));else if(o.p==='post')add(x+.5,y,'post'+(f['t_e'+o.e]?1:0));else add(x+.5,y,o.p)}}}
 
 /* who waits on each floor: heals, and is where you come back to */
 const TALLY={t_wun:{look:'kuku',fem:1,who:'Kuku',x:14,y:24,ls:['Kansaymün? Pichi mate müley.','¿Se cansaron? Hay un matecito.'],h:['Umawküleyngün. Kisu ñi üy ngoymayngün. Feypinge chem piley.','Están dormidos. Olvidaron su propio nombre. Díganles qué quiere decir.']},
@@ -189,6 +204,8 @@ function tEnter(k){sfx('door');const a=MAPS[k].arrive;loadMap(k,a[0],a[1]);tRest
   if(CUR==='t_wun')TNAME.forEach((n,i)=>{if(f['t_w'+i]){const [x,y]=[[4,22],[4,16],[20,16],[4,10],[20,10]][i];if(!f.t_wun)c3add('t_wk'+i,{look:['vecino','t_lamngen','t_peni','nanaN','vecino'][i],talk:()=>say([L(n[0],n[1]+' pingen iñche. Fewla kimtun.','Me llamo '+n[2]+'. Ahora me acordé.')])},x,y)}});
   if(CUR==='t_nge'&&!f.t_h_n){f.t_h_n=1}
   return r}}
+/* the storm is painted while they walk on the roof, a bank at a time, so that the last battle starts at once */
+{const old=loadMap;loadMap=function(...a){const r=old.apply(this,a);if(CUR==='t_longko'&&!S.flags.free9)for(let i=0;i<6;i++)setTimeout(()=>{if(CUR!=='t_longko')return;const [c]=[document.createElement('canvas').getContext('2d')];tBank(c,i%3,0,0,i<3?0:1)},250+i*260);return r}}
 {const old=mapSong;mapSong=function(){if(CUR.startsWith('t_')&&TV[CUR])return S.flags.free9?'epew':'torre';return old.apply(this,arguments)}}
 {const old=interact;interact=function(){const T2=TV[CUR];if(T2){const [dx,dy]=DV[P.dir],k=(P.x+dx)+','+(P.y+dy),o=T2[k];if(o&&!entAt(P.x+dx,P.y+dy)){sfx('ok');return tTouch(o)}}return old.apply(this,arguments)}}
 const tN=(p,n)=>{let q=0;for(let i=0;i<n;i++)if(S.flags[p+i])q++;return q};
@@ -236,18 +253,52 @@ MAPS.c9_corazon.ents=MAPS.c9_corazon.ents.filter(e=>!(e.party&&e.party[0]==='var
   if(T9[what]){sfx('lvl');return say([T9[what]()])}return old(x,y,what)}}
 
 /* ============================================================ the battles ============================================================ */
-const TCAM={twun:2406-152,tponon:1838-152,tnge:1158-152,tlongko:282-152,roof:-112},TALT={twun:.06,tponon:.36,tnge:.64,tlongko:.94,roof:1};
-function towerBattleBG(c){const k=B.tk||B.o.tower,tt=TCAM[k];if(B.tc===undefined){B.tc=tt+190;B.ta=TALT[k]}B.tc+=(tt-B.tc)*(k==='roof'?.018:.045);B.ta+=(TALT[k]-B.ta)*.02;const y=B.tc,e=B.en[0];
- tSky(c,B.ta,0,k==='tlongko'||k==='roof');tBody(c,y,112,{skip:k==='roof'?null:k,pose:k==='roof'?{tlongko:1}:null,green:null});
- if(y+LH>TH-8){R(c,0,TH-y-8,LW,LH,'#1c222c');R(c,0,TH-y-8,LW,2,'#4a5668')}
- if(k!=='roof'){const b=Math.sin(frame/38)*1.4,gx=TGX.f_ponon;c.save();c.translate(0,Math.round(b*2)/2);for(const x of [167,175,247,256])R(c,x-.5,0,1.5,20,'#3a4450');tObj(c,'gondola',212,121);                      /* the hanging platform of the window cleaners, its floor drawn out towards us */
-   if(tOk(gx)){R(c,162,109,100,50,'#0a0c14');c.drawImage(gx,0,0,200,94,162,110,100,47);c.fillStyle='rgba(130,150,170,.16)';c.fillRect(162,110,100,47)}if(tOk(TO.gondola))c.drawImage(TO.gondola,0,187,200,24,162,155,100,12);c.restore()}
- else{const q=Math.max(0,Math.min(1,1-(y-tt)/200)),Y=(1-q)*120,fx=TGX.f_longko;c.save();c.translate(0,Y);ell(c,128,151,150,41,'#0a0c14');ell(c,128,148,148,39,'#77756a');ell(c,128,143,146,36,'#b0aea0');if(tOk(fx)){c.save();c.beginPath();c.ellipse(128,143,146,36,0,0,7);c.clip();for(let i=0;i<4;i++)for(let j=0;j<2;j++)c.drawImage(fx,i*96-32,104+j*48,96,48);c.restore()}
-   for(const [r,w,col] of [[112,4,'#d8a838'],[98,1.6,'#f0eee0']]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(120,143,r,r*.26,0,0,7);c.stroke()}R(c,100,132,7,22,'#e8e6da');R(c,132,132,7,22,'#e8e6da');R(c,106,140,27,5,'#e8e6da');c.restore()}
- if(k==='tlongko'||k==='roof')for(let i=0;i<30;i++)R(c,(i*53+frame*3)%LW,(i*37+frame*7)%178,1,5,'rgba(190,214,255,.32)')}
+/* The organs are fought where they stand (Brandon, Dec 24): the same floor, the same camera, sliding a little until the organ is in its place.
+   The head and Varela have a place of their own: the eye of the storm, over the clouds, on a piece of the broken roof. */
+const tInPlace=()=>B&&B.o.tower&&B.o.tower!=='tlongko'&&!!THERE[CUR];
+function tHere(c){const o=THERE[CUR];if(!B.b0){B.b0=[CAM.x,CAM.y];B.mt=0;B.p0={};S.party.forEach((id,i)=>{const p=i?TRAIL[Math.max(0,TRAIL.length-1-i*9)]||{x:P.fx,y:P.fy}:{x:P.fx,y:P.fy};B.p0[id]={x:p.x*T+8-CAM.x,y:p.y*T+15-CAM.y}})}
+ B.mt=Math.min(1,B.mt+1/44);const q=tEase(B.mt);B.cam=[Math.round((B.b0[0]+(o[1]-112-B.b0[0])*q)*2)/2,Math.round((B.b0[1]+(-40-B.b0[1])*q)*2)/2];const sn=SNAP;SNAP=true;try{renderMap()}finally{SNAP=sn}}
+const tPuff={};
+/* a bank of cloud, painted once: balls of vapour lit from the upper left, five tones, dithered, and it repeats sideways */
+function tCloud(k,w,h,seed,pal,r0,r1,edge){if(tPuff[k])return tPuff[k];const Z=new Float32Array(w*h).fill(-1e9),V=new Float32Array(w*h),n=Math.round(w*h/(r0*r1)*2.4);
+ for(let i=0;i<n;i++){const u=h2(i,seed,601),t=h2(i,seed,602),r=r0+(r1-r0)*(.35+.65*t)*(.5+.5*h2(i,seed,603)),X=u*w,Y=edge+r+Math.pow(t,1.2)*(h-edge)+Math.sin(u*6.283*2+seed)*edge*.35+Math.sin(u*6.283*5+seed*2)*edge*.18,z0=t*60;
+  for(let y=Math.max(0,Math.floor(Y-r));y<Math.min(h,Y+r);y++)for(let q=Math.floor(X-r);q<X+r;q++){const dx=(q-X)/r,dy=(y-Y)/r,d=dx*dx+dy*dy;if(d>1)continue;const nz=Math.sqrt(1-d),o=y*w+((q%w)+w)%w,z=z0+nz*r*.5;if(z>Z[o]){Z[o]=z;V[o]=-.52*dx-.68*dy+.36*nz+(h2(i,seed,604)-.5)*.16-t*.12}}}
+ const N=(x,y,g)=>{const X=x/g,Y=y/g,i=Math.floor(X),j=Math.floor(Y),f=X-i,e=Y-j,u=f*f*(3-2*f),v=e*e*(3-2*e),W=Math.max(1,Math.round(w/g)),H=(q,r)=>h2((q%W+W)%W,r,seed+Math.round(g));return (H(i,j)*(1-u)+H(i+1,j)*u)*(1-v)+(H(i,j+1)*(1-u)+H(i+1,j+1)*u)*v};
+ for(let it=0;it<2;it++){const U=V.slice();for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=y*w+x;if(Z[o]<-1e8)continue;let t=0,n2=0;for(const [dx,dy] of [[0,0],[-3,0],[3,0],[0,-3],[0,3],[-2,-2],[2,2],[2,-2],[-2,2]]){const Y=y+dy;if(Y<0||Y>=h)continue;const q=Y*w+((x+dx)%w+w)%w;if(Z[q]>-1e8){t+=U[q];n2++}}V[o]=t/n2}}              /* the balls melt into each other */
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)V[y*w+x]=V[y*w+x]*.92+(N(x,y,40)-.5)*.5+(N(x,y,10)-.5)*.3;
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d'),I=c.createImageData(w,h),P5=pal.map(a=>[parseInt(a.slice(1,3),16),parseInt(a.slice(3,5),16),parseInt(a.slice(5,7),16)]),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=y*w+x;if(Z[o]<-1e8)continue;const v=(V[o]+.55)/1.45*(P5.length-1)+(BY[(y&3)*4+(x&3)]/16-.5)*.38,p=P5[Math.max(0,Math.min(P5.length-1,Math.round(v)))];I.data[o*4]=p[0];I.data[o*4+1]=p[1];I.data[o*4+2]=p[2];I.data[o*4+3]=255}
+ c.putImageData(I,0,0);return tPuff[k]=cv}
+const TNP=[['#10132c','#191d3c','#262b4e','#373e64','#4e587e'],['#161a34','#23284a','#343b60','#4a547c','#6c7a9e'],['#1c213e','#2c3254','#424b70','#606e92','#92a2c0']],TDP=[['#5a4468','#86587a','#b8747e','#e09a80','#f8c890'],['#6a4c70','#a06880','#d08a84','#f0b48c','#ffe0ac'],['#8a6684','#c08c94','#e8b49c','#fcd8b0','#fff4d4']];
+function tBank(c,l,y,sp,a,flip){const w=[640,720,800][l],h=[210,190,170][l],e=[26,30,34][l];for(const [q,P5] of [['n',TNP],['d',TDP]]){const al=q==='n'?1:a;if(al<=.01||q==='n'&&a>=1)continue;const cv=tCloud(q+l,w,h,31+l*7,P5[l],[10,13,16][l],[44,56,70][l],e),x=-(((frame*sp)%(w/2))+w/2)%(w/2);c.save();c.globalAlpha=al;if(flip){c.translate(0,y);c.scale(1,-1);c.translate(0,-y)}for(let k=0;k<3;k++){const X=x+k*w/2;if(X<LW)c.drawImage(cv,X,y,w/2,h/2)}c.restore()}}
+/* the piece of roof that is left: broken all around, with the painted H, light coming up through the cracks */
+let TSL=null;
+function tSlab(){if(TSL)return TSL;const fx=TGX.f_longko;if(!tOk(fx))return null;const W=640,H=250,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),pt=[];for(let i=0;i<44;i++){const a=i/44*6.2832,r=1+(h2(i,3,611)-.5)*.16;pt.push([W/2+Math.cos(a)*300*r,88+Math.sin(a)*78*r])}
+ const path=(dy,k)=>{c.beginPath();pt.forEach(([x,y],i)=>{const X=W/2+(x-W/2)*k,Y=y+dy;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.closePath()};
+ for(let d=64;d>=0;d-=2){const k=1-Math.pow(d/64,1.6)*.42;path(d,k);c.fillStyle=d>58?'#0a0c14':['#23222a','#2e2c32','#3a373a','#4a4644'][Math.min(3,Math.floor((64-d)/16))];c.fill()}
+ for(let i=0;i<26;i++){const x=70+h2(i,1,612)*500,l=8+h2(i,2,612)*26,y=150+Math.sqrt(Math.max(0,1-Math.pow((x-320)/300,2)))*34;c.strokeStyle='#1a1210';c.lineWidth=4;c.beginPath();c.moveTo(x,y-10);c.quadraticCurveTo(x+3,y+l*.5,x+(h2(i,3,612)-.5)*18,y+l);c.stroke();c.strokeStyle=i%3?'#8a5a3a':'#4a8a88';c.lineWidth=2;c.stroke()}
+ path(4,1);c.fillStyle='#0a0c14';c.fill();path(2,1);c.fillStyle='#8a8678';c.fill();c.save();path(-1,.99);c.clip();for(let i=0;i<5;i++)for(let j=0;j<3;j++)c.drawImage(fx,i*150-40,j*64,150,64);
+ const g=c.createRadialGradient(W/2,60,40,W/2,88,310);g.addColorStop(0,'rgba(255,255,240,.12)');g.addColorStop(1,'rgba(10,12,40,.4)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ for(const [r,w,col] of [[210,9,'#d8a838'],[182,3,'#f0eee0']]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(W/2,88,r,r*.27,0,0,7);c.stroke()}c.fillStyle='#e8e6da';c.fillRect(272,64,15,48);c.fillRect(353,64,15,48);c.fillRect(285,83,70,10);
+ for(let i=0;i<9;i++){let a=i/9*6.283+h2(i,5,613),x=W/2+Math.cos(a)*300,y=88+Math.sin(a)*78;c.beginPath();c.moveTo(x,y);for(let k=0;k<5+i%3;k++){a+=(h2(i,k,614)-.5)*1.1;x-=Math.cos(a)*22;y-=Math.sin(a)*8;c.lineTo(x,y)}c.strokeStyle='#14121a';c.lineWidth=5;c.stroke();c.strokeStyle='#58d8d0';c.lineWidth=1.5;c.stroke()}c.restore();return TSL=cv}
+function tEye(c){const roof=B.tk==='roof',e=B.en[0],hp=e&&e.max?Math.max(0,e.hp)/e.max:1,want=roof?(e&&e.t==='varela'?.42+.5*(1-hp):.4):.34*(1-hp);
+ if(B.dw===undefined){B.dw=0;B.sx=258;B.et=0}B.et++;B.dw+=(want-B.dw)*.02;B.sx+=((roof?128:258)-B.sx)*.03;const a=Math.max(0,Math.min(1,(B.dw-.12)/.7)),mix=(p,q)=>'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*a)).join()+')';
+ const g=c.createLinearGradient(0,0,0,150);g.addColorStop(0,mix([8,10,34],[70,96,160]));g.addColorStop(.55,mix([30,40,88],[226,150,140]));g.addColorStop(1,mix([70,96,150],[255,226,164]));c.fillStyle=g;c.fillRect(0,0,LW,LH);
+ const ex=112,ey=66;for(const [r,al] of [[92,.10],[64,.14],[40,.2],[22,.3]])ell(c,ex,ey,r,r*.72,a>.5?'rgba(255,240,190,'+al*(a-.2)*1.3+')':'rgba(150,200,255,'+al*(1-a)+')');            /* the eye: a hole full of light, first the moon, then the sun */
+ for(let k=0;k<46*(1-a);k++)if((frame+k*23)%140<122)R(c,(k*67+11)%LW,20+(k*41)%96,1,1,k%5?'#c8d4ff':'#fff');if(a>.05)ell(c,ex,ey+58-58*a,15,15,'rgba(255,250,222,'+Math.min(1,a*1.6)+')');if(a<.6){c.globalAlpha=1-a/.6;ell(c,ex+92,38,9,9,'#e6ecf8');ell(c,ex+96,35.5,8.4,8.4,mix([20,26,62],[120,120,170]));c.globalAlpha=1}
+ tBank(c,0,44,-.35,a,1);tBank(c,1,24,-.9,a,1);tBank(c,0,82,.35,a);                                                     /* the wall of the storm turns around, over and under */
+ const lt=B.et%190;if(a<.75&&(lt<5||lt>9&&lt<13)){c.fillStyle='rgba(214,228,255,'+.3*(1-a)+')';c.fillRect(0,0,LW,LH);const s0=Math.floor(B.et/190);let x=20+h2(s0,1,621)*210,y=26;for(const [w,col] of [[4,'rgba(130,170,255,.5)'],[1.5,'#ffffff']]){let X=x,Y=y;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(X,Y);for(let k=0;k<9;k++){Y+=9;X+=(h2(k,s0,622)-.5)*22;c.lineTo(X,Y)}c.stroke()}}
+ const JK=['desk0','part','paper0','leaf1','desk1','paper3','valve0','paper5','post0','leaf2','paper1','pillar'];                                             /* what the tower had swallowed goes around with the wind */
+ for(let k=0;k<JK.length;k++){const u=(frame/(260+k%3*50)+k/JK.length)%1,an=u*6.283,z=Math.sin(an),X=ex+Math.cos(an)*(136+k%4*14),Y=72+z*26+(k*17)%34-16,s=(.34+.2*z)*(JK[k][1]==='a'&&JK[k][0]==='p'&&JK[k][2]==='p'?1:.8);const i=TO[JK[k]];if(!tOk(i)||z<-.75)continue;c.save();c.translate(X,Y);c.rotate(frame/60*(k%2?1:-1)+k);c.globalAlpha=.55+.35*z;const w=i.naturalWidth/2*s,h=i.naturalHeight/2*s;c.drawImage(i,-w/2,-h/2,w,h);c.restore()}
+ tBank(c,1,108,.8,a);
+ const sl=tSlab(),by=Math.sin(frame/44)*1.6;if(sl){c.save();c.translate(0,Math.round(by*2)/2);if(roof||B.sx<250)c.drawImage(sl,B.sx-160,103,320,125);else c.drawImage(sl,B.sx-118,108,320,125);c.restore()}
+ if(a<.8)for(let i=0;i<34;i++)R(c,(i*53+frame*4)%LW,(i*37+frame*8)%178,1,6,'rgba(190,214,255,'+.34*(1-a)+')')}
+/* in front of the head: the sea of clouds it rises from */
+function towerBattleFX(c){if(B.o.tower!=='tlongko')return;const a=Math.max(0,Math.min(1,((B.dw||0)-.12)/.7)),d=B.tk==='roof'?Math.min(60,(B.fd=(B.fd||0)+1)):0;tBank(c,2,130+d,1.5,a)}
+function towerBattleBG(c){tInPlace()?tHere(c):tEye(c)}
 /* somebody is in its mouth, or caught in its gaze */
 {const old=nextActor;nextActor=function(){const h=B&&B.hold;if(h){const e=B.en.find(e=>e.t===h.by);if(!e||e.dead||e.hp<=0||e.shield<h.sh||!S.pm[h.id]||S.pm[h.id].hp<=0){B.hold=null}else if(B.queue)B.queue=B.queue.filter(x=>x!==h.id)}return old.apply(this,arguments)}}
-{const old=ppos;ppos=function(id){const p=old.apply(this,arguments);if(B&&B.hold&&B.hold.id===id&&B.hold.by==='twun'){return {x:104,y:128}}return p}}
+{const old=ppos;ppos=function(id){const p=old.apply(this,arguments);if(B&&B.hold&&B.hold.id===id&&B.hold.by==='twun'){return {x:104,y:128}}if(tInPlace()){p.y+=13;if(B.mt<1&&B.p0&&B.p0[id]){const q=tEase(B.mt),o=B.p0[id];return {x:Math.round(o.x+(p.x-o.x)*q),y:Math.round(o.y+(p.y-o.y)*q)}}}else if(B&&B.o.tower)p.y+=9;return p}}
 const tHold=(e,ls,m,es)=>{const al=S.party.filter(x=>S.pm[x].hp>0);if(al.length<2||B.hold)return false;const id=al[rnd(al.length)];ls.push(Object.assign(L('',m(mName(id)),es(mName(id))),{fx:()=>{B.hold={id,by:e.t,t:2,sh:e.shield};e.lunge=16;B.shake=12;sfx('hurt')}}));return true};
 const tFree=(e,ls,m,es,dmg)=>{const h=B.hold;if(!h||--h.t>0)return;const id=h.id;ls.push(Object.assign(L('',m(mName(id)),es(mName(id))),{fx:()=>{B.hold=null;if(dmg){const p=S.pm[id];p.hp=Math.max(1,p.hp-dmg);p.hitT=16}sfx('door')}}))};
 Object.assign(SBA,{
@@ -282,32 +333,59 @@ const TLONG=[['Fütra Longko ñüküfi. Kom ventana chongi.','La cabeza se calla
 /* the head falls silent, the view climbs over it, and Varela is waiting: no pause, no victory yet */
 {const old=bossStage;bossStage=function(cb){const fb=B.en.find(e=>e.t==='tlongko'&&e.dead&&!e.taken);if(!fb)return old.apply(this,arguments);
   fb.taken=1;fb.dead=false;fb.hp=0;fb.e9=1;B.hold=null;B.shake=14;tRoar();const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
-  say(TLONG.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{sfx(i?'lvl':'cast');hold(2400)}})),()=>{fb.dead=true;fb.fadeT=0;B.en=[fb];B.tk='roof';playSong('longko');
+  say(TLONG.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{sfx(i?'lvl':'cast');hold(2400)}})),()=>{fb.dead=true;fb.fadeT=0;B.en=[fb];B.tk='roof';playSong('varela9');
    say([Object.assign(L('Kuku','Pu lamngen! Iñchiñ ka pürayiñ! Kom lof tüfa mew müley!','¡Lamngen! ¡Nosotros también subimos! ¡Todos los lofs están aquí!'),{fx:()=>{for(const id of S.party){const m=S.pm[id];m.hp=Math.max(m.hp,Math.round(maxHP(id)*.8))}S.sp=Math.min(SPMAX,(S.sp||0)+2);sfx('heal');B.flash=8}}),L('Alejandro Varela','Entonces lo haré yo mismo. Como siempre.','(en castellano)')],()=>{
      const v=mkEnemy('varela');B.en=[v];relabel();B.argI=0;B.turn=0;B.shHint=0;B.c9h=0;B.intro=24;sfx('enc');B.shake=10;newRound()})})}}
-{const old=startBattle;startBattle=function(p,o){const r=old.apply(this,arguments);if(o&&o.tower)playSong('longko');return r}}
+{const old=startBattle;startBattle=function(p,o){const r=old.apply(this,arguments);if(o&&o.tower)playSong(o.tower==='tlongko'?'longko':'organo');return r}}
 
 /* ============================================================ it sits down ============================================================ */
 function tSit(){const f=S.flags;loadMap('t_longko',10,12,true);
  tFilm([
-  {t:70,fx:()=>{tone('sawtooth',60,36,1.6,.3)},draw:c=>tClose(c,60,{dead:1,pose:{tlongko:3}},1,.05,1),say:[L('','Mongelechi ruka llangküy? No... Anüy.','¿Se cae la torre viva? No... Se sienta.')]},
-  {t:560,fx:()=>{sfx('heal')},draw:(c,q)=>tClose(c,60+(TH-LH+10-60)*tEase(q),{dead:1,pose:{tlongko:1},green:[0,TH,.35+.65*q]},1-tEase(q)*.94,.15+.85*q,0),say:[L('','Kom ventana mew mawida choyüy. Pu küdawfe tripay, ñi reñma üngümeyew.','De cada ventana brota monte. Los trabajadores salen: los esperan sus familias.')]},
+  {t:70,fx:()=>{tone('sawtooth',60,36,1.6,.3)},draw:c=>tClose(c,60,{dead:1,pose:{tlongko:3}},1,.55,1),say:[L('','Mongelechi ruka llangküy? No... Anüy.','¿Se cae la torre viva? No... Se sienta.')]},
+  {t:560,fx:()=>{sfx('heal')},draw:(c,q)=>tClose(c,60+(TH-LH+10-60)*tEase(q),{dead:1,pose:{tlongko:1},green:[0,TH,.35+.65*q]},1-tEase(q)*.94,.55+.45*q,0),say:[L('','Kom ventana mew mawida choyüy. Pu küdawfe tripay, ñi reñma üngümeyew.','De cada ventana brota monte. Los trabajadores salen: los esperan sus familias.')]},
   {t:520,fx:()=>{AU.name=null;playSong('epew');sfx('lvl')},draw:(c,q)=>tHill(c,q),say:[L('','Antü tripay. Mongelechi ruka wingkul ngetuy.','Sale el sol. La torre viva se vuelve cerro.')].concat(F4([L('Nawel','Ka kiñe wingkul Wallmapu mew.','Un cerro más en Wallmapu.')]))}],
   ()=>postBoss9({}),'intro')}
 
-/* ============================================================ music: the climb, and the head ============================================================ */
-{const bar=(...a)=>a.join(' | '),ch=n=>Array(12).fill(n).join(' ');
-SONGS.torre=mkSong({bpm:126,loop:1,ch:[
- {w:'triangle',v:.5,t:bar('E2 - E3 - E2 - E3 -','E2 - E3 - E2 - B2 -','C2 - C3 - C2 - C3 -','D2 - D3 - D2 - D#3 -','E2 - E3 - E2 - E3 -','G2 - G3 - G2 - G3 -','A2 - A3 - A2 - A3 -','B2 - B3 - B2 - B3 -')},
- {w:'square',v:.045,t:bar('E4 G4 B4 G4 E4 G4 B4 G4','E4 G4 B4 G4 E4 G4 B4 E5','E4 G4 C5 G4 E4 G4 C5 G4','F#4 A4 D5 A4 F#4 A4 D#5 A4','G4 B4 E5 B4 G4 B4 E5 B4','G4 B4 D5 B4 G4 B4 D5 G5','A4 C5 E5 C5 A4 C5 E5 A5','B4 D#5 F#5 D#5 B4 D#5 F#5 B5')},
- {w:'sawtooth',v:.05,t:bar('E4 - - - - - - -','G4 - - - F#4 - - -','E4 - - - C4 - - -','D4 - - - D#4 - - -','B4 - - - - - A4 -','G4 - - - B4 - - -','C5 - - - B4 - A4 -','B4 - - - - - - -')},
- {inst:'trutruka',w:'sawtooth',v:.055,t:bar('. . . . . . . .','. . . . . . . .','. . . . . . . .','B3 - E4 - - - - -','. . . . . . . .','. . . . . . . .','. . . . . . . .','B3 - E4 - B3 - E4 -')},
- {d:1,v:.42,t:bar('K . . . k . . .','K . . k k . . .','K . . . k . . .','K . k . k . k .')}]});
-SONGS.longko=mkSong({bpm:218,loop:1,ch:[
- {w:'sawtooth',v:.08,dist:1,chug:1,t:bar(ch('E2'),ch('E2'),ch('F2'),ch('E2'),ch('C2'),ch('D2'),ch('A2'),'B2 B2 B2 B2 B2 B2 B2 B2 C3 C3 D#3 D#3')},
- {w:'square',v:.075,t:bar('E5 - - G5 - - B5 - - G5 - -','E5 - F5 - E5 - B4 - - - - -','F5 - - A5 - - C6 - - A5 - -','G5 - F5 - E5 - B4 - - - - -','E5 - - G5 - - C6 - - B5 - -','A5 - - F#5 - - D5 - - F#5 - -','E5 - - A5 - - C6 - B5 A5 - -','B5 - - - - - D#5 - F#5 B5 - -')},
- {w:'triangle',v:.36,t:bar('E4 - - - - - - - - - - -','B3 - - - - - - - - - - -','C4 - - - - - F4 - - - - -','E4 - - - - - B3 - - - - -','G4 - - - - - - - - - - -','F#4 - - - - - - - - - - -','A4 - - - - - E4 - - - - -','D#4 - - - - - F#4 - - - - -')},
- {inst:'trutruka',w:'sawtooth',v:.075,t:bar('E4 - - - - - B3 - - - - -','E4 - - - - - B3 - - - - -','. . . . . . . . . . . .','E4 - - - - - B3 - - - - -','. . . . . . . . . . . .','. . . . . . . . . . . .','E4 - - - - - B3 - - - - -','E4 - B3 - E4 - B3 - E4 - B3 -')},
- {inst:'pifilka',w:'square',v:.04,t:bar('. . . . . . . . . . . .','. . . . . . E6 D6 . . . .','. . . . . . . . . . . .','E6 D6 . . . . E6 D6 . . . .','. . . . . . . . . . . .','E6 D6 . . . . E6 D6 . . . .','. . . . . . . . . . . .','E6 D6 . . . . E6 D6 . . . .')},
- {d:1,v:.62,t:bar('K . . u . . K . . u . .','K . . u . . K . u K . u','K . . u . . K . . u . .','K . u K . u K u K u K u')},
- {d:1,v:.5,t:bar('k . k k . k k . k k . k','k . k k . k k . k k . k','k . k k . k k . k k . k','k k k k k k k k k k k k')}]})}
+const TPOR=tImg(TOWERART.por);let TPV=null;function tPort(){if(TPV)return TPV;if(!tOk(TPOR))return null;const cv=document.createElement('canvas');cv.width=132;cv.height=120;cv.getContext('2d').drawImage(TPOR,0,0);return TPV=cv}
+
+/* ============================================================ music (Brandon, Dec 24: "more intense for both the climb progression and the battles")
+   Sixteen steps to a bar, sixteenth notes.  The three climbs are one piece that grows: each is faster, a step higher and thicker than the last.
+   The organs get a grinding Phrygian riff; the head a gallop in six; Varela a fast lament that opens into a major key at the end.
+   The bells stay out, and the pifilka only answers from far away. ============================================================ */
+{const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],up=(t,n)=>n?t.replace(/([A-G]#?)(\d)/g,(m,a,o)=>{const v=NN.indexOf(a)+n+12*o;return NN[v%12]+Math.floor(v/12)}):t,bar=(...a)=>a.join(' | '),rep=(q,n)=>Array(n).fill(q).join(' '),
+ ov=(r,n)=>up(r,n),each=(R,f)=>R.map(f).join(' | ');
+ /* right hands of the guitar */
+ const G16=r=>`${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r}`,GAL=r=>rep(`${r} - ${r} ${r}`,4),SYN=r=>`${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${r} ${ov(r,1)} - ${r} -`,HOLD=r=>`${r} - - . ${r} - - . ${r} - . ${r} - - ${r} -`,LONG=r=>`${r} - - - - - - - - - - - - - - -`;
+ const pow=(R,f,v)=>[{w:'sawtooth',v,dist:2,t:each(R,f)},{w:'sawtooth',v:v*.8,dist:2,t:up(each(R,f),7)}];
+ const SK='s . . . . . . .',D={
+  rock:bar('k . k . s . . k k . k . s . . .','k . k . s . . k . k k . s . k s'),
+  dbl:bar('k k k k s k k k k k k k s k k k','k k k k s k k k k k k k s s s s'),
+  blast:bar('k s k s k s k s k s k s k s k s','k s k s k s k s k k s k s s s s'),
+  hat:'h . h . h . h . h . h . h . h h',kul:bar('K . . . u . K . . . K . u . u .','K . . . u . K . K . u . K u K u'),kul2:bar('K . u . K . u . K . u . K u K u','K . u K . u K . K u K u K u K u')};
+ const PR=['E2','E2','C3','D3','E2','G2','A2','B2'],TRU=bar('. '.repeat(15)+'.','B3 - - - E4 - - - - - - - - - - -','. '.repeat(15)+'.','B3 - E4 - - - B3 - E4 - - - - - - -');
+ const LEAD=bar('E5 - - - G5 - - - B5 - - - - - A5 G5','F#5 - - - G5 - F#5 - E5 - - - B4 - - -','C5 - - - E5 - - - G5 - - - - - F#5 E5','D5 - - - F#5 - - - A5 - - - F#5 - A5 -','B5 - - - - - A5 - B5 - - - E6 - - -','D6 - - - B5 - - - G5 - - - A5 - B5 -','C6 - - - B5 - A5 - E5 - - - A5 - C6 -','B5 - - - - - - - D#6 - - - F#6 - - -');
+ const ARP=each([['E','G','B'],['E','G','B'],['C','E','G'],['D','F#','A'],['E','G','B'],['G','B','D'],['A','C','E'],['B','D#','F#']],([a,b,c])=>{const o=x=>['C','C#','D','D#'].includes(x)?5:4;return rep(`${a}${o(a)} ${b}${o(b)} ${c}${o(c)} ${b}${o(b)}`,4)});
+ const pura=(bpm,n,o)=>mkSong({bpm,loop:1,ch:[
+   {w:'sawtooth',v:.07,dist:2,chug:1,t:up(each(PR,o.r),n)},...pow(PR.map(r=>up(r,n)),o.p,.035),
+   {w:'triangle',v:.42,t:up(each(PR,r=>rep(`${r} . ${r} .`,4)),n)},
+   ...(o.lead?[{w:'square',v:.062,t:up(LEAD,n)},{w:'sawtooth',v:.024,t:up(LEAD,n)}]:[]),...(o.harm?[{w:'square',v:.034,t:up(LEAD,n-5)}]:[]),...(o.arp?[{w:'square',v:.022,t:up(ARP,n)}]:[]),
+   {inst:'trutruka',w:'sawtooth',v:o.lead?.05:.075,t:up(TRU,n)},{w:'triangle',v:.16,t:up(each(['E4','E4','C4','D4','E4','G4','A4','B4'],LONG),n)},
+   {d:1,v:.55,t:o.d},{d:1,v:.30,t:D.hat},{d:1,v:.46,t:o.k}]});
+ SONGS.torre=mkSong({bpm:250,loop:1,ch:[{w:'sawtooth',v:.045,dist:2,chug:1,t:each(PR,r=>`${r} . ${r} . ${r} . ${r} ${r} ${r} . ${r} . ${r} . ${r} ${r}`)},{w:'triangle',v:.44,t:each(PR,r=>`${r} - - . ${r} - - . ${r} - - . ${r} - ${r} -`)},{w:'square',v:.026,t:ARP},
+   {w:'sawtooth',v:.034,t:each(['E4','G4','E4','F#4','B4','G4','C5','D#5'],LONG)},{inst:'trutruka',w:'sawtooth',v:.055,t:TRU},{d:1,v:.46,t:D.kul},{d:1,v:.4,t:bar('k . . . . . k . k . . . . . . .','k . . . . . k . k . k . s . s .')},{d:1,v:.22,t:D.hat}]});
+ SONGS.pura1=pura(272,0,{r:GAL,p:LONG,d:D.rock,k:D.kul});
+ SONGS.pura2=pura(296,2,{r:SYN,p:HOLD,lead:1,d:D.rock,k:D.kul2});
+ SONGS.pura3=pura(326,4,{r:G16,p:HOLD,lead:1,harm:1,arp:1,d:D.dbl,k:D.kul2});
+ /* the organs */
+ {const R=['E2','E2','F2','E2','E2','G2','F2','A#2'],rf=r=>`${r} ${r} . ${r} ${r} . ${r} ${r} ${r} ${r} . ${r} ${ov(r,1)} - ${r} -`,L1=bar('E5 - F5 - G#5 - - - - - F5 - E5 - - -','G#5 - A5 - B5 - - - A5 - G#5 - F5 - - -','F5 - A5 - C6 - - - - - B5 - A5 - - -','B5 - - - G#5 - - - E5 - - - . . . .','E6 - - - D6 - C6 - B5 - - - A5 - G#5 -','B5 - - - G5 - - - D6 - - - B5 - - -','C6 - - - A5 - - - F5 - A5 - C6 - F6 -','E6 - D6 - C6 - A#5 - G#5 - A#5 - D6 - F6 -');
+  SONGS.organo=mkSong({bpm:308,loop:1,ch:[{w:'sawtooth',v:.08,dist:2,chug:1,t:each(R,rf)},...pow(R,r=>`${r} - - . . . ${r} - ${r} - . . ${ov(r,1)} - ${r} -`,.04),{w:'triangle',v:.42,t:each(R,rf)},{w:'square',v:.07,t:L1},{w:'sawtooth',v:.022,t:up(L1,-12)},
+   {inst:'trutruka',w:'sawtooth',v:.075,t:bar('E4 - - - - - - - B3 - - - E4 - - -','. '.repeat(15)+'.','. '.repeat(15)+'.','B3 - E4 - B3 - E4 - - - - - - - - -')},{d:1,v:.6,t:bar(D.dbl,D.dbl,D.dbl,D.blast)},{d:1,v:.52,t:D.kul2},{d:1,v:.26,t:D.hat}]})}
+ /* the head: a gallop in six, twelve steps to a bar */
+ {const R=['E2','E2','F2','E2','C3','D3','A2','B2'],six=r=>rep(r,12),L2=bar('E5 - - G5 - - B5 - - E6 - -','D6 - C6 - B5 - G5 - - - - -','F5 - - A5 - - C6 - - F6 - -','E6 - D6 - B5 - G#5 - - - - -','G5 - - C6 - - E6 - - D6 C6 B5','A5 - - D6 - - F#6 - - E6 D6 A5','C6 - - B5 - - A5 - - E6 - -','D#6 - - - - - F#6 - D#6 B5 - -');
+  SONGS.longko=mkSong({bpm:252,loop:1,ch:[{w:'sawtooth',v:.085,dist:2,chug:1,t:each(R,six)},...pow(R,r=>`${r} - - ${r} - - ${r} - - ${r} - -`,.042),{w:'triangle',v:.42,t:each(R,six)},{w:'square',v:.07,t:L2},{w:'square',v:.034,t:up(L2,-12)},{w:'sawtooth',v:.03,t:each(['E4','G4','F4','E4','G4','F#4','A4','D#4'],r=>`${r} - - - - - - - - - - -`)},
+   {inst:'trutruka',w:'sawtooth',v:.08,t:bar('E4 - - - - - B3 - - - - -','E4 - - B3 - - E4 - - - - -','. '.repeat(11)+'.','E4 - B3 - E4 - B3 - E4 - B3 -')},{d:1,v:.6,t:bar('k k k s k k k k k s k k','k k k s k k k k k s k s','k k k s k k k k k s k k','k s k s k s s s s s s s')},{d:1,v:.58,t:bar('K . u K . u K . u K . u','K . u K . u K u K u K u')},{d:1,v:.24,t:'h . h h . h h . h h . h'}]})}
+ /* Varela */
+ {const R=['D3','D3','A#2','C3','G2','A2','A#2','A2','D3','C3','A#2','F2','G2','C3','A2','A2'],L3=bar('D5 - - - F5 - - - A5 - - - - - G5 F5','E5 - - - F5 - E5 - D5 - - - A4 - - -','D5 - - - F5 - - - A#5 - - - A5 - G5 -','G5 - - - E5 - - - C5 - - - E5 - G5 -','A#5 - - - A5 - G5 - D5 - - - G5 - A#5 -','A5 - - - - - G5 - E5 - - - C#5 - E5 -','D6 - - - A#5 - - - F5 - - - A#5 - D6 -','C#6 - - - - - - - E6 - - - A5 - - -',
+   'F6 - - - E6 - D6 - A5 - - - D6 - F6 -','E6 - - - C6 - - - G5 - - - C6 - E6 -','D6 - - - A#5 - - - F6 - - - D6 - - -','C6 - - - A5 - - - F5 - A5 - C6 - F6 -','D6 - - - G5 - A5 - A#5 - - - D6 - - -','E6 - - - D6 - C6 - G6 - - - E6 - - -','A5 - C#6 - E6 - A6 - - - - - G6 - F6 -','E6 - - - C#6 - - - A5 - C#6 - E6 - G6 -');
+  SONGS.varela9=mkSong({bpm:336,loop:1,ch:[{w:'sawtooth',v:.08,dist:2,chug:1,t:each(R,(r,i)=>i<8?G16(r):GAL(r))},...pow(R,HOLD,.042),{w:'triangle',v:.42,t:each(R,r=>rep(`${r} . ${r} .`,4))},{w:'square',v:.075,t:L3},{w:'sawtooth',v:.026,t:L3},{w:'square',v:.032,t:up(L3,-12)},
+   {inst:'trutruka',w:'sawtooth',v:.07,t:bar('D4 - - - - - - - A3 - - - D4 - - -','. '.repeat(15)+'.','A3 - D4 - A3 - D4 - - - - - - - - -','. '.repeat(15)+'.')},{d:1,v:.6,t:bar(D.dbl,D.dbl,D.dbl,D.blast)},{d:1,v:.54,t:D.kul2},{d:1,v:.24,t:D.hat}]})}}
