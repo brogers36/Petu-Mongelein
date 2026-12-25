@@ -26,7 +26,7 @@ function postPic(done){const k='p'+(done?1:0);if(GPIC[k])return GPIC[k];return G
   R(c,2,4,48,26,'#14161c');R(c,4,6,44,22,done?'#a87444':'#e8ecec');R(c,4,6,44,2,done?'#d0a068':'#ffffff');if(done){for(let i=0;i<4;i++)R(c,8,11+i*4,36-(i%2)*8,2,'#4a2c14');R(c,4,26,44,2,'#6a4424')}else{R(c,4,6,44,6,'#2a7a6a');for(let i=0;i<3;i++)R(c,9,16+i*4,30-(i%2)*10,1,'#4a5662')}})}
 {const old=buildLayers;buildLayers=function(){old.apply(this,arguments);const ps=M&&GPOST[CUR];if(!ps||!PROPS)return;
   for(const k in ps){const [x,y]=k.split(',').map(Number),p=ps[k];for(let i=PROPS.length-1;i>=0;i--)if(PROPS[i].board&&Math.abs(PROPS[i].dx-x*T)<24&&Math.abs(PROPS[i].dy-y*T)<40)PROPS.splice(i,1);
-    PROPS.push({y:y+.9,cvs:p.pic(),dx:x*T-5,dy:y*T+16-p.pic().height})}}}
+    PROPS.push({y:y+.9,cvs:p.pic(),dx:x*T+8-(p.pic().width>>1),dy:y*T+16-p.pic().height})}}}
 {const old=interact;interact=function(){const [dx,dy]=DV[P.dir],ps=GPOST[CUR],p=ps&&ps[(P.x+dx)+','+(P.y+dy)];if(p&&!entAt(P.x+dx,P.y+dy)){sfx('ok');return p.go()}return old.apply(this,arguments)}}
 /* a quest whose steps are kept here: ready() closes it at the giver, wait() says what is left */
 function addQuest(id,q){q.t='game';Object.defineProperty(q,'wait',{get:q.left});QUESTS[id]=q;addToPlace(q.giver,{id:'q_'+id,look:q.look,fem:q.fem,talk:()=>questTalk(id),bub:['!']})}

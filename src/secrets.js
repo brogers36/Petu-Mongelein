@@ -28,6 +28,16 @@ const SWORD={wapi:'Petu',kuyul:'mongeley',litio:'taiñ',papel:'kewün'},SWN=()=>
 const swGive=k=>{S.flags['sw:'+k]=1;persist();return [L('','Kiñe nemül wirikonküley: «'+SWORD[k]+'».','Alguien dejó una palabra escrita con plumón: «'+SWORD[k]+'». ('+SWN()+' de 4)')]};
 
 /* ---------- pictures ---------- */
+/* Brandon's art (src/areaart.js, tools/area_art.py): APIC[name] once loaded; the drawings below stay as a fallback for the first instant */
+const APIC={},AGR={},ABG={};for(const k in AREAART.obj){const im=new Image();im.onload=()=>{const w=Math.ceil(im.naturalWidth/2),h=Math.ceil(im.naturalHeight/2);APIC[k]=hiC(w,h,c=>c.drawImage(im,Math.floor((w*2-im.naturalWidth)/2),h*2-im.naturalHeight))};im.src=AREAART.obj[k]}
+for(const k in AREAART.ground){const im=new Image();im.src=AREAART.ground[k];AGR[k]=im}for(const k in AREAART.bg){const im=new Image();im.src=AREAART.bg[k];ABG[k]=im}
+{const old=animPainted;animPainted=function(c,a){const im=ABG[a];if(im&&im.complete&&im.naturalWidth){c.drawImage(im,Math.round((LW-400)/2),0,400,224);return areaFx(c,a)}return old.apply(this,arguments)}}   /* over the old picture, at twice its sharpness */
+function areaFx(c,a){const F=frame,o=Math.round((LW-400)/2);
+ if(a==='isla')for(let i=0;i<26;i++){const x=(i*53+Math.floor(F*.3))%LW,y=76+(i*17)%18;if((F+i*9)%60<11)R(c,x,y,3,1,'#cfeaff')}
+ if(a==='kuyul')for(let i=0;i<3;i++){const x=[179,195,212][i]+o,g=.10+.05*Math.sin(F/9+i*2);ell(c,x,33,20,15,'rgba(255,190,90,'+g+')')}
+ if(a==='sal')for(let i=0;i<16;i++){const x=150+(i*37)%100+o,y=(F*.25+i*31)%110+8;R(c,x,y,1,1,'rgba(255,255,255,'+(.5+.4*Math.sin(F/14+i))+')')}
+ if(a==='archivo'){for(let i=0;i<14;i++){const x=(i*61+F*.1)%LW,y=(i*29+F*.08)%150+20;R(c,x,y,1,1,'rgba(255,226,160,.5)')}ell(c,200+o,52,44,34,'rgba(255,214,130,'+(.06+.02*Math.sin(F/5)*Math.sin(F/31))+')')}
+ if(a==='nube')for(let i=0;i<34;i++){const L=i%2?270:62,x=L+(i*23)%64+o,y=62+(i*13)%52;if((F+i*17)%50<22)R(c,x,y,1,1,['#60e080','#58d8ff','#ffb040'][i%3])}}
 const SPIC={};const sPic=(k,w,h,fn)=>SPIC[k]||(SPIC[k]=hiC(w,h,fn));const SO='#14161c';
 const netPic=()=>sPic('net',26,20,(c)=>{ell(c,26,36,24,4,'rgba(0,0,0,.26)');for(const [x,y,r] of [[16,28,11],[34,27,13],[25,20,10]]){ell(c,x,y,r+1.5,r*.72+1.5,SO);ell(c,x,y,r,r*.72,'#5c6660');ell(c,x-2,y-3,r*.7,r*.42,'#8a948a')}
   for(let i=0;i<9;i++){c.strokeStyle=i%2?'#e08a30':'#f0b050';c.lineWidth=1.6;c.beginPath();c.moveTo(6+i*5,14);c.lineTo(i*5,36);c.stroke();c.beginPath();c.moveTo(4+i*5,14);c.lineTo(10+i*5,37);c.stroke()}ell(c,42,20,4,4,SO);ell(c,42,20,3,3,'#d8402c')});
@@ -84,10 +94,10 @@ const SCAB=[17,71,38,83,25,52,64,46,99,12];
  sMap('s_voces',{name:'Elkan dungu',g:{es:'Las palabras guardadas: el archivo de NubeAustral'},lv:[22,4],rows:g.map(r=>r.join('')),arrive:[14,16],ents:[{kind:'enemy',x:14,y:6,fixed:1,party:['tromu'],boss:1,flag:'s_voz',req:'s_v4',lv:[22,4],pre:[
   L('Fütra Tromü','Hemos detectado actividad inusual en su cuenta. Las voces son propiedad de NubeAustral.','(en castellano)'),L('Küyen','Feyti dungu tami ngelay. Kiñe kaset mew küpay, kiñe kuku ñi wün mew.','Esas palabras no son tuyas. Vinieron en un casete, de la boca de una abuela.'),L('Fütra Tromü','¿Acepta los términos y condiciones? Sí. Sí, para siempre.','(en castellano)'),L('Nawel','No!','¡No!')]}]})}
 /* the ways in */
-const SDOOR={wapi:['w_kollof',netPic],kuyul:['c_arawko',hatchPic],litio:['w_chadi',crackPic],papel:['c_santiago',backPic]};
+const SDOOR={wapi:['w_kollof',()=>APIC.net||netPic()],kuyul:['c_arawko',()=>APIC.hatch||hatchPic()],litio:['w_chadi',()=>APIC.hole||crackPic()],papel:['c_santiago',()=>APIC.door||backPic()]};
 for(const k in SDOOR)addPost(SDOOR[k][0],'s_'+k,{pic:SDOOR[k][1],go:()=>sEnter[k]()});
 const sAt=k=>{const p=GPOST[SDOOR[k][0]];const [x,y]=Object.keys(p).find(q=>p[q].id==='s_'+k).split(',').map(Number);return [SDOOR[k][0],x,y+1]},sOut=k=>{sfx('door');loadMap(...sAt(k))};
-{const m=MAPS.c9_corazon,r=m.rows.map(q=>[...q]);r[13][32]='V';m.rows=r.map(q=>q.join(''));MAPROWS.c9_corazon=m.rows;(GPOST.c9_corazon=GPOST.c9_corazon||{})['32,13']={id:'s_voces',pic:()=>servPic(S.flags.s_open?1:0),go:()=>sLock()}}
+{const m=MAPS.c9_corazon,r=m.rows.map(q=>[...q]);r[13][32]='V';m.rows=r.map(q=>q.join(''));MAPROWS.c9_corazon=m.rows;(GPOST.c9_corazon=GPOST.c9_corazon||{})['32,13']={id:'s_voces',pic:()=>APIC[S.flags.s_open?'vault1':'vault0']||servPic(S.flags.s_open?1:0),go:()=>sLock()}}
 for(const k of ['litio','papel']){const [a,x,y]=sAt(k),m=MAPS['s_'+k];m.edges.down={to:a,x,y}}
 MAPS.s_voces.edges.down={to:'c9_corazon',x:32,y:14};{const r=[...MAPS.s_voces.rows[17]];r[14]='=';MAPS.s_voces.rows[17]=r.join('')}
 
@@ -189,20 +199,49 @@ addQuest('nemul',{title:L('','Elkan dungu','Las voces guardadas'),giver:'c_alima
  gift:()=>{S.gold+=300;S.items.mudai+=5;return L('','Küla pataka ran ka kechu mudai!','Trescientos de plata y cinco mudai.')}});
 
 /* ---------- people, props and light ---------- */
+function sArt(o){const f=S.flags,k=o.boat?'boat':o.j!==undefined?'junk'+o.j:o.a?o.a+(f['s_a:'+o.a]?'F':''):o.b?'board':o.l?'ladder':o.p!==undefined?'lamp'+(o.p<(S.skuy||0)?1:0):o.c===0?'cab'+(o.i%7===3?1:o.i%11===5?2:0):o.c!==undefined?null:o.v!==undefined?'post'+(f['s_v:'+o.v]?1:0):o.k?'desk'+(f.s_voz?1:0):o.r?(o.i%2?'tapes':'server'):null;
+ if(o.c)return cabNum(o.c);return k&&APIC[k]||null}
+const cabNum=n=>{const done=S.flags.s_papelb||(S.spap&&S.spap.l&&S.spap.l.indexOf(n)>=0&&S.spap.l.indexOf(n)<S.spap.n),b=APIC[done?'cabO':'cabN'],k='cn'+n+(done?1:0);if(!b)return null;return SPIC[k]||(SPIC[k]=hiC(b.width,b.height,(c,w,h)=>{c.drawImage(HDP.get(b),0,0);c.fillStyle='#20160c';c.font='bold 13px ui-monospace,Menlo,Consolas,monospace';c.textAlign='center';c.fillText(String(n),w/2,h*.325+5)}))};
+/* the plain rocks of these maps give way to coal, salt, shelves and machines */
+function sWalls(){const m=CUR,put=(x,y,k,q)=>{const p=APIC[k];if(p)PROPS.push(Object.assign({y:y+.88,cvs:p,dx:x*T+8-(p.width>>1),dy:(y+1)*T-p.height,sh:[x*T+8,(y+1)*T-2,p.width*.42,2.5]},q))};if(m==='s_wapi'||!APIC.coal||!APIC.salt0||!APIC.cab0||!APIC.server)return;
+ for(let i=PROPS.length-1;i>=0;i--){const x=Math.round(PROPS[i].dx/T),y=Math.round(PROPS[i].y-.8);if(!PROPS[i].board&&PROPS[i].dx===x*T&&Math.abs(PROPS[i].y-y-.8)<.01&&grid[y]&&grid[y][x]==='#')PROPS.splice(i,1)}
+ for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(grid[y][x]!=='#')continue;const e=x===0||y===0||x===M.w-1||y===M.h-1,h=h2(x,y,501);
+  if(m==='s_kuyul'||m==='s_kuyul2')put(x,y,m==='s_kuyul2'&&x===9&&y===10?'cart':'coal');
+  else if(m==='s_litio')put(x,y,e&&y===0&&x%3===1?'column':x===14&&y===4?'pump':!e&&h<.16?'crystal':'salt'+Math.floor(h*3.99));
+  else if(m==='s_papel'){if(y===M.h-1)put(x,y,'stack');else put(x,y,'cab'+(h<.18?1:h<.3?2:0))}
+  else if(m==='s_voces'&&y<M.h-1)put(x,y,(x+y)%3===1?'tapes':'server')}
+ if(m==='s_kuyul'){put(10,0,'beam',{y:.9,sh:undefined});put(10,14,'beam',{sh:undefined})}
+ if(m==='s_papel')put(16,15,'desk')}
 {const old=loadMap;loadMap=function(...a){const r=old.apply(this,a);if(CUR.startsWith('s_')){for(const e of ents)if(e.pre)e.pre=F4(e.pre);if(CUR==='s_papel')c3add('s_arch',{look:'t_profe',fem:1,talk:()=>sClerk(),bub:S.flags.s_papelb?null:['!']},14,15)}return r}}
-{const old=buildLayers;buildLayers=function(){old.apply(this,arguments);const v=M&&PROPS&&SV[CUR];if(!v)return;for(let i=PROPS.length-1;i>=0;i--)if(PROPS[i].board)PROPS.splice(i,1);const f=S.flags;
- for(const k in v){const [x,y]=k.split(',').map(Number),o=v[k];const p=o.boat?boatPic():o.j!==undefined?junkPic(o.j):o.a?aniPic(o.a,f['s_a:'+o.a]):o.b?boardPic():o.l?ladderPic():o.p!==undefined?lampPic(o.p<(S.skuy||0)?1:0):o.c!==undefined?cabPic(o.c,0):o.v!==undefined?servPic(f['s_v:'+o.v]?1:2):servPic(o.k&&f.s_voz?1:0);
-  PROPS.push({y:y+.9,cvs:p,dx:x*T+8-p.width/4,dy:(y+1)*T-p.height/2})}}}
+{let n=0;for(const m in SV)for(const k in SV[m])SV[m][k].i=n++}
+{const old=buildLayers;buildLayers=function(){old.apply(this,arguments);if(CUR==='s_litio'&&PROPS)return sWalls();const v=M&&PROPS&&SV[CUR];if(!v)return;for(let i=PROPS.length-1;i>=0;i--)if(PROPS[i].board)PROPS.splice(i,1);const f=S.flags;
+ for(const k in v){const [x,y]=k.split(',').map(Number),o=v[k];const p=sArt(o)||(o.boat?boatPic():o.j!==undefined?junkPic(o.j):o.a?aniPic(o.a,f['s_a:'+o.a]):o.b?boardPic():o.l?ladderPic():o.p!==undefined?lampPic(o.p<(S.skuy||0)?1:0):o.c!==undefined?cabPic(o.c,0):o.v!==undefined?servPic(f['s_v:'+o.v]?1:2):servPic(o.k&&f.s_voz?1:0));
+  PROPS.push({y:y+.9,cvs:p,dx:x*T+8-(p.width>>1),dy:(y+1)*T-p.height+(o.c!==undefined?0:1),sh:o.boat||o.a==='challwa'?undefined:[x*T+8,(y+1)*T-2,p.width*.42,2.5]})}
+ sWalls()}}
 /* the mine is dark: a circle of light around the party, one more for each lit lamp */
 {const old=drawHUD;let D=null;drawHUD=function(c){if(CUR==='s_kuyul'||CUR==='s_kuyul2'){if(!D)D=mk(LW,LH);const [cv2,d]=D;d.globalCompositeOperation='source-over';d.clearRect(0,0,LW,LH);d.fillStyle='rgba(6,6,14,.93)';d.fillRect(0,0,LW,LH);d.globalCompositeOperation='destination-out';
-  const hole=(x,y,r)=>{const g=d.createRadialGradient(x,y,r*.35,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');d.fillStyle=g;d.fillRect(x-r,y-r,r*2,r*2)};const fl=Math.sin(frame/9)*1.5;hole(P.fx*T+8-CAM.x,P.fy*T+6-CAM.y+VY,(S.gear.lampara?88:62)+fl);
+  const hole=(x,y,r)=>{const g=d.createRadialGradient(x,y,r*.35,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');d.fillStyle=g;d.fillRect(x-r,y-r,r*2,r*2)};const fl=Math.sin(frame/9)*1.5;hole(P.fx*T+8-CAM.x,P.fy*T+6-CAM.y+VY,(S.gear.lampara?96:72)+fl);
   if(CUR==='s_kuyul'){for(const k in SV.s_kuyul){const o=SV.s_kuyul[k],[x,y]=k.split(',').map(Number);if(o.b||o.l||(o.p!==undefined&&o.p<(S.skuy||0)))hole(x*T+8-CAM.x,y*T+4-CAM.y+VY,30+fl)}}else{hole(5*T+8-CAM.x,3*T+4-CAM.y+VY,26);if(!S.flags.s_kuyulb)hole(18*T+8-CAM.x,7*T-8-CAM.y+VY,34+fl*2)}c.drawImage(cv2,0,0)}return old.apply(this,arguments)}}
 /* what the ground of each place looks like (called at the end of src/softedges.js) */
 const eachTile=(cx,cy,fn)=>{for(let y=Math.floor(cy/T);y<=(cy+LH)/T;y++)for(let x=Math.floor(cx/T);x<=(cx+LW)/T;x++)if(grid[y]&&grid[y][x]!==undefined)fn(x,y,grid[y][x],x*T-cx,y*T-cy+VY)};
 const mult=(c,k)=>{c.save();c.globalCompositeOperation='multiply';c.fillStyle=k;c.fillRect(0,0,LW,LH);c.restore()};
+const gReady=k=>AGR[k]&&AGR[k].complete&&AGR[k].naturalWidth,gTile=(c,k,G,cx,cy)=>{for(let y=Math.floor(cy/G)*G;y<cy+LH;y+=G)for(let x=Math.floor(cx/G)*G;x<cx+LW;x+=G)c.drawImage(AGR[k],x-cx,y-cy+VY,G,G)};
+/* the island keeps its soft shoreline: the new ground goes only where the old one is sand */
+const GMASK=new WeakMap();function islaGround(g){if(GMASK.has(g))return GMASK.get(g);const w=g.width,h=g.height,[cv2,c]=mk(w,h),a=g.getContext('2d').getImageData(0,0,w,h).data;for(let y=0;y<h;y+=384)for(let x=0;x<w;x+=384)c.drawImage(AGR.isla,x,y,384,384);
+ c.fillStyle='rgba(214,190,150,.34)';c.fillRect(0,0,w,h);const id=c.getImageData(0,0,w,h),d=id.data;for(let i=0;i<a.length;i+=4){const l=(a[i]*.3+a[i+1]*.59+a[i+2]*.11);if(a[i]>a[i+2]+18&&l>92){const k=Math.min(1.04,.62+l/470);d[i]*=k;d[i+1]*=k;d[i+2]*=k}else d[i+3]=0}c.putImageData(id,0,0);GMASK.set(g,cv2);return cv2}
+const PATHK=(c,cx,cy,k)=>eachTile(cx,cy,(x,y,t,X,Y)=>{if(t==='=')R(c,X,Y,16,16,k)});
+const NEWGROUND={
+ s_wapi(c,cx,cy,wf){const g=hdGround(wf);if(!gReady('isla')||!g)return false;const q=islaGround(g),sx=Math.max(0,cx),sy=Math.max(0,cy-VY),w=Math.min(M.w*T-sx,LW+4),h=Math.min(M.h*T-sy,LH+4);c.drawImage(q,sx*2,sy*2,w*2,h*2,sx-cx,sy-cy+VY,w,h);
+  eachTile(cx,cy,(x,y,t,X,Y)=>{if(t==='~'&&h2(x,y,461)<.14)R(c,X+4+h2(x,y,462)*6,Y+6+Math.sin(frame/30+x)*1.5,4,2,['#e8f0f0','#c8583f','#5a86b8','#d8b45a'][(x*3+y)%4])});return true},
+ s_kuyul(c,cx,cy){if(!gReady('kuyul'))return false;gTile(c,'kuyul',256,cx,cy);mult(c,'#d8ccc0');PATHK(c,cx,cy,'rgba(224,200,160,.22)');return true},
+ s_litio(c,cx,cy){if(!gReady('sal'))return false;gTile(c,'sal',256,cx,cy);PATHK(c,cx,cy,'rgba(120,96,60,.35)');eachTile(cx,cy,(x,y,t,X,Y)=>{if(t==='.'&&(frame+x*31+y*17)%170<9)R(c,X+8,Y+7,2,2,'#ffffff')});return true},
+ s_papel(c,cx,cy){if(!gReady('archivo'))return false;gTile(c,'archivo',128,cx,cy);mult(c,'#d6c6b4');eachTile(cx,cy,(x,y,t,X,Y)=>{if(t!=='#'&&h2(x,y,465)<.07){R(c,X+4,Y+5,7,8,'rgba(20,14,8,.4)');R(c,X+3,Y+4,7,8,'#f0e8d0');for(let i=0;i<3;i++)R(c,X+4,Y+6+i*2,5,.5,'#8a7a60')}});return true},
+ s_voces(c,cx,cy){if(!gReady('nube'))return false;gTile(c,'nube',128,cx,cy);eachTile(cx,cy,(x,y,t,X,Y)=>{if(t==='#'){if(y===M.h-1){R(c,X,Y,16,16,'#0e1420');R(c,X,Y,16,2,'#3a4a66')}return}if(y%4===2||x%9===5){const hz=y%4===2,on=((frame>>2)+x*3+y*5)%40<6;R(c,X+(hz?0:7),Y+(hz?7:0),hz?16:2,hz?2:16,on?'#a0f4ff':'#3f86b8')}});return true}};
+NEWGROUND.s_kuyul2=NEWGROUND.s_kuyul;
 const GROUNDFX={
  s_wapi(c,cx,cy){eachTile(cx,cy,(x,y,t,X,Y)=>{if(t==='~'){if(h2(x,y,461)<.16){R(c,X+4+h2(x,y,462)*6,Y+6+Math.sin(frame/30+x)*1.5,4,2,['#e8f0f0','#d84a34','#3a78c8','#e8b430'][(x*3+y)%4])}return}for(let i=0;i<5;i++){const a=h2(x,y,470+i),b=h2(y,x,480+i),q=[['#3a78c8','#7ab4f0'],['#c8452f','#f48a6c'],['#d8a428','#fce080'],['#e4e8e4','#ffffff'],['#3f8a4c','#8ad890'],['#8a8478','#b8b2a4']][Math.floor(a*97)%6];const w=2+Math.floor(b*41)%4;R(c,X+a*13,Y+b*14+1,w,2,'rgba(20,20,20,.35)');R(c,X+a*13,Y+b*14,w,2,q[0]);R(c,X+a*13,Y+b*14,w-1,1,q[1])}})},
  s_kuyul(c,cx,cy){mult(c,'#8a8078');eachTile(cx,cy,(x,y,t,X,Y)=>{if(t===','&&h2(x,y,463)<.3){R(c,X+4,Y+8,5,3,'#14141a');R(c,X+4,Y+8,3,1,'#4a4a56')}})},
  s_litio(c,cx,cy){mult(c,'#bfe6f4');eachTile(cx,cy,(x,y,t,X,Y)=>{if(t!=='.')return;if(h2(x,y,464)<.35){R(c,X+3,Y+4,7,1,'rgba(255,255,255,.7)');R(c,X+5,Y+6,4,1,'rgba(255,255,255,.45)')}if((frame+x*31+y*17)%150<8)R(c,X+8,Y+7,2,2,'#ffffff')})},
  s_papel(c,cx,cy){eachTile(cx,cy,(x,y,t,X,Y)=>{if(t==='#')return;R(c,X,Y,16,16,(x+y)%2?'#6a5a48':'#82705a');R(c,X,Y,16,.5,'#4a3e30');R(c,X,Y,.5,16,'#4a3e30');if(h2(x,y,465)<.12){R(c,X+4,Y+5,7,8,'rgba(20,14,8,.4)');R(c,X+3,Y+4,7,8,'#f0e8d0');for(let i=0;i<3;i++)R(c,X+4,Y+6+i*2,5,.5,'#8a7a60')}})},
  s_voces(c,cx,cy){eachTile(cx,cy,(x,y,t,X,Y)=>{if(t==='#')return;R(c,X,Y,16,16,(x+y)%2?'#26304e':'#2c3858');R(c,X,Y,16,.5,'#161c34');R(c,X,Y,.5,16,'#161c34');if(y%4===2||x%9===5){const on=((frame>>2)+x*3+y*5)%40<6,hz=y%4===2;R(c,X+(hz?0:7),Y+(hz?7:0),hz?16:2,hz?2:16,on?'#90f0ff':'#3a6a9a')}})}};
+for(const k in NEWGROUND){const o=GROUNDFX[k]||GROUNDFX.s_kuyul;GROUNDFX[k]=(c,cx,cy,wf)=>{if(!NEWGROUND[k](c,cx,cy,wf))o(c,cx,cy)}}
