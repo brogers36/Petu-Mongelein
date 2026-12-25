@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='51502aa-202612250025';
+window.KEWUN_BUILD='cf5499b-202612250053';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -9176,11 +9176,16 @@ const MI={};
  osc=(ty,f,t,end,to)=>{const o=AU.c.createOscillator();o.type=ty;o.frequency.setValueAtTime(f,t);o.connect(to);o.start(t);o.stop(end);return o},
  filt=(ty,f,q,to)=>{const b=AU.c.createBiquadFilter();b.type=ty;b.frequency.value=f;if(q)b.Q.value=q;b.connect(to);return b},
  amp=to=>{const g=AU.c.createGain();g.connect(to);return g},wet=(n,a)=>{const s=AU.c.createGain();s.gain.value=a*AU.mus.gain.value;n.connect(s);s.connect(auRev())};
+/* one set of filters, one echo and one vibrato for a whole section, however many notes it plays: a phone can keep up */
+const bus=(n,mk)=>{const m=AU.mus;m._b=m._b||{};return m._b[n]||(m._b[n]=mk())},vib=(r,c)=>bus('v'+r,()=>{const w=AU.c.createOscillator(),g=AU.c.createGain();w.frequency.value=r;g.gain.value=c;w.connect(g);w.start();return g}),
+ out=(n,mk,a)=>bus(n,()=>{const o=AU.c.createGain();o.connect(AU.mus);wet(o,a);return mk(o)}),two=(f,t,d,a,b,g,r,c)=>{for(const m of [a,b]){const o=osc('sawtooth',f*m,t,t+d+.03,g);if(r&&d>.35)vib(r,c).connect(o.detune)}};
 /* two reeds a hair apart, and the bellows */
 MI.acc=(f,t,d,v)=>{const g=amp(AU.mus),l=filt('lowpass',2600,.6,g),p=filt('peaking',1150,1.1,l);p.gain.value=6;env(g,t,.035,v,.82,d,.05);osc('sawtooth',f,t,t+d+.03,p);const o=osc('sawtooth',f*1.0065,t,t+d+.03,p);osc('square',f*2.003,t,t+d+.03,filtGain(.16,p));if(d>.4){const w=AU.c.createOscillator(),wg=AU.c.createGain();w.frequency.value=5.1;wg.gain.value=f*.004;w.connect(wg);wg.connect(o.frequency);w.start(t+.2);w.stop(t+d)}wet(g,.18)};
 const filtGain=(a,to)=>{const g=AU.c.createGain();g.gain.value=a;g.connect(to);return g};
 /* a nylon string: bright for a moment, then round */
 MI.gtr=(f,t,d,v)=>{const g=amp(AU.mus),l=filt('lowpass',900,.8,g),L=Math.max(.35,Math.min(1.5,d*1.6));l.frequency.setValueAtTime(3400,t);l.frequency.exponentialRampToValueAtTime(700,t+.22);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(v*.32,t+.16);g.gain.exponentialRampToValueAtTime(.0004,t+L);osc('triangle',f,t,t+L,l);osc('sawtooth',f*1.001,t,t+L,filtGain(.34,l));wet(g,.12)};
+/* the same string for fast runs */
+MI.pick=(f,t,d,v)=>{const b=out('pick',o=>o,.12),g=amp(b),h=amp(b),L=.34;for(const [q,a,l] of [[g,v,L],[h,v*.5,.07]]){q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(a,t+.004);q.gain.exponentialRampToValueAtTime(.0005,t+l)}osc('triangle',f,t,t+L,g);osc('sawtooth',f,t,t+.08,h)};
 MI.bass=(f,t,d,v)=>{const g=amp(AU.mus),l=filt('lowpass',520,1.4,g);l.frequency.setValueAtTime(1100,t);l.frequency.exponentialRampToValueAtTime(420,t+.12);env(g,t,.006,v,.62,Math.max(.09,d*.92),.03);osc('triangle',f,t,t+d+.02,l);osc('sawtooth',f,t,t+d+.02,filtGain(.45,l))};
 /* the jaw harp: the reed never changes, the mouth does */
 MI.trompe=(f,t,d,v)=>{const g=amp(AU.mus),L=Math.min(.42,d+.12),b=filt('bandpass',500,7,g),b2=filt('bandpass',1500,9,filtGain(.6,g));const hi=700+((t*37.7)%1)*900;b.frequency.setValueAtTime(420,t);b.frequency.linearRampToValueAtTime(hi,t+.07);b.frequency.exponentialRampToValueAtTime(380,t+L);b2.frequency.setValueAtTime(1200,t);b2.frequency.linearRampToValueAtTime(hi*2.4,t+.08);b2.frequency.exponentialRampToValueAtTime(1100,t+L);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*3.2,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+L);const o=AU.c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(b);o.connect(b2);o.start(t);o.stop(t+L);wet(g,.10)};
@@ -9189,6 +9194,12 @@ MI.lead=(f,t,d,v)=>{const g=amp(AU.amp),o=AU.c.createOscillator();o.type='sawtoo
 MI.dist=(f,t,d,v)=>{const g=amp(AU.amp),L=d<.13?d*.62:d*.95;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);if(d<.13)g.gain.exponentialRampToValueAtTime(.001,t+L);else{g.gain.linearRampToValueAtTime(v*.7,t+L*.6);g.gain.linearRampToValueAtTime(.0001,t+L)}osc('sawtooth',f,t,t+L+.01,g);osc('sawtooth',f*1.004,t,t+L+.01,g)};
 MI.sub=(f,t,d,v)=>{const g=amp(AU.mus),L=Math.max(.25,d*.95),o=AU.c.createOscillator();o.type='sine';o.frequency.setValueAtTime(f*2.6,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(v*.8,t+L*.5);g.gain.exponentialRampToValueAtTime(.001,t+L);o.connect(g);o.start(t);o.stop(t+L+.01);osc('triangle',f*2,t,t+L,filtGain(.16,g))};
 MI.trut=(f,t,d,v)=>trutVoice(f,t,Math.max(.22,d),v,AU.mus,.35*AU.mus.gain.value);
+/* the orchestra (Dec 25): str long strings, stac short ones, brs horns and trumpets, cho a choir without words, tim timpani; all of them in a big hall */
+MI.str=(f,t,d,v)=>{const hi=f>330,g=amp(out('str'+hi,o=>filt('lowpass',hi?3400:1900,.5,o),.42));env(g,t,Math.min(.09,d*.3),v,.92,d,.07);two(f,t,d,.9965,1.0045,g,5.4,8)};
+MI.stac=(f,t,d,v)=>{const g=amp(out('stac',o=>filt('lowpass',2700,.7,o),.34)),L=Math.min(.17,d*.95+.04);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+L);osc('sawtooth',f,t,t+L,g)};
+MI.brs=(f,t,d,v)=>{const g=amp(out('brs',o=>o,.4)),l=filt('lowpass',600,1.1,g);l.frequency.setValueAtTime(500,t);l.frequency.linearRampToValueAtTime(900+f*3.2,t+Math.min(.09,d*.4));env(g,t,.022,v,.8,d*.96,.05);for(const m of [.998,1.003]){const o=AU.c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*m*.972,t);o.frequency.linearRampToValueAtTime(f*m,t+.045);o.connect(l);o.start(t);o.stop(t+d+.03)}};
+MI.cho=(f,t,d,v)=>{const g=amp(out('cho',o=>{const i=AU.c.createGain();for(const [q,w,a] of [[720,2.2,1],[1180,3.2,.7],[2700,4,.22]])i.connect(filt('bandpass',q,w,filtGain(a,o)));return i},.55));env(g,t,Math.min(.16,d*.35),v*2.3,.9,d,Math.min(.2,d*.3));two(f,t,d,.994,1.006,g,5.7,12)};
+MI.tim=(f,t,d,v)=>{const g=amp(out('tim',o=>o,.3)),L=.55;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+L);const o=AU.c.createOscillator();o.type='sine';o.frequency.setValueAtTime(f*1.35,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);o.connect(g);o.start(t);o.stop(t+L);osc('triangle',f*1.5,t,t+.2,filtGain(.3,g));hit(t,.03,v*.35,'lowpass',1100)};
 const hit=(t,len,v,ty,f,q)=>{const s=AU.c.createBufferSource(),g=AU.c.createGain();s.buffer=AU.noise;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(filt(ty,f,q,g));g.connect(AU.mus);s.start(t,Math.random()*.5);s.stop(t+len+.01)},
  drop=(t,f0,f1,k,len,v,ty)=>{const o=AU.c.createOscillator(),g=AU.c.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+k);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(AU.mus);o.start(t);o.stop(t+len+.01)};
 MI.kit=(n,t,v)=>{switch(n){
@@ -9203,6 +9214,9 @@ MI.kit=(n,t,v)=>{switch(n){
  case 'K':drop(t,122,62,.16,.4,v);drop(t,244,156,.08,.11,v*.26,'triangle');hit(t,.045,v*.3,'lowpass',900);break; /* kultrun */
  case 'u':drop(t,154,92,.11,.2,v*.5);hit(t,.035,v*.2,'lowpass',1400);break;
  case 't':drop(t,150,78,.14,.26,v*.8);break;
+ case 'C':hit(t,2,v*.5,'highpass',3600);hit(t,1.2,v*.3,'bandpass',900,.7);drop(t,96,38,.2,.6,v*.7);break;                  /* cymbals and the big drum */
+ case 'B':drop(t,105,42,.12,.5,v*1.1);hit(t,.05,v*.35,'lowpass',700);break;                                       /* the big drum */
+ case 'm':for(let i=0;i<4;i++)hit(t+i*.028,.035,v*(.34+.05*i),'bandpass',2400,.7);break;                          /* a snare, rolling */
  case 'c':hit(t,1.1,v*.4,'highpass',4600);break}};}
 {const old=playNote;playNote=function(ch,e,t,sd){if(!ch.i)return old.apply(this,arguments);const st=ch.sw?((AU.step%2)?ch.sw*sd:0):0;if(ch.i==='kit')return MI.kit(e.n,t+st,ch.v);MI[ch.i](nf(e.n),t+st,e.len*sd,ch.v)}}
 
@@ -9274,16 +9288,40 @@ MI.kit=(n,t,v)=>{switch(n){
   ngoy:S(112,[{i:'dist',v:.05,t:P([1,1,2,1,1,1,6,2],'r:1 r:1 .:2 r:1 r:1 .:2 r:2 .:2 r:1 r:1 r:2',E-24,'phr')},{i:'sub',v:.32,t:P([1,1,2,1,1,1,6,2],'r:6 .:6 r:4',E-24,'phr')},{i:'trompe',v:.09,t:P([1,1,2,1,1,1,6,2],'.:2 r:2 .:4 .:2 r:2 r:2 .:2',E-24,'phr')},{i:'pad',v:.018,t:P([1,1,2,1,1,1,6,2],'c:16',E-12,'phr')},{i:'gtr',v:.14,t:W(M.wind,E,'phr')},{i:'kit',v:.44,t:'k . . . r . h . k . . r . . h h k . . . r . h . k . k r . r h .'}]),
   battle:fight(100,D,'min','fight','rap','fight2'),nagBattle:fight(116,E,'min','fight2','cumbia','fight'),pewBattle:fight(148,A+12,'min','fight','rock','fight2'),wilBattle:fight(120,G,'min','fight','cumbia','fight2'),puelBattle:fight(144,C,'min','fight2','rock','fight'),deepBattle:fight(94,B,'min','fight2','rap','fight'),ngoyBattle:fight(104,Fs,'phr','fight','rap','fight2'),
   boss:boss(108,D,'phr','fight','hop'),nagBoss:boss(136,E,'phr','fight2','gal'),pewBoss:boss(150,A+12,'phr','fight','fast'),wilBoss:boss(132,G,'phr','fight','mach'),puelBoss:boss(140,C,'phr','fight2','gal'),deepBoss:boss(100,B,'phr','fight2','hop'),ngoyBoss:boss(138,Fs,'phr','fight','mach'),ngoyFinal:boss(156,Fs,'phr','fight2','fast'),
-  /* won: the accordion laughs, two bars of cumbia and out */
-  win:S(120,[{i:'acc',v:.10,t:W("5:2 6:2 1':2 3':2 2':3 1':1 6:2 1':2 | 5':4 3':2 2':2 1':8",D,'maj')},{i:'acc',v:.05,t:W("3:2 4:2 6:2 1':2 7:3 6:1 4:2 6:2 | 3':4 1':2 7:2 5:8",D,'maj')},{i:'bass',v:.38,t:W("1:4 5:4 4:4 5:4 | 1:4 5:4 1:8",D-24,'maj')},{i:'gtr',v:.18,t:W(".:2 3:2 .:2 5:2 .:2 4:2 .:2 5:2 | .:2 3:2 .:2 5:2 1':8",D,'maj')},{i:'kit',v:.52,t:'k . w w s . w . k . w k s . w . k . w w s . s s k . . . c . . .'},{i:'kit',v:.4,t:'K . . u K . u . K . . u K . u u K . . u K . u u K . . . . . . .'}],{loop:0}),
+  /* won: a fanfare. The melody of the game turned to major, trumpets and choir, the trutruka on top, and everybody on the last chord */
+  win:S(126,[{i:'brs',v:.105,t:W("5,:3 5,:1 1:4 3:2 4:2 5:4 | 1':6 7:1 6:1 5:8 | 6:3 6:1 1':4 7:2 1':2 2':4 | 3':12 2':2 7:2 | 1':14 .:2",D,'maj')},{i:'brs',v:.070,t:W("3,:3 3,:1 5,:4 1:2 1:2 3:4 | 4:6 4:2 3:8 | 4:3 4:1 6:4 5:2 5:2 7:4 | 1':12 7:2 5:2 | 5:14 .:2",D,'maj')},{i:'str',v:.046,t:W("1':8 5:8 | 6:6 1':2 1':8 | 1':8 2':8 | 5':12 4':2 2':2 | 3':14 .:2",D,'maj')},{i:'cho',v:.036,t:W("1:8 3:8 | 4:8 5:8 | 6:8 7:8 | 1':16 | 1':14 .:2",D,'maj')},{i:'stac',v:.036,t:W(F("1:1 3:1 5:1 1':1",4)+' '+F("4:1 6:1 1':1 4':1",2)+' '+F("1:1 3:1 5:1 1':1",2)+' '+F("4:1 6:1 1':1 4':1",2)+' '+F("5:1 7:1 2':1 5':1",2)+' '+F("1:1 3:1 5:1 1':1",3)+" 5:1 7:1 2':1 5':1 .:16",D,'maj')},
+   {i:'acc',v:.05,t:W(".:4 5:2 5:2 .:2 5:2 .:2 5:2 | .:2 6:2 .:2 6:2 .:2 5:2 .:2 5:2 | .:2 6:2 .:2 6:2 .:2 7:2 .:2 7:2 | 5:12 5:2 7:2 | 1':14 .:2",D,'maj')},{i:'bass',v:.42,t:W("1:4 1:2 1:2 1:4 1:4 | 4,:4 4,:4 1:4 1:4 | 4,:4 4,:4 5,:4 5,:4 | 1:4 5,:4 1:4 5,:4 | 1:14 .:2",D-12,'maj')},{i:'tim',v:.5,t:W("1:4 .:4 1:2 1:2 5,:4 | 4,:4 .:4 1:4 1:4 | 4,:4 .:4 5,:2 5,:2 5,:2 5,:2 | 1:4 5,:4 1:2 5,:1 5,:1 5,:1 5,:1 5,:1 5,:1 | 1:14 .:2",D-24,'maj')},{i:'trut',v:.07,t:F('.',48)+' '+W("5,:4 1:12 1:14 .:2",D,'maj')},
+   {i:'kit',v:.62,t:'C . . . s . s s k . s . m . m . C . . . s . s s k . s . m . m . k . . . s . s s k . s . m . m m C . . . s . s . k . s . m m m m C . . . . . . . . . . . . . . .'},{i:'kit',v:.4,t:F(KU2,4)+' K . . . . . . . . . . . . . . .'}],{loop:0}),
   /* the tower: its three floors, its three climbs (faster, higher, thicker), its organs, its head, and Varela */
   torre:S(96,[{i:'trompe',v:.13,t:P(TP,'r:2 r:1 r:1 .:2 r:2 r:1 r:1 r:2 .:2 r:2',E-24,'phr')},{i:'sub',v:.36,t:P(TP,'r:5 .:3 r:3 .:1 r:4',E-24,'phr')},{i:'dist',v:.036,t:P(TP,'.:4 r:1 r:1 .:2 .:4 r:2 n:2',E-24,'phr')},{i:'pad',v:.020,t:P(TP,'b:16',E-12,'phr')},{i:'gtr',v:.15,t:W(T,E,'phr')},{i:'kit',v:.52,t:'k . h h s . h k . k h h s . h h k . h h s . h k k k h h s h h h'},{i:'kit',v:.34,t:KU}]),
   wind9:S(70,[{i:'trompe',v:.12,t:P([1,2],'r:4 r:4 r:2 .:6',E-24,'phr')},{i:'pad',v:.03,t:P([1,2],'a:16',E-12,'phr')},{i:'sub',v:.4,t:P([1,2],'r:12 .:4',E-24,'phr')},{i:'trut',v:.06,t:F('.',16)+' '+W("5,:6 1:10",E-12,'phr')},{i:'kit',v:.6,t:'K . . u . . . . K . . u . . . .'}]),
-  organo:boss(146,E,'phr','fight2','mach'),longko:boss(158,Fn,'phr','fight','gal'),varela9:boss(166,D,'min','fight2','fast',{m2:'fight'})});
- const pura=(bpm,k,n)=>{const g=k-24,pr=TP.concat(PR.fight),rf=['r:2 r:1 r:1 r:2 .:2 r:2 r:1 r:1 r:2 .:2','r:1 r:1 r:2 r:1 r:1 r:2 r:1 r:1 r:2 r:2 r:2','r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1 r:1'][n-1];
-  return S(bpm,[{i:'acc',v:.082,t:W(T+' | '+M.fight,k,'min')},n>1&&{i:'lead',v:.018+.004*n,t:W(T+' | '+M.fight,k+(n>2?12:0),'min')},{i:'dist',v:.05+.01*n,t:P(pr,rf,g,'min')},n>1&&{i:'dist',v:.045,t:P(pr,'5:4 .:2 5:2 5:4 5:4',g,'min')},{i:'bass',v:.42,t:P(pr,'r:2 r:2 R:2 r:2 r:2 r:2 R:2 5:2',g,'min')},{i:'trompe',v:.14,t:P(pr,'r:2 r:1 r:1 r:2 r:2 r:2 r:1 r:1 r:2 r:2',g,'min')},n>2&&{i:'gtr',v:.10,t:P(pr,'a b c A c b a b c A B A c b a b',k,'min')},{i:'trut',v:.07,t:F('.',112)+' '+W("5,:4 1:12",k-12,'min')},
-   {i:'kit',v:.60,t:['k . h . s . h . k k h . s . h h','k . h k s . h k k k h k s . h k k . h k s . h k k k h k s . s s','k k h k s k h k k k h k s k h k k k h k s k h k k k s k s s s s'][n-1]},{i:'kit',v:.42,t:KU2}])};
- SONGS.pura1=pura(118,D,1);SONGS.pura2=pura(134,E,2);SONGS.pura3=pura(150,Fs,3);
+  organo:boss(146,E,'phr','fight2','mach'),longko:boss(158,Fn,'phr','fight','gal')});
+ /* the climb (Dec 25, new): the music climbs too. Four bars that go up, and each time they come back a step higher; short strings, big drums, the trompe under them,
+    horns with the call.  Second climb: guitar and running strings.  Third: the choir, the snare, and no rest */
+ const pura=(bpm,k,n)=>{const ks=[0,2,3,5],pr=[1,4,6,7],J=(f)=>ks.map(o=>f(k+o)).join(' '),mel="1:4 2:4 3:4 5:4 | 4:6 5:2 6:8 | 1':6 7:2 6:4 1':4 | 2':8 7:4 2':4",low="1:8 5,:8 | 4,:8 1:8 | 6,:8 3:8 | 7,:8 2:4 4:4",hi="5:2 .:2 5:2 1':2 7:2 5:2 3':4 | 1':2 .:2 1':2 4':2 3':2 1':2 6:4 | 3':2 .:2 3':2 1':2 6:2 1':2 3':4 | 4':2 2':2 7:2 2':2 4':4 5':4";
+  return S(bpm,[{i:'stac',v:.085,t:J(q=>P(pr,n<2?'r:2 r:2 5:2 r:2 r:2 R:2 5:2 r:2':'r:1 r:1 r:1 r:1 5:1 r:1 r:1 r:1 R:1 r:1 r:1 r:1 5:1 r:1 R:1 r:1',q-12,'min'))},{i:'trompe',v:.13,t:J(q=>P(pr,n>2?'r:4 r:4 r:4 r:2 r:2':'r:2 r:1 r:1 r:2 r:2 r:2 r:1 r:1 r:2 r:2',q-24,'min'))},{i:'brs',v:.080+.006*n,t:J(q=>W(mel,q,'min'))},{i:'str',v:.040,t:J(q=>W(low,q,'min'))},{i:'str',v:.026,t:J(q=>P(pr,'c:16',q,'min'))},{i:'bass',v:.36,t:J(q=>P(pr,'r:6 r:2 r:4 5:4',q-24,'min'))},{i:'tim',v:.40,t:J(q=>P(pr,['r:6 r:2 .:8','r:4 .:4 r:2 r:2 r:2 r:2'],q-24,'min'))},
+   n>1&&{i:'pick',v:.20,t:J(q=>P(pr,'a:1 b:1 c:1 A:1 c:1 b:1 a:1 b:1 c:1 A:1 B:1 A:1 c:1 b:1 a:1 b:1',q,'min'))},n>1&&{i:'stac',v:.050,t:J(q=>W(hi,q,'min'))},n>2&&{i:'cho',v:.040,t:J(q=>W(mel,q,'min'))},n>2&&{i:'cho',v:.030,t:J(q=>P(pr,'b:16',q,'min'))},n>2&&{i:'brs',v:.045,t:J(q=>W(mel,q+12,'min'))},{i:'trut',v:.06,t:F('.',48)+' '+W("5,:4 1:12",k-12,'min')},
+   {i:'kit',v:.62,t:['B . . t . . B . . . B . t . t . B . . t . . B . B . t . t t t t','B . t t B . t . B . t t B . t t B . t t B . t . B t B t t t t t','B . s s B . s s B s s s B . s s B . s s B . s s B s B s m m m m'][n-1]},{i:'kit',v:.44,t:KU2},{i:'kit',v:.36,t:'C . . . . . . . . . . . . . . . '+F('.',48)},n>1&&{i:'kit',v:.36,t:'h . o .'}])};
+ SONGS.pura1=pura(124,D,1);SONGS.pura2=pura(138,E,2);SONGS.pura3=pura(152,Fs,3);
+ /* Varela: a full orchestra, thirty-two bars.  A his march, low strings and horns.  B the circle of fifths, with the violins running.  C almost silence: he is alone up there.
+    D the melody of the game, that he never listened to, with everybody: horns, choir, strings, bells of no church */
+ {const CH={Dm:[0,3,7],Gm:[5,8,12],A:[-5,-1,2],Bb:[-4,0,3],Eb:[1,5,8],C:[-2,2,5],F:[3,7,10],Co:[-1,2,5]},A8=['Dm','Dm','Bb','A','Dm','Gm','Eb','A'],B8=['Gm','C','F','Bb','Eb','Co','A','A'],C8=['Dm','Dm','Eb','Eb','Bb','Gm','A','A'],D8=['Dm','Dm','Bb','C','Bb','Gm','A','Dm'];
+  /* q: notes of the chord by index (0 1 2, then an octave up 3 4 5...), at key kk */
+  const Q=(cs,pat,kk)=>cs.map((c,j)=>(Array.isArray(pat)?pat[j%pat.length]:pat).trim().split(/\s+/).map(x=>{const [q,l]=x.split(':'),n=+l||1;return q==='.'?Array(n).fill('.').join(' '):nn(kk+CH[c][q%3]+12*Math.floor(q/3))+' -'.repeat(n-1)}).join(' ')).join(' '),R0=F('.',128);
+  const tA="1:6 5,:2 1:4 2:2 3:2 | 5:12 3:2 5:2 | 6:6 5:2 4:4 3:4 | 2:8 #7,:4 5,:4 | 1:6 5,:2 1:4 3:2 5:2 | 1':8 6:4 4:4 | b2':8 6:4 4:4 | 5:8 #7:4 2':4",tB="1':4 6:4 4:8 | 7:4 4:4 2:8 | 7:4 5:4 3:8 | 6:4 3:4 1:8 | b2':4 6:4 4:8 | 4':4 2':4 #7:8 | 5:8 #7:8 | 2':4 #7:4 5:8",tC="5:16 | 4:8 3:8 | 4:16 | b2:16 | 3:16 | 4:8 6:8 | 5:16 | #7:16",tD=T.replace("3:4 4:2 5:2 4:4 3:2 7,:2","5:4 #7:2 5:2 2':4 #7:2 5:2");
+  const run='0 1 2 3 2 1 0 1 2 3 4 3 2 1 0 1',run2='3 4 5 4 3 2 1 2 3 4 5 6 5 4 3 2',ost='0 0 3 0 0 2 0 0 3 0 0 2 0 2 3 2';
+  SONGS.varela9=S(152,[
+   {i:'brs',v:.105,t:W(tA,D,'min')+' '+W(tB,D,'min')+' '+R0+' '+W(tD,D,'min')},
+   {i:'brs',v:.062,t:W(tA,D-12,'min')+' '+Q(B8,'0:8 1:8',D-12)+' '+F('.',96)+' '+Q(['A','A'],'0:4 0:4 1:4 2:4',D)+' '+Q(D8,'1:8 2:8',D)},
+   {i:'str',v:.052,t:Q(A8,'2:16',D)+' '+Q(B8,'2:8 1:8',D)+' '+W(tC,D+12,'min')+' '+W(tD,D+12,'min')},
+   {i:'str',v:.040,t:Q(A8,'1:16',D)+' '+Q(B8,'0:16',D)+' '+Q(C8,'0:16',D)+' '+Q(D8,'2:16',D)},
+   {i:'stac',v:.090,t:Q(A8,ost,D-12)+' '+Q(B8,ost,D-12)+' '+Q(C8,['0:2 .:2 0:2 .:2 0:2 .:2 0:2 .:2','0:1 0:1 .:2 0:1 0:1 .:2 0:1 0:1 .:2 0:1 0:1 0:1 0:1'],D-12)+' '+Q(D8,ost,D-12)},
+   {i:'stac',v:.060,t:R0+' '+Q(B8,[run,run2],D+12)+' '+F('.',96)+' '+Q(['A','A'],[run,run2],D+12)+' '+Q(D8,[run,run2],D+12)},
+   {i:'cho',v:.048,t:Q(A8,['.:16','.:16','2:16','2:16'],D)+' '+W(tB,D,'min')+' '+Q(C8,'2:16',D)+' '+W(tD,D,'min')},
+   {i:'cho',v:.036,t:R0+' '+Q(B8,'1:16',D)+' '+Q(C8,'1:16',D)+' '+Q(D8,'1:16',D)},
+   {i:'str',v:.075,t:Q(A8,'0:8 0:8',D-24)+' '+Q(B8,'0:16',D-24)+' '+Q(C8,'0:16',D-24)+' '+Q(D8,'0:8 0:8',D-24)},
+   {i:'tim',v:.52,t:Q(A8,['0:4 .:2 0:1 0:1 0:4 .:4','0:2 0:2 .:4 0:2 0:2 0:1 0:1 0:1 0:1'],D-24)+' '+Q(B8,'0:4 .:4 0:4 0:2 0:2',D-24)+' '+Q(C8.slice(0,6),'0:2 0:2 .:12',D-24)+' '+F(Q(['A'],'0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',D-24),2)+' '+Q(D8,['0:4 .:2 0:1 0:1 0:4 0:4','0:2 0:2 .:2 0:2 0:2 0:2 0:1 0:1 0:1 0:1'],D-24)},
+   {i:'kit',v:.62,t:'C . . . s . s s B . . . s . s s B . . . s . s s B . s s m . m . '+F('B . . . s . s s B . . . s . s s B . . . s . s s B . s s m . m .',3)+' '+F('C . . . s . s . B . s . s . s s B . . . s . s . B . s s m m m m',4)+' '+F('.',64)+' '+F('B . . . . . . . B . . . . . . . ',2).trim()+' '+F('s . s s s . s s s . s s s s s s',1)+' '+F('m',16)+' '+F('C . s s B . s s B . s s m . m . B . s s B . s s B s s s m m m m',4)}]);for(const c of SONGS.varela9.ch)c.v*=1.75}
 }
 
 /* ============================================================
