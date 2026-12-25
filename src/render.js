@@ -103,8 +103,10 @@ function renderEndCut(){
 function renderCut(){
   if(ECUT)return renderEndCut();
   if(!CUT)return;const q=CUT.L[CUT.i],t=++CUT.t,c=lx;if(!q)return;
-  const e=Math.min(1,t/1500),g=e*e*(3-2*e),p=q.pan[0]+(q.pan[1]-q.pan[0])*g,im=q.k!=='title'&&CUTIM[q.k];           // a slow glide over the picture
-  if(im&&im.complete&&im.naturalWidth){const w=im.naturalWidth*LH/im.naturalHeight;c.drawImage(im,-(w-LW)*p,0,w,LH)}
+  const n=q.ls.length,T2=n>1?Math.min(1,(CUT.ln+Math.min(1,(t-CUT.lt)/520)*.7)/(n-1)):Math.min(1,t/900);CUT.g+=(T2-CUT.g)*.022;                    // the camera follows the text
+  const g=CUT.g,p=q.pan[0]+(q.pan[1]-q.pan[0])*g,im=q.k!=='title'&&CUTIM[q.k];
+  if(im&&im.complete&&im.naturalWidth){const w=im.naturalWidth*LH/im.naturalHeight,ox=(w-LW)*p,oy=Math.round((q.tilt||0)*Math.min(1,g*2)*2)/2+(q.k==='mikro'?(Math.floor(t/7)%9===0?.5:0):0);
+    c.drawImage(im,-ox,-oy,w,LH);if(oy>0)c.drawImage(im,ox*im.naturalWidth/w,im.naturalHeight-3,LW*im.naturalWidth/w,2,0,LH-oy,LW,oy+1);if(CUTFX[q.k])CUTFX[q.k](c,t,u=>u*w-ox,v=>v*LH-oy)}
   else if(q.old!==undefined)cutOld(q.old,t);else{R(c,0,0,LW,LH,'#0c0e16');CUTPIC[q.k](c,t,p)}
   if(t<24){c.fillStyle='rgba(6,6,14,'+(1-t/24)+')';c.fillRect(0,0,LW,LH)}
 }

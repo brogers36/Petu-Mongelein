@@ -4,7 +4,7 @@
    jump to any map, heal, skip battles.
    ============================================================ */
 const MCHK=[
-  {m:'Apertura · la escena inicial',es:'Los trece cuadros de la historia, antes de empezar',lvl:1,cut:1,at:['ruka',6,6],set:[]},
+  {m:'Apertura · la escena inicial',es:'Los catorce cuadros de la historia, antes de empezar',lvl:1,cut:1,at:['ruka',6,6],set:[]},
   {m:'Lafkenche · inicio',es:'En la ruka, sin la escena inicial',lvl:1,at:['ruka',6,6],set:[]},
   {m:'Lafkenche · trawün',es:'Con la chuchu ya escuchada, antes del lonko',lvl:1,at:['lof',17,8],set:['chuchu']},
   {m:'Lafkenche · camino',es:'Kallfüray y Nawel en el camino de la costa',lvl:2,at:['rupu',1,7],set:['chuchu','trawun']},
