@@ -510,7 +510,7 @@ function sfx(n){
   case 'pifi':{const t=AU.c.currentTime+.02,hi=nf('E6'),lo=nf('C#6');   // the pifilka's two notes, high and low, the last one held
     [[hi,0,.11],[lo,.13,.11],[hi,.28,.11],[lo,.41,.11],[hi,.58,.1],[lo,.7,.32]].forEach(([f,d,l])=>pifiVoice(f,t+d,l,.15,AU.sfx,.35));break}
   case 'kask':{const t=AU.c.currentTime+.02;   // three shakes of the kaskawilla, each a cluster of bells
-    for(let sh=0;sh<3;sh++)for(let b=0;b<4;b++)bellVoice([1175,1397,1568,1760][(b+sh)%4]*(1+(Math.random()-.5)*.01),t+sh*.2+b*.014+Math.random()*.01,.09*(sh===2?1.2:1),AU.sfx,.5);break}
+    for(let sh=0;sh<3;sh++)for(let b=0;b<4;b++)bellVoice([1175,1397,1568,1760][(b+sh)%4]*(1+(Math.random()-.5)*.01),t+sh*.2+b*.014+Math.random()*.01,.05*(sh===2?1.2:1),AU.sfx,.5);break}
   case 'wada':{const t=AU.c.currentTime+.02;   // shk, shk, shk, shkkkk
     [[0,.1],[.2,.1],[.4,.1],[.6,.34]].forEach(([d,l])=>rattleShake(t+d,l,.8,AU.sfx));break}
   case 'foye':{const t=AU.c.currentTime+.02;   // the branch swept through the air, its leaves rustling, a clear shimmer as it cleans

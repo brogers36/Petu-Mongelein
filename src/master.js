@@ -119,6 +119,11 @@ engage=function(e){if(MNOENC&&!e.boss&&!e.mini)return;_mEngage(e)};
 let MHOLD=null;
 function mHold(){if(MHOLD)return;const pe=menu.querySelector('.p'),le=menu.querySelector('.list'),h=MHOLD={mode,a:active,g:GM,d:dlg.style.display,m:menu.style.display,p:[...pe.childNodes],l:[...le.childNodes],one:le.classList.contains('one')};GM=null;active=null;dlg.style.display='none';menu.style.display='none';return h}
 function mBack(){const h=MHOLD;MHOLD=null;if(!h)return;mode=h.mode;GM=h.g;active=h.a;dlg.style.display=h.d;menu.style.display=h.m;if(h.m==='block'){const pe=menu.querySelector('.p'),le=menu.querySelector('.list');pe.replaceChildren(...h.p);le.replaceChildren(...h.l);le.classList.toggle('one',h.one)}}
+/* every piece of the game, to listen to it: it goes on playing until another place starts its own */
+const MJUKE=[['intro','Petu mongeleiñ','la portada'],['epew','La apertura','la historia'],['coast','Lafkenche','la costa, despierta'],['coastG','Lafkenche en silencio','antes de liberarla'],['nag','Nagche',''],['pew','Pewenche',''],['wil','Williche',''],['puel','Puelche','la cumbia de la estepa'],['waria','La ciudad','hip hop'],['lof','El lof','ranchera'],['nagLof','El lof nagche','ranchera en menor'],['lofG','El lof en silencio',''],['cave','Cuevas',''],['ngen','Lugar de un ngen',''],['ngoy','Las plantas y faenas',''],
+ ['battle','Pelea · Lafkenche','rap y acordeón'],['nagBattle','Pelea · Nagche','cumbia con guitarra'],['pewBattle','Pelea · Pewenche','rock'],['wilBattle','Pelea · Williche','cumbia con guitarra'],['puelBattle','Pelea · Puelche','rock'],['deepBattle','Pelea · bajo el agua','rap'],['ngoyBattle','Pelea · plantas','rap'],['boss','Jefe · Lafkenche',''],['nagBoss','Jefe · Nagche',''],['pewBoss','Jefe · Pewenche',''],['wilBoss','Jefe · Williche',''],['puelBoss','Jefe · Puelche',''],['ngoyBoss','Jefe · plantas',''],['ngoyFinal','Jefe · el último',''],
+ ['torre','La torre viva','los pisos'],['pura1','Trepar 1',''],['pura2','Trepar 2',''],['pura3','Trepar 3',''],['organo','Boca, pulmones y ojos',''],['wind9','Antes de la cabeza',''],['longko','Fütra Longko',''],['varela9','Varela',''],['win','Victoria',''],['ending','El final','']];
+function mJuke(){choose({m:'Escuchar la música'},MJUKE.map(q=>({m:(AU.name===q[0]?'♪ ':'')+q[1],g:q[2],v:q[0]})).concat([{m:'◀',v:'x'}]),v=>{if(!v||v==='x')return mMenu();if(SONGS.win)SONGS.win.after=null;AU.name=null;playSong(v);mJuke()},true)}
 function mMenu(){
   const en=false;
   if(mode==='battle'){
@@ -131,12 +136,14 @@ function mMenu(){
     {m:en?'Start from a region':'Empezar desde una región',v:'chk'},
     {m:en?'Go to a map':'Ir a un mapa',v:'map'},
     {m:en?'Heal fully':'Sanar todo',v:'heal'},
+    {m:'Escuchar la música',v:'mus'},
     {m:'+100 ngülliw',v:'gold'},
     {m:(en?'Battles: ':'Peleas: ')+(MNOENC?(en?'off':'no'):(en?'on':'sí')),g:en?'Off: only minibosses and bosses fight':'No: solo pelean minijefes y jefes',v:'enc'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
     if(v==='chk')return mCheckpoints(mMenu);
     if(v==='map')return choose({m:'¿A qué mapa?'},Object.keys(MAPS).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
       if(!k||k==='x')return mMenu();const m=MAPS[k];sfx('cast');MHOLD=null;mClear();mode='map';loadMap(k,Math.floor(m.w/2),Math.floor(m.h/2))},true);
+    if(v==='mus')return mJuke();
     if(v==='heal'){healAll();S.sp=SPMAX;sfx('heal');persist();return mMenu()}
     if(v==='gold'){S.gold+=100;sfx('pick');persist();return mMenu()}
     if(v==='enc'){MNOENC=!MNOENC;return mMenu()}
