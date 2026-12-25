@@ -79,11 +79,11 @@ function c8Pic(k){if(C8PIC[k])return C8PIC[k];const O='#14161c',WH='#e8f0ee',SH2
       L('Nawel','Trafoaiñ wülngiñ?','¿Rompemos la puerta?'),L('Küyen','No. Le pido permiso, en su idioma.','(en castellano)')]).concat([
       Object.assign(L('','Lig wülngiñ nülay, ñüküfkechi.','La puerta blanca se abre, sin ruido.'),{fx:()=>sfx('door')}),
       L('Alejandro Varela','Bienvenidos. Bajen, por favor. Nadie los va a detener.','(por un altoparlante, en castellano)')]),
-      ()=>{f.c8_in=1;loadMap('c8_jardin',1,14,true);say([L('','Mawida miñche antü müley! Lewfü, aliwen, ketran...','¡Debajo de la cordillera hay sol! Un río, árboles, sembrados...')].concat(F4([L('Küyen','No puede ser. Funciona.','(en castellano)'),L('Rayen','Feley, adngey. Welu... allküimün?','Sí, es bonito. Pero... ¿oyen?'),L('Kallfüray','Chem no rume allkülan.','No oigo nada.')])))})}
+      ()=>{f.c8_in=1;loadMap('c8_jardin',1,14,true);say([L('','Mawida minche antü müley! Lewfü, aliwen, ketran...','¡Debajo de la cordillera hay sol! Un río, árboles, sembrados...')].concat(F4([L('Küyen','No puede ser. Funciona.','(en castellano)'),L('Rayen','Feley, adngey. Welu... allküimün?','Sí, es bonito. Pero... ¿oyen?'),L('Kallfüray','Chem no rume allkülan.','No oigo nada.')])))})}
   if(CUR==='c8_jardin'&&grid[y]){if(C8ST[k])return c8Look(C8ST[k]);
     if(k===C8NAP)return say(F4([L('Rayen','Napor. Iney no rume tukulafi: kisu küpay.','Yuyo. Nadie lo plantó: vino solo.')]).concat([L('','Pichi kürüf mew fün akuy, wülngiñ nülalu.','La semilla llegó con el viento, cuando se abrió la puerta.')]));
     if(grid[y][x]==='~')return say([L('','Nor lewfü. Dungulay.','Un río derecho. No suena.')])}
-  if(CUR==='c8_mirador'&&grid[y]&&(grid[y][x]==='~'||grid[y][x]==='9'))return say([L('','Tüfa mew kom tukukawe pengekey, ka doy miñche fütrake makina.','Desde aquí se ve todo el jardín, y más abajo unas máquinas enormes.')]);
+  if(CUR==='c8_mirador'&&grid[y]&&(grid[y][x]==='~'||grid[y][x]==='9'))return say([L('','Tüfa mew kom tukukawe pengekey, ka doy minche fütrake makina.','Desde aquí se ve todo el jardín, y más abajo unas máquinas enormes.')]);
   return old.apply(this,arguments)}}
 
 /* ---------- 2 · five wonders: what is missing? ---------- */
@@ -116,7 +116,7 @@ function c8Ing(){const f=S.flags,K='Ingeniera';
   if(f.free8)return say([L(K,'Si van a cambiar esto, avísenme. Sé dónde está cada llave.','(en castellano)')]);
   f.c8_ing=1;persist();c8Bub();say([L(K,'Mari mari. Külonko lof mew tuwün. Tüfa mew küdawken, küla tripantu.','Hola. Soy del lof Külonko. Hace tres años que trabajo aquí.'),
     L(K,'Sé lo que piensan. Pero esta agua llega a cuatro postas y a tres escuelas. Antes llegaba en camión.','(en castellano)'),
-    L(K,'Tañi ñuke ñi ruka ka pelom niey, tüfa ñi kable mew.','La casa de mi mamá también tiene luz, por este cable.')].concat(F4([L('Nawel','Feymew Varela kellulkefimi?','¿Y por eso ayudas a Varela?'),]),[
+    L(K,'Tañi ñuke ñi ruka ka pelom niey, tüfa ñi kable mew.','La casa de mi mamá también tiene luz, por este cable.')].concat(F4([L('Nawel','Feymew Varela kellukefimi?','¿Y por eso ayudas a Varela?'),]),[
     L(K,'Ayudo a mi gente. Lo que no me gusta es que él sea el único que tiene la llave.','(en castellano)')]),null)}
 function c8Jar(){const f=S.flags,K='Jardinero';
   if(f.free8)return say([L(K,'Vino un chincol. Uno solo. Me puse a llorar, fíjese.','(en castellano)')]);
@@ -159,7 +159,7 @@ BOSSARG.perfecto=[
   {m:'Üñüm wakeñkey! Üñüm pofrekey tañi baldosa!',es:'¡Los pájaros hacen ruido! ¡Me ensucian las baldosas!',o:[
     {m:'Tapaboca tukulelfinge.',es:'Ponles un tapabocas.',re:'Pataka tapaboca! Anotan!',reEs:'¡Cien tapabocas! ¡Anotado!'},
     {m:'Feley, rume wakeñkey.',es:'Es verdad, son muy ruidosos.',re:'Fey! Ka eymi rume dungukeimi!',reEs:'¡Eso! ¡Y tú también hablas mucho!'},
-    {m:'Üñüm fün miyawülkey. Üñüm ngenole, mawida ngelayay.',es:'Los pájaros llevan las semillas. Sin pájaros no habrá monte.',ok:1}]}];
+    {m:'Üñüm fün miawülkey. Üñüm ngenole, mawida ngelayay.',es:'Los pájaros llevan las semillas. Sin pájaros no habrá monte.',ok:1}]}];
 Object.assign(SBA,{perfecto(e,T,ls){
   if(B.turn%3===1&&liveN()<3){const ne=mkEnemy('podador');B.en.push(ne);relabel();ls.push(L(e.label,'Podador! Norümpafinge tüfa engün!','¡Podador! ¡Ven a enderezar a estos! (aparece '+ne.label+')'));return true}
   if(B.turn%4===2)return sbAll(e,T,.85,'Fütra katrüwe wiñoy!','¡La gran podadora barre todo el mirador!',ls);
@@ -217,7 +217,7 @@ function c8Assign(i){if(i>=C8JOB.length)return c8End();const [t,m,es]=C8JOB[i],k
 function c8End(){S.flags.c8_done=1;S.gear.pron=1;S.gold+=200;healAll();
   say([L('Lonko','Ko, mawida, pelom, kulliñ. Meli lof, meli küdaw.','Agua, bosque, luz, animales. Cuatro lofs, cuatro trabajos.')].concat(F4([L('Kallfüray','Kuyfi werken pron füw yekefuy. Kake antü kiñe pron nentukefuy, trawün akule wüla.','Antes el werken llevaba un cordón con nudos. Cada día desataba uno, hasta que llegaba el trawün.')]),[
     Object.assign(L('','Kiñe pron füw ka epu pataka ngülliw!','El cordón con nudos: +6 de vida y defensa +1 para todos. Y doscientos ngülliw.'),{fx:()=>sfx('lvl')}),
-    L('Lonko','Meli pron niey. Meli pron ngewenole, kom amuaiñ mawida miñche.','Tiene cuatro nudos. Cuando no quede ninguno, iremos todos debajo de la cordillera.')],F4([
+    L('Lonko','Meli pron niey. Meli pron ngewenole, kom amuaiñ mawida minche.','Tiene cuatro nudos. Cuando no quede ninguno, iremos todos debajo de la cordillera.')],F4([
     L('Küyen','Cuatro días para entender esa máquina. Me sobra uno.','(en castellano)'),L('Nawel','Fewla kisu no amuaiñ. Kom iñchiñ.','Ahora no iremos solos. Iremos todos.')]),[
     L('','Kiñe pron mülele müten, Temukuyen mew wiñomün.','Cuando quede un solo nudo, vuelvan a hablar con el lonko de Temukuyen.')]),()=>{persist();c8LofBub()})}
 function mainStep8(q){const f=S.flags;

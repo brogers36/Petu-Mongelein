@@ -127,7 +127,7 @@ function interact(){
   if(c==='M')return kulonBush(tx,ty);
   if(c==='x')return pickSpot(tx,ty);
   if(c==='W')return say([L('','Kachilla','Un campo de kachilla (trigo) dorado, listo para cosechar.','A field of golden kachilla (wheat), ready for harvest.')]);
-  if(c==='j'){if(typeof stumpTouch==='function'&&stumpTouch(tx,ty))return;return say([L('','Kiñe fücha mamüll.','Un tocón.')])}
+  if(c==='j'){if(typeof stumpTouch==='function'&&stumpTouch(tx,ty))return;return say([L('','Kiñe fücha katrün mamüll.','Un tocón.')])}
   if(c==='8')return say([L('','Forestal ñi mamüll.','Troncos de la forestal, listos para el camión.')]);
   if(c==='h')return say([L('','Lüfi tüfachi mamüll.','Un árbol quemado.')]);
   if(c==='B')return pullBlock(tx,ty,dx,dy);

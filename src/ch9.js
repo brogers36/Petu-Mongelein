@@ -33,7 +33,7 @@ c9_corazon:{lv:[22,4],name:'Mapu ñi piuke',g:{es:'El Corazón del Nuevo Mundo, 
    L('Kallfüray','Allkütulaimi. Fewla femngechi pin: allkütunge.','Usted no escuchó. Ahora se lo digo así: escuche.')]}]}});
 for(const k of ['c9_bajada','c9_corazon']){const m=MAPS[k];m.w=m.rows[0].length;m.h=m.rows.length;MAPROWS[k]=m.rows}
 {const m=MAPS.c8_mirador,r=m.rows.map(q=>[...q]);r[7][m.w-1]='=';m.rows=r.map(q=>q.join(''));MAPROWS.c8_mirador=m.rows;
-  m.edges.right={to:'c9_bajada',x:1,y:6,req:'c9_woke',reqMsg:()=>[L('','Doy miñche rüpü müley. Petu nürüfküley.','Un camino baja todavía más. Está cerrado.')]}}
+  m.edges.right={to:'c9_bajada',x:1,y:6,req:'c9_woke',reqMsg:()=>[L('','Doy minche rüpü müley. Petu nürüfküley.','Un camino baja todavía más. Está cerrado.')]}}
 
 /* ---------- the Great Silence ---------- */
 const c9Silent=()=>!!(S&&S.flags.c9_sil&&!S.flags.c9_woke);
@@ -61,7 +61,7 @@ function c9Look(){cv.style.filter=c9Silent()&&!(C9LOF[CUR]&&S.flags[C9LOF[CUR].f
   return r}}
 
 /* ---------- 1 · the last knot, and the silence ---------- */
-function c9Start(){say(F4([L('Kallfüray','Kiñe pron müten mülewey.','Queda un solo nudo.')]).concat([L('Lonko','Fewla kom amuaiñ mawida miñche. Wüne feypian kiñe...','Ahora iremos todos debajo de la cordillera. Primero voy a decir una...'),
+function c9Start(){say(F4([L('Kallfüray','Kiñe pron müten mülewey.','Queda un solo nudo.')]).concat([L('Lonko','Fewla kom amuaiñ mawida minche. Wüne feypian kiñe...','Ahora iremos todos debajo de la cordillera. Primero voy a decir una...'),
     Object.assign(L('Lonko','...','...'),{fx:()=>{S.flags.c9_sil=1;c9Look();AU.name=null;playSong('ñüküf');B2shake();persist()}}),
     L('','Ñüküf. Üñüm dungulay. Kürüf dungulay. Che dungulay.','Silencio. No canta un pájaro. No suena el viento. Nadie habla.')],F4([
     L('Nawel','... Chem rupay? Iñche pepi dungun. Eymün kay?','... ¿Qué pasó? Yo puedo hablar. ¿Y ustedes?'),
@@ -74,7 +74,7 @@ function c9Word(o){say([L('','...','(Mueve los labios. Falta una palabra.)')],()
   S.flags[o.f]=1;sfx('lvl');c9Look();AU.name=null;playSong(mapSong());const n=c9Words();
   const lk=ents.find(e=>e.id===CUR+'_lonko');if(lk)lk.bub=null;
   say([o.full,L('','Kom lof ka dunguy!','¡Todo el lof vuelve a hablar! ('+n+' de 4)')].concat(n<4?[]:[
-    L('Lonko','Chew iney rume allkütule, ñüküf pepi konlay.','Donde alguien escucha, el silencio no puede entrar.')].concat(F4([L('Küyen','Kom Wallmapu mew ka dungungey. Fewla mawida miñche!','En todo Wallmapu se vuelve a hablar. ¡Ahora, debajo de la cordillera!')])).concat([
+    L('Lonko','Chew iney rume allkütule, ñüküf pepi konlay.','Donde alguien escucha, el silencio no puede entrar.')].concat(F4([L('Küyen','Kom Wallmapu mew ka dungungey. Fewla mawida minche!','En todo Wallmapu se vuelve a hablar. ¡Ahora, debajo de la cordillera!')])).concat([
     L('','Varela ñi mirador mew kiñe wülngiñ nülay. Meli lof küpaley.','En el mirador de Varela se abrió una puerta. Los cuatro lofs vienen en camino.')])),()=>{if(n===4){S.flags.c9_woke=1;c9Look();AU.name=null;playSong(mapSong())}persist();
       if(lk)lk.talk=()=>say([L(lk.who||'Lonko','Amupemün. Iñchiñ inaleaiñ.','Vayan. Nosotros vamos detrás de ustedes.')])})},true,true))}
 

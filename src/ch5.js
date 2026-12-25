@@ -124,7 +124,7 @@ function c5People(){const f=S.flags;if(!f.c4_done)return;
 function c5Nanku(){S.flags.c5_nanku=1;say(F4(c5Join().map(l=>l.who==='Ñanku'?Object.assign(l,{who:'Ñanku '}):l)).map(l=>Object.assign(l,{who:l.who.trim()})),c5After)}
 function c5Join(){return [L('Ñanku','Mari mari, pu weche! Iñche Ñanku. Kiñe pichi radio mew küdawken.','¡Hola, jóvenes! Soy Ñanku. Trabajo en una radio chiquita.'),
     L('Ñanku','Radio mew allkün: Biobío lewfü wiñotuy. Welu taiñ lewfü kurüley.','En la radio oí que el Biobío volvió. Pero nuestro río está negro.'),
-    L('Ñanku','Pu che ñi dungu wirintukuken. Welu fentren che müley, ka kisu pepilalan.','Yo grabo la palabra de la gente. Pero son muchos, y solo no puedo.'),
+    L('Ñanku','Pu che ñi dungu wirintukuken. Welu fentren che müley, ka kisu pepi femlan.','Yo grabo la palabra de la gente. Pero son muchos, y solo no puedo.'),
     L('Kallfüray','Kom amuaiñ.','Iremos todos.'),
     L('Küyen','Tengo micrófono, cables y cero paciencia para las celulosas. Amuaiñ!','(en castellano y mapudungun) «¡Vamos!»'),
     Object.assign(L('','Ñanku kellualu ngey.','Ñanku se une. Su newen, «Epewtun», confunde a los enemigos con un epew; su palabra es «Allkütun».'),{fx:()=>{joinParty('nanku');sfx('lvl')}}),
@@ -145,7 +145,7 @@ function c5Obrera(){const f=S.flags;
   say(F4([L('Küdawfe','Trabajo en el laboratorio de la celulosa. Mi nombre no lo digan al aire, ¿ya?','(en castellano)'),
     L('Küdawfe','Todas las noches abren el tubo grande. Y el informe siempre dice «agua limpia».','(en castellano)'),
     L('Küdawfe','Este es el informe verdadero. Tañi kuku Rawe mew tuwi; ella no me perdonaría callarme.','(en castellano y mapudungun) «Mi abuela viene de Rawe.»'),
-    L('Nawel','Pu küdawfe ka inkatukey lewfü.','Los trabajadores también defienden el río.'),
+    L('Nawel','Pu küdawfe ka ingkakey lewfü.','Los trabajadores también defienden el río.'),
     L('Ñanku','Chaltu may. Tami üy feypilayaiñ.','Gracias. No diremos tu nombre.')]),c5Refresh)}
 function c5Mar(){const f=S.flags;
   if(f.c5_rest&&!f.c5_grab){f.c5_grab=1;return say(F4([
@@ -185,7 +185,7 @@ function c5Trawun(){const f=S.flags;
     {m:'Rüf papel pengelaiñ: planta koylatukey.',g:gl('Mostremos el informe verdadero: la planta miente.'),v:'b',dis:!f.c5_obrera},
     {m:'Wampo mew amuaiñ, Chilwe ñi pu challwafe iñchiñ.',g:gl('Vayamos en bote, junto con los pescadores de Chiloé.'),v:'c',dis:!f.c5_mar}];
   say(F4([L('','Willimapu ñi pu lof trawüingün.','Se reúnen los lof de Willimapu.'),L('Ñanku','Iñche dunguan radio mew. Kimnien chem pian.','Yo voy a hablar en la radio. Sé qué voy a decir.'),
-    L('Lonko','Petu no, Ñanku. Wüne allkütuaimi. Chem pieimün, pu weche?','Todavía no, Ñanku. Primero vas a escuchar. ¿Qué dicen ustedes, jóvenes?')]),
+    L('Lonko','Petu no, Ñanku. Wüne allkütuaimi. Chem piimün, pu weche?','Todavía no, Ñanku. Primero vas a escuchar. ¿Qué dicen ustedes, jóvenes?')]),
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que grabaron)'},opts,v=>{if(!v)return;f.c5_plan=v;
       const R1={a:[L('Lonko','Kümey. Femngechi iney no rume «kimlafun» pilayay.','Bien. Así nadie va a decir «yo no sabía».'),L('Kuku','Welu kom dungu, Ñanku: tami dungu müten no.','Pero todas las voces, Ñanku: no solo la tuya.'),
           Object.assign(L('','Radio mew kom dungu tripay. Guardia ka allkütuy!','Todas las voces salen por la radio. ¡Los guardias también escuchan! (menos enemigos en la planta)'),{fx:()=>sfx('lvl')})],

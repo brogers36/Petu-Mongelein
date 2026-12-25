@@ -20,10 +20,10 @@ const SBA={
     if(t===1){e.armor=1;ls.push(Object.assign(L('','Katrün Lewfü ko katrüy.','Cierra las compuertas: hasta que las abra, casi nada le entra.'),{fx:()=>sfx('block')}));return true}
     if(t===2){e.armor=0;return sbAll(e,T,.95,'Katrün Lewfü mew fütra ko tripay!','¡Abre las compuertas de golpe! El agua cae sobre todos.',ls)}},
   trayenko(e,T,ls){
-    if(B.turn%3===2)return sbAll(e,T,.85,'Kurü Trayenko kom fotrantükufi!','¡Una ola de desechos de la celulosa cae sobre todos!',ls);
+    if(B.turn%3===2)return sbAll(e,T,.85,'Kurü Trayenko kom fotrantukufi!','¡Una ola de desechos de la celulosa cae sobre todos!',ls);
     if(B.turn%4===1)return sbHeal(e,12,'Kurü Trayenko doy fotra iy.','Traga más desechos y su espuma crece (+12).',ls,'#f0e8b0')},
   mollfun(e,T,ls){
-    if(B.turn%3===2)return sbAll(e,T,.85,'Kurü Mollfüñ kom fotrantükufi!','¡El petróleo salta y cae sobre todos!',ls);
+    if(B.turn%3===2)return sbAll(e,T,.85,'Kurü Mollfüñ kom fotrantukufi!','¡El petróleo salta y cae sobre todos!',ls);
     if(B.turn%4===3&&liveN()<3){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Kurü Mollfüñ mew pichi fotra tripay.','Del petróleo que gotea sale '+ne.label+'.'));return true}},
   palta(e,T,ls){
     if(B.turn%3===1){const n=Math.min(2,S.sp||0);S.sp-=n;return sbHeal(e,8+n*4,'Wüywün Palta kom ko pütokoy!','Se bebe toda el agua'+(n?': les quita '+n+' de newen':'')+' (recupera '+(8+n*4)+').',ls,'#60c0ff')}

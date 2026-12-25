@@ -42,7 +42,7 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
    [WP('beach_chest')]:'w_beach',[WP('pit_chest')]:'w_pit',[WP('nahuel_chest')]:'w_nahuel',[WP('chilwe_chest')]:'w_chilwe',[WP('nahuel_chest2')]:'w_nahuel2'},
  gates:{
   [WP('g_log')]:{kind:'log',need:{member:'nawel'},flag:'g_log',
-    no:[L('','Kiñe koyam trantuy rüpü mew. Fütra newen duamküley.','Un roble caído cierra el sendero. Se necesita mucha fuerza.')],
+    no:[L('','Kiñe koyam trantuy rüpü mew. Duamniengekey fentren newen.','Un roble caído cierra el sendero. Se necesita mucha fuerza.')],
     ok:[L('Nawel','Iñche nentuafiñ. Ya!','Yo lo saco. ¡Ya!'),L('','Nawel ñi newen mew koyam nengümi.','Con la fuerza de Nawel, el roble se mueve.')]},
   [WP('g_stone')]:{kind:'stone',need:{member:'llankapan'},flag:'g_stone',stay:1,
     no:[L('','Kiñe kura wirikey. Kiñeke wirin kimlan.','Una piedra con marcas talladas. No entiendes las marcas.')],
@@ -86,7 +86,7 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
     give:()=>{S.gold+=40;S.items.ngulliw+=1},
     done:[L('Llankapan','"Yamüwün mew rupamün."','"Pasen con respeto."')]},
   [WP('g_oil')]:{kind:'fgate',need:{flag:'free_puel'},flag:'free_puel',
-    no:[L('','VACA MUERTA · PROHIBIDO EL PASO','(El cartel está en castellano.) Una petrolera cerrada con candado.'),L('','(Puel mapu ñi nütram · deumangeay)','(La historia de Puelmapu: en construcción.)')]}},
+    no:[L('','VACA MUERTA · PROHIBIDO EL PASO','(El cartel está en castellano.) Una petrolera cerrada con candado.'),L('','(Puel mapu ñi nütram · dewmangeay)','(La historia de Puelmapu: en construcción.)')]}},
  ents:[{id:'nwerken',kind:'npc',look:'fisherw',fem:1,...WAT('nwerken'),dir:'down',fixed:1,flag:'nagpermit',talk:()=>nagWerken(),bub:['Iney am?']},
    {id:'wenteche',kind:'npc',look:'vecino',...WAT('wenteche'),dir:'left',fixed:1,talk:()=>closedLand('wenteche'),bub:['Temuko!']},
    {id:'pewenche',kind:'npc',look:'elder',...WAT('pewenche'),dir:'down',fixed:1,talk:()=>closedLand('pewenche'),bub:['Pewen...']},
@@ -185,13 +185,13 @@ function closedLand(id){const d=LANDS[id],land=d.who.split(' ')[0];
   say([L(d.who,'Mari mari, pu weche. '+d.m,'Hola, jóvenes. '+d.es),
     L(d.who,'Petu trawülayiñ. Kiñe antü kom trawüaiñ.','Todavía no hacemos nuestro trawün. Un día nos vamos a reunir todos.')]
     .concat(d.more||[]).concat(d.mem&&inRoster(d.mem)?d.own:[])
-    .concat([L('','('+land+' mapu ñi nütram · deumangeay)','(La historia de la tierra '+land.toLowerCase()+': en construcción.)')]));
+    .concat([L('','('+land+' mapu ñi nütram · dewmangeay)','(La historia de la tierra '+land.toLowerCase()+': en construcción.)')]));
 }
 function ralkoTalk(){
   say([L('Pewenche fücha','Tüfa Ralko. Kuyfi tüfa mew Biobío lewfü kom amukefuy.','Esto es Ralko. Antes el río Biobío corría libre aquí.'),
     L('Pewenche fücha','Fewla fütra kura trapelkey lewfü: represa pingey.','Ahora un gran muro amarra el río: le dicen represa.'),
     L('Pewenche fücha','Petu trawülayiñ. Kiñe antü eymün mew dunguaiñ.','Todavía no hacemos nuestro trawün. Un día vamos a hablar con ustedes.'),
-    L('','(Pewenche mapu ñi nütram · deumangeay)','(La historia de la tierra pewenche: en construcción.)')]);
+    L('','(Pewenche mapu ñi nütram · dewmangeay)','(La historia de la tierra pewenche: en construcción.)')]);
 }
 /* the ferry over the Chacao channel to Chilwe */
 function ferry(to){

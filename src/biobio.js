@@ -239,7 +239,7 @@ const SPW=56,SPH=40;
  b.lamps([[19,20],[33,20],[8,25],[36,20],[47,20],[22,33],[5,33]]);b.trees(1,4,54,38,.07);b.chest(53,37);b.rim();b.box(20,39,21,39,'=');b.box(0,18,0,19,'=');b.box(55,18,55,19,'=');b.box(0,22,0,23,'=');b.box(0,22,6,23,'=');b.box(0,18,0,19,'T');b.box(1,18,1,19,'=');b.box(44,4,45,4,'-');b.box(44,39,45,39,'-');
  b.npc('m','teacher',29,25,{fem:1,talk:guest('candelaria',[L('Kimelfe','Mari mari. Chillkatuwe mew mapudungun kimeltuken.','Hola. Enseño mapudungun en la escuela.')],[L('Kimelfe','Trawün? Tañi pu chillkatufe iñchiñ amuaiñ. Ayüwaingün!','¿Un trawün? Voy a ir con mis estudiantes. ¡Se van a alegrar!')]),bub:['Mari mari!']});
  b.npc('w1','vecino',17,27,{fixed:0,talk:sayL(L('Vecino','A las siete de la mañana aquí no cabe un alfiler. Los puentes son un solo taco hasta Conce.',CAST))});
- b.npc('kid','child',27,31,{talk:sayL(L('Pichi wentru','Pelota mew aukantuiñ. Ka palin ayüken!','Jugamos a la pelota. ¡El palin también me gusta!'))});
+ b.npc('kid','child',27,31,{talk:sayL(L('Pichi wentru','Pelota mew awkantuiñ. Ka palin ayüken!','Jugamos a la pelota. ¡El palin también me gusta!'))});
  b.npc('seller','seller',38,19,{fem:1,talk:()=>citySeller('sp_candelaria'),bub:['Kofke!']});
  b.done('Candelaria','Candelaria: Villa San Pedro, Villa Pehuén y la estación Juan Pablo II',{pal:'waria',pave:1,amb:'city',arrive:[54,18],edges:{left:{to:'sp_bocasur',x:54,y:22},right:{to:'c_sanpedro',x:1,y:18},down:{to:'sp_huertos',x:20,y:1}}})}
 

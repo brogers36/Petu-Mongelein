@@ -35,7 +35,7 @@ c3_loma:{lv:[10,4],name:'Lüfchi wingkul',g:{es:'El cerro quemado, camino a la p
    {kind:'enemy',x:19,y:3,party:['trufken','trufken']},
    {kind:'enemy',x:24,y:9,party:['dron','trufken','pichitrufken']},
    {kind:'enemy',x:31,y:5,fixed:1,party:['kamion','guardia2','pichitrufken'],mini:1,flag:'c3_kamion',
-     pre:[L('Guardia','Fentren basura küpaliñ! Rüpü nülamün!','¡Traemos mucha basura! ¡Abran el camino!'),L('Küyen','Ese camión no trae ni patente. Ñüküf... ¿cómo era?','(casi todo en castellano)'),L('Nawel','«Ñüküfkülenge!»','«¡Quédate quieto!»')]}]},
+     pre:[L('Guardia','Fentren basura küpaliyiñ! Rüpü nülamün!','¡Traemos mucha basura! ¡Abran el camino!'),L('Küyen','Ese camión no trae ni patente. Ñüküf... ¿cómo era?','(casi todo en castellano)'),L('Nawel','«Ñüküfkülenge!»','«¡Quédate quieto!»')]}]},
 c3_patio:{lv:[11,4],name:'Planta Energía Limpia',g:{es:'El patio: la basura de toda la ciudad'},floor:',',bg:'field',song:'ngoy',pal:'ash',pave:1,region:'wenteche',
  rows:['9999999999999999999999999999999999',
        '9,7777,,,,,rrrr,,,,,9,,,,,,7777,,9',
@@ -186,7 +186,7 @@ function c3Papay(){const f=S.flags;
   if(f.c3_seed===1)return say([L('Papay','Temuko feria mew trafkintumün tañi fün.','Intercambien mis semillas en la feria de Temuco.')]);
   if(f.free3){f.c3_seed=1;return say([
     L('Papay','Wenu lifi! Tañi pu laku ka allküngetuy: küme neyentukey.','¡Se limpió el cielo! Mis nietos ya respiran bien.'),
-    L('Papay','Welu mapu petu trufkenküley. We fün duamiñ.','Pero la tierra sigue con ceniza. Necesitamos semillas nuevas.'),
+    L('Papay','Welu mapu petu trufkenküley. We fün duamiyiñ.','Pero la tierra sigue con ceniza. Necesitamos semillas nuevas.'),
     L('Papay','Temuko feria mew trafkintu müleay. Tüfa tañi fün yemün, ka trafkintumün.','En la feria de Temuco va a haber un trafkintu, un intercambio de semillas. Lleven las mías e intercámbienlas.'),
     L('','(Papay ñi fün)','Reciben las semillas que la papay tenía guardadas.')],c3Refresh)}
   if(!f.c3_lonko)return say([L('Papay','Mari mari, pu weche. Lonko mew dungumün wüne.','Hola, jóvenes. Primero hablen con el lonko.')]);
@@ -212,7 +212,7 @@ function c3Trawun(){const f=S.flags;
   const opts=[{m:'Planta nürüfngepe fewla. Pichikeche küme neyentulay.',g:gl('Que la planta se cierre ahora. Los niños no respiran bien.'),v:'a',dis:!f.c3_papay},
     {m:'Wüne ka küdaw kintuaiñ, pu küdawfe iñchiñ. Feymew nürüfafiyiñ planta.',g:gl('Primero buscaremos otro trabajo, junto con los trabajadores. Después la cerraremos.'),v:'b',dis:!f.c3_work},
     {m:'Kom waria kimpe: Küyen ñi papel pengelafiyiñ.',g:gl('Que toda la ciudad lo sepa: mostremos los planos de Küyen.'),v:'c',dis:!f.c3_kuyen}];
-  say([L('','Kom lof trawüy.','Todo el lof se reúne.'),L('Lonko','Chem pieimün, pu weche? Dungumün. Lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. El lof va a decidir.')],
+  say([L('','Kom lof trawüy.','Todo el lof se reúne.'),L('Lonko','Chem piimün, pu weche? Dungumün. Lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. El lof va a decidir.')],
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que escucharon)'},opts,v=>{if(!v)return;f.c3_plan=v;
       const R1={a:[L('Papay','Feley. Tañi pu laku üngümlayay.','Así es. Mis nietos no pueden esperar.'),
           L('Küdawfe','Ka tañi pu yall? Chem iyaingün?','¿Y mis hijos? ¿Qué van a comer?'),

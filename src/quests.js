@@ -85,7 +85,7 @@ const QUESTS={
        L('Lienkura','Küla nemül petu duamniefiñ. Pu fücha che Lleulleu, Pilmaiken ka Wapiko mew kimniey.','Me faltan tres palabras. Las saben los mayores de Lleulleu, Pilmaiken y Wapiko.'),
        L('Lienkura','Ramtukaimün? Feymew eymün iñchiñ amuaiñ.','¿Les preguntan? Después voy con ustedes.')],
   wait:[L('Lienkura','Lleulleu, Pilmaiken ka Wapiko mew pu fücha che ramtukaimün.','Pregunten a los mayores de Lleulleu, Pilmaiken y Wapiko.')],
-  parts:{kollof:{place:'l_lleulleu',who:'Fücha',look:'elder',give:L('Fücha','Lienkura ñi chillka mew? «Kollof»: lafken mew trokikeiñ, kofke reke iñkeiñ.','¿Para el cuaderno de Lienkura? «Kollof»: lo sacamos del mar y lo comemos como pan.'),gl:'la palabra «kollof» (cochayuyo)'},
+  parts:{kollof:{place:'l_lleulleu',who:'Fücha',look:'elder',give:L('Fücha','Lienkura ñi chillka mew? «Kollof»: lafken mew entukeiñ, kofke reke ikeiñ.','¿Para el cuaderno de Lienkura? «Kollof»: lo sacamos del mar y lo comemos como pan.'),gl:'la palabra «kollof» (cochayuyo)'},
          wampu:{place:'l_pilmaiken',who:'Fücha',look:'elder',give:L('Fücha','«Wampo»: kuyfi aliwen mew dewmakefuiñ, lafken mew amukefuiñ.','«Wampo»: antes lo hacíamos de un árbol y salíamos al mar en él.'),gl:'la palabra «wampo» (canoa)'},
          lafkenche:{place:'l_wapi',who:'Kuku',look:'kuku',fem:1,give:L('Kuku','«Ngenko»: ko ñi ngen. Yamfinge ko, feyti ngenko adkintukey.','«Ngenko»: el dueño del agua. Respeta el agua: él la cuida.'),gl:'la palabra «ngenko»'}},
   done:[L('Lienkura','Kom nemül nieiñ! Chaltu may.','¡Ya tenemos todas las palabras! Gracias.'),

@@ -47,7 +47,7 @@ c6_lab:{lv:[18,4],name:'Laboratorio',g:{es:'El laboratorio del Dr. Mercurio'},fl
      L('Wenuray','Tañi weku ñi ufisa küpalfiñ, piuke mew. Kayu mari lay.','Traigo a las ovejas de mi tío, en el corazón. Murieron sesenta.'),
      L('Dr. Mercurio','Ufisa milla ngelay! Don Alejandro milla müten duami, «Corazón» mew!','¡Las ovejas no son oro! ¡Don Alejandro solo necesita oro, para el «Corazón»!'),
      L('Küyen','«Corazón»? Chem corazón am?','¿«Corazón»? ¿Qué corazón?'),
-     L('Dr. Mercurio','Feypilayan! Secreto tati! ... Mawida miñche müley! Ay!','¡No lo voy a decir! ¡Es secreto! ... ¡Está debajo de la cordillera! ¡Ay!'),
+     L('Dr. Mercurio','Feypilayan! Secreto tati! ... Mawida minche müley! Ay!','¡No lo voy a decir! ¡Es secreto! ... ¡Está debajo de la cordillera! ¡Ay!'),
      L('Wenuray','Kewalayafiyiñ. Epuñpüle pu lof dulliingün ñi dungu: tüfachi mina nürüfngeay.','No vamos a pelear con usted. Los lof de los dos lados ya decidieron: esta mina se va a cerrar.')]}]}});
 for(const k of ['c6_estepa','c6_tunel','c6_lab']){const m=MAPS[k];m.w=m.rows[0].length;m.h=m.rows.length;MAPROWS[k]=m.rows}
 MAPS.wallmapu.enter[WP('c6_estepa')]={to:'c6_estepa',x:1,y:9,dir:'right',req:'c6_plan',reqMsg:()=>F4([
@@ -166,15 +166,15 @@ function c6Trawun(){const f=S.flags,G2=['weku','palu','chuchu'].filter(k=>f['c6_
     L('Werken','Kuyfi femngechi trawükefuiñ. Wüne chaliwaiñ.','Así nos reuníamos antiguamente. Primero, a saludarnos.')],()=>greet(0))}
 function c6Decide(good){const f=S.flags;
   const opts=[{m:'Rüpü katrüaiñ: kamion konlayay.',g:gl('Cortemos el camino: que no entren camiones.'),v:'a',dis:!f.c6_weku},{m:'Mina ñi ko waria mew pengelaiñ.',g:gl('Mostremos el agua de la mina en la ciudad.'),v:'b',dis:!f.c6_palu},{m:'Chuchu ñi rüpü mew konaiñ, mawida ponwi.',g:gl('Entremos por el camino de la chuchu, por dentro de la montaña.'),v:'c',dis:!f.c6_chuchu}];
-  say((good===['c6_weku','c6_palu','c6_chuchu'].filter(k=>f[k]).length?[Object.assign(L('Werken','Küme chaliimün. Tüfa meli mudai.','Saludaron bien. Aquí tienen cuatro mudai.'),{fx:()=>{S.items.mudai+=4;sfx('pick')}})]:[]).concat([L('Werken','Chem pieimün, pu weche? Dungumün. Epuñpüle lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. Los lof de los dos lados van a decidir.')]),
+  say((good===['c6_weku','c6_palu','c6_chuchu'].filter(k=>f[k]).length?[Object.assign(L('Werken','Küme chaliimün. Tüfa meli mudai.','Saludaron bien. Aquí tienen cuatro mudai.'),{fx:()=>{S.items.mudai+=4;sfx('pick')}})]:[]).concat([L('Werken','Chem piimün, pu weche? Dungumün. Epuñpüle lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. Los lof de los dos lados van a decidir.')]),
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que escucharon)'},opts,v=>{if(!v)return;f.c6_plan=v;
       const R1={a:[L('Weku','Feley! Taiñ pu kawellu rüpü mew anüay.','¡Así es! Nuestros caballos se van a sentar en el camino.'),L('Palu','Ñochi, yamüwün mew. Kewan no.','Con calma, con respeto. Sin peleas.'),
           Object.assign(L('','Rüpü katrüngey. Kamion ka guardia wiñoy!','El camino está cortado. ¡Los camiones y los guardias se devuelven! (la entrada queda libre)'),{fx:()=>{f.c6_kamion=1;sfx('lvl')}})],
         b:[L('Palu','Kiñe vaso mina ñi ko elufiñ alcalde. Pütokolay!','Le ofreceré al alcalde un vaso de agua de la mina. ¡No lo va a tomar!'),L('Weku','Feymew kimay kom waria.','Entonces toda la ciudad lo sabrá.'),
           Object.assign(L('','Dr. Mercurio ñi kiñe papel ñamüy!','¡El Dr. Mercurio perdió uno de sus papeles! (empieza la pelea con uno menos)'),{fx:()=>sfx('lvl')})],
-        c:[L('Chuchu','Wülngiñ kura furi mew müley. Lonko küme inkatumün: pichi rüpü.','La puerta está detrás de las rocas. Cuiden la cabeza: el paso es bajito.'),L('Weku','Iñche ayekan mina wülngiñ mew. Lelilayaeymünmew!','Yo me pondré a tocar música en la puerta de la mina. ¡Así no los van a ver!'),
+        c:[L('Chuchu','Wülngiñ kura furi mew müley. Tamün lonko küme kuydamün: pichi rüpü.','La puerta está detrás de las rocas. Cuiden la cabeza: el paso es bajito.'),L('Weku','Iñche ayekan mina wülngiñ mew. Lelilayaeymünmew!','Yo me pondré a tocar música en la puerta de la mina. ¡Así no los van a ver!'),
           Object.assign(L('','Chuchu ñi rüpü pengelngey!','¡El camino de la chuchu! (un paso secreto al norte de la estepa lleva directo a la mina)'),{fx:()=>sfx('lvl')})]}[v];
-      say(R1.concat(F4([L('Wenuray','Iñche rumel kisu miyawken. Fewla kimnien: kisu ngelan.','Yo siempre ando de viaje, sola. Ahora lo sé: no estoy sola.')]),[L('','Mina mew amumün, willi püle, Rayenlelfün lof inafül.','Vayan a la mina: está al sur, cerca del lof Rayenlelfün.')]),c6Refresh)},true))}
+      say(R1.concat(F4([L('Wenuray','Iñche rumel kisu miawken. Fewla kimnien: kisu ngelan.','Yo siempre ando de viaje, sola. Ahora lo sé: no estoy sola.')]),[L('','Mina mew amumün, willi püle, Rayenlelfün lof inafül.','Vayan a la mina: está al sur, cerca del lof Rayenlelfün.')]),c6Refresh)},true))}
 
 /* ---------- 4 · the cart ---------- */
 const JN=['A','B','C','D'];
@@ -245,7 +245,7 @@ function postBoss6(){const f=S.flags,V='Alejandro Varela';
     L('Küyen','Chem am tüfa? Una puerta. Y no es de la mina.','(en castellano y mapudungun) «¿Qué es esto?»')]).concat([
     L(V,'Buenas tardes. Así que ustedes son los que apagan mis máquinas.','(una voz tranquila, por un altoparlante, en castellano)'),
     L(V,'No estoy enojado. Al contrario: me gustaría mostrarles para qué eran.','(en castellano)')],F4([
-    L('Küyen','Mapa nien. «El Corazón del Nuevo Mundo»: mawida miñche müley.','Tengo el mapa. «El Corazón del Nuevo Mundo»: está debajo de la cordillera.'),
+    L('Küyen','Mapa nien. «El Corazón del Nuevo Mundo»: mawida minche müley.','Tengo el mapa. «El Corazón del Nuevo Mundo»: está debajo de la cordillera.'),
     L('Nawel','Konaiñ!','¡Entremos!'),L('Kallfüray','Petu no. Wüne pu lof mew kimelaiñ.','Todavía no. Primero les contaremos a los lof.')]),[
     Object.assign(L('','Puelmapu ka mongetuy. Vaca Muerta ñi wülngiñ ka nülay.','Puelmapu vuelve a vivir. También se abrió el portón de Vaca Muerta, al norte.'),{fx:()=>sfx('lvl')})]),()=>{const a=MAPS.l_rukachoroy.arrive;loadMap('l_rukachoroy',a[0],a[1])})}
 

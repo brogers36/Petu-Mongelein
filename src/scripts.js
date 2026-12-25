@@ -74,7 +74,7 @@ function fisherwTalk(){
   say([L('Lafkenche domo','Chem challwa rume pengeley lafken mew.','Ni un pez se ve en el mar.'),L('Lafkenche domo','Ko kurüngetuy. Kuyfi itrofill challwa mülekefuy.','El agua se volvió negra. Antes había toda clase de peces.')]);
 }
 function palinTalk(){
-  say([L('Pichi weche','Palin ayükefiyiñ! Wüño mew küme aukantukeiñ.','¡Nos gusta el palin! Con el wiño jugamos bien.'),L('Pichi weche','Eymi ka aukantuaimi, lamngen?','¿Tú también vas a jugar, hermana?')]);
+  say([L('Pichi weche','Palin ayükefiyiñ! Wüño mew küme awkantukeiñ.','¡Nos gusta el palin! Con el wiño jugamos bien.'),L('Pichi weche','Eymi ka awkantuaimi, lamngen?','¿Tú también vas a jugar, hermana?')]);
 }
 function vecinoTalk(){
   say([L('Wenüy','Radio mew allkütun: kiñe forestal ka konparkey Nagche mapu mew.','Escuché en la radio: una forestal también entró en tierra nagche.'),L('Wenüy','Petu mongeleiñ, welu müley taiñ doy newentuael.','Todavía estamos vivos, pero tenemos que hacer fuerza.')]);
@@ -178,7 +178,7 @@ function llankaTalk(){
       Object.assign(L('','Llankapan kellualu ngey.','Llankapan se une. Su newen, Kimeltun, muestra a los enemigos y los debilita.'),{fx:()=>sfx('lvl')})],
       ()=>{S.flags.llanka=1;joinParty('llankapan');ents=ents.filter(e=>e.id!=='llanka0');persist()})}
 }
-function nkidTalk(){say([L('Pichi domo','Kuyfi witrunko mew aukantukefuiñ. Fewla kura müten.','Antes jugábamos en el estero. Ahora solo hay piedras.')])}
+function nkidTalk(){say([L('Pichi domo','Kuyfi witrunko mew awkantukefuiñ. Fewla kura müten.','Antes jugábamos en el estero. Ahora solo hay piedras.')])}
 function nkid2Talk(){say([L('Pichi wentru','Profesor feypi: pino mawida no. Mawida koyam ngey, foye ngey, lawen ngey.','El profesor dice: el pino no es bosque. El bosque es roble, es foye, es remedio.')])}
 function nelderTalk(){
   say([L('Fücha','Kuyfi tüfa mew fütra mawida mülefuy. Lemu, koyam, foye, pewen.','Antes aquí había un gran bosque. Lingue, roble, canelo, pehuén.'),
@@ -193,7 +193,7 @@ function mawidaKukuTalk(){
   if(S.flags.kuku2)return say([L('Kuku','Mongenge, mawida!','¡Vive, bosque!')]);
   S.flags.kuku2=1;S.items.lawen++;persist();sfx('pick');
   say([L('Kuku','Tüfa mew lawen kintukefun. Fewla trufken müten.','Aquí buscaba remedios. Ahora solo hay ceniza.'),
-    L('Kuku','Küla mamüll müley: wünelu ngulu püle, ka puel püle, inangechi willi püle. Fey mew ngütrümfinge: kiñe, epu, küla.','Hay tres tocones: primero el del oeste, después el del este, al final el del sur. Tócalos en ese orden: uno, dos, tres.'),
+    L('Kuku','Küla katrün mamüll müley: wünelu ngulu püle, ka puel püle, inangechi willi püle. Fey mew ngütrümfinge: kiñe, epu, küla.','Hay tres tocones: primero el del oeste, después el del este, al final el del sur. Tócalos en ese orden: uno, dos, tres.'),
     L('Kuku','Welu mapu petu mongeley. Minche trufken mew folil müley.','Pero la tierra todavía vive. Debajo de la ceniza hay raíces.'),
     L('Kuku','Tüfa lawen yemün. Tañi pu wenüy kelluaimün.','Lleven este lawen. Ayuden a mis amigos.'),
     L('','Lawen!','Reciben un lawen.')]);
@@ -216,7 +216,7 @@ function openChest2(x,y,what){
 function postBoss2(o){
   S.flags.free2=1;healAll();persist();
   say([L('','Trufken ngewelay. Doña Taladra ñi papel müten mapu mew tranaley.','Ya no hay ceniza. Solo quedan los papeles de Doña Taladra tirados en la tierra.'),
-    L('','Minche mapu mew ko dungüy... Witrunko wiñotuy!','Bajo la tierra suena el agua... ¡El estero vuelve!'),
+    L('','Minche mapu mew ko dunguy... Witrunko wiñotuy!','Bajo la tierra suena el agua... ¡El estero vuelve!'),
     L('Llankapan','Mawida choyüay. Koyam, foye, lemu: kom wiñotuay.','El bosque va a brotar. Roble, canelo, lingue: todo volverá.'),
     L('Llankapan','Tañi chillkatuwe mew wirintukuley: «Pülata ñi pepi ingekenon».','En la puerta de mi escuela está escrito: «El dinero no se puede comer».'),
     L('Nawel','Petu mongeleiñ!','¡Todavía estamos vivos!'),
@@ -262,13 +262,13 @@ const STUMPS={'8,10':1,'26,6':2,'19,11':3};
 function stumpTouch(x,y){
   const k=x+','+y;if(!STUMPS[k])return false;
   if(S.flags.stumps)return say([L('','Folil petu mongeley.','Las raíces del tocón todavía viven.')])||true;
-  if(!S.flags.kuku2)return say([L('','Kiñe fücha mamüll... kuku mew ramtunge.','Un tocón de árbol viejo. Pregúntale a la kuku.')])||true;
+  if(!S.flags.kuku2)return say([L('','Kiñe fücha katrün mamüll... kuku mew ramtunge.','Un tocón de árbol viejo. Pregúntale a la kuku.')])||true;
   const seq=S.seq||[];seq.push(STUMPS[k]);S.seq=seq;
   const ok=seq.every((v,i)=>v===i+1);
   if(!ok){S.seq=[];sfx('bad');return say([L('','Femlay. Kuku feypi: wünelu, kiñe...','Así no. La kuku dijo: primero, uno...')])||true}
   sfx('pick');
   if(seq.length===3){S.flags.stumps=1;S.seq=[];S.items.lawen+=2;S.items.charki+=2;S.items.merken+=2;persist();sfx('lvl');
-    return say([L('','Küla mamüll dungüy: folil mongeley!','Los tres tocones suenan: ¡las raíces viven!'),L('','Epu lawen, epu charki, epu merkeñ!','Dos lawen, dos charki y dos merkeñ.')])||true}
+    return say([L('','Küla katrün mamüll dunguy: folil mongeley!','Los tres tocones suenan: ¡las raíces viven!'),L('','Epu lawen, epu charki, epu merkeñ!','Dos lawen, dos charki y dos merkeñ.')])||true}
   return say([L('',['Kiñe...','Epu...'][seq.length-1],'')])||true;
 }
 /* secret bosses: triggered by walking onto a tile among the hints */

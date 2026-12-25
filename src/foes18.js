@@ -58,6 +58,6 @@ function drawFoe360(c,e,sx,sy){const t=e.party[0],d=FOE360[t];if(!d||c!==lx)retu
   after:()=>{S.items.ngulliw+=6;S.items.lawen+=2;S.gold+=80;sfx('lvl');persist();say([L('','Makina ürkütuy. Choroy wiñotuy pewen mew.','La máquina descansa. Los choroyes vuelven a los pewen.'),L('','Kayu ngülliw, epu lawen ka pura mari ran!','Seis piñones, dos lawen y ochenta de plata.')])}})}
 Object.assign(SBA,{buldoser(e,T,ls){const t=B.turn%4;
   if(t===1){e.armor=1;ls.push(Object.assign(L(e.label,'Trrrr...','Baja la pala y se cubre: hasta que la suba, casi nada le entra.'),{fx:()=>sfx('block')}));return true}
-  if(t===2){e.armor=0;return sbAll(e,T,.95,'Fütra Buldoser kom rüngküntükufi!','¡Sube la pala y empuja a todos!',ls)}
+  if(t===2){e.armor=0;return sbAll(e,T,.95,'Fütra Buldoser kom rüngküntukufi!','¡Sube la pala y empuja a todos!',ls)}
   if(B.turn%5===4)return sbHeal(e,14,'Fütra Buldoser petroleo pütokoy.','Bebe petróleo (recupera 14).',ls,'#e8b040')}});
 

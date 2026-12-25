@@ -238,7 +238,7 @@ function enemyPhase(){
   const hit=(e,mult,verb)=>{const v=pickVictim();if(!v)return;const T=e.T||ET[e.t],m=S.pm[v];
     let d=Math.max(1,Math.round((T.atk+rnd(3)-1)*(mult||1)*(e.weak>0?.5:1))-def(v));if(v===B.guard)d=Math.max(1,Math.round(d/2));if(B.weave>0)d=Math.max(1,Math.round(d/2));
     m.hp=Math.max(0,m.hp-d);
-    const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantükufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
+    const T2=ET[e.t],vb=verb||(T2.human?'wirarfi':T2.dirt||T2.machine?'fotrantukufi':'kewafi');const l=L('',e.label+' '+vb+' '+mName(v)+' (−'+d+')'+(m.hp<=0?'. '+mName(v)+' tranay.':'.'),'');
     l.fx=()=>{e.lunge=16;const q=ppos(v);pop(q.x,q.y-20,'-'+d,'#ff6050');S.pm[v].hitT=16;B.shake=10;B.red=8;sfx('hurt')};ls.push(l)};
   for(const e of aliveE()){const T=e.T||ET[e.t];
     if(e.sl>0){e.sl--;ls.push(L('',e.label+' trariley.',e.label+' sigue amarrado.'));continue}
@@ -252,18 +252,18 @@ function enemyPhase(){
     if(false){
       if(B.turn%3===0&&liveN()<4){const ne=mkEnemy('pichifotra');B.en.push(ne);relabel();ls.push(L('','Fotra Ruperto ñi fotra tripay.','Del fango de Fotra Ruperto sale '+ne.label+'.'));continue}
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.7)-def(x));m.hp=Math.max(0,m.hp-d)}
-        ls.push(Object.assign(L('','Fotra Ruperto kom fotrantükufi!','¡Una ola de fango negro cae sobre todos!'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
+        ls.push(Object.assign(L('','Fotra Ruperto kom fotrantukufi!','¡Una ola de fango negro cae sobre todos!'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
       hit(e,1.2);continue}
     if(e.t==='plastiko'){
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.8)-def(x));m.hp=Math.max(0,m.hp-d)}
         ls.push(Object.assign(L('','Plastiko Filu kom trarifi!','La serpiente de plástico se enrosca en todos.'),{fx:()=>{B.shake=12;B.red=10;sfx('hurt')}}));continue}
       if(B.turn%4===1){e.hp=Math.min(e.max,e.hp+10);ls.push(Object.assign(L('','Plastiko Filu doy fotra iy.','Traga más basura de la playa y crece (+10).'),{fx:()=>{const q=epos(e);spark(q.x,q.y,'#60c0ff',10)}}));continue}
-      hit(e,1,'fotrantükufi');continue}
+      hit(e,1,'fotrantukufi');continue}
     if(e.t==='trufkenfucha'){
       if(B.turn%3===2){for(const x of S.party)if(S.pm[x].hp>0){const m=S.pm[x],d=Math.max(1,Math.round(T.atk*.9)-def(x));m.hp=Math.max(0,m.hp-d)}
-        ls.push(Object.assign(L('','Trufken Fücha kom trufkentükufi!','El gigante de ceniza sopla ceniza ardiente sobre todos.'),{fx:()=>{B.shake=12;B.red=12;sfx('hurt')}}));continue}
+        ls.push(Object.assign(L('','Trufken Fücha kom trufkentukufi!','El gigante de ceniza sopla ceniza ardiente sobre todos.'),{fx:()=>{B.shake=12;B.red=12;sfx('hurt')}}));continue}
       if(B.turn%4===3&&liveN()<4){const ne=mkEnemy('pichitrufken');B.en.push(ne);relabel();ls.push(L('','Trufken Fücha mew pichi trufken tripay.','Del gigante se desprende '+ne.label+'.'));continue}
-      hit(e,1.2,'fotrantükufi');continue}
+      hit(e,1.2,'fotrantukufi');continue}
     if(e.t==='taladra'){
       if(B.turn%3===1&&liveN()<4){const ne=mkEnemy('operario');B.en.push(ne);relabel();ls.push(L(e.label,'Operario! Operario! Kom katrümün!','¡Operario! ¡Operario! ¡Corten todo! (aparece '+ne.label+')'));continue}
       if(B.turn%4===2&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Jajaja! Tañi abogado ka papel elueneu!','¡Jajaja! ¡Mi abogado me dio otro papel! (+1 protección)'));continue}
@@ -312,7 +312,7 @@ function victory(){
   if(S.pw.gold){gold*=2;S.pw.gold=0}
   S.xp+=xp;S.gold+=gold;
   const after=SONGS.win;after.after=()=>mapSong();playSong('win');
-  const np=S.party.length,ls=[np>2?L('','Wewiñ!','¡Ganamos!'):np===2?L('','Wewiyu!','¡Ganamos los dos!'):L('','Wewün!','¡Gané!'),L('','+'+numW(gold)+' ngülliw · +'+xp+' kimün','Ganan '+numP(gold)+' ngülliw y '+xp+' de kimün.')];
+  const np=S.party.length,ls=[np>2?L('','Wewiyiñ!','¡Ganamos!'):np===2?L('','Wewiyu!','¡Ganamos los dos!'):L('','Wewün!','¡Gané!'),L('','+'+numW(gold)+' ngülliw · +'+xp+' kimün','Ganan '+numP(gold)+' ngülliw y '+xp+' de kimün.')];
   while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;for(const x of S.party)S.pm[x].hp=Math.min(maxHP(x),S.pm[x].hp+6);
     const l=L('','Doy kimün!','¡Más conocimiento! Todos llegan a kimün '+S.lvl+': más newen y más fuerza.');l.fx=()=>sfx('lvl');ls.push(l)}
   for(const x of S.party)if(S.pm[x].hp<=0)S.pm[x].hp=1;
