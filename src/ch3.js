@@ -35,7 +35,7 @@ c3_loma:{lv:[10,4],name:'Lüfchi wingkul',g:{es:'El cerro quemado, camino a la p
    {kind:'enemy',x:19,y:3,party:['trufken','trufken']},
    {kind:'enemy',x:24,y:9,party:['dron','trufken','pichitrufken']},
    {kind:'enemy',x:31,y:5,fixed:1,party:['kamion','guardia2','pichitrufken'],mini:1,flag:'c3_kamion',
-     pre:[L('Guardia','Fentren basura küpaliyiñ! Rüpü nülamün!','¡Traemos mucha basura! ¡Abran el camino!'),L('Küyen','Ese camión no trae ni patente. Ñüküf... ¿cómo era?','(casi todo en castellano)'),L('Nawel','«Ñüküfkülenge!»','«¡Quédate quieto!»')]}]},
+     pre:[L('Guardia','Fentren basura küpaliñ! Rüpü nülamün!','¡Traemos mucha basura! ¡Abran el camino!'),L('Küyen','Ese camión no trae ni patente. Ñüküf... ¿cómo era?','(casi todo en castellano)'),L('Nawel','«Ñüküfkülenge!»','«¡Quédate quieto!»')]}]},
 c3_patio:{lv:[11,4],name:'Planta Energía Limpia',g:{es:'El patio: la basura de toda la ciudad'},floor:',',bg:'field',song:'ngoy',pal:'ash',pave:1,region:'wenteche',
  rows:['9999999999999999999999999999999999',
        '9,7777,,,,,rrrr,,,,,9,,,,,,7777,,9',
@@ -186,7 +186,7 @@ function c3Papay(){const f=S.flags;
   if(f.c3_seed===1)return say([L('Papay','Temuko feria mew trafkintumün tañi fün.','Intercambien mis semillas en la feria de Temuco.')]);
   if(f.free3){f.c3_seed=1;return say([
     L('Papay','Wenu lifi! Tañi pu laku ka allküngetuy: küme neyentukey.','¡Se limpió el cielo! Mis nietos ya respiran bien.'),
-    L('Papay','Welu mapu petu trufkenküley. We fün duamiyiñ.','Pero la tierra sigue con ceniza. Necesitamos semillas nuevas.'),
+    L('Papay','Welu mapu petu trufkenküley. We fün duamiñ.','Pero la tierra sigue con ceniza. Necesitamos semillas nuevas.'),
     L('Papay','Temuko feria mew trafkintu müleay. Tüfa tañi fün yemün, ka trafkintumün.','En la feria de Temuco va a haber un trafkintu, un intercambio de semillas. Lleven las mías e intercámbienlas.'),
     L('','(Papay ñi fün)','Reciben las semillas que la papay tenía guardadas.')],c3Refresh)}
   if(!f.c3_lonko)return say([L('Papay','Mari mari, pu weche. Longko mew dungumün wüne.','Hola, jóvenes. Primero hablen con el longko.')]);

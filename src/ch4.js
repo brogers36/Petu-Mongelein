@@ -51,7 +51,7 @@ c4_lecho:{lv:[12,4],name:'Angkün lewfü',g:{es:'El lecho seco del Biobío, al p
    {kind:'enemy',x:13,y:13,party:['dron','tubo'],bed:1},
    {kind:'enemy',x:9,y:9,party:['fotra','tubo'],bed:1},
    {kind:'enemy',x:22,y:3,fixed:1,party:['guardia2','kamion','guardia'],mini:1,flag:'c4_kamion',big:1,
-     pre:[L('Guardia','Tubo yeniefiñ! Ngillayaimün?','¡Traigo tubos! ¿Van a comprar?'),L('Küyen','Trae ochenta tubos y ni una gota. Ko ngelay!','(en castellano y mapudungun) «¡No hay agua!»'),L('Rayen','Lewfü müten duamiyiñ. Rupayaiñ!','Solo necesitamos el río. ¡Vamos a pasar!')]}]},
+     pre:[L('Guardia','Tubo yeniefiñ! Ngillayaimün?','¡Traigo tubos! ¿Van a comprar?'),L('Küyen','Trae ochenta tubos y ni una gota. Ko ngelay!','(en castellano y mapudungun) «¡No hay agua!»'),L('Rayen','Lewfü müten duamiñ. Rupayaiñ!','Solo necesitamos el río. ¡Vamos a pasar!')]}]},
 c4_canal:{lv:[13,4],name:'Represa',g:{es:'El canal sobre el muro: cuatro canales y sus ruedas'},floor:',',bg:'field',song:'ngoy',pal:'ash',pave:1,region:'pewenche',
  rows:c4Canal(),edges:{left:{to:'c4_lecho',x:22,y:2},right:{to:'c4_valvula',x:1,y:7}},
  chests:{'21,10':'c4_c3','29,2':'c4_c4','34,10':'c4_c5'},
@@ -304,7 +304,7 @@ BOSSARG.sequia=[
     {m:'Iñche ka papel nien.',es:'Yo también tengo un papel.',re:'Tami papel pichi! Tañi papel fütra! Jijiji!',reEs:'¡Tu papel es chico! ¡El mío es grande! ¡Jijiji!'},
     {m:'Tunten kulliaiñ?',es:'¿Cuánto pagaremos?',re:'Femngechi! Küme che eymi! Jijiji!',reEs:'¡Así me gusta! ¡Eres buena gente! ¡Jijiji!'}]},
   {m:'Tubo eluwayiñ! Tubo lewfü reke, welu doy elegante!',es:'¡Les daré tubos! ¡Un tubo es como un río, pero más elegante!',o:[
-    {m:'Tubo mew challwa ngelay, lawen ka ngelay. Lewfü duamiyiñ.',es:'En el tubo no hay peces ni lawen. Necesitamos el río.',ok:1},
+    {m:'Tubo mew challwa ngelay, lawen ka ngelay. Lewfü duamiñ.',es:'En el tubo no hay peces ni lawen. Necesitamos el río.',ok:1},
     {m:'Tubo rume adngey.',es:'El tubo es muy bonito.',re:'May! Kelü tubo ka nien, kallfü tubo ka!',reEs:'¡Sí! ¡También tengo tubos rojos, y tubos azules!'},
     {m:'Epu tubo küpa nien.',es:'Quiero tener dos tubos.',re:'Epu? Mari! Pataka tubo! Jijiji!',reEs:'¿Dos? ¡Diez! ¡Cien tubos! ¡Jijiji!'}]},
   {m:'Lewfü trapelnofili, kom ko lafken mew amuay! Ñamay!',es:'¡Si no amarro el río, toda el agua se irá al mar! ¡Se perderá!',o:[
@@ -343,7 +343,7 @@ function postBoss4(){const f=S.flags;
   f.free4=1;f['gate:c4_lecho']=1;healAll();persist();
   say(F4([L('','Represa ñi wülngiñ ñochi nülay. Lewfü amutuy!','Las compuertas de la represa se abren despacio. ¡El río vuelve a correr!'),
     L('Küyen','La dejé abierta al ritmo del río. Y la clave ahora pu lof niey, no la empresa.','(en castellano y mapudungun) «La tienen los lof.»'),
-    L('Rayen','Allkütumün! Lewfü... Rume kuyfi allkülafun.','¡Escuchen! El río... Hacía mucho que no lo oía.'),
+    L('Rayen','Allkütumün! Lewfü... Kuyfi may tañi allkünofiel.','¡Escuchen! El río... Hacía mucho que no lo oía.'),
     L('Nawel','Kewalayiñ, ka lewfü wiñotuy.','No peleamos, y el río volvió.'),
     L('Rayen','Ralko mew amuaiñ. Petu müley küdaw lewfü inaltu.','Vamos a Ralko. Todavía hay trabajo en la orilla del río.'),
     Object.assign(L('','Pewenmapu ka mongetuy.','Pewenmapu vuelve a vivir.'),{fx:()=>sfx('lvl')})]),()=>{const a=MAPS.l_ralko.arrive;loadMap('l_ralko',a[0],a[1])})}

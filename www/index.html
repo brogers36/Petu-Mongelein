@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='ee62e52-202612251044';
+window.KEWUN_BUILD='c1669eb-202612251049';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -5450,7 +5450,7 @@ c3_loma:{lv:[10,4],name:'Lüfchi wingkul',g:{es:'El cerro quemado, camino a la p
    {kind:'enemy',x:19,y:3,party:['trufken','trufken']},
    {kind:'enemy',x:24,y:9,party:['dron','trufken','pichitrufken']},
    {kind:'enemy',x:31,y:5,fixed:1,party:['kamion','guardia2','pichitrufken'],mini:1,flag:'c3_kamion',
-     pre:[L('Guardia','Fentren basura küpaliyiñ! Rüpü nülamün!','¡Traemos mucha basura! ¡Abran el camino!'),L('Küyen','Ese camión no trae ni patente. Ñüküf... ¿cómo era?','(casi todo en castellano)'),L('Nawel','«Ñüküfkülenge!»','«¡Quédate quieto!»')]}]},
+     pre:[L('Guardia','Fentren basura küpaliñ! Rüpü nülamün!','¡Traemos mucha basura! ¡Abran el camino!'),L('Küyen','Ese camión no trae ni patente. Ñüküf... ¿cómo era?','(casi todo en castellano)'),L('Nawel','«Ñüküfkülenge!»','«¡Quédate quieto!»')]}]},
 c3_patio:{lv:[11,4],name:'Planta Energía Limpia',g:{es:'El patio: la basura de toda la ciudad'},floor:',',bg:'field',song:'ngoy',pal:'ash',pave:1,region:'wenteche',
  rows:['9999999999999999999999999999999999',
        '9,7777,,,,,rrrr,,,,,9,,,,,,7777,,9',
@@ -5601,7 +5601,7 @@ function c3Papay(){const f=S.flags;
   if(f.c3_seed===1)return say([L('Papay','Temuko feria mew trafkintumün tañi fün.','Intercambien mis semillas en la feria de Temuco.')]);
   if(f.free3){f.c3_seed=1;return say([
     L('Papay','Wenu lifi! Tañi pu laku ka allküngetuy: küme neyentukey.','¡Se limpió el cielo! Mis nietos ya respiran bien.'),
-    L('Papay','Welu mapu petu trufkenküley. We fün duamiyiñ.','Pero la tierra sigue con ceniza. Necesitamos semillas nuevas.'),
+    L('Papay','Welu mapu petu trufkenküley. We fün duamiñ.','Pero la tierra sigue con ceniza. Necesitamos semillas nuevas.'),
     L('Papay','Temuko feria mew trafkintu müleay. Tüfa tañi fün yemün, ka trafkintumün.','En la feria de Temuco va a haber un trafkintu, un intercambio de semillas. Lleven las mías e intercámbienlas.'),
     L('','(Papay ñi fün)','Reciben las semillas que la papay tenía guardadas.')],c3Refresh)}
   if(!f.c3_lonko)return say([L('Papay','Mari mari, pu weche. Longko mew dungumün wüne.','Hola, jóvenes. Primero hablen con el longko.')]);
@@ -5788,7 +5788,7 @@ c4_lecho:{lv:[12,4],name:'Angkün lewfü',g:{es:'El lecho seco del Biobío, al p
    {kind:'enemy',x:13,y:13,party:['dron','tubo'],bed:1},
    {kind:'enemy',x:9,y:9,party:['fotra','tubo'],bed:1},
    {kind:'enemy',x:22,y:3,fixed:1,party:['guardia2','kamion','guardia'],mini:1,flag:'c4_kamion',big:1,
-     pre:[L('Guardia','Tubo yeniefiñ! Ngillayaimün?','¡Traigo tubos! ¿Van a comprar?'),L('Küyen','Trae ochenta tubos y ni una gota. Ko ngelay!','(en castellano y mapudungun) «¡No hay agua!»'),L('Rayen','Lewfü müten duamiyiñ. Rupayaiñ!','Solo necesitamos el río. ¡Vamos a pasar!')]}]},
+     pre:[L('Guardia','Tubo yeniefiñ! Ngillayaimün?','¡Traigo tubos! ¿Van a comprar?'),L('Küyen','Trae ochenta tubos y ni una gota. Ko ngelay!','(en castellano y mapudungun) «¡No hay agua!»'),L('Rayen','Lewfü müten duamiñ. Rupayaiñ!','Solo necesitamos el río. ¡Vamos a pasar!')]}]},
 c4_canal:{lv:[13,4],name:'Represa',g:{es:'El canal sobre el muro: cuatro canales y sus ruedas'},floor:',',bg:'field',song:'ngoy',pal:'ash',pave:1,region:'pewenche',
  rows:c4Canal(),edges:{left:{to:'c4_lecho',x:22,y:2},right:{to:'c4_valvula',x:1,y:7}},
  chests:{'21,10':'c4_c3','29,2':'c4_c4','34,10':'c4_c5'},
@@ -6041,7 +6041,7 @@ BOSSARG.sequia=[
     {m:'Iñche ka papel nien.',es:'Yo también tengo un papel.',re:'Tami papel pichi! Tañi papel fütra! Jijiji!',reEs:'¡Tu papel es chico! ¡El mío es grande! ¡Jijiji!'},
     {m:'Tunten kulliaiñ?',es:'¿Cuánto pagaremos?',re:'Femngechi! Küme che eymi! Jijiji!',reEs:'¡Así me gusta! ¡Eres buena gente! ¡Jijiji!'}]},
   {m:'Tubo eluwayiñ! Tubo lewfü reke, welu doy elegante!',es:'¡Les daré tubos! ¡Un tubo es como un río, pero más elegante!',o:[
-    {m:'Tubo mew challwa ngelay, lawen ka ngelay. Lewfü duamiyiñ.',es:'En el tubo no hay peces ni lawen. Necesitamos el río.',ok:1},
+    {m:'Tubo mew challwa ngelay, lawen ka ngelay. Lewfü duamiñ.',es:'En el tubo no hay peces ni lawen. Necesitamos el río.',ok:1},
     {m:'Tubo rume adngey.',es:'El tubo es muy bonito.',re:'May! Kelü tubo ka nien, kallfü tubo ka!',reEs:'¡Sí! ¡También tengo tubos rojos, y tubos azules!'},
     {m:'Epu tubo küpa nien.',es:'Quiero tener dos tubos.',re:'Epu? Mari! Pataka tubo! Jijiji!',reEs:'¿Dos? ¡Diez! ¡Cien tubos! ¡Jijiji!'}]},
   {m:'Lewfü trapelnofili, kom ko lafken mew amuay! Ñamay!',es:'¡Si no amarro el río, toda el agua se irá al mar! ¡Se perderá!',o:[
@@ -6080,7 +6080,7 @@ function postBoss4(){const f=S.flags;
   f.free4=1;f['gate:c4_lecho']=1;healAll();persist();
   say(F4([L('','Represa ñi wülngiñ ñochi nülay. Lewfü amutuy!','Las compuertas de la represa se abren despacio. ¡El río vuelve a correr!'),
     L('Küyen','La dejé abierta al ritmo del río. Y la clave ahora pu lof niey, no la empresa.','(en castellano y mapudungun) «La tienen los lof.»'),
-    L('Rayen','Allkütumün! Lewfü... Rume kuyfi allkülafun.','¡Escuchen! El río... Hacía mucho que no lo oía.'),
+    L('Rayen','Allkütumün! Lewfü... Kuyfi may tañi allkünofiel.','¡Escuchen! El río... Hacía mucho que no lo oía.'),
     L('Nawel','Kewalayiñ, ka lewfü wiñotuy.','No peleamos, y el río volvió.'),
     L('Rayen','Ralko mew amuaiñ. Petu müley küdaw lewfü inaltu.','Vamos a Ralko. Todavía hay trabajo en la orilla del río.'),
     Object.assign(L('','Pewenmapu ka mongetuy.','Pewenmapu vuelve a vivir.'),{fx:()=>sfx('lvl')})]),()=>{const a=MAPS.l_ralko.arrive;loadMap('l_ralko',a[0],a[1])})}
@@ -6262,7 +6262,7 @@ function c5Obrera(){const f=S.flags;
   say(F4([L('Küdawfe','Trabajo en el laboratorio de la celulosa. Mi nombre no lo digan al aire, ¿ya?','(en castellano)'),
     L('Küdawfe','Todas las noches abren el tubo grande. Y el informe siempre dice «agua limpia».','(en castellano)'),
     L('Küdawfe','Este es el informe verdadero. Tañi kuku Rawe mew tuwi; ella no me perdonaría callarme.','(en castellano y mapudungun) «Mi abuela viene de Rawe.»'),
-    L('Nawel','Pu küdawfe ka ingkakey lewfü.','Los trabajadores también defienden el río.'),
+    L('Nawel','Pu küdawfe ka ingkakeyfi lewfü.','Los trabajadores también defienden el río.'),
     L('Ñanku','Chaltu may. Tami üy feypilayaiñ.','Gracias. No diremos tu nombre.')]),c5Refresh)}
 function c5Mar(){const f=S.flags;
   if(f.c5_rest&&!f.c5_grab){f.c5_grab=1;return say(F4([
@@ -6873,7 +6873,7 @@ function c7Station(k){const s=C7ST[k],f=S.flags;if(!s)return false;const st=S.c7
     if(st<5)return st===3?(sfx('bad'),say(F4([L('Nawel','Lifi, feley? Nentuaiñ!','Está limpia, ¿no? ¡Soltémosla!'),L('Küyen','Se ve limpia. Eso mismo dice el jefe. Mira el fondo.','(en castellano)')]).concat([L('','Petu no: pele minche müley.','Todavía no: el barro está en el fondo.')]))):no('Tüfachi ko petu wedaley. Lewfü mew amulayay.','Esta agua todavía está mala. No puede ir al río.');
     f.c7_ok=1;sfx('lvl');persist();c7Open();say([L('','Lif ko lewfü mew konpuy!','¡El agua limpia entra al río!')].concat(F4([L('Küyen','Seis pasos. El jefe solo hacía uno.','(en castellano)'),L('Rayen','Rangkül kimniey tüfa, kuyfi.','Los juncos ya sabían esto, desde siempre.')]),[L('','Wülngiñ nülay, tripawe antü püle.','Se abre la puerta del este.')]))},true,true);return true}
 {const old=interact;interact=function(){const [dx,dy]=DV[P.dir],x=P.x+dx,y=P.y+dy,k=x+','+y,f=S.flags;
-  if(CUR==='c7_planta'){if(c7Station(k))return;if(grid[y]&&grid[y][x]==='7')return say([[L('','Karü ko konküley.','Entra agua verde, sin parar.')],[L('','Karü ko, tüngküley.','Agua verde, quieta.')],[L('','Lig ko, pichi pele miawi.','Agua blanca, llena de copitos de barro.')],[L('','Wente lif, minche pele.','Arriba, clara. En el fondo, barro.')],[L('','Pele ngewelay. Petu pichi chodküley.','Ya no hay barro. Todavía está un poco amarilla.')],[L('','Lif ko.','Agua limpia.')]][f.c7_ok?5:S.c7st||0])}
+  if(CUR==='c7_planta'){if(c7Station(k))return;if(grid[y]&&grid[y][x]==='7')return say([[L('','Karü ko konküley.','Entra agua verde, sin parar.')],[L('','Karü ko, dawüllngey.','Agua verde, quieta.')],[L('','Lig ko, pichi pele miawi.','Agua blanca, llena de copitos de barro.')],[L('','Wente lif, minche pele.','Arriba, clara. En el fondo, barro.')],[L('','Pele ngewelay. Petu pichi chodküley.','Ya no hay barro. Todavía está un poco amarilla.')],[L('','Lif ko.','Agua limpia.')]][f.c7_ok?5:S.c7st||0])}
   if(CUR==='c7_ribera'){const n=C7MUD[k];if(n&&grid[y][x]==='V'&&!f['c7_b'+n]){f['c7_b'+n]=1;grid[y][x]=',';const c=c7Mud();if(c===3)S.c7vis=1;S.gold+=15;sfx('pick');persist();buildLayers();
       return say([[L('','Karü pele, pañilwe reke faney.','Barro verde, pesado como el fierro.')],F4([L('Rayen','Guante mew nüaiñ, kuwü mew no.','Con guantes, con la mano no.')]).concat([L('','Epu trawün dewma.','Ya van dos montones.')]),F4([L('Nawel','Tüfa wewün fey: pala mew.','Esto sí es ganar: con una pala.')]).concat([L('','Kom pele nentungey. Rangkül choyüay tüfa mew.','Sacaron todo el barro. Aquí van a brotar juncos.')])][c-1],c7Refresh),undefined}
     if(grid[y]&&grid[y][x]==='~')return say([!f.free7?L('','Karü ko. Pütokolayaimün, ka tulayaimün.','Agua verde. No la beban, y no la toquen.'):(S.c7vis||0)<2?L('','Ko trufürküley. Pele petu müley.','El agua está turbia. Todavía hay barro.'):(S.c7vis||0)<4?L('','Ko lifngekey. Petu pütokongekelay.','El agua se va aclarando. Todavía no se bebe.'):L('','Pichi challwa pengey!','¡Se ve un pececito!')])}

@@ -145,7 +145,7 @@ function c5Obrera(){const f=S.flags;
   say(F4([L('Küdawfe','Trabajo en el laboratorio de la celulosa. Mi nombre no lo digan al aire, ¿ya?','(en castellano)'),
     L('Küdawfe','Todas las noches abren el tubo grande. Y el informe siempre dice «agua limpia».','(en castellano)'),
     L('Küdawfe','Este es el informe verdadero. Tañi kuku Rawe mew tuwi; ella no me perdonaría callarme.','(en castellano y mapudungun) «Mi abuela viene de Rawe.»'),
-    L('Nawel','Pu küdawfe ka ingkakey lewfü.','Los trabajadores también defienden el río.'),
+    L('Nawel','Pu küdawfe ka ingkakeyfi lewfü.','Los trabajadores también defienden el río.'),
     L('Ñanku','Chaltu may. Tami üy feypilayaiñ.','Gracias. No diremos tu nombre.')]),c5Refresh)}
 function c5Mar(){const f=S.flags;
   if(f.c5_rest&&!f.c5_grab){f.c5_grab=1;return say(F4([
