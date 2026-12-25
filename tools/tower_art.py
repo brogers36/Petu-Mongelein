@@ -102,6 +102,16 @@ def ground():
     for i,n in enumerate(('wun','ponon','nge','longko')):o['f_'+n]=c(i,0).crop((2,2,cw-2,ch-2)).resize((256,256),L)
     for i,n in enumerate(('wun','ponon','nge')):o['w_'+n]=c(i,1).crop((3,1,cw-3,ch-2)).resize((96,72),L)
     o['carpet']=c(3,1).crop((42,4,294,ch-4)).resize((96,128),L);return {k:v.convert('RGBA') for k,v in o.items()}
+def storm(o):                                                                           # the last battle: his two skies, the mist in front cut from them, and the piece of roof
+    for k in('night','dawn'):
+        im=op('storm_'+k);o['st_'+k]=im.resize((800,450),L).convert('RGBA');f=im.crop((0,500,1344,756)).resize((800,152),L).convert('RGBA');rng=np.random.default_rng(6);n=nd.gaussian_filter1d(rng.random(800),14,mode='wrap');n=(n-n.min())/np.ptp(n)
+        y=np.arange(152)[:,None];f.putalpha(Image.fromarray((np.clip((y-n[None]*34)/40,0,1)*255).astype(np.uint8)));o['mist_'+k]=f
+def vats():
+    z=key(op('vats'),cast=True);r={};q=[z.crop((i%4*256,i//4*512,i%4*256+256,i//4*512+512)) for i in range(8)]                 # cast: no pink left in the glass
+    for i,c in enumerate(q):
+        a=np.asarray(c).copy();lab,n=nd.label(nd.binary_dilation(a[...,3]>0,iterations=2));sz=nd.sum(a[...,3]>0,lab,range(1,n+1));a[...,3][(lab!=np.argmax(sz)+1)]=0;v=trim(Image.fromarray(a));r['vat%d'%i]=rs(v,h=146 if i<4 else 154);
+        if i<4:r['vatb%d'%i]=rs(v,h=206)
+    return r
 def scenes():
     def plate(n):                                                                         # the same place with nothing in the middle
         A=np.asarray(op(n)).astype(float);H,W=A.shape[:2];P=A.copy();rng=np.random.default_rng(4);x0=352
@@ -121,11 +131,11 @@ def scenes():
     return {'night':op('tower_wakes').resize(sz,L),'plate':soft(P),'tower':T.resize(sz,L),'hill':op('tower_hill').resize(sz,L),'day':soft(D)}
 def portrait():                                                                            # Varela's face in the dialogue box: his own portrait when there is one, or the one on his giant screen
     q=os.path.join(SH,'varela_portrait.png')
-    if os.path.exists(q):im=op('varela_portrait');w=min(im.width,round(im.height*1.1));im=im.crop(((im.width-w)//2,0,(im.width+w)//2,round(w/1.1)))
+    if os.path.exists(q):im=op('varela_portrait');im=im.crop((120,44,990,835))
     else:im=Image.open(os.path.join(ROOT,'art','cut','pantalla.png')).convert('RGB').crop((574,98,772,278))
     return im.resize((132,120),L).convert('RGBA')
 if __name__=='__main__':
-    foes();HEAD=head();S,G,led,half,win=wall();ob=objects();ob.update({'head%d'%i:h[0] for i,h in enumerate(HEAD)});gr=ground();sc=scenes()
+    foes();HEAD=head();S,G,led,half,win=wall();ob=objects();ob.update({'head%d'%i:h[0] for i,h in enumerate(HEAD)});gr=ground();sc=scenes();storm(sc);ob.update(vats());sl=trim(key(op('roof_slab')));print('slab',sl.size);ob['slab']=rs(sl,w=640)
     o={'strip':b64(S,88),'glow':b64(G,60),'por':b64(portrait()),'led':led,'half':half,'win':win,'obj':{k:b64(v,90 if k[:4]=='head' else None) for k,v in ob.items()},'headx':[round((h[1]+HW/2-h[0].width/2)/2,1) for h in HEAD],'gr':{k:b64(v,90) for k,v in gr.items()},'sc':{k:b64(v,86) for k,v in sc.items()}}
     t='/* the living tower, from Brandon\'s art, by tools/tower_art.py (do not edit by hand) */\nconst TOWERART='+json.dumps(o,separators=(',',':'))+';\n';open(os.path.join(ROOT,'src','towerart.js'),'w').write(t);print('towerart.js',len(t)//1024,'KB')
     s=S;V=Image.new('RGB',(1900,1330),(90,110,150))

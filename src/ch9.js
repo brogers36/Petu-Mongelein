@@ -155,7 +155,7 @@ function c9StPic(k,ok){const K=k+(ok?1:0);if(C9PIC[K])return C9PIC[K];const O='#
 function c9CabPic(i){const K='c'+i;if(C9PIC[K])return C9PIC[K];const col=['#b86a5a','#4a7a3a','#8a8a92','#3a88c8','#4a9a80'][i],O='#10141a';return C9PIC[K]=hiC(22,58,(c,w,h)=>{ell(c,22,111,18,4,'rgba(0,0,0,.3)');for(const [x,l] of [[8,9],[18,11],[30,9]]){R(c,x-1,0,l+2,112,O);R(c,x,0,l,112,'#2a2e36');R(c,x+1,0,l-3,112,x===18?col:'#4a505c');R(c,x+2,0,2,112,'rgba(255,255,255,.28)')}for(const y of [20,58,94]){R(c,4,y,37,9,O);R(c,6,y+2,33,5,'#a8b4b8');R(c,6,y+2,33,1,'#eef6f6')}})}
 {const old=buildLayers;buildLayers=function(){old.apply(this,arguments);if(!M||!PROPS||!CUR.startsWith('c9_'))return;for(let i=PROPS.length-1;i>=0;i--)if(PROPS[i].board)PROPS.splice(i,1);
   if(CUR==='c9_bajada')for(const k in C9CAB){const [x,y]=k.split(',').map(Number);PROPS.push({y:y+.9,cvs:c9CabPic(C9CAB[k]),dx:x*T-3,dy:(y+1)*T-58})}
-  else{for(const k in C9ST){const [x,y]=k.split(',').map(Number);PROPS.push({y:y+.9,cvs:c9StPic(C9ST[k],S.flags['c9_'+C9ST[k]]),dx:x*T-7,dy:(y+1)*T-36})}C9VAT.forEach(([x,y],i)=>PROPS.push({y:y+.9,cvs:vatPic(i),dx:x*T-2,dy:(y+1)*T-46}));PROPS.push({y:10.9,cvs:c9HeartPic(S.flags.free9?4:c9Done()),dx:16*T-10,dy:11*T-90})}}}
+  else{for(const k in C9ST){const [x,y]=k.split(',').map(Number);PROPS.push({y:y+.9,cvs:c9StPic(C9ST[k],S.flags['c9_'+C9ST[k]]),dx:x*T-7,dy:(y+1)*T-36})}C9VAT.forEach(([x,y],i)=>vatProp(i,x,y,S.flags.free9));PROPS.push({y:10.9,cvs:c9HeartPic(S.flags.free9?4:c9Done()),dx:16*T-10,dy:11*T-90})}}}
 
 /* ---------- 5 · Varela ---------- */
 BOSSARG.varela=[

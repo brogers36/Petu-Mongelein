@@ -1,5 +1,5 @@
 """Everybody climbing, from Brandon's Kuyfi Mapu sheets (art/climb/kuyfi_*.png: 4 x 3 cells = up x4, sideways x4, cling, look, struck, slipping).
-Ayelen and Lienkura are their own Kuyfi sheets.  The other eight wear their own colours over the closest Kuyfi figure until their sheets exist:
+Ayelen and Lienkura are their own Kuyfi sheets.  The other eight have their own sheets (Dec 24, 2026); a name without one would wear its colours over the closest Kuyfi figure:
 art/climb/<name>.png, the same twelve cells on magenta, is used instead as soon as it is there.  -> src/climbart.js.   Run: python3 tools/climb_art.py"""
 import os,sys,io,json,base64,colorsys
 import numpy as np
@@ -31,11 +31,14 @@ def dye(im,w):
     elif src=='ayelen':bd=on&red&X&(v>.40)&(Y<.60);put(bd,band)
     if hair:hr=on&(s<.38)&(v<.42)&(v>.10)&(Y<{'llanka':.34,'ayelen':.40}.get(src,.62));vv=np.clip(v*hair[2],0,1);q=rgb(np.full_like(v,float(hair[0])),np.full_like(v,hair[1]),vv);o[...,:3][hr]=q[hr]
     return Image.fromarray(o.clip(0,255).astype(np.uint8),'RGBA')
+def brown(im):
+    a=np.asarray(im).astype(float);h,s,v=hsv(a[...,:3]);Y=np.mgrid[0:a.shape[0],0:a.shape[1]][0]/a.shape[0];m=(a[...,3]>0)&((h<16)|(h>340))&(s>.35)&(Y<.62);a[...,:3][m]=rgb(np.full_like(v,20.),s*.78,v*.92)[m];return Image.fromarray(a.clip(0,255).astype(np.uint8),'RGBA')
 def cells(p):s=T.key(Image.open(p).convert('RGB'));w,h=s.width/4,s.height/3;return [T.trim(s.crop((round(x*w),round(y*h),round((x+1)*w),round((y+1)*h)))) for y in range(3) for x in range(4)]
 def main():
     out={};V=Image.new('RGB',(12*90,len(WHO)*90),(150,146,134))
     for j,(n,w) in enumerate(WHO.items()):
-        own=os.path.join(D,n+'.png');mine=os.path.exists(own);fr=cells(own if mine else os.path.join(D,'kuyfi_'+w[0]+'.png'));k=64/fr[8].height
+        own=os.path.join(D,n+'.png');mine=os.path.exists(own);fr=cells(own if mine else os.path.join(D,'kuyfi_'+w[0]+'.png'));k=(71 if mine else 64)/fr[8].height
+        if n=='wenuray' and mine:fr=[brown(f) for f in fr]                                # her hair came out red: back to the brown of her other sprites
         if not mine and any(w[1:]):fr=[dye(f,w) for f in fr]
         fr=[T.rs(f,w=f.width*k) for f in fr];CW,CH=max(f.width for f in fr)+2,max(f.height for f in fr)+2;S=Image.new('RGBA',(CW*12,CH),(0,0,0,0))
         for i,f in enumerate(fr):S.paste(f,(i*CW+(CW-f.width)//2,CH-f.height),f);V.paste(f,(i*90+(90-f.width)//2,j*90+88-f.height),f)
