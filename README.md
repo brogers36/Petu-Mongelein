@@ -18,6 +18,8 @@ The engine is forked from [Kewün ñi Newen](https://github.com/brogers36/Kewun-
 
 Eighteen enemies drawn from four sides (`art/foes360/`, `tools/foes360.py`) are placed by `src/foes18.js`.
 
+Five hidden places, their puzzles and secret bosses (Fütra Ñeweñ, Kuyul Makina, Chadi Koynawe, Fütra Papel, Fütra Tromü) are in `src/secrets.js`; the bosses' art is a stand-in (`tools/secrets_standin.py`).
+
 Small games and their quests (palin, songs for the radio, photographs, place names, awar kuden) are in `src/games.js`.
 
 ## Play

@@ -178,10 +178,11 @@ Object.assign(SBA,{varela(e,T,ls){
 {const old=battleArea;battleArea=function(){return CUR.startsWith('c9_')?'corazon':old()}}
 /* he is not taken: the suit stays behind and becomes a tree-covered thing; the man walks out */
 const C9END=[['Varela ñi makina chongi. Nülay.','El traje de Varela se apaga. Se abre.'],['Napor, kopiwe, külon püray fey mew.','Le suben el yuyo, el copihue y el maqui.'],['Üñüm konpay. Ka ülkantuy!','Entran los pájaros. ¡Y vuelven a cantar!'],['Ñuke Mapu makina müten nüfi. Wentru tripay, namuntu.','Ñuke Mapu toma solamente la máquina. El hombre sale caminando.']];
+const WEND={varela:{on:e=>{e.wild=1},l:C9END}};
 {const old=bossStage;bossStage=function(cb){const fb=B.en.find(e=>ET[e.t].suitend&&e.dead&&!e.taken);if(!fb||ENDKEY[fb.t])return old.apply(this,arguments);
   fb.taken=1;fb.dead=false;fb.hp=0;const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
   if(typeof atbModal==='function'&&B.atb)atbModal();
-  say(C9END.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{if(!i){fb.wild=1;B.shake=8}sfx(['cast','heal','lvl','lvl'][i]);if(i<3)hold(2300)}})),()=>{fb.dead=true;fb.fadeT=1;victory()})}}
+  say(WEND[fb.t].l.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{if(!i){WEND[fb.t].on(fb);B.shake=8}sfx(['cast','heal','lvl','lvl'][i]);if(i<3)hold(2300)}})),()=>{fb.dead=true;fb.fadeT=1;victory()})}}
 function postBoss9(){const f=S.flags,V='Alejandro Varela';f.free9=1;healAll();loadMap('c9_corazon',15,12,true);
   say([L(V,'... Está cantando algo. ¿Qué es eso?','(en castellano)')].concat(F4([L('Rayen','Chukaw. Kom antü ülkantukey. Eymi allkükelafuymi.','Un chucao. Canta todos los días. Usted no lo oía.')]),[
     L(V,'Treinta años arreglando el mundo, y nunca le pregunté nada.','(en castellano)')],F4([

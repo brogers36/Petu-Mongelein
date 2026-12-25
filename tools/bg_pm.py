@@ -515,7 +515,61 @@ def corazon():                                                                  
                     v=1.25-abs(k+2)*.16;p[y,x+k]=(14,18,22) if abs(k)==5 else np.array(col)*v
     s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,{'hz':112}
 
-ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio), ('relave', relave), ('jardin', jardin), ('corazon', corazon)]
+def _tone(s,k,cols):                                                                      # a finished backdrop in another place's colours
+    p=s.p.astype(float);l=np.clip((p@[.3,.59,.11])/255*1.15,0,.999);c=np.array([bm.hx(x) if isinstance(x,str) else x for x in cols],float);t=l*(len(c)-1);i=t.astype(int);f=(t-i)[...,None];return p*(1-k)+(c[i]*(1-f)+c[np.minimum(i+1,len(c)-1)]*f)*k
+JUNK=[((58,120,200),(122,180,240)),((200,69,47),(244,138,108)),((216,168,40),(252,224,128)),((220,226,222),(255,255,255)),((63,138,76),(138,216,144)),((128,122,112),(184,178,164))]
+def _box(p,x,y,w,h,a,b,o=(18,18,24)):
+    x,y,w,h=int(x),int(y),int(w),int(h);p[max(0,y-1):y+h+1,max(0,x-1):x+w+1]=o;p[max(0,y):y+h,max(0,x):x+w]=a;p[max(0,y):y+max(1,h//3),max(0,x):x+w]=b
+def isla():                                                                               # hidden place: the island of plastic, open sea behind
+    s,o=coast();p=s.p.astype(int);r=np.random.RandomState(31);hz=o['hz'] if 'hz' in o else 100
+    for x in range(-6,W,7):                                                                # heaps on the horizon side
+        top=hz+14-int(16*abs(math.sin(x/46.))+6*abs(math.sin(x/17.)))
+        for y in range(top,hz+22,5):
+            a,b=JUNK[r.randint(0,6)];_box(p,x+r.randint(-3,4),y+r.randint(-2,3),r.randint(5,11),r.randint(4,7),a,b)
+    for _ in range(520):
+        y=r.randint(hz+18,H-4);q=(y-hz)/(H-hz);a,b=JUNK[r.randint(0,6)];_box(p,r.randint(0,W-8),y,2+q*6*r.rand()+1,1+q*3,a,b,(70,62,52))
+    s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,o
+def kuyul():                                                                              # hidden place: the coal mine under the sea
+    s,o=laboratorio();p=_tone(s,.9,['#050508','#14131a','#26242e','#46424e','#8a8490','#e0d8c8']);r=np.random.RandomState(33);yy,xx=np.mgrid[0:H,0:W]
+    for _ in range(90):x,y=r.randint(0,W-9),r.randint(20,112);p[y:y+3,x:x+r.randint(3,8)]=(10,10,16);p[y,x:x+3]=(110,108,130)
+    for x0 in (150,196,240):d=np.hypot(xx-x0,(yy-46)*.8);k=np.clip(1-d/84,0,1)[...,None]**1.5;p=p*(1-k*.45)+np.array([255,170,70])*k*.45
+    for x in range(W):                                                                      # rails
+        for yb in (132,150):p[yb:yb+2,x]=(150,146,156);p[yb+2,x]=(20,20,26)
+        if x%16<4:p[130:156,x]=p[130:156,x]*.4+np.array([70,46,28])*.6
+    s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,o
+def sal():                                                                                # hidden place: under the salt flat
+    s,o=laboratorio();p=_tone(s,.94,['#0c2a3c','#1e5a74','#4a9ab0','#94d0dc','#d4f0f2','#ffffff']);r=np.random.RandomState(35)
+    for _ in range(26):                                                                     # columns and teeth of salt
+        x=r.randint(0,W);n=r.randint(12,46);up=r.rand()<.55;w=r.randint(4,10)
+        for i in range(n):
+            ww=max(1,int(w*(1-i/n)));y=(4+i) if up else (116-i)
+            for d in range(-ww,ww+1):
+                if 0<=x+d<W:p[y,x+d]=(20,60,80) if abs(d)==ww else ((255,255,255) if d<-ww*.2 else (190,226,234) if d<ww*.4 else (120,180,198))
+    s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,o
+def archivo():                                                                            # hidden place: the cellar of the land registry
+    s,o=laboratorio();p=_tone(s,.85,['#120c08','#2c2016','#54402a','#8a6c48','#c4a478','#f4e8c8']);r=np.random.RandomState(37)
+    for x0 in range(-10,W,62):
+        p[14:120,max(0,x0):x0+58]=(24,16,10);p[16:118,max(0,x0+2):x0+56]=(74,54,34)
+        for y in range(20,112,19):
+            p[y+15:y+18,max(0,x0+2):x0+56]=(132,98,60);x=x0+4
+            while x<x0+52:
+                w=r.randint(3,8);h=r.randint(9,15);c=[(240,230,204),(214,200,166),(150,60,44),(70,100,86),(200,170,110)][r.randint(0,5)]
+                if 0<=x<W:p[y+15-h:y+15,x:x+w]=(30,22,14);p[y+15-h:y+15,x:x+w-1]=c;p[y+15-h:y+15,x]=np.minimum(255,np.array(c)+24)
+                x+=w
+    for _ in range(46):x,y=r.randint(4,W-14),r.randint(124,H-8);p[y+1:y+6,x+1:x+11]=p[y+1:y+6,x+1:x+11]*.5;p[y:y+5,x:x+10]=(240,232,208);p[y+2,x+1:x+8]=(150,136,110)
+    s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,o
+def nube():                                                                               # hidden place: the archive, machines in rows and a lilac light
+    s,o=laboratorio();p=_tone(s,.95,['#0a0c20','#1a2044','#343e74','#5a68a8','#98a8dc','#e8f0ff']);r=np.random.RandomState(39);yy,xx=np.mgrid[0:H,0:W]
+    for x0 in range(4,W,44):
+        if 150<x0<236:continue
+        p[24:122,x0:x0+36]=(10,12,24);p[26:120,x0+2:x0+34]=(46,56,88);p[26:29,x0+2:x0+34]=(120,136,184)
+        for y in range(34,116,8):
+            p[y:y+5,x0+5:x0+31]=(18,22,42)
+            for i in range(5):p[y+1:y+3,x0+8+i*4:x0+10+i*4]=[(96,224,128),(90,220,255),(224,80,60),(60,72,110)][r.randint(0,4)]
+    d=np.hypot((xx-193)/70.,(yy-60)/58.);k=np.clip(1-d,0,1)[...,None];p=p*(1-k*.5)+np.array([176,190,255])*k*.5
+    s.p[...]=np.clip(p,0,255).astype(np.uint8);return s,o
+
+ALL = [('coast', coast), ('field', bm.field), ('forest', bm.forest), ('pinal', pinal), ('burnt', burnt), ('salmon', salmon), ('yard', yard), ('lecho', lecho), ('represa', represa), ('humedal', humedal), ('laboratorio', laboratorio), ('relave', relave), ('jardin', jardin), ('corazon', corazon), ('isla', isla), ('kuyul', kuyul), ('sal', sal), ('archivo', archivo), ('nube', nube)]
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))

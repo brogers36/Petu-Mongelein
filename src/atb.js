@@ -12,7 +12,7 @@
 let ATB_ALL=false,ATB_ACTIVE=false,TRIAL=null;
 const atbWant=o=>TRIAL?TRIAL.sys==='new':ATB_ALL;
 const SPD={kallfuray:7,nawel:5,rayen:6,llankapan:5,nanku:6,wenuray:6,lienkura:7,liwen:8,ayelen:9,kuyen:7};
-const ESPD={varela:5.8,lamilla:4.4,newen:4.6,dewu:5.6,motosierra:3.8,diwmen:6,pichepanilwe:3.2,chonchon:5.6,anchumallen:5.4,fitrunulmen:4.6,trufkenche:3,pidwin:4.2,barrilfotra:3.2,plastikoche:3.4,kuruf:6,fbarril:4,koynawe:3.8,papelife:4.8,buldoser:4.6,perfecto:5.6,podador:5.6,cardenillo:5.6,relave:4.4,mercurio:5.8,azogue:4.5,capitan:5.5,plastiko5:6,bolsa:6,sequia:5.5,tubo:4,baron:5.5,guardia:4,guardia2:4,dron:6,fotra:3,pichifotra:5,kamion:2.6,operario:4,trufken:3.4,pichitrufken:5,kosechadora:2.6,ruperto:6,taladra:6,plastiko:6,trufkenfucha:5,katrun:4.5,trayenko:5.5,mollfun:5.5,palta:6,papel:6.5,duo_tall:5.2,duo_short:5.2};
+const ESPD={fnewen:4.6,kuyulm:4.4,chadikoy:4.8,tromu:6,varela:5.8,lamilla:4.4,newen:4.6,dewu:5.6,motosierra:3.8,diwmen:6,pichepanilwe:3.2,chonchon:5.6,anchumallen:5.4,fitrunulmen:4.6,trufkenche:3,pidwin:4.2,barrilfotra:3.2,plastikoche:3.4,kuruf:6,fbarril:4,koynawe:3.8,papelife:4.8,buldoser:4.6,perfecto:5.6,podador:5.6,cardenillo:5.6,relave:4.4,mercurio:5.8,azogue:4.5,capitan:5.5,plastiko5:6,bolsa:6,sequia:5.5,tubo:4,baron:5.5,guardia:4,guardia2:4,dron:6,fotra:3,pichifotra:5,kamion:2.6,operario:4,trufken:3.4,pichitrufken:5,kosechadora:2.6,ruperto:6,taladra:6,plastiko:6,trufkenfucha:5,katrun:4.5,trayenko:5.5,mollfun:5.5,palta:6,papel:6.5,duo_tall:5.2,duo_short:5.2};
 const GRATE=.07,ACTRATE=.35;          // gauge per tick and speed point; how fast time runs while someone is acting
 const FOEATK=1.9,FOEHP=1.6;
 const AREA={liftu:'one',winotu:'one',nukuf:'line',monge:'circle',kim:'line',allkutu:'circle',trawu:'circle',choyu:'circle',urkutu:'line',ayuw:'circle'};
@@ -169,7 +169,7 @@ function atbGauge(c,id,y){if(!B.g)return;const g=B.g[id]||0;R(c,226,y-1,22,3,'#1
 
 /* ---------- the trial fights: started from the title of the MAESTRO copy; they never touch the saved game ---------- */
 {const old=persist;persist=function(){if(!TRIAL)old()}}
-const TSB=['katrun','trayenko','mollfun','palta','papel'];
+const TSB=['katrun','trayenko','mollfun','palta','papel','fnewen','kuyulm','chadikoy'];
 const TDUO={m:'El dúo de la plata',en:['duo_tall','duo_short'],o:{lv:[5,4],sboss:1}};
 const TFIGHT={normal:{m:'Pelea normal',es:'guardia, kurü fotra, pichi fotra y dron',en:['guardia','fotra','dron','pichifotra'],o:{lv:[5,3]}},
   boss:{m:'Jefe: Don Ruperto Lodo',es:'con un guardia y weupin',en:['ruperto','guardia'],o:{lv:[5,3],boss:1}}};

@@ -120,6 +120,17 @@ STAGES=[
   +[('(Dungu · camino principal)',m,e) for m,e in re.findall(r"q\('([^']+)','([^']+)'",SRC('ch9.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('ch9.js'))]
   +[('(Dungu · camino principal)','Piuke ñi meli kellun küdawmün.','Trabajen con los cuatro lofs en el Corazón.'),('Lonko','Amupemün. Iñchiñ inaleaiñ.','Vayan. Nosotros vamos detrás de ustedes.'),('(final · cuatro llaves)','Meli llafe müley. Küla rupa «may» piyngün; kiñe rupa «no».','Hay cuatro llaves. Tres veces dijeron que sí, y una vez que no.'),
    ('(final · apagar de a poco)','Piuke doy ñochi trekay. Kom küyen ka kiñe lof kisu ñi pelom niey.','El Corazón late cada vez más lento. Cada mes, otro lof tiene su propia luz.'),('(orden)','Ko chew wüne tripakey?','¿De dónde sale primero el agua?'),('(orden)','Pütren mapu mew, chem wüne tremkey?','En la tierra quemada, ¿qué crece primero?'),('(orden)','Fey wüla?','¿Y después?'),('(animales)','Iney am?','¿Quién es?'),('(luz)','Kom ruka pelomi!','¡Todas las casas están encendidas!'),('(créditos)','Dewmafe / Mapuche ñi pin / Chaltu may, pu mapudungufe','Autor / Dichos mapuche / Gracias, hablantes')]),
+ ('28 Lugares secretos','cinco lugares escondidos, sus jefes secretos y las voces guardadas (borradores)',
+  [r for r in lines(re.sub(r'L\((A|e\.label),',lambda m:"L('"+{'A':'Archivera'}.get(m[1],'(jefe)')+"',",SRC('secrets.js'))) if '{' not in r[1]]
+  +[('(voz del archivo)',q[1],q[2]) for q in re.findall(r"\['(Kiñe \w+)','([^']+)','([^']+)','\w+'\]",SRC('secrets.js'))]+[('(papel de la tierra)',m,e) for m,e in re.findall(r"\['(«[^']+)','(«[^']+)'\]",SRC('secrets.js'))]
+  +[('(tiza en la mina)',m,e) for m,e in re.findall(r"\['(?:right|up|left|down)','([^']+)','([^']+)'\]",SRC('secrets.js'))]+[('Radiofe · pista',m,e) for m,e in re.findall(r"(?:wapi|kuyul|litio|papel):\['([^']+)','([^']+)'\]",SRC('secrets.js').split('const SCLUE=')[1].split('};')[0])]
+  +[('(jefe vencido)',m,e) for t in re.findall(r"\['([^']+)','([^']+)','\w+','([^']+)','([^']+)',\(\)",SRC('secrets.js')) for m,e in (t[:2],t[2:])]
+  +[('(pregunta)',m,e) for m,e in re.findall(r"choose\(\{m:'([^']+)',es:'([^']+)'",SRC('secrets.js'))]+[('(opción)',m,e) for m,e in re.findall(r"\{m:'([^']+)',g:gl\('([^']+)'\)",SRC('secrets.js'))]
+  +[('(partes del cuerpo)',m,e) for m,e in (('pel','el cuello'),('müpü','el ala'),('külen','la cola'),('namun','la pata'),('Lame','lobo marino'),('Kaukaw','gaviota'),('Yeku','cormorán'),('Fütra challwa','pez grande'))]
+  +args(SRC('secrets.js'),'BOSSARG.tromu=[','WEND.tromu=')+[('(final) Fütra Tromü',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('secrets.js').split('WEND.tromu=')[1].split(';\n')[0])]
+  +[('(ataque)',m,e) for m,e in re.findall(r"'([^']+)','(¡[^']+)',ls",SRC('secrets.js'))]+[('(ataque)',"Ñeweñ mew trarüley Kallfüray!","¡Kallfüray queda enredada!"),('(contraseña)','Petu mongeley taiñ kewün.','Nuestra lengua todavía vive.')]
+  +[('(equipo)',m,e) for m,e in re.findall(r"\{m:'([^']+)',es:'([^']+)',p:0",SRC('secrets.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('secrets.js'))]
+  +[('(nombre de jefe)',m,e) for m,e in (('Fütra Ñeweñ','La gran red (red fantasma)'),('Kuyul Makina','La máquina de carbón'),('Chadi Koynawe','El cangrejo de sal (y de litio)'),('Fütra Tromü','La gran nube (NubeAustral)'))]),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()
