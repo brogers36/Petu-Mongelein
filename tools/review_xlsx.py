@@ -132,6 +132,21 @@ STAGES=[
   +[('(ataque)',m,e) for m,e in re.findall(r"'([^']+)','(¡[^']+)',ls",SRC('secrets.js'))]+[('(ataque)',"Ñeweñ mew trarüley Kallfüray!","¡Kallfüray queda enredada!"),('(contraseña)','Petu mongeley taiñ kewün.','Nuestra lengua todavía vive.')]
   +[('(equipo)',m,e) for m,e in re.findall(r"\{m:'([^']+)',es:'([^']+)',p:0",SRC('secrets.js'))]+[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('secrets.js'))]
   +[('(nombre de jefe)',m,e) for m,e in (('Fütra Ñeweñ','La gran red (red fantasma)'),('Kuyul Makina','La máquina de carbón'),('Chadi Koynawe','El cangrejo de sal (y de litio)'),('Fütra Tromü','La gran nube (NubeAustral)'))]),
+ ('29 La torre viva','el final del capítulo 9: la torre, sus cuatro órganos, la subida y los gritos (borradores)',
+  [r for r in lines(re.sub(r"L\((V|A\.who|n\[0\]|e\.label),",lambda m:"L('"+{'V':'Alejandro Varela','A.who':'(quien ayuda)','n[0]':'(trabajador)'}.get(m[1],'(jefe)')+"',",SRC('tower.js'))) if '{' not in r[1]]
+  +[('(quien ayuda en cada piso)',m,e) for t in re.findall(r"ls:\['([^']+)','([^']+)'\],h:\['([^']+)','([^']+)'\]",SRC('tower.js')) for m,e in (t[:2],t[2:])]
+  +[('(grito en la subida)',m,e) for m,e in re.findall(r"(?:'-1'|1|0|g):\['([^']+)','([^']+)'\]",SRC('tower.js').split('const TSH=')[1].split('};')[0])]
+  +[('(apellido: '+n+')',m,e) for n,m,e in re.findall(r"\['(\w+)','([^']+)','([^']+)',\[",SRC('tower.js').split('const TNAME=')[1].split('const TWIND')[0])]
+  +[('(apellido · opción falsa)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('tower.js').split('const TNAME=')[1].split('const TWIND')[0])]
+  +[('(viento de los pulmones)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)','(?:pikun|willi|puel|lafken)'\]",SRC('tower.js'))]
+  +[('(respuesta a los ojos)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'(?:,1)?\]",SRC('tower.js').split('const TEYE=')[1].split('const tRow17')[0]) if e!='TSP']
+  +[('(pregunta)',m,e) for m,e in re.findall(r"m:'([^']+)',es:'([¿¡][^']+)'",SRC('tower.js').split('/* ============================================================ the battles')[0])]
+  +[('(puerta abierta)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('tower.js').split('const TWON=')[1].split('function tUp')[0])]
+  +args(SRC('tower.js'),'Object.assign(BOSSARG,{','const tW=')
+  +[('(final)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('tower.js').split('const tW=')[1].split('/* the head falls')[0])]
+  +[('(ataque)',re.sub(r"'\+n\+' ?|' ?\+n\+'",'Kallfüray ',m).strip().strip("'"),re.sub(r"'\+n\+'",'Kallfüray',e).strip("'")) for m,e in re.findall(r"n=>('?(?:[^',]|'\+n\+')+'?),n=>('?(?:[^',]|'\+n\+'|,)+')",SRC('tower.js'))]
+  +[('(ataque)',m,e) for m,e in re.findall(r"T,[\d.]+,'([^']+)','(¡[^']+|Los[^']+)',ls",SRC('tower.js'))]+[('(ataque)','Fütra Ponon kom kürüf neyüy...','Los pulmones toman todo el aire. ¡Va a soplar!'),('(ataque)','Fütra Longko ka kiñe trokiñ iy.','La cabeza se come otro piso.')]
+  +[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('tower.js'))]+[('(nombre)',m,e) for m,e in (('Mongelechi ruka','La torre viva (casa que vive)'),('Fütra Wün','La gran boca'),('Fütra Ponon','Los grandes pulmones'),('Fütra Nge','El gran ojo'),('Fütra Longko','La gran cabeza'),('Mongelechi ruka püramün.','Suban la torre viva.'),('Püruaiñ!','(al llegar arriba) ¡Subimos!'))]),
 ]
 # de-duplicate within stage; drop from later stages what an earlier one already has
 seen=set()

@@ -134,7 +134,7 @@ function c9Key(done){const f=S.flags;choose({m:'Iney llafe nieay?',es:'¿Quién 
   {m:'Küyen nieay: fey doy kimi.',g:gl('Que la tenga Küyen: ella es la que más sabe.'),v:'c',dis:done.includes('c')}],v=>{if(v===null)return;
   if(v==='c')return say(F4([L('Küyen','Iñche no. «Iñche doy kimün», fey pikefuy Varela ka.','Yo no. «Yo sé más»: eso mismo decía Varela.')]),()=>c9Key(['c']));
   f.c9_key=v;f.c9_ready=1;sfx('lvl');persist();say((v==='a'?[L('Lonko','Trawün mew küme dunguaiñ. Küdawngeay, welu küme küdaw ngeay.','Vamos a tener que ponernos de acuerdo. Será trabajo, pero buen trabajo.')]:[L('Lonko','Küla tripantu, kechu tripantu... Ñochi, welu norkechi.','Tres años, cinco años... Despacio, pero bien hecho.')]).concat([
-    Object.assign(L('','Mapu nengümüy!','¡Tiembla la tierra!'),{fx:()=>{sfx('hurt');fade=16}}),L('Alejandro Varela','¡Aléjense de ella!','(en castellano)')]),()=>loadMap('c9_corazon',P.x,P.y,true))},true,true)}
+    Object.assign(L('','Mapu nengümüy!','¡Tiembla la tierra!'),{fx:()=>{sfx('hurt');fade=16}}),L('Alejandro Varela','¡Aléjense de ella!','(por los altoparlantes, en castellano)')]),()=>tRise())},true,true)}
 {const old=openChest2;openChest2=function(x,y,what){const T9={c9_c1:()=>{S.items.lawen+=5;S.items.mudai+=5;return L('','Kechu lawen ka kechu mudai!','Cinco lawen y cinco mudai.')},c9_c2:()=>{S.items.merken+=6;S.items.charki+=6;return L('','Kayu merkeñ ka kayu charki!','Seis merkeñ y seis charki.')}};
   if(T9[what]){sfx('lvl');return say([T9[what]()])}return old(x,y,what)}}
 
@@ -183,7 +183,7 @@ const WEND={varela:{on:e=>{e.wild=1},l:C9END}};
   fb.taken=1;fb.dead=false;fb.hp=0;const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
   if(typeof atbModal==='function'&&B.atb)atbModal();
   say(WEND[fb.t].l.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{if(!i){WEND[fb.t].on(fb);B.shake=8}sfx(['cast','heal','lvl','lvl'][i]);if(i<3)hold(2300)}})),()=>{fb.dead=true;fb.fadeT=1;victory()})}}
-function postBoss9(){const f=S.flags,V='Alejandro Varela';f.free9=1;healAll();loadMap('c9_corazon',15,12,true);
+function postBoss9(){const f=S.flags,V='Alejandro Varela';f.free9=1;healAll();loadMap('t_longko',10,8,true);
   say([L(V,'... Está cantando algo. ¿Qué es eso?','(en castellano)')].concat(F4([L('Rayen','Chukaw. Kom antü ülkantukey. Eymi allkükelafuymi.','Un chucao. Canta todos los días. Usted no lo oía.')]),[
     L(V,'Treinta años arreglando el mundo, y nunca le pregunté nada.','(en castellano)')],F4([
     L('Nawel','Ka kom tami papel eluaymi: lewfü ñi papel, mapu ñi papel. Waria mew ka lof mew dunguaymi.','Y va a entregar todos sus papeles: los del río y los de la tierra. Va a responder en la ciudad y en los lofs.'),]),[
@@ -214,5 +214,5 @@ function mainStep9(q){const f=S.flags;
   if(!f.c9_woke){const N={l_pudawel:'Ruka Pudawel',l_temukuykuy:'Temukuyen',l_kulonko:'Külonko',l_rukachoroy:'Ruka Choroy'};return q('Meli lof ñi nemül wiñoltumün.','Capítulo 9: el Gran Silencio. Devuélvanles sus palabras a los cuatro lofs: '+Object.keys(C9LOF).filter(k=>!f[C9LOF[k].f]).map(k=>N[k]).join(', ')+'.')}
   if(!f.c9_guard)return q('Varela ñi mirador mew nagmün.','Capítulo 9: bajen desde el mirador de Varela (en el jardín, detrás de la puerta blanca de la mina).');
   if(!f.c9_ready)return q('Piuke ñi meli kellun küdawmün.',c9Done()<4?'Capítulo 9: trabajen con los cuatro lofs en el Corazón: agua, bosque, luz y animales ('+c9Done()+' de 4).':'Capítulo 9: Küyen está lista. Vayan al Corazón, en el centro.');
-  if(!f.free9)return q('Varela üngümküley.','Capítulo 9: Varela los espera junto al Corazón.');
+  if(!f.free9)return q('Mongelechi ruka püramün.','Capítulo 9: suban la torre viva desde el Corazón. '+(!f.t_wun?'La boca: despierten a los cinco dormidos.':!f.t_c1?'Trepen por afuera.':!f.t_ponon?'Los pulmones: suelten los cuatro vientos.':!f.t_c2?'Sigan trepando.':!f.t_nge?'Los ojos: duerman a los tres ojos chicos.':!f.t_c3?'El último tramo, hasta el techo.':'Varela está en el techo.'));
   return q('Petu mongeleiñ.','La historia terminó, pero Wallmapu sigue abierto: hay encargos, juegos y lugares por conocer.')}

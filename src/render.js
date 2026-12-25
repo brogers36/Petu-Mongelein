@@ -633,7 +633,7 @@ function renderBattle(){
   const c=lx;R(c,0,0,LW,LH,'#000');
   const sh=B.shake>0?(B.shake--%2?2:-2):0;
   c.save();c.translate(sh,0);
-  {const pa=B.area,painted=!!PBGI[pa];
+  if(B.o.tower)towerBattleBG(c);else{const pa=B.area,painted=!!PBGI[pa];
     if(!BG[pa]||BG[pa].width!==LW){const bg=buildBG(pa);if(!painted||paintedBG(pa))BG[pa]=bg;else c.drawImage(bg,0,0)}
     if(BG[pa])c.drawImage(BG[pa],0,0);if(painted&&paintedBG(pa)){nightSky(c);animPainted(c,pa)}else animBG(pa)}
   if(B.intro>0)B.intro--;
@@ -641,13 +641,13 @@ function renderBattle(){
   if(B.atb){al.sort((a,b)=>(a.ay||148)-(b.ay||148));atbUnder(c)}
   al.forEach((e,i)=>{const base=B.atb&&e.ay!==undefined?Math.round(e.ay):148,Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,foeFrame(e,Math.floor(frame/12)%2));
     const bossI=al.findIndex(x=>ET[x.t].boss),others=al.filter(x=>!ET[x.t].boss),oi=others.indexOf(e);
-    const cx=B.atb&&e.ax!==undefined?Math.round(e.ax):bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?112:oi?Math.round(22+oi*34):28;let y=base-cvs.height+4+Math.round(Math.sin(frame/16+i));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
+    const cx=B.atb&&e.ax!==undefined?Math.round(e.ax):bossI<0?Math.round(150*(i+1)/(n+1)):ET[e.t].boss?112:oi?Math.round(22+oi*34):28;let y=base-cvs.height+4+(Tt.wall?0:Math.round(Math.sin(frame/16+i)));if(y<4)y=4+Math.round(Math.sin(frame/16+i));
     if(Tt.fly&&e.gr<=0)y-=26+Math.round(Math.sin(frame/9+i)*3);
-    if(B.intro>0)y+=Math.round(B.intro*1.5);
+    if(B.intro>0&&!Tt.wall)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
     if(duoHides(e))return;   // drawn together (src/cashduo.js)
     if(e.sink>250&&B.en.some(x=>x.e9))return;
-    if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
+    if(Tt.wall);else if(!ET[e.t].fly){ell(c,cx,base,sz/2.1,4,'rgba(16,26,12,.36)');ell(c,cx,base,sz/2.8,2.6,'rgba(0,0,14,.32)')}else{ell(c,cx,base+1,sz/3,2.4,'rgba(0,0,14,.22)')}
     if(end9(c,e,cx,base))return;                        // the endings in Brandon's art (src/ends.js)
     if(e.wild){drawWildEnd(c,e,cvs,cx,base);return}         // Don Perfecto's ending (src/ch8.js)
     if(e.verdin){drawVerdin(c,e,cvs,cx,base,y);return}     // Don Cardenillo's ending (src/ch7.js)
@@ -747,7 +747,7 @@ function renderBattle(){
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });
   drawDuo(c);
-  if(!paintedBG(B.area)){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
+  if(!B.o.tower&&!paintedBG(B.area)){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
   c.restore();
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);
   if(B.pet&&summonArt(B.pet.t))drawSummon(c,B.pet);

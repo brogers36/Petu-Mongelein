@@ -4,14 +4,14 @@
 """
 import os,sys,subprocess,time
 ROOT=os.path.dirname(os.path.abspath(__file__))
-ORDER=['core1','audio','ui','state','spr','spr2','paintbg','retro','polish','sheets','cast','foeart','poses','maprows','worldrows','worldart','maps','mapstate','maplogic','cutart','cutlogic','scripts','world','places','quests','wilds','pause','battle','render','r2art','summons','sboss','cashduo','party','ch3','ch4','ch5','ch6','ch7','ch8','games','foe360','foes18','ch9','areaart','secrets','biobio','zones','owhd','landart','bthd','hd','softedges','townart','titleart','endart','ends','boot']
+ORDER=['core1','audio','ui','state','spr','spr2','paintbg','retro','polish','sheets','cast','foeart','poses','maprows','worldrows','worldart','maps','mapstate','maplogic','cutart','cutlogic','scripts','world','places','quests','wilds','pause','battle','render','r2art','summons','sboss','cashduo','party','ch3','ch4','ch5','ch6','ch7','ch8','games','foe360','foes18','ch9','areaart','secrets','towerart','tower','biobio','zones','owhd','landart','bthd','hd','softedges','townart','titleart','endart','ends','boot']
 MASTER='--master' in sys.argv
 src=lambda f:open(os.path.join(ROOT,'src',f),encoding='utf-8').read()
 try:BUILD=subprocess.run(['git','rev-parse','--short','HEAD'],cwd=ROOT,capture_output=True,text=True).stdout.strip() or time.strftime('%Y%m%d%H%M%S')
 except Exception:BUILD=time.strftime('%Y%m%d%H%M%S')
 BUILD+='-'+time.strftime('%Y%m%d%H%M')
 SPLIT='--split' in sys.argv      # for claude.ai: the same game with its art in files of their own (a page with hundreds of embedded pictures cannot be opened by outsiders)
-ART=['bthd','areaart','owhd','landart','paintbg','foe360','endart','cutart','titleart'] if SPLIT else []
+ART=['bthd','areaart','owhd','landart','paintbg','foe360','endart','cutart','titleart','towerart'] if SPLIT else []
 js='\n'.join(src(f+'.js') for f in ORDER if f not in ART).replace('</script>\n</body>\n</html>\n','')
 head=src('head.html').replace('KEWUN_BUILD_ID',BUILD)
 if MASTER:
