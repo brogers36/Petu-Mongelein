@@ -22,12 +22,12 @@ CREAT={'pichifotra':((26,21),(14,11)),'fotra':((34,28),(14,11)),'pichitrufken':(
        'katrun':((104,122),(50,58)),'trayenko':((112,104),(54,50)),'mollfun':((108,136),(52,64)),'palta':((98,114),(48,56)),'papel':((112,122),(54,58)),
        'duo_tall':((60,78),(28,36)),'duo_short':((60,61),(28,28)),'duo':((120,86),(50,36)),'baron':((116,134),(50,58)),'sequia':((92,118),(40,54)),'tubo':((56,54),(26,25)),'capitan':((112,118),(48,51)),'bolsa':((52,64),(21,26)),'mercurio':((92,116),(40,52)),'perfecto':((122,108),(56,50)),'podador':((46,30),(20,13)),'chonchon':((46,42),(20,18)),'anchumallen':((42,46),(18,20)),'kuruf':((50,56),(22,25)),'pichepanilwe':((38,52),(18,25)),'barrilfotra':((60,52),(26,23)),'fitrunulmen':((46,54),(22,26)),'fbarril':((62,46),(27,20)),'plastikoche':((46,58),(22,28)),
        'motosierra':((48,54),(22,26)),'lamilla':((42,46),(20,22)),'koynawe':((58,44),(25,19)),'trufkenche':((50,58),(24,28)),'papelife':((38,50),(18,24)),'diwmen':((54,40),(23,17)),'pidwin':((46,48),(21,22)),'newen':((44,48),(21,23)),'dewu':((52,38),(22,16)),'buldoser':((122,96),(50,39)),   # Brandon's 18, from art/foes360/ (tools/foes360.py)
-       'fnewen':((120,122),(54,55)),'kuyulm':((124,124),(56,56)),'chadikoy':((138,112),(62,50)),'tromu':((124,126),(58,59)),'twun':((152,126),(40,34)),'tponon':((140,132),(40,38)),'tnge':((142,132),(40,38)),'tlongko':((136,134),(40,40)),'varela':((108,122),(46,52)),'cardenillo':((102,120),(48,56)),'relave':((46,38),(21,18)),'azogue':((55,43),(24,19))}
+       'fnewen':((120,122),(54,55)),'kuyulm':((124,124),(56,56)),'chadikoy':((138,112),(62,50)),'tromu':((124,126),(58,59)),'twun':((152,134),(40,38)),'tponon':((142,134),(40,38)),'tnge':((142,134),(40,38)),'tlongko':((146,138),(40,40)),'varela':((108,122),(46,52)),'cardenillo':((102,120),(48,56)),'relave':((46,38),(21,18)),'azogue':((55,43),(24,19))}
 AURA={'plastiko':'60,160,60','trufkenfucha':'255,90,20','ruperto2':'120,90,40'}
 HUMAN={'guardia':52,'guardia2':59,'operario':53}          # visible height of the old battle sprite
 PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen','kuyen']
 
-TAPER={'kuyulm','chadikoy','tromu'}
+TAPER={'kuyulm','chadikoy','tromu','tponon','tnge','tlongko'}
 def cells(path,rows,cols):
     """cut a sheet on its exact grid -> [[RGBA cell]] with the magenta keyed out and its pink cast removed"""
     im=Image.open(path).convert('RGB');a=np.asarray(im).astype(np.int16);H,W=a.shape[:2]
@@ -41,7 +41,7 @@ def cells(path,rows,cols):
     ch=H/rows;cw=W/cols
     if os.path.basename(path)[:-4] in TAPER:                                      # flames, bolts, smoke and water drawn past their cell: a ragged end instead of a straight cut
         n=ndimage.gaussian_filter1d(np.random.default_rng(7).random(H+W),2.2);n=(n-n.min())/(n.max()-n.min());Y,X=np.mgrid[0:H,0:W]
-        dx=cw-1-(X%cw);dy=Y%ch;rgba[(dx<3+n[Y]*34)&(rgba[...,3]>0),3]=0;rgba[(dy<2+n[X+H//2]*16)&(rgba[...,3]>0),3]=0
+        dx=cw-1-(X%cw);dy=Y%ch;on=(rgba[...,3]>0)&((Y>=ch)&(X<cw) if os.path.basename(path)[0]=='t' and os.path.basename(path)!='tromu.png' else True);rgba[(dx<3+n[Y]*34)&on,3]=0;rgba[(dy<2+n[X+H//2]*16)&on,3]=0
     return [[Image.fromarray(rgba[int(rr*ch):int((rr+1)*ch),int(cc*cw):int((cc+1)*cw)],'RGBA') for cc in range(cols)] for rr in range(rows)]
 
 def frameset(frames,scale,base=0,pad=1):

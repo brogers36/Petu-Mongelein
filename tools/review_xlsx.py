@@ -142,8 +142,8 @@ STAGES=[
   +[('(respuesta a los ojos)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'(?:,1)?\]",SRC('tower.js').split('const TEYE=')[1].split('const tRow17')[0]) if e!='TSP']
   +[('(pregunta)',m,e) for m,e in re.findall(r"m:'([^']+)',es:'([¿¡][^']+)'",SRC('tower.js').split('/* ============================================================ the battles')[0])]
   +[('(puerta abierta)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('tower.js').split('const TWON=')[1].split('function tUp')[0])]
-  +args(SRC('tower.js'),'Object.assign(BOSSARG,{','const tW=')
-  +[('(final)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('tower.js').split('const tW=')[1].split('/* the head falls')[0])]
+  +args(SRC('tower.js'),'Object.assign(BOSSARG,{','const TEND=')
+  +[('(final)',m,e) for m,e in re.findall(r"\['([^']+)','([^']+)'\]",SRC('tower.js').split('const TEND=')[1].split('/* the head falls')[0])]
   +[('(ataque)',re.sub(r"'\+n\+' ?|' ?\+n\+'",'Kallfüray ',m).strip().strip("'"),re.sub(r"'\+n\+'",'Kallfüray',e).strip("'")) for m,e in re.findall(r"n=>('?(?:[^',]|'\+n\+')+'?),n=>('?(?:[^',]|'\+n\+'|,)+')",SRC('tower.js'))]
   +[('(ataque)',m,e) for m,e in re.findall(r"T,[\d.]+,'([^']+)','(¡[^']+|Los[^']+)',ls",SRC('tower.js'))]+[('(ataque)','Fütra Ponon kom kürüf neyüy...','Los pulmones toman todo el aire. ¡Va a soplar!'),('(ataque)','Fütra Longko ka kiñe trokiñ iy.','La cabeza se come otro piso.')]
   +[('(nombre del lugar)',m,e) for m,e in re.findall(r"name:'([^']+)',g:\{es:'([^']+)'",SRC('tower.js'))]+[('(nombre)',m,e) for m,e in (('Mongelechi ruka','La torre viva (casa que vive)'),('Fütra Wün','La gran boca'),('Fütra Ponon','Los grandes pulmones'),('Fütra Nge','El gran ojo'),('Fütra Longko','La gran cabeza'),('Mongelechi ruka püramün.','Suban la torre viva.'),('Püruaiñ!','(al llegar arriba) ¡Subimos!'))]),

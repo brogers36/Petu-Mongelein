@@ -11,45 +11,43 @@
      t_longko  Longko, the roof   Varela; then the head, and he after it, with no pause                                 bosses tlongko, varela
    At the end it does not fall on anybody: it sits down and becomes a hill.
    Flags: t_rise, t_w0..4 / t_wun, t_c1, t_v0..3 / t_ponon, t_c2, t_e0..2 / t_nge, t_c3; free9 as before.
-   Every line of Mapudungun is a draft for review (docs/review_all.xlsx, tab 29).  Art: tools/tower_art.py.
+   Every line of Mapudungun is a draft for review (docs/review_all.xlsx, tab 29).  Art: Brandon's, art/tower/sheets, cut by tools/tower_art.py.
    ============================================================ */
 Object.assign(ET,{
- twun:{name:'Fütra Wün',hp:1000,atk:39,xp:260,gold:[120,120],boss:1,bs:98,machine:1,shield:2,suitend:1,wall:1},
- tponon:{name:'Fütra Ponon',hp:1080,atk:39,xp:280,gold:[120,120],boss:1,bs:98,machine:1,shield:2,suitend:1,wall:1},
- tnge:{name:'Fütra Nge',hp:1150,atk:41,xp:300,gold:[120,120],boss:1,bs:98,machine:1,shield:2,suitend:1,wall:1},
- tlongko:{name:'Fütra Longko',hp:1300,atk:41,xp:350,gold:[200,200],boss:1,bs:98,machine:1,shield:3,suitend:1,wall:1}});
+ twun:{name:'Fütra Wün',hp:1000,atk:39,xp:260,gold:[120,120],boss:1,bs:98,machine:1,shield:2,wall:1},
+ tponon:{name:'Fütra Ponon',hp:1080,atk:39,xp:280,gold:[120,120],boss:1,bs:98,machine:1,shield:2,wall:1},
+ tnge:{name:'Fütra Nge',hp:1150,atk:41,xp:300,gold:[120,120],boss:1,bs:98,machine:1,shield:2,wall:1},
+ tlongko:{name:'Fütra Longko',hp:1300,atk:41,xp:350,gold:[200,200],boss:1,bs:98,machine:1,shield:3,wall:1}});
 const TSP='(por los altoparlantes, en castellano)';
 
 /* ============================================================ the tower itself ============================================================ */
-const TIM=new Image();TIM.src=TOWERART.strip;const TO={};for(const k in TOWERART.obj){const i=new Image();i.src=TOWERART.obj[k];TO[k]=i}
+const tImg=u=>{const i=new Image();i.src=u;return i},tSet=o=>{const r={};for(const k in o)r[k]=tImg(o[k]);return r},TIM=tImg(TOWERART.strip),TGLW=tImg(TOWERART.glow),TO=tSet(TOWERART.obj),TGX=tSet(TOWERART.gr),TSC=tSet(TOWERART.sc);
 const tOk=i=>i&&i.complete&&i.naturalWidth;
 function tObj(c,k,x,y,s){const i=TO[k];if(!tOk(i))return;const w=i.naturalWidth/2*(s||1),h=i.naturalHeight/2*(s||1);c.drawImage(i,Math.round((x-w/2)*2)/2,y-h,w,h)}
 const TH=2420,TORG={tlongko:282,tnge:1158,tponon:1838,twun:2406},TFL={tlongko:'free9',tnge:'t_nge',tponon:'t_ponon',twun:'t_wun'};     /* where each organ stands (its lower edge) */
-const TK=[[0,48],[60,60],[210,75],[320,66],[450,73],[950,75],[1060,86],[1180,76],[1625,79],[1740,91],[1850,80],[2175,82],[2280,93],[2420,95]];
-function tHalf(y){for(let i=1;i<TK.length;i++)if(y<=TK[i][0]){const a=TK[i-1],b=TK[i],t=(y-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*Math.max(0,t)}return 95}
-const tVein=(i,y)=>[-.42,.40,.02][i]*tHalf(y)+[20,23,30][i]*Math.sin(y/105+[0,2,4][i])+6*Math.sin(y/30.5+[0,2,4][i]);
+function tHalf(y){const h=TOWERART.half,q=Math.max(0,Math.min(h.length-1.001,y/20)),i=Math.floor(q);return y<235?48:h[i]+(h[i+1]-h[i])*(q-i)}
 const tSway=(y,a)=>Math.sin(y/95+frame/46)*1.7*a+Math.sin(y/37-frame/29)*.5*a;
 /* the sky at a height: 0 = the foot of the mountains, 1 = the roof; dawn 0..1 */
-function tSky(c,alt,dawn,storm){const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=a=>'rgb('+a.join()+')';
- const N=[[[38,30,64],[112,62,92],[196,110,92]],[[16,22,58],[52,58,112],[120,96,136]],[[6,8,30],[16,24,66],[44,52,104]]],q=Math.min(1.999,alt*2),i=Math.floor(q),t=q-i,D=[[92,150,214],[246,196,150],[255,232,176]];
- const S3=[0,1,2].map(k=>mix(mix(N[i][k],N[i+1][k],t),D[k],dawn));const g=c.createLinearGradient(0,0,0,LH*.8);g.addColorStop(0,rgb(S3[0]));g.addColorStop(.6,rgb(S3[1]));g.addColorStop(1,rgb(S3[2]));c.fillStyle=g;c.fillRect(0,0,LW,LH);
- const st=(.25+alt*.75)*(1-dawn);for(let k=0;k<70*st;k++)if((frame+k*23)%140<122)R(c,(k*67+11)%LW,(k*41)%150,1,1,k%6?'#c8d4ff':'#ffffff');
- if(dawn>.1){const y=140-dawn*46;for(const [r,a] of [[46,.10],[32,.16],[21,.3]])ell(c,40,y,r,r,'rgba(255,240,190,'+a*dawn+')');ell(c,40,y,13,13,'#fff6d8')}else if(alt>.3){ell(c,226,30,11,11,'#dfe6f4');ell(c,231,27,10,10,rgb(S3[0]))}
- const hz=128+alt*86;                                                                                     /* the mountains sink as you rise */
- for(const [k,am,sp,col] of [[0,26,.021,[70,64,112]],[1,20,.034,[44,46,82]],[2,15,.05,[24,34,48]]]){const y0=hz+k*20-alt*k*8;if(y0-am>LH)continue;const ry=x=>y0-am*(.5+.5*Math.sin(x*sp+k*2.2))-am*.3*Math.sin(x*sp*2.7+k)-(k===0?Math.max(0,34-Math.abs(x-182)*1.1):0);c.fillStyle=rgb(mix(col,[[150,150,190],[104,130,130],[70,120,70]][k],dawn*.8));c.beginPath();c.moveTo(0,LH);for(let x=0;x<=LW;x+=2)c.lineTo(x,ry(x));c.lineTo(LW,LH);c.fill();
-   if(k===0){c.fillStyle='rgb('+mix([188,196,226],[250,250,255],dawn).join()+')';c.beginPath();c.moveTo(182,ry(182));for(let x=183;x<=193;x++)c.lineTo(x,ry(x));c.lineTo(188,ry(188)+5);c.lineTo(185,ry(185)+11);c.lineTo(181,ry(181)+6);c.lineTo(177,ry(177)+10);c.lineTo(171,ry(171));for(let x=172;x<182;x++)c.lineTo(x,ry(x));c.fill()}}
- if(alt>.32){const a=Math.min(1,(alt-.32)*3),y0=150+alt*42;for(let k=0;k<22;k++){const x=((k*47+frame*(.08+(k%3)*.05))%(LW+90))-45,y=y0+(k%4)*9+Math.sin(k)*4;ell(c,x,y,30+(k%3)*9,8+(k%2)*4,'rgba('+mix(k%4<2?[196,204,232]:[150,162,206],[255,244,226],dawn).join()+','+.32*a+')')}}
+const TPX=-Math.round((400-LW)/2);
+function tSky(c,alt,dawn,storm){const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=a=>'rgb('+a.join()+')',y0=Math.round(alt*176*2)/2;
+ const g=c.createLinearGradient(0,y0-190,0,y0+2);g.addColorStop(0,rgb(mix([7,9,30],[84,128,190],dawn)));g.addColorStop(1,rgb(mix([36,36,68],[152,165,188],dawn)));c.fillStyle=g;c.fillRect(0,0,LW,LH);
+ if(tOk(TSC.plate)&&dawn<1)c.drawImage(TSC.plate,TPX,y0,400,225);if(tOk(TSC.day)&&dawn>0){c.globalAlpha=dawn;c.drawImage(TSC.day,TPX,y0,400,225);c.globalAlpha=1}
+ const st=alt*(1-dawn);for(let k=0;k<70*st;k++)if((frame+k*23)%140<122)R(c,(k*67+11)%LW,(k*41)%Math.max(20,y0+40),1,1,k%6?'#c8d4ff':'#ffffff');
+ if(dawn>.1&&alt>.3){ell(c,40,96,34,34,'rgba(255,240,190,'+.16*dawn+')');ell(c,40,96,13,13,'#fff6d8')}else if(alt>.3&&dawn<=.1){ell(c,226,30,11,11,'#dfe6f4');ell(c,231,27,10,10,'#10143a')}
+ if(alt>.32){const a=Math.min(1,(alt-.32)*3),yc=150+alt*42;for(let k=0;k<22;k++){const x=((k*47+frame*(.08+(k%3)*.05))%(LW+90))-45,y=yc+(k%4)*9+Math.sin(k)*4;ell(c,x,y,30+(k%3)*9,8+(k%2)*4,'rgba('+mix(k%4<2?[196,204,232]:[150,162,206],[255,244,226],dawn).join()+','+.32*a+')')}}
  if(storm){const f=(frame%230);if(f<5||(f>9&&f<13)){c.fillStyle='rgba(220,232,255,.34)';c.fillRect(0,0,LW,LH);let x=30+((frame/230|0)*71)%200,y=0;c.strokeStyle='#ffffff';c.lineWidth=1.6;c.beginPath();c.moveTo(x,y);while(y<130){y+=11;x+=(h2(y,frame/230|0,501)-.5)*24;c.lineTo(x,y)}c.stroke()}}}
-/* leaves, flowers and creepers on what has already let go; they are always in the same place */
-function tGreen(c,top,cx,y0,y1,s,gr){const h=LH/s,a=Math.max(y0,top),b=Math.min(y1,top+h),st=s<.5?14:6;for(let y=Math.ceil(a/st)*st;y<b;y+=st)for(let k=0;k<(s<.5?5:6);k++){const r=h2(y,k,511);if(r>.86*gr)continue;const hw=tHalf(y)+5,x=cx+((h2(y,k,512)*2-1)*hw+tSway(y,1))*s,Y=(y-top)*s,q=(s<.5?9:4.4)*(.7+h2(y,k,513)*.6)*Math.max(s,.16)*(s<.5?1.9:1);
-   ell(c,x,Y,q+.8,q*.74+.8,'#14260e');ell(c,x,Y,q,q*.74,['#2f6a28','#4a8a36','#6aa848'][Math.floor(h2(y,k,514)*3)]);if(s>=.5&&r<.10)for(const [u,v] of [[-1.6,0],[1.6,0],[0,-1.6],[0,1.6]])ell(c,x+u,Y+v,1.3,1.3,['#e84a5a','#f8d83a','#f4f0ff'][k%3]);else if(s>=.5&&r<.24)ell(c,x-1,Y-1,q*.45,q*.3,'#a8d870')}}
+/* bushes, copihue and creepers on what has already let go; they are always in the same place */
+function tGreen(c,top,cx,y0,y1,s,gr){const a=Math.max(y0,top-14),b=Math.min(y1,top+LH+14);for(let y=Math.ceil(a/7)*7;y<b;y+=7)for(let k=0;k<4;k++){const r=h2(y,k,511);if(r>.62*gr)continue;const u=h2(y,k,512)*2-1,e=Math.sign(u)*Math.pow(Math.abs(u),.6),x=cx+e*(tHalf(y)+3)+tSway(y,1),Y=y-top,n=Math.floor(h2(y,k,514)*3);
+   if(k===0){const l=8+h2(y,k,515)*18;for(let q=0;q<l;q+=3)ell(c,x+Math.sin(q*.6+y)*1.6,Y+q,1.7,1.4,q%2?'#3f6a2a':'#5d8a38')}
+   tObj(c,'leaf'+n,x,Y+6);if(r<.13)for(let q=0;q<3;q++){const X=x-5+q*4.6,Z=Y+1+h2(y,q,516)*4;ell(c,X,Z,1.7,2.3,'#4a0d12');ell(c,X-.2,Z-.3,1.2,1.7,'#c22a30')}}}
 /* the body, in thin slices so that it breathes and sways; o: skip (an organ drawn by somebody else), pose {organ: frame}, s scale, green [y0,y1,growth] */
-function tBody(c,top,cx,o){o=o||{};const s=o.s||1,sl=s<.5?20:8;if(!tOk(TIM))return;const y0=Math.max(256,Math.floor(top/sl)*sl);
+function tBody(c,top,cx,o){o=o||{};const s=o.s||1,sl=s<.5?20:8;if(!tOk(TIM))return;const y0=Math.max(224,Math.floor(top/sl)*sl);
  for(let y=y0;y<Math.min(TH,top+LH/s+sl);y+=sl){const w=95*(1+.012*Math.sin(y/150-frame/34)),h=Math.min(sl,TH-y);c.drawImage(TIM,0,y*2,380,h*2,cx+(tSway(y,1)-w)*s,(y-top)*s,w*2*s,h*s+(s<1?.4:0))}
- if(s>=.5&&!o.dead){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<3;i++)for(let k=0;k<3;k++){const sp=1.5+i*.3,y=top+LH-((frame*sp+k*96+i*40)%288);if(y<280||y>TH)continue;const x=cx+tVein(i,y)+tSway(y,1);ell(c,x,y-top,7,12,'rgba(60,220,190,.20)');ell(c,x,y-top,3.4,7,'rgba(160,255,230,.42)')}c.restore();
-  for(let k=0;k<9;k++){const y=Math.floor((top+h2(k,frame>>5,521)*LH)/13)*13+4,x=cx+(h2(k,frame>>5,522)*2-1)*tHalf(y)*.86;if(y>290&&y<TH-20)R(c,x,y-top,7,6,k%3?'rgba(255,226,130,.75)':'rgba(130,255,230,.7)')}}     /* windows that blink */
- for(const t in TORG){if(o.skip===t)continue;const b=TORG[t],Y=(b-top)*s;if(Y<-10||Y>LH+150*s)continue;const done=S.flags[TFL[t]]||o.dead,fr=o.pose&&o.pose[t]!==undefined?o.pose[t]:done?1:Math.floor(frame/40+b)%5?0:1,cv=enemyCanvas(t,98,fr);
-   if(cv)c.drawImage(cv,Math.round((cx+tSway(b,1)*s-cv.width*s/2)*2)/2,Y-cv.height*s,cv.width*s,cv.height*s);if(done&&!o.green)tGreen(c,top,cx,b-130,b,s,.6)}
+ if(!o.dead){if(tOk(TGLW)){c.save();c.globalCompositeOperation='lighter';for(let y=y0;y<Math.min(TH,top+LH+sl);y+=4){let p=0;for(let k=0;k<3;k++){const d=((y+frame*1.7+k*97)%291)-145;p=Math.max(p,Math.exp(-d*d/420))}if(p<.06)continue;const w=95*(1+.012*Math.sin(Math.floor(y/sl)*sl/150-frame/34));c.globalAlpha=p*.85;c.drawImage(TGLW,0,y,190,4,cx+tSway(Math.floor(y/sl)*sl,1)-w,y-top,w*2,4)}c.restore()}      /* light runs up the pipes */
+  for(let i=0;i<TOWERART.win.length;i++){const [x,y,w,h]=TOWERART.win[i];if(y<top-20||y>top+LH||h2(i,(frame+i*37)>>6,521)>.3)continue;R(c,cx-95+x+tSway(y,1),y-top,w,h,'rgba(8,18,30,.82)')}}     /* and the windows blink */
+ for(const t in TORG){if(o.skip===t)continue;const b=TORG[t],Y=(b-top)*s;if(Y<-10||Y>LH+150*s)continue;const done=S.flags[TFL[t]]||o.dead,X=cx+tSway(b,1)*s,ei=done&&!(o.pose&&o.pose[t]===3)&&endIm(t);
+   if(ei){const d=ENDART[t],z=s/2;c.drawImage(ei,2*d.w,2*d.h,d.w,d.h,Math.round((X-d.w*z/2)*2)/2,Y-d.h*z+1,d.w*z,d.h*z);continue}
+   const fr=o.pose&&o.pose[t]!==undefined?o.pose[t]:Math.floor(frame/40+b)%5?0:1,cv=enemyCanvas(t,98,fr);if(cv)c.drawImage(cv,Math.round((X-cv.width*s/2)*2)/2,Y-cv.height*s,cv.width*s,cv.height*s)}
  if(o.green)tGreen(c,top,cx,o.green[0],o.green[1],s,o.green[2]);
  else for(const [f,a,b] of [['t_ponon',1700,2240],['t_nge',1030,1640]])if(S.flags[f])tGreen(c,top,cx,a,b,s,.16)}
 
@@ -59,28 +57,24 @@ function tFilm(beats,done,song){let i=0,f=0,wait=0;const go=()=>{i++;f=0;wait=0;
  playGame({song,a(){f+=30},quit(){f+=9999},tick(){const b=beats[i];if(!b)return;this.t++;f++;if(f>=b.t&&!wait){wait=1;if(b.say)say(b.say,go);else go()}},
   draw(c){const b=beats[Math.min(i,beats.length-1)];b.draw(c,Math.min(1,f/b.t),f);if(this.t<20&&i===0)R(c,0,0,LW,LH,'rgba(0,0,0,'+(1-this.t/20)+')');R(c,0,0,LW,12,'#000');R(c,0,LH-12,LW,12,'#000')}});if(beats[0].fx)beats[0].fx()}
 const tEase=q=>q*q*(3-2*q);
-function tWide(c,rise,dawn,green,dead,hill){hill=hill||0;const s=.074,hT=TH*s,sh=rise<1&&rise>0?(frame%2?1:-1):0;c.save();c.translate(sh,0);tSky(c,.12,dawn,!dawn);
- const top=22+(1-rise)*hT;tBody(c,-top/s,128,{s,dead,green:green?[0+TH*(1-green),TH,1]:null});if(green>=1)tGreen(c,-top/s,128,0,300,s,1);
- c.fillStyle=dawn?'#3a6a34':'#141c26';c.beginPath();c.moveTo(0,LH);const gy=x=>182-(16+88*hill)*Math.exp(-Math.pow((x-128)/(52+6*hill),2))-7*Math.sin(x*.05)-3*Math.sin(x*.13)-hill*5*Math.sin(x*.21)*Math.exp(-Math.pow((x-128)/60,2));for(let x=0;x<=LW;x+=2)c.lineTo(x,gy(x));c.lineTo(LW,LH);c.fill();
- if(hill>0){for(let k=0;k<230*hill;k++){const x=128+(h2(k,1,533)*2-1)*92,y0=gy(x),y=y0+h2(k,2,533)*(188-y0);ell(c,x,y,5.4,4,'#17330f');ell(c,x,y-.6,4.6,3.2,['#2f6a28','#4a8a36','#5f9c40'][k%3]);if(k%9===0)ell(c,x-1,y-1.4,1.3,1.1,['#e84a5a','#f8d83a','#f4f0ff'][k%3])}
-  if(hill>.7)for(let k=0;k<5;k++){const x=[96,113,146,160,128][k],y=gy(x)+[26,14,18,34,8][k];R(c,x-1,y-1,8,7,'#14261a');R(c,x,y,6,5,k%2?'#ffe08a':'#8ad0d8')}}     /* a few windows still look out of the hill: now they are nests */
- for(let k=0;k<46;k++){const x=(k*37)%LW,y=184+h2(k,1,531)*30;c.fillStyle=dawn?['#224a20','#2c5c28','#1c401c'][k%3]:['#0a1218','#0e1820','#080e14'][k%3];c.beginPath();c.moveTo(x-5,y+7);c.lineTo(x,y-10);c.lineTo(x+5,y+7);c.fill()}
- if(rise<1)for(let k=0;k<22;k++){const a=((frame*1.4+k*13)%60)/60;ell(c,128+(k-11)*6+Math.sin(k)*5,174-a*22,5+a*9,4+a*6,'rgba(150,140,140,'+.5*(1-a)+')')}
- if(dawn>.5)for(let k=0;k<9;k++){const x=((frame*.5+k*31)%(LW+40))-20,y=40+(k%4)*13+Math.sin(frame/20+k)*4,w=Math.floor(frame/7+k)%2?2:-1;R(c,x,y,2,1,'#28303c');R(c,x-3,y-w,3,1,'#28303c');R(c,x+2,y-w,3,1,'#28303c')}c.restore()}
+/* Brandon's two story pictures: the tower breaking out of the mountain, and the hill it becomes */
+function tScene(c,k,z,a,dy){const i=TSC[k];if(!tOk(i)||a<=0)return;c.globalAlpha=Math.min(1,a===undefined?1:a);const w=400*z,h=225*z;c.drawImage(i,128-w/2,9-(h-225)*.6+(dy||0),w,h);c.globalAlpha=1}
+function tDust(c,n,y){for(let k=0;k<n;k++){const a=((frame*1.1+k*13)%64)/64;ell(c,128+(k-n/2)*(150/n)+Math.sin(k*3)*6,y+6-a*26,6+a*11,4+a*7,'rgba('+(k%2?'176,164,160':'130,120,124')+','+.5*(1-a)+')')}}
+function tNight(c,q){const e=tEase(Math.min(1,q/.86)),z=1+.05*q,f=Math.max(0,(q-.84)/.16);c.save();if(q<.9)c.translate(frame%2?1.5:-1.5,frame%3?0:1);R(c,0,0,LW,LH,'#242444');tScene(c,'plate',z);c.save();c.beginPath();c.rect(0,0,LW,199);c.clip();tScene(c,'tower',z,1,(1-e)*196);c.restore();tScene(c,'night',z,f);if(f<1)tDust(c,34,195);c.restore()}
+function tHill(c,q){const d=Math.min(1,q/.3),s=tEase(Math.max(0,Math.min(1,(q-.16)/.6))),h=Math.max(0,Math.min(1,(q-.5)/.4));c.save();if(q>.14&&q<.8)c.translate(frame%4<2?.8:-.8,0);tScene(c,'night',1.05);if(d>0){R(c,0,0,LW,LH,'rgba(36,36,68,'+d+')');tScene(c,'plate',1.05,d);R(c,0,0,LW,LH,'rgba(255,196,140,'+.22*d+')');c.save();c.beginPath();c.rect(0,0,LW,199);c.clip();tScene(c,'tower',1.05,1,s*128);c.restore()}tScene(c,'hill',1.05,h);if(q>.12&&q<.9)tDust(c,Math.round(30*Math.min(1,(.9-q)*5)),196);c.restore();
+ if(h>.6)for(let k=0;k<9;k++){const x=((frame*.5+k*31)%(LW+40))-20,y=34+(k%4)*13+Math.sin(frame/20+k)*4,w=Math.floor(frame/7+k)%2?2:-1;R(c,x,y,2,1,'#28303c');R(c,x-3,y-w,3,1,'#28303c');R(c,x+2,y-w,3,1,'#28303c')}}
 function tClose(c,top,o,alt,dawn,sh){c.save();if(sh)c.translate(frame%2?1.5:-1.5,0);tSky(c,alt,dawn,!dawn);tBody(c,top,128,o);if(top+LH>TH-6){R(c,0,TH-top-6,LW,LH,dawn?'#3a6a34':'#1c222c');R(c,0,TH-top-6,LW,2,dawn?'#7ab850':'#4a5668')}c.restore()}
 const tRoar=()=>{sfx('hurt');noiseBurst(.9,.7,420);tone('sawtooth',74,38,1.1,.5)};
 function tRise(){const f=S.flags,V='Alejandro Varela';
  tFilm([
-  {t:210,fx:()=>{sfx('drag');noiseBurst(1.6,.5,300)},draw:(c,q)=>tWide(c,.02+.98*tEase(q),0,0),say:[L('','Mawida trafoy! Wingkul mew kiñe fütra ruka tripay!','¡Se abre la cordillera! ¡Del cerro sale un edificio enorme!'),L(V,'Sesenta pisos. Treinta años bebiendo agua, viento, luz y palabras. ¿Creían que era solo un edificio?',TSP)]},
+  {t:300,fx:()=>{sfx('drag');noiseBurst(1.6,.5,300)},draw:(c,q)=>tNight(c,q),say:[L('','Mawida trafoy! Wingkul mew kiñe fütra ruka tripay!','¡Se abre la cordillera! ¡Del cerro sale un edificio enorme!'),L(V,'Sesenta pisos. Treinta años bebiendo agua, viento, luz y palabras. ¿Creían que era solo un edificio?',TSP)]},
   {t:330,fx:()=>tone('sawtooth',52,60,2.4,.4),draw:(c,q,F)=>tClose(c,2196-1990*tEase(q)-110,{pose:{twun:F%50<25?0:2,tponon:F%64<32?0:1,tnge:F%90<8?1:0,tlongko:1}},tEase(q),0,0),say:F4([L('Rayen','Neyüley! Ruka neyüley!','¡Respira! ¡El edificio respira!'),L('Küyen','Kom weñeel ponwi mongeley. Ngen no tüfa: makina müten, kom kakelu ñi mongen mew.','Todo lo robado vive adentro. Esto no es un ngen: es solo una máquina, llena de la vida de los demás.')])},
   {t:50,draw:c=>tClose(c,88,{pose:{tlongko:1}},1,0,0)},{t:80,fx:()=>{sfx('cast')},draw:c=>tClose(c,88,{pose:{tlongko:0}},1,0,0)},
   {t:80,fx:tRoar,draw:c=>tClose(c,88,{pose:{tlongko:2}},1,0,1),say:[L('Mongelechi ruka','BIENVENIDOS. SU VIDA ES IMPORTANTE PARA NOSOTROS.',TSP)].concat(F4([L('Nawel','Rume fütra! Chumngechi pürayaiñ?','Es altísima. ¿Cómo vamos a subir?'),L('Kallfüray','Ñochikechi. Kiñe trokiñ, ka kiñe trokiñ. Wente mew müley Varela.','De a poco. Un piso, y otro piso. Varela está arriba.')]),[L('Kuku','Iñchiñ Piuke kuydayaiñ. Eymün püramün!','Nosotros cuidamos el Corazón. ¡Ustedes suban!')])}],
   ()=>{f.t_rise=1;persist();tEnter('t_wun')},'torre')}
 
 /* ============================================================ the climb ============================================================ */
-const THANDP={};function tHand(){return THANDP.h||(THANDP.h=hiC(92,74,(c,w,h)=>{const O='#0a0c14',f=(x0,y0,x1,y1,x2,y2,W)=>{for(const [col,l] of [[O,W+4],['#4a5a6c',W],['#8a9cac',W*.5]]){c.strokeStyle=col;c.lineWidth=l;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineTo(x2,y2);c.stroke()}for(const [x,y] of [[x0,y0],[x1,y1]]){ell(c,x,y,W*.62+2,W*.62+2,O);ell(c,x,y,W*.62,W*.62,'#e0b448');ell(c,x-2,y-2,W*.25,W*.25,'#fff0b0')}};
-  for(let i=0;i<4;i++)f(44+i*32,62,26+i*40,104,34+i*36,142,17);f(38,46,6,74,18,104,15);ell(c,92,44,62,36,O);ell(c,92,42,59,33,'#4a5a6c');ell(c,86,35,46,22,'#8a9cac');ell(c,80,29,26,10,'#d0dce4');R(c,76,0,34,26,O);R(c,79,0,28,24,'#b8842c');for(let i=0;i<4;i++)R(c,79+i*8,0,4,24,'#181e2c')}))}
-const TCL=[null,{y0:2212,y1:1856,ev:170,k:['shake','side'],alt:[.10,.34]},{y0:1640,y1:1172,ev:150,k:['side','shake','side'],alt:[.38,.62],eyes:5},{y0:1010,y1:300,ev:132,k:['side','shake','side','side'],alt:[.66,1],eyes:9,storm:1,mid:1}];
+const TCL=[null,{y0:2212,y1:1856,ev:170,k:['shake','side'],alt:[.10,.34]},{y0:1640,y1:1172,ev:150,k:['side','shake','side'],alt:[.38,.62],eyes:5},{y0:1010,y1:334,ev:132,k:['side','shake','side','side'],alt:[.66,1],eyes:9,storm:1,mid:1}];
 const TSH={'-1':['Wele püle!','¡A la izquierda!'],1:['Man püle!','¡A la derecha!'],0:['Rangiñ püle!','¡Al medio!'],g:['Nüfinge! Nengümükilnge!','¡Agárrate! ¡No te muevas!']};
 function tClimb(n,done){const K=TCL[n],led=TOWERART.led.filter(y=>y<K.y0+8&&y>K.y1-8).sort((a,b)=>b-a),X0=y=>tHalf(y)-13;
  const eyes=[];for(let i=0;i<(K.eyes||0);i++)eyes.push([(h2(i,n,541)*2-1)*46,K.y0-46-(K.y0-K.y1-90)*(i+.5)/K.eyes]);
@@ -95,7 +89,7 @@ function tClimb(n,done){const K=TCL[n],led=TOWERART.led.filter(y=>y<K.y0+8&&y>K.
    else{const v=g.leap?2.3:.44;if(g.leap){g.leap--;const q=DV[g.ld];dx=q[0]*v;dy=q[1]*v}else{dx=((held.right?1:0)-(held.left?1:0))*1.05;dy=((held.down?1:0)-(held.up?1:0))*v}
      if(shk&&(dx||dy)){g.hit(66,34)}else{g.x+=dx;g.y+=dy}}
    g.y=Math.min(K.y0,g.y);const lim=X0(g.y);g.x=Math.max(-lim,Math.min(lim,g.x));const on=led.find(l=>Math.abs(g.y-l)<5)||(g.y>K.y0-6?K.y0:0);
-   if(on){g.grip=Math.min(100,g.grip+(dx||dy?.5:1.5));if(on<g.last)g.last=on,sfx('ok')}else g.grip-=(shk?.42:dx||dy?.36:.10)*ease;
+   if(on){g.grip=Math.min(100,g.grip+(dx||dy?.5:1.5));if(on<g.last)g.last=on,sfx('ok')}else g.grip-=(shk?.42:dx||dy?.31:.10)*ease;
    if(g.grip<=0)return g.fall();
    if(!g.tr.length||Math.hypot(g.tr[g.tr.length-1][0]-g.x,g.tr[g.tr.length-1][1]-g.y)>2){g.tr.push([g.x,g.y]);if(g.tr.length>70)g.tr.shift()}
    for(let i=0;i<eyes.length;i++)if((frame+i*61)%220<110&&(frame+i*61)%220>16&&Math.hypot(eyes[i][0]-g.x,eyes[i][1]-g.y+8)<17)g.hit(36,22);
@@ -105,13 +99,13 @@ function tClimb(n,done){const K=TCL[n],led=TOWERART.led.filter(y=>y<K.y0+8&&y>K.
    else if(--g.cd<=0){const k=K.k[g.en++%K.k.length];g.ev=k==='shake'?{k,t:0}:{k,t:0,w:86-n*6,s:K.mid&&Math.random()<.34?0:Math.random()<.5?-1:1};sfx('trut')}},
   draw(c){const e=g.ev,shk=e&&e.k==='shake'&&e.t>=70,cam=g.cam=Math.max(K.y1-150,Math.min(TH-LH+4,g.y-134)),q=(K.y0-g.y)/(K.y0-K.y1),alt=K.alt[0]+(K.alt[1]-K.alt[0])*Math.max(0,q);c.save();if(shk)c.translate(frame%2?2:-2,frame%3?1:-1);else if(e&&e.k==='shake'&&e.t>30)c.translate(frame%4<2?.5:-.5,0);
    tSky(c,alt,0,K.storm);tBody(c,cam,128,{});
-   eyes.forEach(([x,y],i)=>{const Y=y-cam;if(Y<-14||Y>LH+14)return;const t=(frame+i*61)%220,o=t<110?Math.min(1,t/16):t<120?1-(t-110)/10:0,X=128+x+tSway(y,1);ell(c,X,Y,12,11,'#0a0c14');ell(c,X,Y,10.5,9.5,'#4a5a6c');ell(c,X,Y,8.6,8,'#1a222e');if(o>0){ell(c,X,Y,8.6,8*o,'#f4f4ec');const a=Math.atan2(g.y-8-y,g.x-x);ell(c,X+Math.cos(a)*3,Y+Math.sin(a)*3*o,4.6,4.6*o,'#dc3830');ell(c,X+Math.cos(a)*3.6,Y+Math.sin(a)*3.6*o,2,2.2*o,'#0a0c14')}else R(c,X-8,Y,16,1,'#8a9cac')});
+   eyes.forEach(([x,y],i)=>{const Y=y-cam;if(Y<-14||Y>LH+14)return;const t=(frame+i*61)%220,o=t<110?Math.min(1,t/16):t<120?1-(t-110)/10:0,X=128+x+tSway(y,1);tObj(c,o>.45?'eye1':'eye0',X,Y+14.5)});
    const al=S.party,P0=(i)=>{const k=g.tr.length-1-i*13;return g.tr[Math.max(0,k)]||[g.x,g.y]};
    c.strokeStyle='#2a1608';c.lineWidth=2;c.beginPath();c.moveTo(128+g.x+tSway(g.y,1),g.y-cam-10);for(let i=1;i<al.length;i++){const p=P0(i);c.lineTo(128+p[0]+tSway(p[1],1),p[1]-cam-10+i)}c.stroke();c.strokeStyle='#e0b468';c.lineWidth=1;c.stroke();
    for(let i=al.length-1;i>=0;i--){const p=i?P0(i):[g.x,g.y],mv=held.up||held.down||held.left||held.right||g.slip;if(i===0&&g.inv%6>3)continue;drawChar(c,MEMBERS[al[i]].look,Math.round(128+p[0]+tSway(p[1],1)-9),Math.round(p[1]-cam-16+(i===0&&g.slip?rnd(2):0)),'up',mv?Math.floor(frame/7+i)%4:0)}
-   if(e&&e.k==='side'){const Y=(e.t-e.w)/42,h=tHand();if(e.t>e.w-34&&Y<0)for(const z of tZones(e.s)){c.fillStyle='rgba(10,10,20,'+(.12+.12*Math.sin(frame/3))+')';c.fillRect(z-41,0,82,LH)}                 /* the shadow comes late: the shout comes first */
-     if(Y>=0)for(const z of tZones(e.s)){const y=-70+(LH+110)*Y;R(c,z-7,0,14,Math.max(0,y),'#0a0c14');R(c,z-5,0,10,Math.max(0,y),'#b8842c');for(let k=0;k<y;k+=12)R(c,z-5,k,10,5,'#181e2c');drawProp(c,h,z-46,y-4)}
-     for(let k=0;k<14;k++){if(Y<0)break;for(const z of tZones(e.s)){const px=z-40+(k*23)%80,py=((k*37+e.t*5)%(LH+40))-20;R(c,px-1,py-1,8,10,'#14161c');R(c,px,py,6,8,'#f8f4e0');R(c,px+1,py+2,4,1,'#8a8070');R(c,px+1,py+4,3,1,'#8a8070')}}}
+   if(e&&e.k==='side'){const Y=(e.t-e.w)/42;if(e.t>e.w-34&&Y<0)for(const z of tZones(e.s)){c.fillStyle='rgba(10,10,20,'+(.12+.12*Math.sin(frame/3))+')';c.fillRect(z-41,0,82,LH)}                 /* the shadow comes late: the shout comes first */
+     if(Y>=0)for(const z of tZones(e.s)){const hk=Math.abs((LH+60)*Y-20-(g.y-cam))<46?'hand1':'hand0',hi=TO[hk],hh=tOk(hi)?hi.naturalHeight/2:140,y0=(LH+60)*Y-98;R(c,z-14,0,28,Math.max(0,y0+2),'#0a0c14');R(c,z-12.5,0,25,Math.max(0,y0+2),'#d09430');for(let k=y0-12;k>-14;k-=14){c.fillStyle='#181e2c';c.beginPath();c.moveTo(z-9,k+9);c.lineTo(z+9,k);c.lineTo(z+9,k+6);c.lineTo(z-9,k+15);c.fill()}tObj(c,hk,z,y0+hh)}
+     if(Y>=0)for(let k=0;k<12;k++)for(const z of tZones(e.s))tObj(c,'paper'+k%6,z-40+(k*23)%80,((k*37+e.t*5)%(LH+40))-10)}
    if(K.storm)for(let k=0;k<44;k++){const x=(k*53+frame*3)%(LW+30)-15,y=(k*37+frame*7)%LH;R(c,x,y,1,6,'rgba(190,214,255,.42)')}
    c.restore();
    const T3=e?(e.k==='shake'?TSH.g:TSH[e.s]):null;if(T3&&(e.k==='shake'?e.t<128:e.t<e.w+30)){const p=1+Math.max(0,1-e.t/10)*.4;R(c,46,14,164,glossOn()?34:24,'rgba(8,10,28,.74)');gTxt(T3[0],LW/2,31,frame%16<8?'#ffe860':'#ffffff',Math.round(17*p));if(glossOn())gTxt(T3[1],LW/2,43,'#c8d4f0',10)}
@@ -159,18 +153,12 @@ function tTele(x,y,m){P.x=P.ox=P.fx=x;P.y=P.oy=P.fy=y;P.moving=false;TRAIL=[];fa
 /* the ground of the four floors, painted once at twice the size */
 const TGR={};
 function tGround(k){if(TGR[k])return TGR[k];const m=MAPS[k],[cv,c]=mk(m.w*32,m.h*32),rw=m.rows,at=(x,y)=>y<0||x<0||y>=m.h||x>=m.w?'#':rw[y][x],D=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
- const F={t_wun:['#c4ccce','#d6dcda','#aeb8be'],t_ponon:['#56646e','#62727c','#46525c'],t_nge:['#1e2a40','#24324c','#18222f'],t_longko:['#a8b4ba','#b8c4c8','#8e9aa4']}[k],mid=k==='t_nge'?13:12;
- for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const X=x*32,Y=y*32,ch=at(x,y);if(ch==='~')continue;
-  if(ch!=='#'){D(X,Y,32,32,F[(x+y)%2]);D(X,Y,32,1,F[2]);D(X,Y,1,32,F[2]);D(X+1,Y+1,30,1,'rgba(255,255,255,.16)');for(let i=0;i<7;i++)D(X+h2(x*9+i,y,551)*30,Y+h2(x,y*9+i,552)*30,2,1,'rgba(0,0,0,.10)');
-   if(k==='t_ponon')for(let i=0;i<4;i++)for(let j=0;j<4;j++){D(X+4+i*8,Y+5+j*8,5,2,'#2c363e');D(X+4+i*8,Y+7+j*8,5,1,'#8a9aa4')}
-   if(k==='t_nge'&&h2(x,y,553)<.3){D(X,Y+14,32,5,'#0a1018');D(X,Y+15,32,2,h2(x,y,554)<.5?'#148478':'#38445a')}
-   if(k!=='t_longko'&&k!=='t_nge'&&Math.abs(x-mid)<2){D(X,Y,32,32,(x+y)%2?'#a8242c':'#b02a30');if(x===mid-1)D(X+3,Y,3,32,'#e0b448');if(x===mid+1)D(X+26,Y,3,32,'#e0b448');for(let i=0;i<8;i++)D(X+h2(x*7+i,y,555)*30,Y+h2(x,y*7+i,556)*30,2,2,'rgba(60,0,8,.28)')}}
-  else{const face=y<m.h-1&&at(x,y+1)!=='#';D(X,Y,32,32,'#0e121c');
-   if(!face){for(let i=0;i<5;i++)D(X+h2(x*5+i,y,557)*28,Y+h2(x,y*5+i,558)*28,4,2,'#1c2434');if(h2(x,y,559)<.45){c.strokeStyle='#06302e';c.lineWidth=6;c.beginPath();c.moveTo(X,Y+h2(x,y,560)*32);c.quadraticCurveTo(X+16,Y+16,X+32,Y+h2(x+1,y,560)*32);c.stroke();c.strokeStyle='#148478';c.lineWidth=3;c.stroke()}}
-   else{const G=k==='t_nge'?['#18222f','#2e3a4a','#4a5a6c']:['#6a1620','#9c2830','#c84a46'];D(X,Y,32,32,G[1]);for(let i=0;i<4;i++){D(X+i*8,Y+3,6,27,G[2]);D(X+i*8+6,Y+3,2,27,G[0]);D(X+i*8+1,Y+4,2,22,'rgba(255,255,255,.18)')}D(X,Y,32,5,'#e8eae0');D(X,Y+4,32,2,'#66707c');D(X,Y+28,32,4,'#3c4450');
-    if(x%3===0){D(X+9,Y-2,14,34,'#0a0c14');D(X+11,Y-2,10,33,'#c4cac8');D(X+12,Y-2,3,33,'#fffdf2');D(X+19,Y-2,2,33,'#66707c');D(X+8,Y+24,16,7,'#0a0c14');D(X+9,Y+25,14,5,'#e8eae0')}}}}
+ const id=k.slice(2),fx=TGX['f_'+id],wx=TGX['w_'+id],ready=tOk(fx)&&tOk(TGX.carpet)&&(k==='t_longko'||tOk(wx));if(!ready)return cv;
+ for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(x,y)!=='~'&&at(x,y)!=='#'){c.drawImage(fx,x%8*32,y%8*32,32,32,x*32,y*32,32,32);if(k==='t_wun'&&Math.abs(x-12)<2)c.drawImage(TGX.carpet,(x-11)*32,y%4*32,32,32,x*32,y*32,32,32)}
+ for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(x,y)==='#'){const X=x*32,Y=y*32,face=y<m.h-1&&at(x,y+1)!=='#';if(!face){D(X,Y,32,32,'#0e1016');for(let i=0;i<5;i++)D(X+h2(x*5+i,y,557)*28,Y+h2(x,y*5+i,558)*28,4,2,'#1c1e28');if(h2(x,y,559)<.4){c.strokeStyle='#0c1c20';c.lineWidth=7;c.beginPath();c.moveTo(X,Y+h2(x,y,560)*32);c.quadraticCurveTo(X+16,Y+16,X+32,Y+h2(x+1,y,560)*32);c.stroke();c.strokeStyle='#4a7a78';c.lineWidth=4;c.stroke();c.strokeStyle='#82aca4';c.lineWidth=1;c.stroke()}}}
+ for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(x,y)==='#'&&y<m.h-1&&at(x,y+1)!=='#'){const tall=at(x,y-1)==='#'&&y>1,hh=tall?66:40;c.drawImage(wx,x%3*32,tall?0:10,32,tall?72:62,x*32,y*32+32-hh,32,hh);if(!tall)D(x*32,y*32+33-hh,32,3,'#e8dccb');D(x*32,y*32+31-hh,32,2,'#0a0c14');D(x*32,y*32+30,32,3,'#0a0c14')}
  for(let y=1;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(x,y)!=='#'&&at(x,y-1)==='#'){const g=c.createLinearGradient(0,y*32,0,y*32+16);g.addColorStop(0,'rgba(0,0,10,.42)');g.addColorStop(1,'rgba(0,0,10,0)');c.fillStyle=g;c.fillRect(x*32,y*32,32,16)}
- if(k==='t_longko'){c.save();c.globalCompositeOperation='source-atop';const cx=10.5*32,cy=8*32;for(const [r,col,w] of [[128,'#e0b448',9],[112,'#f4f8f4',3]]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(cx,cy,r,r*.72,0,0,7);c.stroke()}D(cx-44,cy-42,16,84,'#f4f8f4');D(cx+28,cy-42,16,84,'#f4f8f4');D(cx-30,cy-8,60,16,'#f4f8f4');c.restore();
+ if(k==='t_longko'){c.save();c.globalCompositeOperation='source-atop';const cx=10.5*32,cy=8*32;for(const [r,col,w] of [[128,'#e0b448',9],[112,'#f4f8f4',3]]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(cx,cy,r,r*.72,0,0,7);c.stroke()}D(cx-44,cy-42,16,84,'#f4f8f4');D(cx+28,cy-42,16,84,'#f4f8f4');D(cx-30,cy-8,60,16,'#e8e6da');c.restore();
   for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(x,y)!=='~'){if(at(x,y+1)==='~'){D(x*32,y*32+26,32,20,'#0a0c14');D(x*32,y*32+26,32,8,'#e8eae0');D(x*32,y*32+34,32,10,'#66707c');D(x*32+13,y*32+26,6,18,'#96a0a6')}if(at(x,y-1)==='~'){D(x*32,y*32,32,3,'#0a0c14');D(x*32,y*32+3,32,4,'#e8eae0')}if(at(x-1,y)==='~')D(x*32,y*32,4,32,'#e8eae0');if(at(x+1,y)==='~')D(x*32+28,y*32,4,32,'#66707c')}}
  return TGR[k]=cv}
 function tFloor(c,cx,cy){const k=CUR,f=S.flags,free=f.free9;R(c,0,0,LW,LH,'#0a0d16');if(k==='t_longko')tSky(c,1,free?1:0,!free);
@@ -250,11 +238,12 @@ MAPS.c9_corazon.ents=MAPS.c9_corazon.ents.filter(e=>!(e.party&&e.party[0]==='var
 /* ============================================================ the battles ============================================================ */
 const TCAM={twun:2406-152,tponon:1838-152,tnge:1158-152,tlongko:282-152,roof:-112},TALT={twun:.06,tponon:.36,tnge:.64,tlongko:.94,roof:1};
 function towerBattleBG(c){const k=B.tk||B.o.tower,tt=TCAM[k];if(B.tc===undefined){B.tc=tt+190;B.ta=TALT[k]}B.tc+=(tt-B.tc)*(k==='roof'?.018:.045);B.ta+=(TALT[k]-B.ta)*.02;const y=B.tc,e=B.en[0];
- tSky(c,B.ta,0,k==='tlongko'||k==='roof');tBody(c,y,112,{skip:k==='roof'?null:k,pose:k==='roof'?{tlongko:1}:null,green:null});if(k==='roof')tGreen(c,y,112,0,282,1,.7);
+ tSky(c,B.ta,0,k==='tlongko'||k==='roof');tBody(c,y,112,{skip:k==='roof'?null:k,pose:k==='roof'?{tlongko:1}:null,green:null});
  if(y+LH>TH-8){R(c,0,TH-y-8,LW,LH,'#1c222c');R(c,0,TH-y-8,LW,2,'#4a5668')}
- if(k!=='roof'){const b=Math.sin(frame/38)*1.4;c.save();c.translate(0,b);for(const x of [174,250]){R(c,x,0,3,112,'#0a0c14');R(c,x+1,0,1,112,'#a0b4c4')}                                     /* the hanging platform of the window cleaners */
-   for(let i=0;i<9;i++)R(c,172+i*10,90,2,20,'#4a5a6c');R(c,166,88,LW,4,'#0a0c14');R(c,166,89,LW,2,'#a0b4c4');R(c,162,108,LW,58,'#0a0c14');R(c,164,110,LW,46,'#4e5c68');for(let i=0;i<10;i++)for(let j=0;j<5;j++){R(c,168+i*10,113+j*9,7,4,'#2c363e');R(c,168+i*10,117+j*9,7,1,'#7a8a96')}R(c,164,156,LW,9,'#e0b448');for(let i=0;i<8;i++){c.fillStyle='#181e2c';c.beginPath();c.moveTo(170+i*13,156);c.lineTo(176+i*13,156);c.lineTo(171+i*13,165);c.lineTo(165+i*13,165);c.fill()}R(c,162,165,LW,3,'#0a0c14');c.restore()}
- else{const q=Math.max(0,Math.min(1,1-(y-tt)/200)),Y=(1-q)*120;c.save();c.translate(0,Y);ell(c,128,150,150,40,'#0a0c14');ell(c,128,147,148,38,'#66707c');ell(c,128,143,146,36,'#a8b4ba');for(const [r,w,col] of [[112,4,'#e0b448'],[98,1.6,'#f4f8f4']]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(120,143,r,r*.26,0,0,7);c.stroke()}R(c,100,132,7,22,'#dce4e4');R(c,132,132,7,22,'#dce4e4');R(c,106,140,27,5,'#dce4e4');c.restore()}
+ if(k!=='roof'){const b=Math.sin(frame/38)*1.4,gx=TGX.f_ponon;c.save();c.translate(0,Math.round(b*2)/2);for(const x of [167,175,247,256])R(c,x-.5,0,1.5,20,'#3a4450');tObj(c,'gondola',212,121);                      /* the hanging platform of the window cleaners, its floor drawn out towards us */
+   if(tOk(gx)){R(c,162,109,100,50,'#0a0c14');c.drawImage(gx,0,0,200,94,162,110,100,47);c.fillStyle='rgba(130,150,170,.16)';c.fillRect(162,110,100,47)}if(tOk(TO.gondola))c.drawImage(TO.gondola,0,187,200,24,162,155,100,12);c.restore()}
+ else{const q=Math.max(0,Math.min(1,1-(y-tt)/200)),Y=(1-q)*120,fx=TGX.f_longko;c.save();c.translate(0,Y);ell(c,128,151,150,41,'#0a0c14');ell(c,128,148,148,39,'#77756a');ell(c,128,143,146,36,'#b0aea0');if(tOk(fx)){c.save();c.beginPath();c.ellipse(128,143,146,36,0,0,7);c.clip();for(let i=0;i<4;i++)for(let j=0;j<2;j++)c.drawImage(fx,i*96-32,104+j*48,96,48);c.restore()}
+   for(const [r,w,col] of [[112,4,'#d8a838'],[98,1.6,'#f0eee0']]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(120,143,r,r*.26,0,0,7);c.stroke()}R(c,100,132,7,22,'#e8e6da');R(c,132,132,7,22,'#e8e6da');R(c,106,140,27,5,'#e8e6da');c.restore()}
  if(k==='tlongko'||k==='roof')for(let i=0;i<30;i++)R(c,(i*53+frame*3)%LW,(i*37+frame*7)%178,1,5,'rgba(190,214,255,.32)')}
 /* somebody is in its mouth, or caught in its gaze */
 {const old=nextActor;nextActor=function(){const h=B&&B.hold;if(h){const e=B.en.find(e=>e.t===h.by);if(!e||e.dead||e.hp<=0||e.shield<h.sh||!S.pm[h.id]||S.pm[h.id].hp<=0){B.hold=null}else if(B.queue)B.queue=B.queue.filter(x=>x!==h.id)}return old.apply(this,arguments)}}
@@ -283,15 +272,17 @@ Object.assign(BOSSARG,{
  tlongko:[{m:'CRECER. CRECER. CRECER.',es:TSP,o:[{m:'Aliwen ka tremkey, welu kimi chumül tuwael.',es:'El árbol también crece, pero sabe cuándo parar.',ok:1},{m:'Chew puwaymi?',es:'¿Hasta dónde vas a llegar?',re:'MÁS ARRIBA.',reEs:TSP},{m:'Iñche ka tremay!',es:'¡Yo también voy a crecer!',re:'CONTRATADA.',reEs:TSP}]},
   {m:'YO SOY EL FUTURO.',es:TSP,o:[{m:'Wüle ñi pu che mew müley, ruka mew no.',es:'El mañana está en los que vienen, no en un edificio.',ok:1},{m:'Futuro kimlan.',es:'No conozco el futuro.',re:'SE LO VENDEMOS.',reEs:TSP},{m:'Fücha ruka ngeymi.',es:'Eres un edificio viejo.',re:'REMODELADO.',reEs:TSP}]},
   {m:'NADIE PUEDE VIVIR SIN MÍ.',es:TSP,o:[{m:'Eymi iñchiñ mew mongeleymi. Iñchiñ eymi mew no.',es:'Tú vives de nosotros. Nosotros no vivimos de ti.',ok:1},{m:'Feley ka...',es:'Puede ser...',re:'FIRME AQUÍ.',reEs:TSP},{m:'Layaymi!',es:'¡Te vas a morir!',re:'IMPOSIBLE. TENGO SEGURO.',reEs:TSP}]}]});
-const tW=e=>{e.wild=1};Object.assign(WEND,{
- twun:{on:tW,l:[['Fütra Wün nülay, ka nürüfwelay.','La boca se abre, y ya no se cierra.'],['Kopiwe püray foro mew. Kom che tripay!','El copihue sube por los dientes. ¡Salen todos!']]},
- tponon:{on:tW,l:[['Fütra Ponon ñochi pimuy. Kom kürüf tripay.','Los pulmones soplan despacio. Sale todo el viento.'],['Küna ka foki tremi foro püle.','Crecen pastos y enredaderas por las costillas.']]},
- tnge:{on:tW,l:[['Fütra Nge kiñe külleñu nieyey... ka nürüfi.','Al ojo grande se le cae una lágrima... y se cierra.'],['Üñüm dañetuy fey mew.','Los pájaros hacen nido ahí.']]}});
+/* their endings are Brandon's nine-frame pictures (src/ends.js plays them) */
+const TEND={
+ twun:[['Fütra Wün nülay, ka nürüfwelay.','La boca se abre, y ya no se cierra.'],['Kopiwe püray foro mew. Kom che tripay!','El copihue sube por los dientes. ¡Salen todos!']],
+ tponon:[['Fütra Ponon ñochi pimuy. Kom kürüf tripay.','Los pulmones soplan despacio. Sale todo el viento.'],['Küna ka foki tremi foro püle. Üñüm dañetuy fey mew.','Crecen pastos y enredaderas por las costillas. Los pájaros hacen nido ahí.']],
+ tnge:[['Fütra Nge kiñe külleñu nieyey... ka nürüfi.','Al ojo grande se le cae una lágrima... y se cierra.'],['Kiñe kongkong fey mew dañetuy, ñi pichike kongkong engu.','Un búho hace nido ahí, con sus crías.']]};
+setTimeout(()=>{for(const k in TEND){ENDKEY[k]=k;END9[k]=TEND[k]}ENDKEY.tlongko='tlongko'},0);
 const TLONG=[['Fütra Longko ñüküfi. Kom ventana chongi.','La cabeza se calla. Se apagan todas las ventanas.'],['Welu wente mew kiñe wentru petu witraley.','Pero arriba todavía hay un hombre de pie.']];
 /* the head falls silent, the view climbs over it, and Varela is waiting: no pause, no victory yet */
 {const old=bossStage;bossStage=function(cb){const fb=B.en.find(e=>e.t==='tlongko'&&e.dead&&!e.taken);if(!fb)return old.apply(this,arguments);
-  fb.taken=1;fb.dead=false;fb.hp=0;fb.wild=1;B.hold=null;B.shake=14;tRoar();
-  say(TLONG.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{sfx(i?'lvl':'cast')}})),()=>{fb.dead=true;fb.fadeT=0;B.en=[fb];B.tk='roof';playSong('longko');
+  fb.taken=1;fb.dead=false;fb.hp=0;fb.e9=1;B.hold=null;B.shake=14;tRoar();const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
+  say(TLONG.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{sfx(i?'lvl':'cast');hold(2400)}})),()=>{fb.dead=true;fb.fadeT=0;B.en=[fb];B.tk='roof';playSong('longko');
    say([Object.assign(L('Kuku','Pu lamngen! Iñchiñ ka pürayiñ! Kom lof tüfa mew müley!','¡Lamngen! ¡Nosotros también subimos! ¡Todos los lofs están aquí!'),{fx:()=>{for(const id of S.party){const m=S.pm[id];m.hp=Math.max(m.hp,Math.round(maxHP(id)*.8))}S.sp=Math.min(SPMAX,(S.sp||0)+2);sfx('heal');B.flash=8}}),L('Alejandro Varela','Entonces lo haré yo mismo. Como siempre.','(en castellano)')],()=>{
      const v=mkEnemy('varela');B.en=[v];relabel();B.argI=0;B.turn=0;B.shHint=0;B.c9h=0;B.intro=24;sfx('enc');B.shake=10;newRound()})})}}
 {const old=startBattle;startBattle=function(p,o){const r=old.apply(this,arguments);if(o&&o.tower)playSong('longko');return r}}
@@ -301,7 +292,7 @@ function tSit(){const f=S.flags;loadMap('t_longko',10,12,true);
  tFilm([
   {t:70,fx:()=>{tone('sawtooth',60,36,1.6,.3)},draw:c=>tClose(c,60,{dead:1,pose:{tlongko:3}},1,.05,1),say:[L('','Mongelechi ruka llangküy? No... Anüy.','¿Se cae la torre viva? No... Se sienta.')]},
   {t:560,fx:()=>{sfx('heal')},draw:(c,q)=>tClose(c,60+(TH-LH+10-60)*tEase(q),{dead:1,pose:{tlongko:1},green:[0,TH,.35+.65*q]},1-tEase(q)*.94,.15+.85*q,0),say:[L('','Kom ventana mew mawida choyüy. Pu küdawfe tripay, ñi reñma üngümeyew.','De cada ventana brota monte. Los trabajadores salen: los esperan sus familias.')]},
-  {t:420,fx:()=>{AU.name=null;playSong('epew');sfx('lvl')},draw:(c,q)=>{const h=Math.max(0,q-.28)/.72;tWide(c,1-.62*tEase(h),1,Math.min(1,.25+2.4*q),1,tEase(h))},say:[L('','Antü tripay. Mongelechi ruka wingkul ngetuy.','Sale el sol. La torre viva se vuelve cerro.')].concat(F4([L('Nawel','Ka kiñe wingkul Wallmapu mew.','Un cerro más en Wallmapu.')]))}],
+  {t:520,fx:()=>{AU.name=null;playSong('epew');sfx('lvl')},draw:(c,q)=>tHill(c,q),say:[L('','Antü tripay. Mongelechi ruka wingkul ngetuy.','Sale el sol. La torre viva se vuelve cerro.')].concat(F4([L('Nawel','Ka kiñe wingkul Wallmapu mew.','Un cerro más en Wallmapu.')]))}],
   ()=>postBoss9({}),'intro')}
 
 /* ============================================================ music: the climb, and the head ============================================================ */
