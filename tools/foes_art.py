@@ -33,9 +33,12 @@ def cells(path,rows,cols):
     im=Image.open(path).convert('RGB');a=np.asarray(im).astype(np.int16);H,W=a.shape[:2]
     r,g,b=a[...,0],a[...,1],a[...,2];mag=np.minimum(r,b)-g
     bg=(mag>60)&(np.abs(r-b)<120)
+    keep=os.path.basename(path).startswith('kuyen_')                             # her purple streak is hers: only what joins the pure magenta is background
+    if keep:bg=ndimage.binary_propagation((r>200)&(b>200)&(g<90),mask=bg)
     fg=ndimage.binary_opening(~bg,iterations=1);fg=ndimage.binary_erosion(fg,iterations=1)
     lab,n=ndimage.label(fg);sz=ndimage.sum(fg,lab,range(1,n+1));small=np.isin(lab,np.nonzero(sz<30)[0]+1);fg&=~small
     q=a.copy();tint=(np.minimum(q[...,0],q[...,2])-q[...,1]>14)
+    if keep:tint&=ndimage.binary_dilation(bg,iterations=3)
     q[...,1]=np.where(tint,np.minimum(q[...,0],q[...,2])-6,q[...,1])        # translucent smoke, rotors, nets: grey, not pink
     rgba=np.zeros((H,W,4),np.uint8);rgba[...,:3]=np.clip(q,0,255);rgba[...,3]=fg*255
     ch=H/rows;cw=W/cols
