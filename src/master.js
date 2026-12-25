@@ -105,20 +105,26 @@ function mBuild(c){
   s.lvl=c.lvl;s.items.kofke+=c.lvl;s.items.lawen+=1;
   s.gold=60*c.lvl;s.save={map:c.at[0],x:c.at[1],y:c.at[2]};
   return s}
-function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;healAll();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;if(c.cut)return startCut();loadMap(c.at[0],c.at[1],c.at[2]);persist()}
+function mClear(){GM=null;CUT=null;B=null;active=null;dlg.style.display='none';menu.style.display='none';document.body.classList.remove('inb');for(const d in held)held[d]=0;const k=$('skip');if(k)k.style.display='none'}
+function mStart(c){mClear();auInit();S=mBuild(c);S.gloss=LANG;healAll();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;if(c.cut)return startCut();loadMap(c.at[0],c.at[1],c.at[2]);persist()}
 function mCheckpoints(back){
   choose({m:'Maestro',es:'¿Desde dónde empiezas?'},MCHK.map((c,i)=>({m:c.m,g:c.es,v:i})).concat([{m:'◀',v:'x'}]),v=>{
     if(v===null||v==='x')return back&&back();
-    mStart(MCHK[v])},true);
+    MHOLD=null;mStart(MCHK[v])},true);
 }
 let MNOENC=false;
 const _mEngage=engage;
 engage=function(e){if(MNOENC&&!e.boss&&!e.mini)return;_mEngage(e)};
+/* whatever is going on (a dialogue, a climb, a film, another menu) waits while the maestro's menu is open, and goes on if you close it */
+let MHOLD=null;
+function mHold(){if(MHOLD)return;const pe=menu.querySelector('.p'),le=menu.querySelector('.list'),h=MHOLD={mode,a:active,g:GM,d:dlg.style.display,m:menu.style.display,p:[...pe.childNodes],l:[...le.childNodes],one:le.classList.contains('one')};GM=null;active=null;dlg.style.display='none';menu.style.display='none';return h}
+function mBack(){const h=MHOLD;MHOLD=null;if(!h)return;mode=h.mode;GM=h.g;active=h.a;dlg.style.display=h.d;menu.style.display=h.m;if(h.m==='block'){const pe=menu.querySelector('.p'),le=menu.querySelector('.list');pe.replaceChildren(...h.p);le.replaceChildren(...h.l);le.classList.toggle('one',h.one)}}
 function mMenu(){
   const en=false;
   if(mode==='battle'){
-    return choose({m:'Maestro'},[{m:en?'Win this battle':'Ganar esta pelea',v:'win'},{m:en?'Back':'Volver',v:'x'}],v=>{
-      if(v==='win'&&B){B.en.forEach(e=>{e.hp=0;if(!ET[e.t].boss){e.dead=true;e.fadeT=20}});const r1=B.en.find(e=>ET[e.t].boss&&!e.dead);if(r1){r1.dead=true;r1.fadeT=20}bossStage(victory)}else battleMenu()},true);
+    return choose({m:'Maestro'},[{m:en?'Win this battle':'Ganar esta pelea',v:'win'},{m:'Empezar desde una región',v:'chk'},{m:en?'Back':'Volver',v:'x'}],v=>{
+      if(v==='chk')return mCheckpoints(mMenu);
+      if(v==='win'&&B){MHOLD=null;if(B.ent&&typeof tEntEnd==='function'){B.entA=null;tEntEnd()}active=null;B.en.forEach(e=>{e.hp=0;if(!ET[e.t].boss){e.dead=true;e.fadeT=20}});const r1=B.en.find(e=>ET[e.t].boss&&!e.dead);if(r1){r1.dead=true;r1.fadeT=20}bossStage(victory)}else if(MHOLD)mBack();else battleMenu()},true);
   }
   if(mode!=='map')return;
   choose({m:'Maestro'},[
@@ -130,10 +136,11 @@ function mMenu(){
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
     if(v==='chk')return mCheckpoints(mMenu);
     if(v==='map')return choose({m:'¿A qué mapa?'},Object.keys(MAPS).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
-      if(!k||k==='x')return mMenu();const m=MAPS[k];sfx('cast');loadMap(k,Math.floor(m.w/2),Math.floor(m.h/2))},true);
+      if(!k||k==='x')return mMenu();const m=MAPS[k];sfx('cast');MHOLD=null;mClear();mode='map';loadMap(k,Math.floor(m.w/2),Math.floor(m.h/2))},true);
     if(v==='heal'){healAll();S.sp=SPMAX;sfx('heal');persist();return mMenu()}
     if(v==='gold'){S.gold+=100;sfx('pick');persist();return mMenu()}
     if(v==='enc'){MNOENC=!MNOENC;return mMenu()}
+    mBack();
   },true);
 }
 (function(){
@@ -143,8 +150,9 @@ function mMenu(){
   $('bNew').parentNode.after(row);
   b.onclick=()=>{auInit();mCheckpoints()};
   const pb=document.createElement('button');pb.className='sm';pb.id='pX';pb.textContent='MAE';$('ab').prepend(pb);
-  const open=()=>{if(!S||!M)return;if(mode==='battle'&&active&&active.kind==='menu'){menu.style.display='none';active=null;return mMenu()}if(!active)mMenu()};
+  const open=()=>{auInit();if($('title').style.display!=='none'||!S||!M){if(!active)mCheckpoints();return}if(MHOLD)return;mHold();if(mode!=='battle'&&mode!=='map')mode='map';mMenu()};
   pb.onclick=open;
   addEventListener('keydown',e=>{if(e.key==='g'||e.key==='G'){e.preventDefault();open()}});
-  const tag=document.createElement('div');tag.textContent='MAESTRO';tag.style.cssText='position:fixed;top:4px;left:6px;font:bold 11px monospace;color:#ffd060;background:#000a;padding:2px 6px;border-radius:3px;z-index:99;pointer-events:none';document.body.appendChild(tag);
+  const tag=document.createElement('button');tag.id='mTag';tag.textContent='MAESTRO ☰';tag.style.cssText='position:fixed;top:4px;left:6px;font:bold 13px monospace;color:#ffd060;background:#10142ecc;padding:9px 12px;border:2px solid #c8a050;border-radius:6px;z-index:99;cursor:pointer;touch-action:manipulation';
+  for(const ev of ['touchstart','touchend','pointerdown','pointerup','mousedown'])tag.addEventListener(ev,e=>e.stopPropagation(),{passive:true});tag.onclick=e=>{e.stopPropagation();tag.blur();open()};document.body.appendChild(tag);
 })();
