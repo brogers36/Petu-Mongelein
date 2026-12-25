@@ -193,7 +193,7 @@ function mawidaKukuTalk(){
   if(S.flags.kuku2)return say([L('Kuku','Mongenge, mawida!','¡Vive, bosque!')]);
   S.flags.kuku2=1;S.items.lawen++;persist();sfx('pick');
   say([L('Kuku','Tüfa mew lawen kintukefun. Fewla trufken müten.','Aquí buscaba remedios. Ahora solo hay ceniza.'),
-    L('Kuku','Küla mamüll ñi mollfüñ müley: wünelu ngulu püle, ka puel püle, inangechi willi püle. Fey mew ngütrümfinge: kiñe, epu, küla.','Hay tres tocones: primero el del oeste, después el del este, al final el del sur. Tócalos en ese orden: uno, dos, tres.'),
+    L('Kuku','Küla mamüll müley: wünelu ngulu püle, ka puel püle, inangechi willi püle. Fey mew ngütrümfinge: kiñe, epu, küla.','Hay tres tocones: primero el del oeste, después el del este, al final el del sur. Tócalos en ese orden: uno, dos, tres.'),
     L('Kuku','Welu mapu petu mongeley. Minche trufken mew folil müley.','Pero la tierra todavía vive. Debajo de la ceniza hay raíces.'),
     L('Kuku','Tüfa lawen yemün. Tañi pu wenüy kelluaimün.','Lleven este lawen. Ayuden a mis amigos.'),
     L('','Lawen!','Reciben un lawen.')]);
@@ -262,7 +262,7 @@ const STUMPS={'8,10':1,'26,6':2,'19,11':3};
 function stumpTouch(x,y){
   const k=x+','+y;if(!STUMPS[k])return false;
   if(S.flags.stumps)return say([L('','Folil petu mongeley.','Las raíces del tocón todavía viven.')])||true;
-  if(!S.flags.kuku2)return say([L('','Kiñe fücha mamüll ñi mollfüñ... kuku mew ramtunge.','Un tocón de árbol viejo. Pregúntale a la kuku.')])||true;
+  if(!S.flags.kuku2)return say([L('','Kiñe fücha mamüll... kuku mew ramtunge.','Un tocón de árbol viejo. Pregúntale a la kuku.')])||true;
   const seq=S.seq||[];seq.push(STUMPS[k]);S.seq=seq;
   const ok=seq.every((v,i)=>v===i+1);
   if(!ok){S.seq=[];sfx('bad');return say([L('','Femlay. Kuku feypi: wünelu, kiñe...','Así no. La kuku dijo: primero, uno...')])||true}
