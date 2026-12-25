@@ -213,7 +213,7 @@ function c4Fucha(){const f=S.flags;
   f.c4_fucha=1;
   say(F4([L('Fücha','Iñche kuyfi lewfü inaltu mülefun. Represa küpay, ka ko püray.','Antes yo vivía a la orilla del río. Llegó la represa, y el agua subió.'),
     L('Fücha','Tañi ruka fewla ko mew müley. Wingkul mew amutuiñ, tüfa mew fentren pire nagkey.','Mi casa ahora está bajo el agua. Nos tuvimos que ir al cerro; aquí cae mucha nieve.'),
-    L('Rayen','Iñche pichi zomo ngefun. Rume ngümaimün.','Yo era niña. Ustedes lloraron mucho.'),
+    L('Rayen','Iñche pichi domo ngefun. Rume ngümaimün.','Yo era niña. Ustedes lloraron mucho.'),
     L('Fücha','Feley. Welu allkütumün: ko matu tripale, lewfü inaltu pu ruka yeay.','Así fue. Pero escuchen: si el agua sale de golpe, se va a llevar las casas de la orilla.'),
     L('Fücha','Lewfü ñi rüpü kimnien. Ñochi nülangeay.','Yo conozco el camino del río. Hay que abrirlo despacio.')]),c4Refresh)}
 function c4Kuku(){const f=S.flags;
@@ -236,7 +236,7 @@ function c4Mar(){const f=S.flags;
   if(f.c4_plan)return say([L('Challwafe',f.c4_plan==='a'?'Iñchiñ ka amuaiñ represa mew. Papel yeniefiyiñ.':'Lewfü üngümniefiñ.',f.c4_plan==='a'?'Nosotros también iremos a la represa, con el papel.':'Estoy esperando al río.')]);
   f.c4_mar=1;
   say(F4([L('Challwafe','Tüfa mew Biobío lafken mew konkefuy. Fewla lafken lewfü mew konkey.','Aquí el Biobío entraba al mar. Ahora es el mar el que entra al río.'),
-    L('Challwafe','Challwa amuy. Tañi wampu kura mew anüley.','Los peces se fueron. Mi bote está sentado sobre las piedras.'),
+    L('Challwafe','Challwa amuy. Tañi wampo kura mew anüley.','Los peces se fueron. Mi bote está sentado sobre las piedras.'),
     L('Challwafe','Papel nieiñ: «ko tamün», pi. Welu lewfü mew ko ngelay!','Tenemos un papel que dice «el agua es de ustedes». ¡Pero en el río no hay agua!'),
     L('Kallfüray','Papel mew müley ko. Lewfü mew ngelay.','En el papel hay agua. En el río no hay.'),
     L('Challwafe','Tüfachi papel yemün. Kom lof niey kiñe.','Lleven este papel. Cada lof tiene uno.')]),c4Refresh)}
@@ -305,7 +305,7 @@ BOSSARG.sequia=[
     {m:'Tunten kulliaiñ?',es:'¿Cuánto pagaremos?',re:'Femngechi! Küme che eymi! Jijiji!',reEs:'¡Así me gusta! ¡Eres buena gente! ¡Jijiji!'}]},
   {m:'Tubo eluwayiñ! Tubo lewfü reke, welu doy elegante!',es:'¡Les daré tubos! ¡Un tubo es como un río, pero más elegante!',o:[
     {m:'Tubo mew challwa ngelay, lawen ka ngelay. Lewfü duamiñ.',es:'En el tubo no hay peces ni lawen. Necesitamos el río.',ok:1},
-    {m:'Tubo rume azngey.',es:'El tubo es muy bonito.',re:'May! Kelü tubo ka nien, kallfü tubo ka!',reEs:'¡Sí! ¡También tengo tubos rojos, y tubos azules!'},
+    {m:'Tubo rume adngey.',es:'El tubo es muy bonito.',re:'May! Kelü tubo ka nien, kallfü tubo ka!',reEs:'¡Sí! ¡También tengo tubos rojos, y tubos azules!'},
     {m:'Epu tubo küpa nien.',es:'Quiero tener dos tubos.',re:'Epu? Mari! Pataka tubo! Jijiji!',reEs:'¿Dos? ¡Diez! ¡Cien tubos! ¡Jijiji!'}]},
   {m:'Lewfü trapelnofili, kom ko lafken mew amuay! Ñamay!',es:'¡Si no amarro el río, toda el agua se irá al mar! ¡Se perderá!',o:[
     {m:'Ñamkelay. Lafken mew amukey, mawün ngetukey, ka wiñotukey.',es:'No se pierde. Va al mar, se vuelve lluvia y regresa.',ok:1},

@@ -18,9 +18,11 @@ def main():
     D={}
     for n in F.CREAT:
         p=os.path.join(F.FO,n+'.png')
-        if not os.path.exists(p) or n in F.AURA:continue
+        if not os.path.exists(p):continue
         c=F.cells(p,2,2);fr=[c[0][0],c[0][1],c[1][0],c[1][1]];bb,_=F.CREAT[n]
         D['fa_'+n]=pair(fr,F.fitscale(fr[0],bb))
+    for n in F.BOSSMAN:
+        D['fa_'+n]=[png(fit2(b,a)) for a,b in zip(F.bossframes(n)[0],F.bossframes(n,2,2))]
     for n in F.HUMAN:
         p=os.path.join(F.FO,n+'.png')
         if not os.path.exists(p):continue

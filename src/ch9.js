@@ -83,7 +83,7 @@ const C9CABT=[['Salmonera ñi kable. «Lodomar»','El cable de la salmonera: «L
 function c9Cable(i){const t=C9CABT[i];say([L('',t[0],t[1]),L('',t[2],t[3])].concat(i===4?F4([L('Küyen','Kom kisuke wesa dungu, kiñe müten ngefuy.','Tantas cosas malas por separado, y era una sola.')]):[]))}
 function c9Guard(){const f=S.flags,K='Guardia';if(f.c9_guard)return say([L(K,'Pasen. Yo no vi nada. Yo escuché, que es distinto.','(en castellano)')]);
   say([L(K,'Alto. ... No. Esperen. ¿Ustedes hablan?','(en castellano)'),L(K,'Anoche llamé a mi hija y no le salían las palabras. Ni a mí. Estuvimos así, callados, una hora.','(en castellano)')].concat(F4([
-    L('Rayen','Fewla kay? Mütrümtuge.','¿Y ahora? Llámela otra vez.')]),[L(K,'... «Papá», dijo. ¡Dijo papá!','(en castellano)'),L(K,'Mari... mari mari. ¿Así se dice? Pasen. Que nadie más se quede callado.','(en castellano y mapudungun)')]),
+    L('Rayen','Fewla kay? Mütrümtunge.','¿Y ahora? Llámela otra vez.')]),[L(K,'... «Papá», dijo. ¡Dijo papá!','(en castellano)'),L(K,'Mari... mari mari. ¿Así se dice? Pasen. Que nadie más se quede callado.','(en castellano y mapudungun)')]),
     ()=>{f.c9_guard=1;c8Gate();sfx('door');persist();const e=ents.find(e=>e.id==='c9_g');if(e)e.bub=null;say([L('','Wülngiñ nülay. Furi mew meli lof akuy!','Se abre la puerta. ¡Detrás llegan los cuatro lofs!')])})}
 
 /* ---------- 3 · the four sides of the Heart ---------- */

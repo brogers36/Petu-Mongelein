@@ -149,7 +149,7 @@ const TNAME=[['Curiñanco','Kurü ñamku','aguilucho negro',[['Kallfü ñamku','
 const TWIND=[['Mawün yeken iñche.','Yo traigo la lluvia.','pikun'],['Wütre yeken, welu wenu lifi.','Traigo el frío, pero el cielo queda limpio.','willi'],['Are küpalken, ka angkümken mapu.','Traigo calor, y seco la tierra.','puel'],['Chadi reke nümün.','Huelo a sal.','lafken']],TWN={pikun:'el viento del norte',willi:'el viento del sur',puel:'el viento del este, de Puelmapu',lafken:'el viento del mar'};
 const TEYE=[{q:['¿NÚMERO DE USUARIO?',TSP],o:[['Número nielan. Kallfüray pingen.','No tengo número. Me llamo Kallfüray.',1],['Kayu, meli, epu.','Seis, cuatro, dos.'],['Iney no rume.','Nadie.']],r:['Üy... Kallfüray... üy...','Un nombre... Kallfüray... un nombre...']},
  {q:['¿EMPRESA?',TSP],o:[['Lafken mapu mew tuwün. Fey tañi tuwün.','Vengo de la tierra del mar. Ese es mi tuwün.',1],['Empresa kintuken.','Ando buscando una empresa.'],['Kimlan.','No sé.']],r:['Mapu... Iñche ka mapu nieafun?','Una tierra... ¿Yo también podría tener una?']},
- {q:['¿QUIÉN ES SU JEFE?',TSP],o:[['Longko nielan. Reñma nien: fey tañi küpan.','No tengo jefe. Tengo familia: ese es mi küpan.',1],['Varela.','Varela.'],['Iñche müten.','Yo sola.']],r:['Reñma... Umawtuan. Küme umawtuan.','Una familia... Voy a dormir. Voy a dormir bien.']}];
+ {q:['¿QUIÉN ES SU JEFE?',TSP],o:[['Longko nielan. Reyñma nien: fey tañi küpan.','No tengo jefe. Tengo familia: ese es mi küpan.',1],['Varela.','Varela.'],['Iñche müten.','Yo sola.']],r:['Reyñma... Umawtuan. Küme umawtuan.','Una familia... Voy a dormir. Voy a dormir bien.']}];
 const tRow17=x=>frame%170,TROW=[20,14,8],tTooth=(x,y)=>{const t=y===20?frame%170:y===14?(frame+(x%2)*85)%170:(frame+x*24)%170;return t<74?1:t>150?(t-150)/20*.35:t<86?(86-t)/12:0};                         /* 1 = shut */
 const tShut=(x,y)=>CUR==='t_wun'&&TROW.includes(y)&&x>8&&x<16&&tTooth(x,y)===1;
 const tGateCells=(k,x0,y)=>{for(let x=x0-2;x<x0+7;x++)for(const q of [y,y+1])TV[k][x+','+q]={gate:1}};
@@ -299,7 +299,8 @@ function towerBattleFX(c){if(B.o.tower!=='tlongko')return;const a=Math.max(0,Mat
 function towerBattleBG(c){if(tInPlace())return tHere(c);tEye(c);if(B.ent)tHeadIn(c)}
 /* somebody is in its mouth, or caught in its gaze */
 {const old=nextActor;nextActor=function(){const h=B&&B.hold;if(h){const e=B.en.find(e=>e.t===h.by);if(!e||e.dead||e.hp<=0||e.shield<h.sh||!S.pm[h.id]||S.pm[h.id].hp<=0){B.hold=null}else if(B.queue)B.queue=B.queue.filter(x=>x!==h.id)}return old.apply(this,arguments)}}
-{const old=ppos;ppos=function(id){const p=old.apply(this,arguments);if(B&&B.hold&&B.hold.id===id&&B.hold.by==='twun'){return {x:104,y:128}}if(tInPlace()){p.y+=13;if(B.mt<1&&B.p0&&B.p0[id]){const q=tEase(B.mt),o=B.p0[id];return {x:Math.round(o.x+(p.x-o.x)*q),y:Math.round(o.y+(p.y-o.y)*q)}}}else if(B&&B.o.tower)p.y+=9;return p}}
+const TPY=(id,d)=>{const i=S.party.indexOf(id),n=S.party.length;return (n<=3?122+i*20:122+(i>>1)*26+(i%2?11:0))+d};
+{const old=ppos;ppos=function(id){const p=old.apply(this,arguments);if(B&&B.hold&&B.hold.id===id&&B.hold.by==='twun'){return {x:104,y:128}}if(tInPlace()){p.y=TPY(id,13);if(B.mt<1&&B.p0&&B.p0[id]){const q=tEase(B.mt),o=B.p0[id];return {x:Math.round(o.x+(p.x-o.x)*q),y:Math.round(o.y+(p.y-o.y)*q)}}}else if(B&&B.o.tower)p.y=TPY(id,9);return p}}
 const tHold=(e,ls,m,es)=>{const al=S.party.filter(x=>S.pm[x].hp>0);if(al.length<2||B.hold)return false;const id=al[rnd(al.length)];ls.push(Object.assign(L('',m(mName(id)),es(mName(id))),{fx:()=>{B.hold={id,by:e.t,t:2,sh:e.shield};e.lunge=16;B.shake=12;sfx('hurt')}}));return true};
 const tFree=(e,ls,m,es,dmg)=>{const h=B.hold;if(!h||--h.t>0)return;const id=h.id;ls.push(Object.assign(L('',m(mName(id)),es(mName(id))),{fx:()=>{B.hold=null;if(dmg){const p=S.pm[id];p.hp=Math.max(1,p.hp-dmg);p.hitT=16}sfx('door')}}))};
 Object.assign(SBA,{
@@ -316,7 +317,7 @@ Object.assign(SBA,{
   if(t===4)return sbHeal(e,22,'Fütra Longko ka kiñe trokiñ iy.','La cabeza se come otro piso (recupera 22).',ls,'#90f8d8')}});
 Object.assign(BOSSARG,{
  twun:[{m:'SU OPINIÓN ES IMPORTANTE PARA NOSOTROS.',es:TSP,o:[{m:'Dungu müten elukeeymew; allkütukelaimi.',es:'Tú solo hablas; no escuchas.',ok:1},{m:'Chaltu may!',es:'¡Gracias!',re:'GRACIAS POR SU PREFERENCIA.',reEs:TSP},{m:'Tañi opinion nielan.',es:'No tengo opinión.',re:'OPINIÓN REGISTRADA.',reEs:TSP}]},
-  {m:'SOMOS UNA GRAN FAMILIA.',es:TSP,o:[{m:'Reñma ilekelay ñi pu che.',es:'Una familia no se come a su gente.',ok:1},{m:'Iñche ka reñma nien.',es:'Yo también tengo familia.',re:'TRÁIGALA. HAY ESPACIO.',reEs:TSP},{m:'Fütra reñma!',es:'¡Qué familia más grande!',re:'Y SEGUIMOS CRECIENDO.',reEs:TSP}]}],
+  {m:'SOMOS UNA GRAN FAMILIA.',es:TSP,o:[{m:'Reyñma ilekelay ñi pu che.',es:'Una familia no se come a su gente.',ok:1},{m:'Iñche ka reyñma nien.',es:'Yo también tengo familia.',re:'TRÁIGALA. HAY ESPACIO.',reEs:TSP},{m:'Fütra reyñma!',es:'¡Qué familia más grande!',re:'Y SEGUIMOS CRECIENDO.',reEs:TSP}]}],
  tponon:[{m:'ESTE AIRE ESTÁ FILTRADO. EL DE AFUERA ES PELIGROSO.',es:TSP,o:[{m:'Wekun kürüf kom che ngey. Tüfa weñeel.',es:'El viento de afuera es de todos. Este es robado.',ok:1},{m:'Llükan.',es:'Tengo miedo.',re:'RESPIRE CON NOSOTROS.',reEs:TSP},{m:'Wütren.',es:'Tengo frío.',re:'VEINTIÚN GRADOS. SIEMPRE.',reEs:TSP}]},
   {m:'SIN NOSOTROS, NADIE RESPIRA.',es:TSP,o:[{m:'Kuyfi neyükefuiñ, eymi ngenolu.',es:'Respirábamos desde antes, cuando tú no existías.',ok:1},{m:'Feley.',es:'Así es.',re:'EXCELENTE. INHALE.',reEs:TSP},{m:'Neyülayaiñ!',es:'¡No respiraremos!',re:'ESPERAMOS.',reEs:TSP}]}],
  tnge:[{m:'LO SÉ TODO DE USTEDES. TENGO SUS DATOS.',es:TSP,o:[{m:'Tañi üy nieimi, welu iney ngen kimlaimi.',es:'Tienes mi nombre, pero no sabes quién soy.',ok:1},{m:'Ellkawan.',es:'Me voy a esconder.',re:'LA VEO.',reEs:TSP},{m:'Chem müley fey mew?',es:'¿Qué hay ahí?',re:'TÉRMINOS Y CONDICIONES. CUATROCIENTAS PÁGINAS.',reEs:TSP}]},
@@ -328,7 +329,7 @@ Object.assign(BOSSARG,{
 const TEND={
  twun:[['Fütra Wün nülay, ka nürüfwelay.','La boca se abre, y ya no se cierra.'],['Kopiwe püray foro mew. Kom che tripay!','El copihue sube por los dientes. ¡Salen todos!']],
  tponon:[['Fütra Ponon ñochi pimuy. Kom kürüf tripay.','Los pulmones soplan despacio. Sale todo el viento.'],['Küna ka foki tremi foro püle. Üñüm dañetuy fey mew.','Crecen pastos y enredaderas por las costillas. Los pájaros hacen nido ahí.']],
- tnge:[['Fütra Nge kiñe külleñu nieyey... ka nürüfi.','Al ojo grande se le cae una lágrima... y se cierra.'],['Kiñe kongkong fey mew dañetuy, ñi pichike kongkong engu.','Un búho hace nido ahí, con sus crías.']]};
+ tnge:[['Fütra Nge kiñe külleñu nieyey... ka nürüfi.','Al ojo grande se le cae una lágrima... y se cierra.'],['Kiñe kongkong fey mew dañetuy, ñi pichike kongkong engün.','Un búho hace nido ahí, con sus crías.']]};
 setTimeout(()=>{for(const k in TEND){ENDKEY[k]=k;END9[k]=TEND[k]}ENDKEY.tlongko='tlongko';ENDKEY.varela='varela';END9.varela=C9END},0);
 const TLONG=[['Fütra Longko ñüküfi. Kom ventana chongi.','La cabeza se calla. Se apagan todas las ventanas.'],['Welu wente mew kiñe wentru petu witraley.','Pero arriba todavía hay un hombre de pie.']];
 /* the head falls silent, the view climbs over it, and Varela is waiting: no pause, no victory yet */
@@ -343,7 +344,7 @@ const TLONG=[['Fütra Longko ñüküfi. Kom ventana chongi.','La cabeza se calla
 function tSit(){const f=S.flags;loadMap('t_longko',10,12,true);
  tFilm([
   {t:70,fx:()=>{tone('sawtooth',60,36,1.6,.3)},draw:c=>tClose(c,60,{dead:1,pose:{tlongko:3}},1,.55,1),say:[L('','Mongelechi ruka llangküy? No... Anüy.','¿Se cae la torre viva? No... Se sienta.')]},
-  {t:560,fx:()=>{sfx('heal')},draw:(c,q)=>tClose(c,60+(TH-LH+10-60)*tEase(q),{dead:1,pose:{tlongko:1},green:[0,TH,.35+.65*q]},1-tEase(q)*.94,.55+.45*q,0),say:[L('','Kom ventana mew mawida choyüy. Pu küdawfe tripay, ñi reñma üngümeyew.','De cada ventana brota monte. Los trabajadores salen: los esperan sus familias.')]},
+  {t:560,fx:()=>{sfx('heal')},draw:(c,q)=>tClose(c,60+(TH-LH+10-60)*tEase(q),{dead:1,pose:{tlongko:1},green:[0,TH,.35+.65*q]},1-tEase(q)*.94,.55+.45*q,0),say:[L('','Kom ventana mew mawida choyüy. Pu küdawfe tripay, ñi reyñma üngümeyew.','De cada ventana brota monte. Los trabajadores salen: los esperan sus familias.')]},
   {t:520,fx:()=>{AU.name=null;playSong('epew');sfx('lvl')},draw:(c,q)=>tHill(c,q),say:[L('','Antü tripay. Mongelechi ruka wingkul ngetuy.','Sale el sol. La torre viva se vuelve cerro.')].concat(F4([L('Nawel','Ka kiñe wingkul Wallmapu mew.','Un cerro más en Wallmapu.')]))}],
   ()=>postBoss9({}),'intro')}
 

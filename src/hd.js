@@ -91,6 +91,13 @@ function bthdIm(key,fr){if(typeof BTHD==='undefined'||!BTHD[key])return null;let
 setTimeout(()=>{if(typeof BTHD!=='undefined')for(const k in BTHD)BTHD[k].forEach((_,f)=>bthdIm(k,f))},800);
 {const _tc=tplCanvas;tplCanvas=function(key,fr,k){const cv=_tc.apply(this,arguments);
   if(cv&&!cv._hd2&&(k===1||k===undefined)&&typeof BTHD!=='undefined'&&BTHD[key]){const im=bthdIm(key,fr);if(im)cv._hd2=im}return cv}}
+/* the ones with a glow (Fotra Ruperto, Plastiko Filu, Trufken Fücha) are put together off-screen: their twin gets the same glow */
+{const old=enemyCanvas;enemyCanvas=function(t,size,fr,noaura){const cv=old.apply(this,arguments);
+  if(cv&&!cv._hd2&&!noaura&&FOEART[t]&&FOEART[t].aura&&size>=ET[t].bs){const im=bthdIm('fa_'+t,fr%4);if(im){const [h,c]=mk(cv.width*2,cv.height*2),a=FOEART[t].aura;
+    for(const [r,al] of [[1,.10],[.8,.12],[.6,.14]]){c.fillStyle='rgba('+a+','+al+')';c.beginPath();c.ellipse(cv.width,cv.height*.9,cv.width*r,cv.height*r,0,0,6.283);c.fill()}
+    c.drawImage(im,12,12);cv._hd2=h}}
+  else if(cv&&!cv._hd2&&ET[t]&&ET[t].look&&BTHD['hero_'+ET[t].look]){const im=bthdIm('hero_'+ET[t].look,fr%4);if(im)cv._hd2=mirror(im)}   /* the guards and workers, turned to face the party */
+  return cv}}
 {const DI=CanvasRenderingContext2D.prototype.drawImage;
  CanvasRenderingContext2D.prototype.drawImage=function(src,a,b,c2,d){
    if(this===lx&&HDK>1&&src&&src._hd2&&(arguments.length===3||arguments.length===5))

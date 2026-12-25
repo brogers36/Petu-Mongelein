@@ -157,7 +157,7 @@ function c3Lonko(){const f=S.flags;
     L('Lonko','Temuko ñi basura kütraltukey kom antü, kom pun. Fitruñ tüfa mew nagkey.','Quema la basura de Temuco todo el día y toda la noche. El humo cae aquí.'),
     L('Nawel','Fewla nentuafiyiñ!','¡Lo sacamos ahora mismo!'),
     L('Lonko','Petu no, Nawel. Wüne kom pu che allkütuafimi. Feymew trawüaiñ.','Todavía no, Nawel. Primero vas a escuchar a toda la gente. Después nos reuniremos.'),
-    L('','Papay, küdawfe, ka Temuko mew kiñe weche zomo: Küyen pingey.','Escuchen a la papay del huerto, al trabajador de la planta y, en Temuco, a una joven que se llama Küyen.')],c3Refresh)}
+    L('','Papay, küdawfe, ka Temuko mew kiñe weche domo: Küyen pingey.','Escuchen a la papay del huerto, al trabajador de la planta y, en Temuco, a una joven que se llama Küyen.')],c3Refresh)}
   const n=c3Heard();
   if(n<2){const left=[f.c3_papay?null:['papay','la papay del huerto'],f.c3_work?null:['küdawfe','el trabajador de la planta'],f.c3_kuyen?null:['Küyen, Temuko mew','Küyen, en Temuco']].filter(x=>x);
     return say([L('Lonko','Petu allkütulaimün kom pu che.','Todavía no han escuchado a toda la gente.'),L('','Petu: '+left.map(x=>x[0]).join(', ')+'.','Falta escuchar a: '+left.map(x=>x[1]).join('; ')+'.')])}
@@ -210,7 +210,7 @@ function c3Kuyen(){const f=S.flags;
 /* ---------- 3 · the trawün: the community decides ---------- */
 function c3Trawun(){const f=S.flags;
   const opts=[{m:'Planta nürüfngepe fewla. Pichikeche küme neyentulay.',g:gl('Que la planta se cierre ahora. Los niños no respiran bien.'),v:'a',dis:!f.c3_papay},
-    {m:'Wüne ka küdaw kintuaiñ, küdawfe engün. Feymew nürüfafiyiñ planta.',g:gl('Primero buscaremos otro trabajo, junto con los trabajadores. Después la cerraremos.'),v:'b',dis:!f.c3_work},
+    {m:'Wüne ka küdaw kintuaiñ, pu küdawfe iñchiñ. Feymew nürüfafiyiñ planta.',g:gl('Primero buscaremos otro trabajo, junto con los trabajadores. Después la cerraremos.'),v:'b',dis:!f.c3_work},
     {m:'Kom waria kimpe: Küyen ñi papel pengelafiyiñ.',g:gl('Que toda la ciudad lo sepa: mostremos los planos de Küyen.'),v:'c',dis:!f.c3_kuyen}];
   say([L('','Kom lof trawüy.','Todo el lof se reúne.'),L('Lonko','Chem pieimün, pu weche? Dungumün. Lof dulliay.','¿Qué dicen ustedes, jóvenes? Hablen. El lof va a decidir.')],
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que escucharon)'},opts,v=>{if(!v)return;f.c3_plan=v;
@@ -265,7 +265,7 @@ BOSSARG.baron=[
     {m:'Magia ayüken.',es:'Me gusta la magia.',re:'Iñche ka! Tañi chumpiru mew fitruñ tripakey! Jojojo!',reEs:'¡A mí también! ¡De mi sombrero sale humo! ¡Jojojo!'},
     {m:'Fitruñ wenu püle amukey müten.',es:'El humo solo se va para el cielo.',re:'Feley! Wenu rume fütra ngey! Jojojo!',reEs:'¡Claro! ¡El cielo es muy grande! ¡Jojojo!'}]},
   {m:'Iñche küdaw elufiñ pu weche! Iñche mülenoli, chem iyaingün?',es:'¡Yo les di trabajo a los jóvenes! Si yo no estuviera, ¿qué comerían?',o:[
-    {m:'Tami küdaw mew kutraniingün. Mapu mew küdawaiñ kom iñchiñ.',es:'Con tu trabajo se enfermaron. Trabajaremos la tierra, todos juntos.',ok:1},
+    {m:'Tami küdaw mew kutraningün. Mapu mew küdawaiñ kom iñchiñ.',es:'Con tu trabajo se enfermaron. Trabajaremos la tierra, todos juntos.',ok:1},
     {m:'Rüf küdaw ngelay.',es:'De verdad no hay trabajo.',re:'Iñche müten nien! Jojojo!',reEs:'¡Solo yo tengo! ¡Jojojo!'},
     {m:'Iñche ngüñün.',es:'Yo tengo hambre.',re:'Trufken iyaimi? Fentren nien! Cof!',reEs:'¿Quieres comer ceniza? ¡Tengo mucha! ¡Cof!'}]},
   {m:'Tüfachi papel feypi: «fitruñ ngelay». Küla timbre ka niey!',es:'Este papel dice: «no hay humo». ¡Y tiene tres timbres!',o:[

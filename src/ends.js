@@ -34,7 +34,7 @@ const END9={
   mollfun:[['Makina ürkütuy. Kütral chongi.','La máquina descansa. El fuego se apaga.'],['Torre mew rayen püray. Kiñe pekeñ anüpay.','Las flores suben por la torre. Un pequén se viene a posar.']],
   palta:[['Palta mew kom ko tripay. Pichi ngetuy!','A la palta se le sale toda el agua. ¡Se achica!'],['Lewfü wiñotuy. Kiñe llüngki ülkantuy.','El río vuelve. Una rana canta.']],
   papel:[['Papel üñüm ngetuy, ka üpüy.','Los papeles se vuelven pájaros, y vuelan.'],['Timbre aliwen ngetuy. Kom üñüm anüpay fey mew.','El timbre se vuelve un árbol. Todos los pájaros se posan en él.']],
-  duo:[['Ran tapül ngetuy!','¡La plata se vuelve hojas!'],['Kiñe chiñe küpay. Epuñpüle no: kiñepüle lefi engu!','Llega un chiñe. ¡Y los dos salen corriendo para el mismo lado!'],['Tüfachi aliwen müten mülewey.','Solo queda este árbol.']]};
+  duo:[['Ran tapül ngetuy!','¡La plata se vuelve hojas!'],['Kiñe chiñe küpay. Epuñpüle no: kiñepüle lefingu!','Llega un chiñe. ¡Y los dos salen corriendo para el mismo lado!'],['Tüfachi aliwen müten mülewey.','Solo queda este árbol.']]};
 function endSay(k,start,done){const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)},l=END9[k],each=Math.round((ENDSTEP*8.2*1000/60)/l.length);
   if(typeof atbModal==='function'&&B.atb)atbModal();
   say(l.map(([m,es],i)=>Object.assign(L('',m,es),{fx:()=>{if(!i){start();B.shake=8}sfx(['cast','heal','lvl','lvl'][Math.min(i,3)]);if(i===l.length-1)B.flash=8;hold(Math.min(each,2700))}})),done)}

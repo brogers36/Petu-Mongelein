@@ -146,7 +146,7 @@ function atbJoint(j){if(j.area==='circle'||j.area==='line')return pickArea(j.ids
 function doJoint(j,tg){
   S.sp-=j.cost;B.queue=[];const fx=[],heal=n=>{for(const x of S.party){const m=S.pm[x];if(m.hp>0)m.hp=Math.min(maxHP(x),m.hp+n)}};
   const P0=power(j.ids)*j.mult*(tg.length>1?.8:1);
-  const head=L(j.ids.map(mName).join(j.ids.length===2?' engu ':', '),j.m,j.es);
+  const head=L(j.ids.map(mName).join(j.ids.length===2?' ka ':', '),j.m,j.es);
   head.fx=()=>{sfx(j.id==='ulkantu'?'pifi':j.id==='mutrum'?'trut':'cast');B.flash=10;B.shake=4;for(const id of j.ids)if(S.pm[id])S.pm[id].lunge=18};
   if(j.id==='mutrum'){const al=tg.filter(e=>!e.still),cx=tg.some(e=>ET[e.t].boss)?42:80,cy=138;al.forEach((e,i)=>{const a=i*6.28/Math.max(1,al.length);e.tx=cx+Math.cos(a)*15;e.ty=cy+Math.sin(a)*7;e.pull=60;e.mvT=420})}
   for(const e of tg){const d=cleanse(e,Math.round(P0+rnd(3)),fx);fx.push(L('',e.label+' −'+d,''));

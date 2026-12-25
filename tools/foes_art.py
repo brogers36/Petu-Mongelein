@@ -25,6 +25,7 @@ CREAT={'pichifotra':((26,21),(14,11)),'fotra':((34,28),(14,11)),'pichitrufken':(
        'fnewen':((120,122),(54,55)),'kuyulm':((124,124),(56,56)),'chadikoy':((138,112),(62,50)),'tromu':((124,126),(58,59)),'twun':((152,134),(40,38)),'tponon':((142,134),(40,38)),'tnge':((142,134),(40,38)),'tlongko':((146,138),(40,40)),'varela':((134,128),(56,54)),'cardenillo':((102,120),(48,56)),'relave':((46,38),(21,18)),'azogue':((55,43),(24,19))}
 AURA={'plastiko':'60,160,60','trufkenfucha':'255,90,20','ruperto2':'120,90,40'}
 HUMAN={'guardia':52,'guardia2':59,'operario':53}          # visible height of the old battle sprite
+BOSSMAN={'ruperto':(86,34),'taladra':(86,34)}                   # the two bosses of the first chapters: row 4 of their own 4 x 4 sheets (art/sheets), as tall in battle and on the map
 PARTY=['kallfuray','nawel','rayen','llankapan','nanku','wenuray','lienkura','liwen','ayelen','kuyen']
 
 TAPER={'kuyulm','chadikoy','tromu','tponon','tnge','tlongko','varela'}
@@ -72,6 +73,15 @@ def creature(name):
     c=cells(os.path.join(FO,name+'.png'),2,2);fr=[c[0][0],c[0][1],c[1][0],c[1][1]]
     bb,mb=CREAT[name];s=fitscale(fr[0],bb);sm=fitscale(fr[0],mb)
     return {'b':frameset(fr,s),'m':frameset(fr[:2],sm)}
+
+def bossman(name):
+    """stance, breath, attack, hurt, turned to face the party"""
+    c=cells(os.path.join(SH,name+'.png'),4,4)[3];return [largest(c[i]).transpose(Image.FLIP_LEFT_RIGHT) if i!=1 or name!='ruperto' else c[i].transpose(Image.FLIP_LEFT_RIGHT) for i in (0,1,3)]
+def largest(im):
+    a=np.asarray(im).copy();lab,n=ndimage.label(ndimage.binary_dilation(a[...,3]>0,iterations=2));sz=ndimage.sum(np.ones(lab.shape),lab,range(1,n+1));a[lab!=1+int(np.argmax(sz))]=0;return Image.fromarray(a,'RGBA')
+def bossframes(name,k=1,pad=1):
+    f=bossman(name);h=bbox(f[0])[3]-bbox(f[0])[1];H,m=BOSSMAN[name];st,at,hu=frameset(f,H*k/h,pad=pad);b=[st,breath(st),at,hu]
+    return (b,frameset([f[0],f[0]],m/h)) if k==1 else b
 
 def human(name):
     p=os.path.join(FO,name+'.png');c=cells(p,4,4)
@@ -124,6 +134,8 @@ def main():
         if os.path.exists(os.path.join(FO,n+'.png')):
             pal,fr=encode(creature(n));A[n]={'pal':pal,**fr}
             if n in AURA:A[n]['aura']=AURA[n]
+    for n in BOSSMAN:
+        b,m=bossframes(n);pal,fr=encode({'b':b,'m':m});A[n]={'pal':pal,**fr}
     for n in HUMAN:
         if os.path.exists(os.path.join(FO,n+'.png')):pal,fr=encode(human(n));Hm[n]={'pal':pal,**fr}
     for n in PARTY:

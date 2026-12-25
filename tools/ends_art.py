@@ -10,7 +10,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import foes_art as F
 D=os.path.join(F.ROOT,'art','ends')
 #        height of the figure in frame 1 (game px), how much the last scene grows, exponent of the rounded edge per frame range
-SPEC={'ruperto':(66,1.45),'taladra':(68,1.55),'baron':(112,1.0),'sequia':(116,1.0),'capitan':(112,1.0),'mercurio':(112,1.0),'plastiko':(92,1.0),'trufkenfucha':(118,1.0),
+SPEC={'ruperto':(86,1.14),'taladra':(86,1.24),'baron':(112,1.0),'sequia':(116,1.0),'capitan':(112,1.0),'mercurio':(112,1.0),'plastiko':(92,1.0),'trufkenfucha':(118,1.0),
       'katrun':(118,1.0),'trayenko':(100,1.05),'mollfun':(120,1.0),'palta':(108,1.0),'papel':(118,1.0),'duo':(84,1.35),'cardenillo':(118,1.0),'perfecto':(112,1.0),
       'fnewen':(116,1.12),'kuyulm':(118,1.12),'chadikoy':(104,1.12),'tromu':(124,1.05),
       'twun':(134,1.0),'tponon':(134,1.0),'tnge':(134,1.0),'tlongko':(138,1.0),'varela':(128,1.05)}

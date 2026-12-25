@@ -97,8 +97,8 @@ MAPS.wallmapu={name:'Wallmapu',g:{es:'El territorio mapuche'},floor:',',bg:'fiel
    {id:'lleufisher',kind:'npc',look:'fisherw',fem:1,...WAT('lleu_fisher'),dir:'left',fixed:1,talk:()=>say([L('Lafkenche challwafe','Lleulleu lafken petu liftuley. Salmonera tüfa mew konlay.','El lago Lleulleu todavía está limpio. La salmonera no ha entrado aquí.'),L('Lafkenche challwafe','Iñchiñ adkintukeiñ taiñ lafken.','Nosotros cuidamos nuestro lago.')])},
    {id:'temelder',kind:'npc',look:'elder',...WAT('temukuykuy_elder'),dir:'down',fixed:1,talk:()=>{say([L('Nagche fücha','Tüfa Temukuyen, Nagche mapu ñi piuke.','Esto es Temukuyen, el corazón de la tierra nagche.')],()=>konew('tem1'))},bub:['Konew!']},
    {id:'chilelder',kind:'npc',look:'kuku',fem:1,...WAT('chilwe_elder'),dir:'down',fixed:1,talk:()=>konew('chil1'),bub:['Konew!']},
-   {id:'boatn',kind:'npc',look:'fisher',...WAT('boat_n',0,0),dir:'down',fixed:1,talk:()=>ferry('s'),bub:['Wampu!']},
-   {id:'boats',kind:'npc',look:'fisher',...WAT('boat_s',1,0),dir:'up',fixed:1,talk:()=>ferry('n'),bub:['Wampu!']},
+   {id:'boatn',kind:'npc',look:'fisher',...WAT('boat_n',0,0),dir:'down',fixed:1,talk:()=>ferry('s'),bub:['Wampo!']},
+   {id:'boats',kind:'npc',look:'fisher',...WAT('boat_s',1,0),dir:'up',fixed:1,talk:()=>ferry('n'),bub:['Wampo!']},
    {kind:'enemy',x:25,y:129,party:['pichifotra','pichifotra'],lv:[2,2],area:'coast'},
    {kind:'enemy',x:21,y:131,party:['guardia','dron'],lv:[3,2],area:'coast'},
    {kind:'enemy',x:18,y:118,party:['operario'],lv:[6,3],area:'pinal'},
@@ -169,7 +169,7 @@ function nagWerken(){
       if(!v){sfx('bad');return say([L('Nagche werken','Kimlan chem pimi. Ka feypinge.','No entiendo lo que dices. Dilo otra vez.')])}
       S.flags.nagpermit=1;persist();sfx('lvl');
       say([L(K,good,'Me llamo '+K+'. Soy lafkenche, soy werken.'),
-        L('Nagche werken','Küme dungu. Konpange taiñ lof mew; ñaña lonko eymün mew dunguay.','Bien dicho. Entren a nuestro lof; la ñaña lonko va a hablar con ustedes.')],
+        L('Nagche werken','Küme dungu. Konpamün taiñ lof mew; ñaña lonko eymün mew dunguay.','Bien dicho. Entren a nuestro lof; la ñaña lonko va a hablar con ustedes.')],
         ()=>{ents=ents.filter(e=>e.id!=='nwerken')})},true,true));
 }
 /* the four territories whose stories are still to come */
@@ -195,20 +195,20 @@ function ralkoTalk(){
 }
 /* the ferry over the Chacao channel to Chilwe */
 function ferry(to){
-  const ask=to==='s'?L('Wampuchefe','Mari mari. Chilwe püle amuaimün? Wampu mew yeaeimün.','Hola. ¿Van hacia Chiloé? Los llevo en mi wampu (canoa).')
-                    :L('Wampuchefe','Mari mari. Puerto Montt püle amuaimün? Wampu mew yeaeimün.','Hola. ¿Van hacia Puerto Montt? Los llevo en mi wampu (canoa).');
-  const went=to==='s'?L('','Wampu mew Chilwe püle rupaimün.','Cruzan en wampu hacia Chiloé.'):L('','Wampu mew Puerto Montt püle rupaimün.','Cruzan en wampu hacia Puerto Montt.');
+  const ask=to==='s'?L('Wampuchefe','Mari mari. Chilwe püle amuaimün? Wampo mew yewayiñ.','Hola. ¿Van hacia Chiloé? Los llevo en mi wampo (canoa).')
+                    :L('Wampuchefe','Mari mari. Puerto Montt püle amuaimün? Wampo mew yewayiñ.','Hola. ¿Van hacia Puerto Montt? Los llevo en mi wampo (canoa).');
+  const went=to==='s'?L('','Wampo mew Chilwe püle rupaimün.','Cruzan en wampo hacia Chiloé.'):L('','Wampo mew Puerto Montt püle rupaimün.','Cruzan en wampo hacia Puerto Montt.');
   say([ask],()=>choose({m:'Amuaimün?',es:'¿Van?'},[{m:'May, amuaiñ.',v:1},{m:'Mu, petu.',v:0}],v=>{if(!v)return;
       sfx('door');const p=to==='s'?WORLDPTS.boat_s:WORLDPTS.boat_n;loadMap('wallmapu',p[0],p[1]+(to==='s'?1:-1),true);P.dir=to==='s'?'down':'up';say([went])},true,true));
 }
 /* riddles out in the world */
 Object.assign(KONEW,{
-  lleu1:{who:'Pichi zomo',q:[L('Pichi zomo','Konew! Kom antü amukey, welu wiñokelay. Chem am?','¡Adivinanza! Va todos los días, pero nunca vuelve. ¿Qué es?')],
-    o:[{m:'Lewfü',ok:1},{m:'Mawida'},{m:'Kura'}],win:[L('Pichi zomo','Lewfü! Feley!','¡El río! ¡Así es!')],gift:()=>{S.items.kofke+=2;return L('','Epu kofke elueymew.','Te regala dos kofke.')}},
+  lleu1:{who:'Pichi domo',q:[L('Pichi domo','Konew! Kom antü amukey, welu wiñokelay. Chem am?','¡Adivinanza! Va todos los días, pero nunca vuelve. ¿Qué es?')],
+    o:[{m:'Lewfü',ok:1},{m:'Mawida'},{m:'Kura'}],win:[L('Pichi domo','Lewfü! Feley!','¡El río! ¡Así es!')],gift:()=>{S.items.kofke+=2;return L('','Epu kofke elueymew.','Te regala dos kofke.')}},
   tem1:{who:'Nagche fücha',q:[L('Nagche fücha','Konew! Lonko niey, namun nielay; ko mew mongekey. Chem am?','¡Adivinanza! Tiene cabeza, no tiene pies; vive en el agua. ¿Qué es?')],
     o:[{m:'Challwa',ok:1},{m:'Achawall'},{m:'Pangi'}],win:[L('Nagche fücha','Challwa! Küme rakiduamimi.','¡El pez! Pensaste bien.')],gift:()=>{S.items.merken+=2;S.gold+=20;return L('','Epu merkeñ ka epu mari ngülliw!','Dos merkeñ y veinte ngülliw.')}},
   chil1:{who:'Williche kuku',q:[L('Williche kuku','Konew! Pun mew pelomtukey, antü mew ellkawkey; wenu mew fentren müley. Chem am?','¡Adivinanza! De noche alumbra, de día se esconde; en el cielo hay muchas. ¿Qué es?')],
-    o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimeimi.','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});
+    o:[{m:'Wangülen',ok:1},{m:'Antü'},{m:'Kütral'}],win:[L('Williche kuku','Wangülen! Kimnieimi!','¡Las estrellas! Sabes.')],gift:()=>{S.items.lawen+=2;return L('','Epu lawen elueymew.','Te regala dos lawen.')}}});
 /* entering a lof from the world map */
 function enterPlace(k){const E=M.enter&&M.enter[k];if(!E)return false;if(E.req&&!S.flags[E.req]){sfx('bad');say(E.reqMsg());return true}const hd=heldDir(),X2=hd&&MAPS[E.to].edges&&MAPS[E.to].edges[hd];if(held.down||X2&&X2.to==='wallmapu')ZLOCK=held.down?'down':hd;sfx('door');loadMap(E.to,E.x,E.y);if(E.dir)P.dir=E.dir;showBanner(M.name,G(M.g));return true}
 /* the chests out in the world */

@@ -79,7 +79,7 @@ function c8Pic(k){if(C8PIC[k])return C8PIC[k];const O='#14161c',WH='#e8f0ee',SH2
       L('Nawel','Trafoaiñ wülngiñ?','¿Rompemos la puerta?'),L('Küyen','No. Le pido permiso, en su idioma.','(en castellano)')]).concat([
       Object.assign(L('','Lig wülngiñ nülay, ñüküfkechi.','La puerta blanca se abre, sin ruido.'),{fx:()=>sfx('door')}),
       L('Alejandro Varela','Bienvenidos. Bajen, por favor. Nadie los va a detener.','(por un altoparlante, en castellano)')]),
-      ()=>{f.c8_in=1;loadMap('c8_jardin',1,14,true);say([L('','Mawida miñche antü müley! Lewfü, aliwen, ketran...','¡Debajo de la cordillera hay sol! Un río, árboles, sembrados...')].concat(F4([L('Küyen','No puede ser. Funciona.','(en castellano)'),L('Rayen','Feley, azngey. Welu... allküimün?','Sí, es bonito. Pero... ¿oyen?'),L('Kallfüray','Chem no rume allkülan.','No oigo nada.')])))})}
+      ()=>{f.c8_in=1;loadMap('c8_jardin',1,14,true);say([L('','Mawida miñche antü müley! Lewfü, aliwen, ketran...','¡Debajo de la cordillera hay sol! Un río, árboles, sembrados...')].concat(F4([L('Küyen','No puede ser. Funciona.','(en castellano)'),L('Rayen','Feley, adngey. Welu... allküimün?','Sí, es bonito. Pero... ¿oyen?'),L('Kallfüray','Chem no rume allkülan.','No oigo nada.')])))})}
   if(CUR==='c8_jardin'&&grid[y]){if(C8ST[k])return c8Look(C8ST[k]);
     if(k===C8NAP)return say(F4([L('Rayen','Napor. Iney no rume tukulafi: kisu küpay.','Yuyo. Nadie lo plantó: vino solo.')]).concat([L('','Pichi kürüf mew fün akuy, wülngiñ nülalu.','La semilla llegó con el viento, cuando se abrió la puerta.')]));
     if(grid[y][x]==='~')return say([L('','Nor lewfü. Dungulay.','Un río derecho. No suena.')])}
@@ -89,13 +89,13 @@ function c8Pic(k){if(C8PIC[k])return C8PIC[k];const O='#14161c',WH='#e8f0ee',SH2
 /* ---------- 2 · five wonders: what is missing? ---------- */
 const C8Q={
  A:{say:L('','AGUA PERFECTA: SIN SAL, SIN LODO, SIN VIDA NO DESEADA.','(una pantalla, en castellano)'),o:[
-   {m:'Challwa ngelay, llüngki ka ngelay.',es:'No hay peces, tampoco ranas.',ok:1},{m:'Chadi ngelay.',es:'No hay sal.',re:L('','Chadi müten? Challwa ka?','¿Solo la sal? ¿Y los peces?')},{m:'Chem no rume ngewelafuy.',es:'No falta nada.',re:L('','Allkütunge: kiñe llüngki no rume.','Escucha: ni una sola rana.')}],
+   {m:'Challwa ngelay, llüngki ka ngelay.',es:'No hay peces, tampoco ranas.',ok:1},{m:'Chadi ngelay.',es:'No hay sal.',re:L('','Chadi müten? Challwa ka?','¿Solo la sal? ¿Y los peces?')},{m:'Kom müley.',es:'No falta nada.',re:L('','Allkütunge: kiñe llüngki no rume.','Escucha: ni una sola rana.')}],
    re:[L('Rayen','Lif ko, welu kisuley. Iney no rume mongelelay fey mew.','Agua limpia, pero sola. Nadie vive en ella.')]},
  K:{say:L('','ALIMENTO PERFECTO: CADA LECHUGA PESA LO MISMO.','(una pantalla, en castellano)'),o:[
    {m:'Merkeñ ngelay.',es:'No hay merkeñ.',re:L('','Feley... welu ka dungu ka ngelay.','Es verdad... pero falta otra cosa también.')},{m:'Fün ngelay: ka tripantu ngillangeay.',es:'No dan semilla: al otro año hay que comprarla.',ok:1},{m:'Doy fütra lechuga ngelay.',es:'No hay lechugas más grandes.',re:L('','Kom trürümtuley. Fey no.','Son todas iguales. No es eso.')}],
    re:[L('Kallfüray','Fün ngenole, trafkintu ka ngelayay.','Sin semilla no hay trafkintu.'),L('Rayen','Trafkintu ngenole, chumngechi pewkeaiñ?','Y sin trafkintu, ¿cómo nos vamos a visitar?')]},
  E:{say:L('','LUZ PERFECTA: VEINTICUATRO HORAS, TODOS LOS DÍAS.','(una pantalla, en castellano)'),o:[
-   {m:'Are ngelay.',es:'No hace calor.',re:L('','Areley. Ka dungu ngelay.','Sí hace calor. Falta otra cosa.')},{m:'Antü ngelay.',es:'No hay sol.',re:L('','Lámpara antü reke felerkey. Welu rupan antü, chem küpakey?','La lámpara es como un sol. Pero después del día, ¿qué llega?')},{m:'Pun ngelay: wanglen ngelay, epew ka ngelay.',es:'No hay noche: ni estrellas, ni epew.',ok:1}],
+   {m:'Are ngelay.',es:'No hace calor.',re:L('','Areley. Ka dungu ngelay.','Sí hace calor. Falta otra cosa.')},{m:'Antü ngelay.',es:'No hay sol.',re:L('','Lámpara antü reke felerkey. Welu rupan antü, chem küpakey?','La lámpara es como un sol. Pero después del día, ¿qué llega?')},{m:'Pun ngelay: wangülen ngelay, epew ka ngelay.',es:'No hay noche: ni estrellas, ni epew.',ok:1}],
    re:[L('Llankapan','Epew pun mew nütramkangekey. Antü mew no.','Los epew se cuentan de noche. De día no.'),L('Küyen','Y nadie duerme. Mira las ojeras de los trabajadores.','(en castellano)')]},
  R:{say:L('','RÍO PERFECTO: DERECHO. NUNCA SE DESBORDA.','(una pantalla, en castellano)'),o:[
    {m:'Tüfachi lewfü üy nielay. Iney no rume chalikelafi.',es:'Este río no tiene nombre. Nadie lo saluda.',ok:1},{m:'Kuykuy ngelay.',es:'No hay puente.',re:L('','Epu kuykuy müley, tüfey.','Hay dos puentes, ahí están.')},{m:'Wampo ngelay.',es:'No hay wampo.',re:L('','Kiñe wampo mew, chew amuafuyiñ? Lewfü tüfa mew afi.','¿A dónde iríamos en wampo? El río termina aquí mismo.')}],
@@ -108,7 +108,7 @@ function c8Look(s){const f=S.flags,q=C8Q[s];
   const first=f.c8_hint?[]:F4([L('Küyen','Todo mide bien. Todo. ¿Qué es lo que no me gusta?','(en castellano)'),L('Rayen','Chem müley, fey pengeli. Chem ngelay, fey ka pefinge.','Lo que hay, te lo muestran. Mira también lo que no hay.')]);f.c8_hint=1;
   say(first.concat([q.say]),()=>choose({m:'Chem am ngelay tüfa mew?',es:'¿Qué falta aquí?'},q.o.map((o,i)=>({m:o.m,g:gl(o.es),v:i})),v=>{if(v===null)return;const o=q.o[v];
     if(!o.ok){sfx('bad');return say([o.re])}
-    f['c8_'+s]=1;sfx('lvl');persist();say(F4(q.re).concat(c8Miss()===5?[L('','Kechu azkunungechi dungu, kechu ngenochi dungu.','Cinco maravillas, y en las cinco falta algo.')]:[]),c8Try)},true,true))}
+    f['c8_'+s]=1;sfx('lvl');persist();say(F4(q.re).concat(c8Miss()===5?[L('','Kechu adkunungechi dungu, kechu ngenochi dungu.','Cinco maravillas, y en las cinco falta algo.')]:[]),c8Try)},true,true))}
 function c8Try(){if(CUR!=='c8_jardin'||!c8Open()||S.flags.c8_gate)return;S.flags.c8_gate=1;c8Gate();sfx('door');persist();
   say([L('Alejandro Varela','Ya miraron bastante. Suban al mirador: quiero escucharlos.','(por un altoparlante, en castellano)'),L('','Wülngiñ nülay, tripawe antü püle.','Se abre la puerta del este.')])}
 {const old=updateMap;updateMap=function(){old.apply(this,arguments);if(CUR==='c8_jardin'&&!active&&mode==='map'&&!S.flags.c8_gate&&c8Open())c8Try()}}
@@ -149,8 +149,8 @@ function c8Ask(done){const V='Alejandro Varela',f=S.flags;
 /* ---------- 4 · Don Perfecto ---------- */
 BOSSARG.perfecto=[
   {m:'Kom norümküley! Kom trürümküley! Fey küme ngey!',es:'¡Todo derecho! ¡Todo parejo! ¡Eso es bueno!',o:[
-    {m:'Lewfü nor ngelay, mawida ka. Welu mongeley engu.',es:'El río no es derecho, y el monte tampoco. Pero los dos están vivos.',ok:1},
-    {m:'May, azngey.',es:'Sí, es bonito.',re:'Gracias! Eymün wülngin mew üngümün: podayaeimün!',reEs:'¡Gracias! Esperen en la puerta: ¡los voy a podar!'},
+    {m:'Lewfü nor ngelay, mawida ka. Welu mongeleingu.',es:'El río no es derecho, y el monte tampoco. Pero los dos están vivos.',ok:1},
+    {m:'May, adngey.',es:'Sí, es bonito.',re:'Gracias! Eymün wülngiñ mew üngümün: podawayiñ!',reEs:'¡Gracias! Esperen en la puerta: ¡los voy a podar!'},
     {m:'Tami lonko nor ngelay.',es:'Su cabeza está chueca.',re:'Chem?! Espejo! Espejo eluen!',reEs:'¡¿Qué?! ¡Un espejo! ¡Denme un espejo!'}]},
   {m:'Napor tañi lista mew mülelay! Nentungeay!',es:'¡El yuyo no está en mi lista! ¡Hay que sacarlo!',o:[
     {m:'Tañi üy ka mülelay?',es:'¿Mi nombre tampoco está?',re:'Mülelay! Nentungeaimi ka!',reEs:'¡No está! ¡También hay que sacarlo!'},
@@ -192,8 +192,8 @@ function postBoss8(){const f=S.flags,V='Alejandro Varela';f.free8=1;f.c8_napor=1
     Object.assign(L('','Pudawel, Ruka Choroy, Temukuyen, Külonko.','Ruka Pudawel, Ruka Choroy, Temukuyen y Külonko.'),{fx:()=>sfx('lvl')})]),()=>{const a=MAPS.l_temukuykuy.arrive;loadMap('l_temukuykuy',a[0],a[1])})}
 
 /* ---------- 5 · four lofs answer ---------- */
-const C8LOF={l_pudawel:{f:'c8_r1',n:'Ruka Pudawel',t:'ko',ls:()=>[L('Lonko','«Protección total». Papel azngey. Welu lewfü firmakelay.','«Protección total». El papel es bonito. Pero el río no firma.'),
-    L('Lonko','Mapocho petu tremolelay. Kom küyen pemekefiyiñ, pichikeche engu.','El Mapocho todavía no está sano. Todos los meses vamos a verlo, con los niños.'),L('Lonko','May pilayaiñ. Ko mew kelluaiñ, fey kimiyiñ.','No diremos que sí. Con el agua sí ayudaremos: eso ya lo sabemos hacer.')]},
+const C8LOF={l_pudawel:{f:'c8_r1',n:'Ruka Pudawel',t:'ko',ls:()=>[L('Lonko','«Protección total». Papel adngey. Welu lewfü firmakelay.','«Protección total». El papel es bonito. Pero el río no firma.'),
+    L('Lonko','Mapocho petu tremolelay. Kom küyen pemekefiyiñ, pichikeche iñchiñ.','El Mapocho todavía no está sano. Todos los meses vamos a verlo, con los niños.'),L('Lonko','May pilayaiñ. Ko mew kelluaiñ, fey kimiyiñ.','No diremos que sí. Con el agua sí ayudaremos: eso ya lo sabemos hacer.')]},
   l_rukachoroy:{f:'c8_r2',n:'Ruka Choroy',t:'kulliñ',ls:()=>[L('Werken','Cuarenta especies? Luan mülepey lista mew?','¿Cuarenta especies? ¿Está el guanaco en la lista?')].concat(F4([L('Wenuray','Mülelay. Choike ka mülelay.','No está. El choike tampoco.')]),[
     L('Werken','Feymew may pilayaiñ. Luan papel kimlay, frontera ka kimlay.','Entonces no diremos que sí. El guanaco no sabe de papeles ni de fronteras.'),L('Werken','Iñchiñ kulliñ kamañ ngeiñ. Chew amule kulliñ, fey inayafiyiñ.','Nosotros cuidamos animales. A donde vayan ellos, los seguiremos.')])},
   l_temukuykuy:{f:'c8_r3',n:'Temukuyen',t:'mawida',ls:()=>[L('Lonko','«Territorio administrado»... Kuyfi ka femngechi feypingerkeiñ.','«Territorio administrado»... Eso mismo nos dijeron antes.'),

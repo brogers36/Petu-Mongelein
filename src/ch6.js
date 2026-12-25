@@ -33,7 +33,8 @@ c6_estepa:{lv:[16,4],name:'Mina «Aurora Verde»',g:{es:'La estepa, junto a la m
  signs:{'3,8':[L('','MINA «AURORA VERDE» · ORO LIMPIO DE NUEVO AMANECER','(El cartel está en castellano.) El arroyo que baja de la mina es anaranjado.')],'35,8':[L('','PROHIBIDO BEBER EL AGUA','(El cartel está en castellano, muy chiquito.)'),L('Wenuray','Ufisa chillkatulay.','Las ovejas no leen.')]},
  chests:{'33,3':'c6_c1','10,17':'c6_c2'},
  ents:[{kind:'enemy',x:12,y:8,party:['azogue','azogue']},{kind:'enemy',x:18,y:13,party:['dron','azogue','dron']},{kind:'enemy',x:28,y:8,party:['operario','azogue','operario'],human:1},{kind:'enemy',x:31,y:5,party:['azogue','tubo']},
-   {kind:'enemy',x:38,y:9,fixed:1,party:['kamion','guardia2','azogue'],mini:1,flag:'c6_kamion',pre:[L('Guardia','Mina mew konkelay che!','¡A la mina no entra gente!'),L('Wenuray','Welu fuñapue tripakey.','Pero sí sale veneno.')]}]},
+   {kind:'enemy',x:38,y:9,fixed:1,party:['kamion','guardia2','azogue'],mini:1,flag:'c6_kamion',pre:[L('Guardia','Mina mew konkelay che!','¡A la mina no entra gente!'),L('Wenuray','Welu fuñapue tripakey.','Pero sí sale veneno.')]},
+   {kind:'enemy',x:5,y:14,party:['kuruf','azogue']},{kind:'enemy',x:16,y:4,party:['azogue','kuruf']},{kind:'enemy',x:13,y:14,party:['fbarril']},{kind:'enemy',x:29,y:13,party:['guardia2','dron'],human:1},{kind:'enemy',x:36,y:6,party:['fbarril','azogue']},{kind:'enemy',x:36,y:16,party:['kuruf','dron','kuruf']},{kind:'enemy',x:8,y:5,party:['dron','dron']}]},
 c6_tunel:{lv:[17,4],name:'Mina ponwi',g:{es:'La galería: los rieles y el arroyo envenenado'},floor:'.',bg:'cave',song:'cave',pal:'ash',region:'puelche',rows:c6Tunnel(),
  edges:{left:{to:'c6_estepa',x:40,y:9},right:{to:'c6_lab',x:1,y:6}},chests:{'15,16':'c6_c3','30,2':'c6_c4'},
  ents:[{kind:'enemy',x:14,y:10,party:['azogue','azogue','azogue']},{kind:'enemy',x:23,y:5,party:['guardia2','dron'],human:1},{kind:'enemy',x:26,y:11,party:['dron','azogue','tubo']}]},
@@ -105,7 +106,7 @@ function passPic(){if(C6PIC.pass)return C6PIC.pass;return C6PIC.pass=hiC(32,30,(
 let CARTP=null;
 
 /* ---------- 1 and 2 · Wenuray, and her family on both sides ---------- */
-const KIN={weku:{who:'Weku',say:'Iñche Wenuray ñi ñuke ñi peñi.',es:'Soy hermano de la mamá de Wenuray.'},palu:{who:'Palu',say:'Iñche Wenuray ñi chaw ñi lamngen.',es:'Soy hermana del papá de Wenuray.'},chuchu:{who:'Chuchu',say:'Wenuray ñi ñuke iñche ñi püñen.',es:'La mamá de Wenuray es hija mía.'}};
+const KIN={weku:{who:'Weku',say:'Iñche Wenuray ñi ñuke ñi lamngen.',es:'Soy hermano de la mamá de Wenuray.'},palu:{who:'Palu',say:'Iñche Wenuray ñi chaw ñi lamngen.',es:'Soy hermana del papá de Wenuray.'},chuchu:{who:'Chuchu',say:'Wenuray ñi ñuke iñche ñi püñen.',es:'La mamá de Wenuray es hija mía.'}};
 const c6Heard=()=>['c6_weku','c6_palu','c6_chuchu'].filter(k=>S.flags[k]).length;
 const c6Threads=()=>['c6_lana','c6_tinte','c6_ngumin'].filter(k=>S.flags[k]).length;
 const C6WANT={l_rukachoroy_lonko:()=>{const f=S.flags;return f.c5_done&&!f.c6_done&&(!f.c6_wenu||(!f.c6_plan&&c6Heard()>=2)||(f.free6&&(!f.c6_rest||c6Threads()===3)))},c6_wenuray:()=>!S.flags.c6_wenu,
@@ -125,15 +126,15 @@ function c6Wenuray(){S.flags.c6_wenu=1;const W='Wenuray';
     Object.assign(L('','Wenuray kellualu ngey.','Wenuray se une. Su newen, «Ngürekan», teje una protección para todos.'),{fx:()=>{joinParty('wenuray');sfx('lvl')}})]),()=>{ents=ents.filter(e=>e.id!=='c6_wenuray');c6People()})}
 function c6Kin(k){const f=S.flags,who=KIN[k].who;
   if(f.c6_rest&&!f[{weku:'c6_lana',palu:'c6_tinte',chuchu:'c6_ngumin'}[k]])return c6Give(k);
-  if(f.free6)return say([{weku:L(who,'Ufisa ka lif ko pütokoy. Epu pichi ufisa choyüngey!','Las ovejas beben agua limpia otra vez. ¡Nacieron dos corderitos!'),palu:L(who,'Tüfachi metawe mew lif ko müley. Lelinge!','En este jarro hay agua limpia. ¡Mira!'),chuchu:L(who,'Ka kawellu mew rupayaiñ, tañi pu laku engün.','Vamos a cruzar a caballo otra vez, con mis nietos.')}[k]]);
+  if(f.free6)return say([{weku:L(who,'Ufisa ka lif ko pütokoy. Epu pichi ufisa choyüngey!','Las ovejas beben agua limpia otra vez. ¡Nacieron dos corderitos!'),palu:L(who,'Tüfachi metawe mew lif ko müley. Lelinge!','En este jarro hay agua limpia. ¡Mira!'),chuchu:L(who,'Ka kawellu mew rupayaiñ, tañi pu laku iñchiñ.','Vamos a cruzar a caballo otra vez, con mis nietos.')}[k]]);
   if(f.c6_plan)return say([L(who,'Trawün mew küme dunguiñ. Amumün!','En el trawün hablamos bien. ¡Vayan!')]);
   f['c6_'+k]=1;const K=L(who,'Mari mari. '+KIN[k].say,'Hola. '+KIN[k].es);
-  const T3={weku:[K,L(who,'Pataka ufisa niefun. Fewla meli mari müten: mina ñi ko pütokoy engün.','Tenía cien ovejas. Ahora solo cuarenta: bebieron el agua de la mina.'),
+  const T3={weku:[K,L(who,'Pataka ufisa niefun. Fewla meli mari müten: mina ñi ko pütokoingün.','Tenía cien ovejas. Ahora solo cuarenta: bebieron el agua de la mina.'),
       L(who,'Kuyfi soltaw küpay, ka taiñ pu laku lefi. Welu petu tüfa mew müleiñ.','Antiguamente vinieron soldados, y nuestros abuelos huyeron. Pero todavía estamos aquí.'),
       L(who,'Fewla kamion küpaley. Lefwelayaiñ: rüpü katrüafiyiñ.','Ahora vienen camiones. Ya no vamos a huir: les cortaremos el camino.')],
     palu:[K,L(who,'Küla metawe mew ko nien: wüfko ñi ko, lewfü ñi ko, mina ñi ko.','Tengo agua en tres jarros: agua de vertiente, agua del río, agua de la mina.'),
-      L(who,'Mina ñi ko chodküley, milla reke. Azngey, welu langümkey.','El agua de la mina es amarilla, como el oro. Es bonita, pero mata.'),
-      L(who,'Neuken waria ka pütokokey tüfachi lewfü. Kimlay engün.','La ciudad de Neuquén también bebe de este río. No lo saben.')],
+      L(who,'Mina ñi ko chodküley, milla reke. Adngey, welu langümkey.','El agua de la mina es amarilla, como el oro. Es bonita, pero mata.'),
+      L(who,'Neuken waria ka pütokokey tüfachi lewfü. Kimlaingün.','La ciudad de Neuquén también bebe de este río. No lo saben.')],
     chuchu:[K,L(who,'Kuyfi kawellu mew rupakefuiñ. Iñche Puelmapu mew kureyewün.','Antes cruzábamos a caballo. Yo me casé en Puelmapu.'),
       L(who,'Frontera? Mawida kimlay fey.','¿Frontera? La montaña no conoce eso.'),
       L(who,'Mawida ponwi kiñe rüpü müley. Tañi chuchu pengelenew.','Por dentro de la montaña hay un camino. Me lo mostró mi abuela.')]}[k];
@@ -190,7 +191,7 @@ function cartRun(){const rt=railRoute(),pts=rt.p.map(n=>RN[n]);let i=0,t=0,full=
     const k=t/len,x=p[0]+(q[0]-p[0])*k,y=p[1]+(q[1]-p[1])*k;CARTP.dx=x*T-3;CARTP.dy=y*T-3;CARTP.y=y+.7},33)}
 function cartEnd(rt){const f=S.flags;
   if(rt.end==='E'&&rt.full){f.c6_rag=1;persist();sfx('lvl');c6Dry();return say([L('','Rag tubo takufi! Fuñapue ko afi.','¡La greda tapa el tubo! El arroyo envenenado se corta.')].concat(F4([L('Küyen','Funcionó! Rag doy küme que cemento.','(en castellano y mapudungun) «La greda es mejor.»'),L('Wenuray','Rüpü nülay. Amuaiñ.','El camino se abrió. Vamos.')])))}
-  sfx('bad');buildLayers();say([rt.end==='E'?L('','Karo akuy, welu wellileyi: rag nielay.','El carro llega, pero vacío: no lleva greda.'):L('','Karo tüfa mew afi. Tubo mew akulay.','El carro se detiene aquí. No llegó al tubo.')])}
+  sfx('bad');buildLayers();say([rt.end==='E'?L('','Karo akuy, welu welliley: rag nielay.','El carro llega, pero vacío: no lleva greda.'):L('','Karo tüfa mew afi. Tubo mew akulay.','El carro se detiene aquí. No llegó al tubo.')])}
 {const old=interact;interact=function(){const [dx,dy]=DV[P.dir],k=(P.x+dx)+','+(P.y+dy);if(CUR==='c6_tunel'&&railTouch(k))return;
   if(CUR==='c6_lab'&&k===C6DOOR)return say(F4([L('','EL CORAZÓN DEL NUEVO MUNDO · ACCESO','(El letrero está en castellano.) Una puerta blanca, enorme, sin manilla.'),S.flags.free6?L('Küyen','Petu nülalan. Necesito tiempo... y a todos los lof.','(en castellano y mapudungun) «Todavía no la abro.»'):L('Küyen','Eso no es de una mina.','(en castellano)')]));
   if(CUR==='c6_estepa'&&grid[P.y+dy]&&grid[P.y+dy][P.x+dx]==='~')return say([S.flags.free6?L('','Ko lifküley.','El agua está limpia.'):L('','Fuñapue ko: chodküley.','Agua envenenada, amarilla como el oro.')]);

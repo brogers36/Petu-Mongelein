@@ -95,7 +95,7 @@ function cleanse(e,d,fx){
   e.hp-=d;e.pend=(e.pend||0)+d;return d}
 function doWord(ids,w,tgt){
   S.sp=Math.min(SPMAX,(S.sp||0)+1);B.queue=B.queue.filter(x=>!ids.includes(x));
-  const n=ids.length,W=WORDS[w],names=ids.map(mName).join(n===2?' engu ':', '),fx=[];
+  const n=ids.length,W=WORDS[w],names=ids.map(mName).join(n===2?' ka ':', '),fx=[];
   const nt=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead).length,shout=W.say[nIdx(nt)];
   const head=L(names,n>1?'Kom: '+shout:shout,n>1?'Todos juntos: '+W.es.split(':')[0]:W.es.split(':')[0]);head.fx=()=>{sfx('cast');B.flash=8;for(const id of ids)if(S.pm[id])S.pm[id].lunge=18};
   const targets=tgt.en.map(i=>B.en[i]).filter(e=>e&&!e.dead);
@@ -120,9 +120,11 @@ function battleArea(){const id=CUR;
   if(id==='salmonera')return 'salmon';if(id==='c3_loma')return S.flags.free3?'forest':'burnt';if(id==='c3_patio'||id==='c3_horno')return 'yard';if(id==='forestal')return 'yard';if(id==='pinal')return 'pinal';
   if(id==='mawida')return S.flags.free2?'forest':'burnt';
   return M.bg==='coast'?'coast':M.bg==='forest'?'forest':'field'}
+/* every pair of feet on the ground: the backdrops' floors begin between y 100 and 135 (Dec 25: the two at the back used to stand on the wall or the water).
+   Two rows, the front one half a step to the left, so nobody hides the feet of the one behind */
 function ppos(id){const i=S.party.indexOf(id),n=S.party.length;
-  if(n<=3)return{x:196+i*17,y:122+i*20};
-  const col=i%2,row=i>>1;return{x:col?232:200,y:(n>4?116:122)+row*(n>4?20:26)+(col?11:0)}}
+  if(n<=3)return n===1?{x:212,y:152}:{x:(n===2?[204,224]:[206,232,190])[i],y:(n===2?[142,161]:[138,151,163])[i]};
+  const p=[[202,138],[235,143],[184,160],[218,165],[170,146]][i]||[206,138];return{x:p[0],y:p[1]}}
 /* ---------- role abilities ---------- */
 const ABIL={
   werkun:{m:'Werkün',cost:2,es:'la werken alza la voz: todos pegan más fuerte por tres rondas'},
@@ -286,7 +288,7 @@ function bossStage(cb){
     fb.taken=1;fb.dead=false;fb.hp=0;
     const hold=ms=>{const a=active;if(!a)return;const f=a.a.bind(a),g=a.b.bind(a);a.a=()=>{};a.b=()=>{};setTimeout(()=>{a.a=f;a.b=g},ms)};
     const ls=[];
-    if(mins.length){setTimeout(()=>hold(1800),0);ls.push(Object.assign(L('',fb.label+' ñi pu operario weda fotra ngeingün! Folil nüfi engün.','Los operarios se convierten en desechos tóxicos; las raíces se los llevan.'),{fx:()=>{sfx('bad');B.flash=6;B.shake=8}}))}
+    if(mins.length){setTimeout(()=>hold(1800),0);ls.push(Object.assign(L('',fb.label+' ñi pu operario weda fotra ngeingün! Folil nüfingün.','Los operarios se convierten en desechos tóxicos; las raíces se los llevan.'),{fx:()=>{sfx('bad');B.flash=6;B.shake=8}}))}
     ls.push(Object.assign(L('',fb.label+' ñi namun mew folil tripay. Ñi trawa mamüll ngetuy.','De los pies de '+fb.label+' salen raíces. Su piel se vuelve corteza.'),{fx:()=>{fb.tree=1;B.shake=10;sfx('cast');hold(2600)}}),
       Object.assign(L('','Ñi lipang row ngetuy; ñi lonko mew tapül choyüy.','Sus brazos se hacen ramas; de su cabeza brotan hojas.'),{fx:()=>{sfx('lvl');hold(2400)}}),
       Object.assign(L('','Rayen choyüy ñi inafül. Pu kulliñ küpaingün; pu üñüm ñi row mew anüingün.','A su alrededor brotan flores. Los animales se acercan; los pájaros se posan en sus ramas.'),{fx:()=>{B.flash=10;sfx('heal');hold(3000)}}),

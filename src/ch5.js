@@ -119,7 +119,7 @@ function c5People(){const f=S.flags;if(!f.c4_done)return;
   if(CUR==='c_ainil'){if(!f.c5_nanku)c3add('c5_nanku',{look:'nanku',talk:()=>c5Nanku()},12,14);
     if(f.c5_nanku){c3add('c5_cisne',{look:'t_abuela',fem:1,talk:()=>c5Cisne()},7,14);c3add('c5_obrera',{look:'t_mujer',fem:1,talk:()=>c5Obrera()},19,12)}}
   if(CUR==='l_williche'){const lk=ents.find(e=>e.id==='l_williche_lonko');if(lk)lk.talk=()=>c5Lonko()}
-  if(CUR==='l_chilwe'&&f.c5_nanku){c3add('c5_mar',{look:'fisherw',fem:1,talk:()=>c5Mar()},10,14);if(f.c5_grab)c3add('c5_kid',{look:'t_nina',fem:1,talk:()=>say([L('Pichi domo','Mari mari, Willimapu! Fachantü epu wampu akuy, ka kiñe trewa.','¡Hola, Willimapu! Hoy llegaron dos botes y un perro.')]),bub:['Mari mari, Willimapu!']},12,12)}
+  if(CUR==='l_chilwe'&&f.c5_nanku){c3add('c5_mar',{look:'fisherw',fem:1,talk:()=>c5Mar()},10,14);if(f.c5_grab)c3add('c5_kid',{look:'t_nina',fem:1,talk:()=>say([L('Pichi domo','Mari mari, Willimapu! Fachantü epu wampo akuy, ka kiñe trewa.','¡Hola, Willimapu! Hoy llegaron dos botes y un perro.')]),bub:['Mari mari, Willimapu!']},12,12)}
   c5Refresh()}
 function c5Nanku(){S.flags.c5_nanku=1;say(F4(c5Join().map(l=>l.who==='Ñanku'?Object.assign(l,{who:'Ñanku '}):l)).map(l=>Object.assign(l,{who:l.who.trim()})),c5After)}
 function c5Join(){return [L('Ñanku','Mari mari, pu weche! Iñche Ñanku. Kiñe pichi radio mew küdawken.','¡Hola, jóvenes! Soy Ñanku. Trabajo en una radio chiquita.'),
@@ -136,7 +136,7 @@ function c5Cisne(){const f=S.flags;
   f.c5_cisne=1;
   say(F4([L('Challwafe','Kuyfi tüfa mew fentren cisne mülefuy. Kom lewfü ligngefuy.','Antes aquí había muchos cisnes. Todo el río se veía blanco.'),
     L('Challwafe','Kiñe antü ko kurüngetuy. Fentren cisne lay; kakelu amutuy.','Un día el agua se puso negra. Murieron muchos cisnes; los otros se fueron.'),
-    L('Challwafe','Fewla iney no rume ngillakelay taiñ challwa. «Nümüy», pi engün.','Ahora nadie compra nuestro pescado. «Huele», dicen.'),
+    L('Challwafe','Fewla iney no rume ngillakelay taiñ challwa. «Nümüy», piingün.','Ahora nadie compra nuestro pescado. «Huele», dicen.'),
     L('Ñanku','Tami dungu wirintukunien. Kom che allkütuay.','Tengo grabada su palabra. Toda la gente la va a escuchar.')]),c5Refresh)}
 function c5Obrera(){const f=S.flags;
   if(f.free5)return say([L('Küdawfe','Ahora mido el agua para el lof, no para la empresa. Kümey tüfachi küdaw.','(en castellano y mapudungun) «Es bueno este trabajo.»')]);
@@ -154,11 +154,11 @@ function c5Mar(){const f=S.flags;
     L('Challwafe','Fewla ñüküfwelayay!','¡Ahora no se va a callar más!'),
     L('Ñanku','Femngechi. Radio kom che ñi dungu ngey.','Así debe ser. La radio es la palabra de todos.')]),()=>{c5People()})}
   if(f.free5)return say([L('Challwafe','Tañi llika mew ka challwa müley. Botella ngewelay!','En mi red hay peces otra vez. ¡Ya no hay botellas!')]);
-  if(f.c5_plan)return say([L('Challwafe',f.c5_plan==='c'?'Taiñ wampu dewma tripay!':'Radio mew allkütuleiñ.',f.c5_plan==='c'?'¡Nuestros botes ya salieron!':'Estamos escuchando la radio.')]);
+  if(f.c5_plan)return say([L('Challwafe',f.c5_plan==='c'?'Taiñ wampo dewma tripay!':'Radio mew allkütuleiñ.',f.c5_plan==='c'?'¡Nuestros botes ya salieron!':'Estamos escuchando la radio.')]);
   f.c5_mar=1;
   say(F4([L('Challwafe','Lafken mew plastiko müten küpakey. Tañi llika mew challwa ngelay: botella müley.','Del mar solo llega plástico. En mi red no hay peces: hay botellas.'),
     L('Challwafe','Salmonera amutuy, welu kom ñi plastiko tüfa mew mülewey.','La salmonera se fue, pero todo su plástico se quedó aquí.'),
-    L('Challwafe','Capitán Plástico wampu mew rupakey. «Ayüwün küpaleluwayiñ», pi.','El Capitán Plástico pasa en su barco. «Les traigo alegría», dice.'),
+    L('Challwafe','Capitán Plástico wampo mew rupakey. «Ayüwün küpaleluwayiñ», pi.','El Capitán Plástico pasa en su barco. «Les traigo alegría», dice.'),
     L('Pichi domo','Iñche ka küpa dungun radio mew!','¡Yo también quiero hablar en la radio!'),
     L('Ñanku','Wüle, lamngen. Wüne tüfachi dungu.','Mañana, hermana. Primero este asunto.')]),c5Refresh)}
 
@@ -183,7 +183,7 @@ function c5Lonko(){const f=S.flags;
 function c5Trawun(){const f=S.flags;
   const opts=[{m:'Radio mew dunguaiñ: kom Willimapu allkütupe.',g:gl('Hablemos por la radio: que escuche todo Willimapu.'),v:'a',dis:!f.c5_cisne},
     {m:'Rüf papel pengelaiñ: planta koylatukey.',g:gl('Mostremos el informe verdadero: la planta miente.'),v:'b',dis:!f.c5_obrera},
-    {m:'Wampu mew amuaiñ, Chilwe ñi pu challwafe engün.',g:gl('Vayamos en bote, junto con los pescadores de Chiloé.'),v:'c',dis:!f.c5_mar}];
+    {m:'Wampo mew amuaiñ, Chilwe ñi pu challwafe iñchiñ.',g:gl('Vayamos en bote, junto con los pescadores de Chiloé.'),v:'c',dis:!f.c5_mar}];
   say(F4([L('','Willimapu ñi pu lof trawüingün.','Se reúnen los lof de Willimapu.'),L('Ñanku','Iñche dunguan radio mew. Kimnien chem pian.','Yo voy a hablar en la radio. Sé qué voy a decir.'),
     L('Lonko','Petu no, Ñanku. Wüne allkütuaimi. Chem pieimün, pu weche?','Todavía no, Ñanku. Primero vas a escuchar. ¿Qué dicen ustedes, jóvenes?')]),
     ()=>choose({m:'Chem piaiñ?',es:'¿Qué propondremos? (solo pueden proponer lo que grabaron)'},opts,v=>{if(!v)return;f.c5_plan=v;
@@ -192,7 +192,7 @@ function c5Trawun(){const f=S.flags;
         b:[L('Kuku','Papel mew lif ko, lewfü mew kurü ko.','En el papel, agua limpia; en el río, agua negra.'),L('Lonko','Kümey. Rüf papel kom waria mew amuay. Welu iney ñi papel, feypilayaiñ.','Bien. El informe verdadero irá por todas las ciudades. Pero no diremos de quién es.'),
           Object.assign(L('','Capitán Plástico ñi kiñe papel ñamüy!','¡El Capitán Plástico perdió uno de sus papeles! (empieza la pelea con uno menos)'),{fx:()=>sfx('lvl')})],
         c:[L('Lonko','Kümey. Lafken mew ka müley taiñ mapu.','Bien. Nuestra tierra también está en el mar.'),L('Kuku','Kom llika yeaimün: challwa no, plastiko nüaiñ.','Lleven todas las redes: no para peces, para atrapar plástico.'),
-          Object.assign(L('','Mari wampu tripay Chilwe mew!','¡Diez botes salen de Chiloé! Van sacando el plástico del mar. (lo que venga del mar llegará más débil)'),{fx:()=>sfx('lvl')})]}[v];
+          Object.assign(L('','Mari wampo tripay Chilwe mew!','¡Diez botes salen de Chiloé! Van sacando el plástico del mar. (lo que venga del mar llegará más débil)'),{fx:()=>sfx('lvl')})]}[v];
       say(R1.concat(F4([L('Ñanku','Rüf dungu. Iñche müten dungukefun radio mew. Fewla kom che dunguay.','Es verdad. En la radio hablaba solo yo. Ahora va a hablar toda la gente.')]),
         [L('','Planta mew amumün, Ainil inafül. Altoparlante mew radio trapelaiñ.','Vayan a la planta, junto a Valdivia. Hay que conectar la radio a los altoparlantes.')]),c5Refresh)},true))}
 
@@ -241,13 +241,13 @@ BOSSARG.capitan=[
   {m:'Cisne vacaciones mew amuy! Kisu wiñotuay!',es:'¡Los cisnes se fueron de vacaciones! ¡Van a volver solos!',o:[
     {m:'Wiñotuay, lewfü liftungele. Radio mew kom che kimi chem rupay.',es:'Volverán si se limpia el río. Por la radio toda la gente supo qué pasó.',ok:1},
     {m:'Chew amuy?',es:'¿A dónde fueron?',re:'Rume ka mapu! Kiñe postal küpalelenew! Jojojoy!',reEs:'¡Muy lejos! ¡Me mandaron una postal! ¡Jojojoy!'},
-    {m:'Iñche ka küpa amun.',es:'Yo también quiero ir.',re:'Tañi wampu mew! Plastiko wampu! Konkey ko, welu pichin müten.',reEs:'¡En mi barco! ¡Es de plástico! Le entra agua, pero solo un poco.'}]}];
+    {m:'Iñche ka küpa amun.',es:'Yo también quiero ir.',re:'Tañi wampo mew! Plastiko wampo! Konkey ko, welu pichin müten.',reEs:'¡En mi barco! ¡Es de plástico! Le entra agua, pero solo un poco.'}]}];
 Object.assign(SBA,{capitan(e,T,ls){
   if(B.turn%3===1&&liveN()<3){const ne=mkEnemy('bolsa');B.en.push(ne);relabel();ls.push(L(e.label,'Bolsa! Küpange! Müpünge!','¡Bolsa! ¡Ven! ¡Vuela! (aparece '+ne.label+')'));return true}
   if(B.turn%4===2)return sbAll(e,T,.85,'Fütra reu küpay, plastiko apoley!','¡Viene una ola enorme, llena de plástico!',ls);
   if(B.turn%5===3&&e.shield<3&&e.seals){e.shield++;e.seals.push('p');ls.push(L(e.label,'Ka kiñe sello: «amigo del mar»! Jojojoy!','¡Otro sello: «amigo del mar»! ¡Jojojoy! (+1 papel)'));return true}
   if(B.turn%5===4)return sbHeal(e,18,e.label+' plastiko mew takuwi.','Se tapa con más plástico (recupera 18).',ls,'#a8e0e8');
-  if(Math.random()<.2){ls.push(L(e.label,'Ko! Ko konkey tañi wampu mew!','¡Agua! ¡Le entra agua a mi barco! (achica con el sombrero y pierde el turno)'));return true}},
+  if(Math.random()<.2){ls.push(L(e.label,'Ko! Ko konkey tañi wampo mew!','¡Agua! ¡Le entra agua a mi barco! (achica con el sombrero y pierde el turno)'));return true}},
  plastiko5(e,T,ls){
   if(B.turn%3===2)return sbAll(e,T,.8,'Fütra Plastiko Filu kom trarifi!','La serpiente de plástico se enrosca en todos.',ls);
   if(B.turn%4===1)return sbHeal(e,16,'Fütra Plastiko Filu doy fotra iy.','Traga más basura del mar y crece (+16).',ls,'#60c0ff')}});
@@ -277,7 +277,7 @@ function postBoss5(o){healAll();persist();
   say(F4([L('Ñanku','Willimapu, allkütumün: Capitán ngewelay!','Willimapu, escuchen: ¡el Capitán ya no está!'),L('Küyen','Eh... ¿y todo su plástico? Lelimün lafken!','(en castellano y mapudungun) «¡Miren el mar!»')]),
     ()=>{loadMap('c5_muelle',P.x,P.y,true);const e=ents.find(e=>e.flag==='c5_filu');if(e){grace=0;engage(e)}})}
 function c5Free(){const f=S.flags;f.free5=1;healAll();persist();
-  say(F4([L('','Kom wampu küpay. Pu challwafe llika mew plastiko nüfi.','Llegan todos los botes. Los pescadores atrapan el plástico con sus redes.'),
+  say(F4([L('','Kom wampo küpay. Pu challwafe llika mew plastiko nüfi.','Llegan todos los botes. Los pescadores atrapan el plástico con sus redes.'),
     L('Küyen','El tubo está cerrado. Y esta planta puede limpiar agua, ¿sabían? Kimafiyiñ chumngechi.','(en castellano y mapudungun) «Aprenderemos cómo.»'),
     L('Ñanku','Mari mari, Willimapu. Fachantü lewfü dunguy, ka iñchiñ allkütuiñ.','Hola, Willimapu. Hoy habló el río, y nosotros escuchamos.'),
     L('Kallfüray','Wente Williche mew amuaiñ. Petu müley küdaw.','Vamos a Wente Williche. Todavía hay trabajo.'),
@@ -289,7 +289,7 @@ function c5RestLeft(){const f=S.flags,n=5-c5Heaps(),l=[n?'sacar plástico del hu
 function c5Alliance(){S.flags.c5_done=1;S.gear.pichiradio=1;S.gold+=140;healAll();
   say(F4([L('Lonko','Ñanku, kuyfi eymi müten dungukefuimi. Fewla allkütukeimi.','Ñanku, antes hablabas solo tú. Ahora escuchas.'),
     L('Ñanku','Allkütun mew küme dungu tripakey, lonko.','De escuchar sale la buena palabra, lonko.'),
-    L('Lonko','Kiñe antü duamle, williche küpayay. Wampu mew, namun mew.','Si un día hace falta, los williche irán. En bote, a pie.'),
+    L('Lonko','Kiñe antü duamle, williche küpayay. Wampo mew, namun mew.','Si un día hace falta, los williche irán. En bote, a pie.'),
     Object.assign(L('','Kiñe pichi radio ka pataka meli mari ngülliw!','Una radio chiquita: cada encuentro empieza con +1 de newen. Y ciento cuarenta ngülliw.'),{fx:()=>sfx('lvl')}),
     L('Radio','Mari mari! Iñche Wenuray, Puelmapu mew mülen. Iney allkütuley?','¡Hola! Soy Wenuray, estoy en Puelmapu. ¿Quién está escuchando?'),
     L('Radio','Tüfa mew ko kutrantukey pu kulliñ. Küpamün, pu lamngen!','Aquí el agua enferma a los animales. ¡Vengan, hermanos!'),
