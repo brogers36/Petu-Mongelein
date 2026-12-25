@@ -102,7 +102,13 @@ function renderEndCut(){
 }
 function renderCut(){
   if(ECUT)return renderEndCut();
-  if(!CUT)return;const t=++CUT.t,i=CUT.i,c=lx;
+  if(!CUT)return;const q=CUT.L[CUT.i],t=++CUT.t,c=lx;if(!q)return;
+  const e=Math.min(1,t/1500),g=e*e*(3-2*e),p=q.pan[0]+(q.pan[1]-q.pan[0])*g,im=q.k!=='title'&&CUTIM[q.k];           // a slow glide over the picture
+  if(im&&im.complete&&im.naturalWidth){const w=im.naturalWidth*LH/im.naturalHeight;c.drawImage(im,-(w-LW)*p,0,w,LH)}
+  else if(q.old!==undefined)cutOld(q.old,t);else{R(c,0,0,LW,LH,'#0c0e16');CUTPIC[q.k](c,t,p)}
+  if(t<24){c.fillStyle='rgba(6,6,14,'+(1-t/24)+')';c.fillRect(0,0,LW,LH)}
+}
+cutOld=function(i,t){const c=lx;
   const sea=(y0,y1,cols,dark)=>{bands(c,y0,y1,cols);for(let k=0;k<40;k++){const x=(k*61+frame*.4)%LW,y=y0+((k*23)%(y1-y0));R(c,x,y,6+(k%3)*3,1,dark?'rgba(120,150,200,.25)':'rgba(230,240,255,.35)')}};
   const cages=(y,dark)=>{for(let k=0;k<4;k++){const x=30+k*60+Math.sin(frame/40+k)*2;ell(c,x,y,22,7,dark?'#1a1612':'#2a2016');ell(c,x,y-1,20,5.5,dark?'#2a2018':'#4a3a26');for(let q=0;q<10;q++){const a2=q/10*6.283;R(c,Math.round(x+Math.cos(a2)*20),Math.round(y-1+Math.sin(a2)*5.5),1,1,'#c8c8c0')}}};
   if(i===0){ // night; the lof above the sea; a ruka with an antenna and radio waves
@@ -159,7 +165,7 @@ function renderCut(){
     for(let k=0;k<6;k++){const a=((frame+k*22)%140)/140;ell(c,150+(rk.smoke[0]+rk.ox)*1.7+Math.sin(a*6+k)*3,120+(rk.smoke[1]+rk.oy)*1.7-a*45,2+a*6,2+a*5,'rgba(210,210,220,'+(.5-a*.45)+')')}
     ell(c,150,186,12,3,'rgba(0,0,0,.3)');{const ks=ctCharSprite2x('kuku','left',0);c.drawImage(ks,123,90,54,96)}
     const wx=Math.min(84,t*.6);ell(c,wx+27,210,12,3,'rgba(0,0,0,.3)');{const hs=ctCharSprite2x('kallfuray','right',wx<84?Math.floor(frame/6)%4:0);c.drawImage(hs,wx,114,54,96)}
-    if(t>150){const a=Math.min(1,(t-150)/60);OV.push(()=>txt('PETU MONGELEIÑ',128,40,'rgba(255,240,200,'+a+')',22,'center'))}}
+    }
   cutFx(c,i===0||i===1);
 }
 /* ---------- map ---------- */

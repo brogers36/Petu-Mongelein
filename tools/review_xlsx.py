@@ -47,7 +47,7 @@ def fn(src,name):
     a=src.index('function '+name+'(');b=src.find('\nfunction ',a+1);return src[a:b if b>0 else None]
 sc=SRC('scripts.js');bt=SRC('battle.js');mp=SRC('maps.js');cu=SRC('cutlogic.js');st=SRC('state.js');pa=SRC('pause.js');ml=SRC('maplogic.js')
 STAGES=[
- ('0 Apertura','Escena inicial (radio, celular, bus, comercial, llegada)',lines(cu)),
+ ('0 Apertura','Escena inicial (la chuchu cuenta, radio, pantalla, celular, silencio, bus, comercial, los jefes, llegada)',lines(cu)),
  ('1 Ruka','La ruka de Kallfüray: la chuchu, el cofre',lines(fn(sc,'chuchuTalk'))+lines(fn(sc,'introScript'))+[('(kütral · 1 / 2 / 3+)','Inaltu kütral mew ürkütuymi/ürkütuymu/ürkütuymün. Wiñotuay kom tami/tamu/tamün newen ka guardangekey tami/tamu/tamün femün.','Descansas/descansan alrededor del kütral. Todo tu/su newen y fuerza vuelve y se guarda tu/su progreso. (la forma se elige según cuántos van)')]+[r for r in lines(fn(sc,'openChest')) if 'külon' in r[1]]+lines(mp,"ruka:{","lof:{")),
  ('2 Lof','La comunidad: lonko, Nawel, almacén, pescadora, palin, vecino, niña',lines(fn(sc,'lonkoTalk'))+lines(fn(sc,'shop'))+lines(fn(sc,'fisherwTalk'))+lines(fn(sc,'vecinoTalk'))+lines(fn(sc,'kidTalk'))+lines(mp,"lof:{","rupu:{")+lines(sc,"  lof1:{","  rupu1:{")+kon("  lof1:{","  rupu1:{")+lines(fn(sc,'konew'))),
  ('3 Rüpü','El camino de la costa: letreros, guardias, Rayen, el camión, cofres',lines(mp,"rupu:{","lafken:{")+lines(fn(sc,'rayenJoins'))+lines(fn(sc,'palinTalk'))+lines(sc,"  rupu1:{","  nlof1:{")+kon("  rupu1:{","  nlof1:{")+lines(sc,"  if(sb.flag==='sboss1'){","  if(sb.flag==='sboss2'){")+[r for r in lines(fn(sc,'openChest')) if 'chiñe' in r[1].lower() or 'Kofke' in r[1] or 'Amutunge' in r[1]]),

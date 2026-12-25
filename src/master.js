@@ -4,6 +4,7 @@
    jump to any map, heal, skip battles.
    ============================================================ */
 const MCHK=[
+  {m:'Apertura · la escena inicial',es:'Los trece cuadros de la historia, antes de empezar',lvl:1,cut:1,at:['ruka',6,6],set:[]},
   {m:'Lafkenche · inicio',es:'En la ruka, sin la escena inicial',lvl:1,at:['ruka',6,6],set:[]},
   {m:'Lafkenche · trawün',es:'Con la chuchu ya escuchada, antes del lonko',lvl:1,at:['lof',17,8],set:['chuchu']},
   {m:'Lafkenche · camino',es:'Kallfüray y Nawel en el camino de la costa',lvl:2,at:['rupu',1,7],set:['chuchu','trawun']},
@@ -98,7 +99,7 @@ function mBuild(c){
   s.lvl=c.lvl;s.items.kofke+=c.lvl;s.items.lawen+=1;
   s.gold=60*c.lvl;s.save={map:c.at[0],x:c.at[1],y:c.at[2]};
   return s}
-function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;healAll();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;loadMap(c.at[0],c.at[1],c.at[2]);persist()}
+function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;healAll();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;if(c.cut)return startCut();loadMap(c.at[0],c.at[1],c.at[2]);persist()}
 function mCheckpoints(back){
   choose({m:'Maestro',es:'¿Desde dónde empiezas?'},MCHK.map((c,i)=>({m:c.m,g:c.es,v:i})).concat([{m:'◀',v:'x'}]),v=>{
     if(v===null||v==='x')return back&&back();
