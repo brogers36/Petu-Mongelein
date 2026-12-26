@@ -126,7 +126,7 @@ function c6Wenuray(){S.flags.c6_wenu=1;const W='Wenuray';
     Object.assign(L('','Wenuray kellualu ngey.','Wenuray se une. Su newen, «Ngürekan», teje una protección para todos.'),{fx:()=>{joinParty('wenuray');sfx('lvl')}})]),()=>{ents=ents.filter(e=>e.id!=='c6_wenuray');c6People()})}
 function c6Kin(k){const f=S.flags,who=KIN[k].who;
   if(f.c6_rest&&!f[{weku:'c6_lana',palu:'c6_tinte',chuchu:'c6_ngumin'}[k]])return c6Give(k);
-  if(f.free6)return say([{weku:L(who,'Ufisa ka lif ko pütokoy. Epu pichi ufisa choyüngey!','Las ovejas beben agua limpia otra vez. ¡Nacieron dos corderitos!'),palu:L(who,'Tüfachi metawe mew lif ko müley. Lelinge!','En este jarro hay agua limpia. ¡Mira!'),chuchu:L(who,'Ka kawellu mew rupayaiñ, tañi pu laku iñchiñ.','Vamos a cruzar a caballo otra vez, con mis nietos.')}[k]]);
+  if(f.free6)return say([{weku:L(who,'Ufisa ka lif ko pütokoy. Epu pichi ufisa choyüngey!','Las ovejas beben agua limpia otra vez. ¡Nacieron dos corderitos!'),palu:L(who,'Tüfachi metawe mew lif ko müley. Lelinge!','En este jarro hay agua limpia. ¡Mira!'),chuchu:L(who,'Ka kawellu mew rupayaiñ, tañi pu chuchuwen iñchiñ.','Vamos a cruzar a caballo otra vez, con mis nietos.')}[k]]);
   if(f.c6_plan)return say([L(who,'Trawün mew küme dunguiñ. Amumün!','En el trawün hablamos bien. ¡Vayan!')]);
   f['c6_'+k]=1;const K=L(who,'Mari mari. '+KIN[k].say,'Hola. '+KIN[k].es);
   const T3={weku:[K,L(who,'Pataka ufisa niefun. Fewla meli mari müten: mina ñi ko pütokoingün.','Tenía cien ovejas. Ahora solo cuarenta: bebieron el agua de la mina.'),

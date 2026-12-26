@@ -94,7 +94,7 @@ function fisherTalk(){
   if(S.flags.free1)return say([L('Challwafe','Lafken ka kümeley. Chaltu may!','El mar está bien otra vez. ¡Gracias!')]);
   if(S.flags.trari)return say([L('Challwafe','Lazu mew kayñe trariafimi.','Con el lazo puedes amarrar a un enemigo.')]);
   S.flags.trari=1;if(!S.obj.includes('lazu'))S.obj.push('lazu');persist();sfx('lvl');
-  say([L('Challwafe','Mari mari. Kuyfi tüfa lafken mew challwatukefun.','Hola. Antes yo pescaba en este mar.'),
+  say([L('Challwafe','Mari mari. Kuyfi tüfa lafken mew challwakefun.','Hola. Antes yo pescaba en este mar.'),
     L('Challwafe','Tüfa lazu yenge: kayñe trariafimi.','Lleva este lazo: vas a amarrar a los enemigos.'),
     L('','Lazu!','Reciben un lazo. En un encuentro (Chemkün): amarra a un enemigo, que pierde dos turnos. No sirve con máquinas ni jefes.')]);
 }

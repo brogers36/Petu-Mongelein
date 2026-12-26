@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='6e4315e-202612251052';
+window.KEWUN_BUILD='086751a-202612251736';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2515,7 +2515,7 @@ function fisherTalk(){
   if(S.flags.free1)return say([L('Challwafe','Lafken ka kümeley. Chaltu may!','El mar está bien otra vez. ¡Gracias!')]);
   if(S.flags.trari)return say([L('Challwafe','Lazu mew kayñe trariafimi.','Con el lazo puedes amarrar a un enemigo.')]);
   S.flags.trari=1;if(!S.obj.includes('lazu'))S.obj.push('lazu');persist();sfx('lvl');
-  say([L('Challwafe','Mari mari. Kuyfi tüfa lafken mew challwatukefun.','Hola. Antes yo pescaba en este mar.'),
+  say([L('Challwafe','Mari mari. Kuyfi tüfa lafken mew challwakefun.','Hola. Antes yo pescaba en este mar.'),
     L('Challwafe','Tüfa lazu yenge: kayñe trariafimi.','Lleva este lazo: vas a amarrar a los enemigos.'),
     L('','Lazu!','Reciben un lazo. En un encuentro (Chemkün): amarra a un enemigo, que pierde dos turnos. No sirve con máquinas ni jefes.')]);
 }
@@ -6550,7 +6550,7 @@ function c6Wenuray(){S.flags.c6_wenu=1;const W='Wenuray';
     Object.assign(L('','Wenuray kellualu ngey.','Wenuray se une. Su newen, «Ngürekan», teje una protección para todos.'),{fx:()=>{joinParty('wenuray');sfx('lvl')}})]),()=>{ents=ents.filter(e=>e.id!=='c6_wenuray');c6People()})}
 function c6Kin(k){const f=S.flags,who=KIN[k].who;
   if(f.c6_rest&&!f[{weku:'c6_lana',palu:'c6_tinte',chuchu:'c6_ngumin'}[k]])return c6Give(k);
-  if(f.free6)return say([{weku:L(who,'Ufisa ka lif ko pütokoy. Epu pichi ufisa choyüngey!','Las ovejas beben agua limpia otra vez. ¡Nacieron dos corderitos!'),palu:L(who,'Tüfachi metawe mew lif ko müley. Lelinge!','En este jarro hay agua limpia. ¡Mira!'),chuchu:L(who,'Ka kawellu mew rupayaiñ, tañi pu laku iñchiñ.','Vamos a cruzar a caballo otra vez, con mis nietos.')}[k]]);
+  if(f.free6)return say([{weku:L(who,'Ufisa ka lif ko pütokoy. Epu pichi ufisa choyüngey!','Las ovejas beben agua limpia otra vez. ¡Nacieron dos corderitos!'),palu:L(who,'Tüfachi metawe mew lif ko müley. Lelinge!','En este jarro hay agua limpia. ¡Mira!'),chuchu:L(who,'Ka kawellu mew rupayaiñ, tañi pu chuchuwen iñchiñ.','Vamos a cruzar a caballo otra vez, con mis nietos.')}[k]]);
   if(f.c6_plan)return say([L(who,'Trawün mew küme dunguiñ. Amumün!','En el trawün hablamos bien. ¡Vayan!')]);
   f['c6_'+k]=1;const K=L(who,'Mari mari. '+KIN[k].say,'Hola. '+KIN[k].es);
   const T3={weku:[K,L(who,'Pataka ufisa niefun. Fewla meli mari müten: mina ñi ko pütokoingün.','Tenía cien ovejas. Ahora solo cuarenta: bebieron el agua de la mina.'),
